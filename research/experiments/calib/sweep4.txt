@@ -1,0 +1,13 @@
+# Budget close to the minimum achievable cost (h near Smith order) and low capability Q
+h0s101      500 2 hnoise=0 slack=1.01
+h0s103      500 2 hnoise=0 slack=1.03
+h03s102     500 2 hnoise=0.3 slack=1.02
+h0s102e4    500 2 hnoise=0 slack=1.02 edges=4 win=0.2
+h0s102ch    500 2 hnoise=0 slack=1.02 L0=100000 omu=7.5 osig=1.6 omax=50000 pin=10000 pout=10000
+q10         500 2 qmax=10
+q10s11      500 2 qmax=10 slack=1.1
+q10p5s11    500 2 qmax=10 plant=0.5 slack=1.1
+q10cl8s11   500 2 qmax=10 clus=0.7 ncl=8 slack=1.1
+q10h0s102   500 2 qmax=10 hnoise=0 slack=1.02
+q10h0s102p5 500 2 qmax=10 hnoise=0 slack=1.02 plant=0.5
+q10h0s102cl 500 2 qmax=10 hnoise=0 slack=1.02 clus=0.7 ncl=8

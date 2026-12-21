@@ -1,0 +1,9 @@
+ctrl v17dg
+r2_maom r2_maom
+r2_maom_wide r2_maom_wide
+r2_ifac_parco r2_ifac_parco
+r2_post_combo r2_post_combo
+r2_post_wide r2_post_wide
+r2_cho_geo r2_cho_geo
+r2_all r2_all
+r2_all_wide r2_all_wide

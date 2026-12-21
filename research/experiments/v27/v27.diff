@@ -1,0 +1,149 @@
+--- ../v26/release_b.cpp	2026-12-14 14:05:58
++++ release.cpp	2026-12-14 17:02:35
+@@ -1506,6 +1506,14 @@
+ static double weightR,limitR,pruneR,scal;
+ static array<ll,3> oldKey[24];
+ static int prevDepth;
++
++
++// Store the last failed attempt to use the new join from the end of
++// the right block to the start of the left block. The key survives a
++// shift of the whole interval. The value changes proposal ranking only.
++static int tick,timeoutR;
++static double caution;
++static int dead[505][505];
+ 
+ static int nextK,stepK;
+ 
+@@ -1514,22 +1522,6 @@
+  oldKey[depth]={s.cost,s.Gi,s.Ei};
+ 
+  auto no=[](int){return false;};
+- // The production caller in v26b prechecks precedence.
+- // Only the internal tests inject an invalid first rotation.
+- // The second rotation must put all offending X vertices to
+- // the left of all offending Y vertices. Track their extremes.
+- int loX=N,hiX=-1,loY=N,hiY=-1;
+- if(!precedenceBlock(s,m)){
+-  int L=m.b-m.a,R=m.c+1-m.b;
+-  auto see=[&](int i,int j){
+-   if(i<m.a||j>m.c)return;
+-   loX=min(loX,i+R);hiX=max(hiX,i+R);
+-   loY=min(loY,j-L);hiY=max(hiY,j-L);
+-  };
+-  if(L<R){for(int i=m.a;i<m.b;i++)for(int y:succ[s.p[i]])if(s.pos[y]>=m.b)see(i,s.pos[y]);}
+-  else for(int j=m.b;j<=m.c;j++)for(int x:pred[s.p[j]])if(s.pos[x]<m.b)see(s.pos[x],j);
+-  if(hiY<0||min(hiX-loX,hiY-loY)>=1)return false;
+- }
+  int v=w.delta(s,m,old,no);
+  if(v==w.forbidden)return false;
+  applyMove(s,m);w.update(s,m,v);room-=v*pressure;
+@@ -1541,8 +1533,6 @@
+   if(z<low)g=k,low=z;
+  }
+ 
+- bool broken=hiX>=0;
+- if(broken)g=cuts[1];
+  if(g>0){
+   int u=s.p[g-1],v=s.p[g];int limit=min(PREFN[u],stepK);
+   int n=min(invK,nr[v]);
+@@ -1554,25 +1544,12 @@
+   double best=depth?-extension:0.,remain=0;
+   double bound=depth?-extension-limitR*scal:0.;
+   double ceiling=depth?pruneR*scal:0.;
+-  Move more;
++  Move more;int arg1=N,arg2=N;
+   int span=limit+n;
+-  int trials=broken?16:span?nextK:0;
++  int trials=span?nextK:0;
+   for(int t=0;t<trials;t++){
+    Move h;
+-   if(broken){
+-    bool left=t&1;int sel=t/2;
+-    int x=left?loY:hiX;
+-    int c=left?hiY+1:loX;
+-    if(c<=hiY||c>loX)continue;
+-    int d=left?hiX+1:loY;
+-    if(sel){
+-     int r=sel-1;
+-     if(left){if(r>=nr[s.p[x]])continue;d=1+s.pos[invQ[s.p[x]][r]];}
+-     else{if(r>=PREFN[s.p[x]])continue;d=s.pos[PREF[s.p[x]*24+r]&65535];}
+-    }
+-    h.a=left?x:d;h.b=c;h.c=(left?d:x+1)-1;
+-    if(h.a>loY||h.c<hiX||h.a<0||h.c>=N)continue;
+-   }else{
++   {
+     int z=(t>>1)%span;
+     // Interleave forward and backward requests instead of spending
+     // the final partial round only on outgoing links.
+@@ -1622,13 +1599,19 @@
+     };
+     double opt=max({weak(i1,j2),weak(i2,j3),weak(i3,j1)});
+     gain+=min(ceiling,weightR*opt);
++    if(gain<=best)continue;
++    int x=j1,y=i3;
++    if(tick-dead[x][y]<timeoutR)gain-=caution*scal;
+     if(gain<=best||!precedenceBlock(s,h))continue;
+     // Pass the uncredited score down. If the next step fails,
+     // the inverse rotation will undo all of these changes.
+-    best=gain;more=h;remain=val;bound=max(bound,best-ceiling);
++    best=gain;more=h;remain=val;arg1=x;arg2=y;bound=max(bound,best-ceiling);
+    }
+   }
+-  if(more.b&&chainStep(s,w,more,remain,price,pressure,depth-1))return true;
++  if(more.b){
++   if(chainStep(s,w,more,remain,price,pressure,depth-1))return true;
++   dead[arg1][arg2]=tick;
++  }
+  }
+  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+  applyMove(s,inv);w.update(s,inv,-v);return false;
+@@ -1662,7 +1645,11 @@
+  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
+  layers=7;origin=.62;recovery=2.2;
+  nextK=30;stepK=5;
++
++ const double grantW=1,startCredit=.63,gateW=1,radiusW=1.5;
++ const int freq=8;
+ 
++ caution=.6;timeoutR=17;
+  const double lose=2.4;
+  invK=stepK;
+  if(invK&&N>=50)prepareIncoming();
+@@ -1721,6 +1708,7 @@
+  for(;;iters++){
+   if((iters&255)==0){
+    double t=elapsed();
++   tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+    double frac=(t-start)*invDur;fraction=frac;
+    if(N>=20&&(iters&16383)==0){
+@@ -1805,6 +1793,19 @@
+    auto rescue=[&](double bump){
+     if(m.type||fraction<pivot)return;
+     double grant=coin*(lose+fraction*fraction*ramp);
++    // A single poor link can dominate the first move. Screen the
++    // retained part against a dual estimate. Neither this estimate
++    // nor the extra screening allowance enters the acceptance test.
++    if(fraction>=startCredit&&d+grant<=bump&&int((rng.s>>34)&15)<freq){
++     if(d+grant+radiusW*scal<=bump)return;
++     auto loss=[&](int a,int b){
++      if(a<0||b>=N)return 0.;
++      int x=s.p[a],y=s.p[b];uint32_t e=junction[x][y];
++      return res[x]+bid[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
++     };
++     double opt=max({loss(m.a-1,m.b),loss(m.c,m.a),loss(m.b-1,m.c+1)});
++     grant=gateW*grant+grantW*opt;
++    }
+     if(d+grant>bump&&precedenceBlock(s,m)){
+      prevDepth=fraction>=origin?layers:0;
+      if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
+@@ -2733,7 +2734,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v26b. One instance per process.
++// Multi-Agent Collaboration Routing v27. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

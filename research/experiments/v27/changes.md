@@ -1,0 +1,25 @@
+## How v27 changes the search
+
+Write the variable part of the objective in log units as log(Q + G) − C/B − 0.002 E when Q + G is positive. Consider two consecutive nonempty blocks X and Y. Swapping them keeps all internal directed links. At most three links change. Let O(A) sum output tokens in block A and P(A) sum input prices. Exact cost change is
+
+$$
+\Delta C=O(Y)P(X)-O(X)P(Y).
+$$
+
+This determinant is unchanged when the whole interval moves in the route. All initial request charges, output charges and cross terms with the rest of the permutation cancel. The solver uses 64-bit integer prefix sums. The three changed links expose a second opportunity. Two can be valuable while the third drags the total far below the usual acceptance threshold. The next swap can destroy that third link without giving up the first two.
+
+1. **Estimate what a broken link might recover.** The inherited continuous prices estimate the opportunity value of an outgoing endpoint and an incoming endpoint. For a link from x to y, compute the two prices minus its current marginal value, S(x,y)/(Q + G) − 0.002 R(x,y). The maximum of the three differences estimates how much one replacement might recover. It is a ranking heuristic. It gives no guarantee that a replacement is feasible.
+2. **Apply the estimate before discarding the first move.** v26b used the estimate inside a repair chain. v27 also uses it to decide which losing moves deserve a chain in the first place. From 63% of the annealing pass until position penalties close, half the random masks are eligible. A cheap deficit cap limits how many estimates are evaluated. A move that falls short even with the estimate is dropped.
+3. **Remember the specific join that failed.** After the exchange, the last agent of Y points to the first of X. Different choices of the middle cut can create this same directed join. If a recursive continuation fails, cache that endpoint pair. For 17 batches of 1,024 iterations, lower the ranking of a provisional continuation creating that pair by 0.6 times the search scale. Batching makes the actual lifetime range from about 16,385 to 17,408 iterations. Moving both blocks together preserves the identifier even when their position numbers change. A different context can succeed, so the entry expires and a directly acceptable move bypasses the penalty.
+4. **Settle the full transaction.** Continue one promising branch per level, with at most nine rotations including the first and last. The extra opportunity value never pays for an accepted move. Carry the original random draw through the sequence, apply the scheduled token price and position penalties, and undo failed moves in reverse order. The annealer may accept a loss. The best answer is compared using the original objective and requires hard feasibility.
+
+No model files, graph libraries, external data, test indices or stored judge scores are needed by the solver. It uses one CPU thread. The initial solution search remains heuristic on large instances. Existence of a feasible order in the statement does not imply this algorithm will always find it.
+
+## Experiments that changed the design
+
+I recorded 62 settings across 13 groups. Development cases overlap, and every group includes v20 and v26b controls. The final pair of changes gained +0.616, +0.309 and +0.253 points per 25 on three screens of 35, 35 and 55 inputs. These figures describe selection runs and include timing noise. They should not be combined with the fresh confirmation results.
+
+- **Opening both ends of a chain.** I tried making the third cut follow a second desirable directed link. Testing more combinations usually reduced time for other useful moves. I also tested opening chains with four cuts and predicting a useful block length from the gap left behind.
+- **Learning sequences.** I used the idea of adapting subsequent choices from [nested rollout policy adaptation](https://ijcai.org/proceedings/2011/115) and the [limited repetition variant](https://arxiv.org/abs/2401.10420). An experimental table updated a decaying estimate for a continuation after each success or failure. It shared values across steps with the same endpoint features. Across five settings in group 9 it ranged from −0.138 to +0.127 per 25. The simpler failed-join memory performed better in selection. This was a small conditional ranking model, with no neural autoregressive decoder or offline training.
+- **Changing the token price while searching.** I tested a continuously varying multiplier on the token-cost term, returning to the exact price for the finish. On the full development mix, the sinusoidal settings ranged from −0.098 to +0.146. All three lost on that screen's modeled subset. v27 keeps v26b's existing early cost schedule.
+- **Changing the first repair threshold.** Experiments that suppressed entire initial intervals after failures were weaker on the 55-input screen. The chosen memory applies only when ranking a partial repair. It leaves the first rotation available to generate other continuations.

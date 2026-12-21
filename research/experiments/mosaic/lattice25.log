@@ -1,0 +1,4 @@
+lattice    n 25 avg -0.00901 SE 0.00525 wins 5 overlap 0.847 avg passes 0.0
+repeat     n 25 avg +0.00438 SE 0.00440 wins 13 overlap 0.825 avg passes 0.0
+v36d       n 25 avg -0.01944 SE 0.00676 wins 6 overlap 0.800 avg passes 0.0
+v38        n 25 avg -0.00438 SE 0.00440 wins 6 overlap 1.000 avg passes 0.0

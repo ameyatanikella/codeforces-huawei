@@ -1,0 +1,6 @@
+exec(open('openings.py').read())
+exec(open('addcounts.py').read())
+rep('   int row=min(net.n-1,int(net.n*(step+.5)/128));','   int row=max(0,min(net.n-1,int(net.n*(step+.5)/128)));')
+rep('    int v=net.p[row][i];loc[step][v]=i;', '    int v=net.n?net.p[row][i]:s.p[i];loc[step][v]=i;')
+rep('    observed[step][v]=i+1<N?net.p[row][i+1]:N;', '    observed[step][v]=i+1<N?(net.n?net.p[row][i+1]:s.p[i+1]):N;')
+rep('    inc[step][v]=i?net.p[row][i-1]:N;', '    inc[step][v]=i?(net.n?net.p[row][i-1]:s.p[i-1]):N;')

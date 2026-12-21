@@ -1,0 +1,16 @@
+Suite=shh (n=25), TL=default, seed=default, workers=6, arms=['v27b', 'y1_hb4x', 'y2_hb_eLK']
+  v27b          : valid=25/25 mean=36.505146 scaled25=912.6286 max_wall=4.825s
+  y1_hb4x       : valid=25/25 mean=36.510557 scaled25=912.7639 max_wall=4.827s
+  y2_hb_eLK     : valid=25/25 mean=36.504925 scaled25=912.6231 max_wall=4.848s
+
+=== y1_hb4x vs v27b (n=25) ===
+  Delta/25 = +0.1353 +/- 0.1530 (t=+0.88) | W/L/T = 10/8/7
+  Components/25: Gain=+0.7400, Cost=+0.1357, Risk=-0.7404
+  Best=+0.0885 (shh_10_N497.in), Worst=-0.0610 (shh_18_N478.in)
+  By fam (d/25): shh:+0.135(25)
+
+=== y2_hb_eLK vs v27b (n=25) ===
+  Delta/25 = -0.0055 +/- 0.1574 (t=-0.04) | W/L/T = 9/9/7
+  Components/25: Gain=+0.5346, Cost=+0.3731, Risk=-0.9132
+  Best=+0.0762 (shh_25_N478.in), Worst=-0.0625 (shh_01_N335.in)
+  By fam (d/25): shh:-0.006(25)

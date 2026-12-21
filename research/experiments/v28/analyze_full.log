@@ -1,0 +1,5 @@
+batch, arm, quality, cost, risk, net, counts
+holdout.csv v28 -0.39533 -0.06147 0.26217 -0.19463 saved cost 8 reduced risk 10 both 5
+holdout.csv v28b 0.41940 -0.68823 0.05334 -0.21550 saved cost 6 reduced risk 9 both 3
+holdout.csv v28c 0.32555 -0.36898 -0.29432 -0.33774 saved cost 8 reduced risk 8 both 3
+held_d.csv v28d -0.51145 -0.02294 0.25781 -0.27658 saved cost 10 reduced risk 10 both 5

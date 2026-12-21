@@ -1,0 +1,28 @@
+Verified 1500 grouped beam selections across 71101 subsets, 107 traded raw score for diversity, 691 adjusted bins above 255.
+Verified 1500 grouped beam selections across 71101 subsets, 107 traded raw score for diversity, 691 adjusted bins above 255.
+250 450
+cases 150 matched advances over input, paired SE vs dpost37, W/L/T, rate, records
+dpost37 0.03923 0.0 0.0 0 0 150 1006 45
+determinant37:REWARD=0 0.03923 0.0 0.0 0 0 150 1014 45
+determinant37:FEATURE=3 0.04311 0.00388 0.01242 15 17 118 975 44
+250 1950
+500 1950
+750 1950
+1000 1950
+1250 1950
+1500 1950
+1750 1950
+cases 150 matched advances over input, paired SE vs dpost37, W/L/T, rate, records
+dpost37 0.20865 0.0 0.0 0 0 150 1082 229
+determinant37:REWARD=0 0.20654 -0.00211 0.00148 1 3 146 1070 227
+determinant37:FEATURE=0 0.22953 0.02088 0.01232 29 16 105 1043 226
+determinant37:FEATURE=1 0.23379 0.02513 0.0151 26 21 103 1030 242
+determinant37:FEATURE=2 0.23195 0.0233 0.01281 27 20 103 1044 237
+determinant37:FEATURE=3 0.2012 -0.00745 0.0157 23 32 95 1042 219
+determinant37:FEATURE=4 0.2019 -0.00675 0.01575 23 25 102 1020 235
+determinant37:FEATURE=5 0.23178 0.02312 0.01492 32 20 98 1030 260
+determinant37:FEATURE=6 0.21021 0.00156 0.01603 27 23 100 1034 243
+determinant37:FEATURE=6:HISTORY=15 0.2135 0.00485 0.01172 23 22 105 1012 231
+determinant37:FEATURE=2:REWARD=.18 0.20399 -0.00466 0.01571 25 20 105 1008 218
+determinant37:FEATURE=3:REWARD=.17 0.21529 0.00664 0.0137 27 23 100 1018 257
+determinant37:FEATURE=3:REWARD=.045:NOISE=.012 0.20881 0.00015 0.01177 24 21 105 1043 227

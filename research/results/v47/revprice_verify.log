@@ -1,0 +1,16 @@
+        4.76 real         4.52 user         0.13 sys
+            34045952  maximum resident set size
+valid: yes
+valid: yes
+valid: yes
+valid: yes
+valid: yes
+valid: yes
+valid: yes
+27 cases with identical orders and scores. Both controls validated.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 47630 16987 15014, feasible with slack 30576 9615 4812.
+Chain checks 7668, deep 6685, accepted 7468. Band orders 2697, units 141708.
+480 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+120 compact and readable orders agree.

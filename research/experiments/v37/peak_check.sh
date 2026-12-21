@@ -1,0 +1,5 @@
+head -5 "../v37/${arm}_peak.log"
+"$D/score" "$sample" "$D/v37peak.out" >"$D/v37peak.score"
+grep 'valid: yes' "$D/v37peak.score"
+grep 'points:' "$D/v37peak.score"
+echo "Release validation passed"

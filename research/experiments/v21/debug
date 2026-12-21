@@ -1,0 +1,15 @@
+from pathlib import Path
+s=Path('lab.cpp').read_text()
+s=s.replace('if(!validOrder(r))abort();','''if(!validOrder(r)){
+ vector<int> ix(N);
+ for(int k=0;k<N;++k)ix[r[k]]=k;
+ for(int k=0;k<N;++k){
+ int x=p[k];
+ if(ix[x]<lo[x]||ix[x]>hi[x])fprintf(stderr,"window %d ->%d [%d,%d]\\n",k,ix[x],lo[x],hi[x]);
+ for(int y:succ[x])if(ix[x]>=ix[y])fprintf(stderr,"prec %d->%d became %d->%d\\n",k,s.pos[y],ix[x],ix[y]);
+ }
+ int j=max_element(dp[N],dp[N]+n)-dp[N];
+ for(int d=N;d;){auto [a,x,c]=back[d][j]; if(c>=0)fprintf(stderr,"a,b,c,d %d %d %d %d need %d\\n",a,j,c,d,need[c][d]);j=x;d=a;}
+ exit(1);
+}''')
+Path('dbg.cpp').write_text(s)

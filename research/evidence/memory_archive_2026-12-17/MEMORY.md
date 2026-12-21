@@ -1,0 +1,10 @@
+- [Routing V9/V10 dead ends](routing-v9-dead-ends.md) — post-anneal ops, move/acceptance arms and speed-only V9 neutral; official V10 won +5.5 via link-history proposals
+- [Routing bench noise discipline](routing-noise-discipline.md) — no concurrent CPU jobs during screens; always run a control arm
+- [Routing judge-equivalent budget](routing-judge-budget.md) — screen at TL 2.0 s locally (judge 2.2× slower per CPU s)
+- [Routing 914 ceiling](routing-914-ceiling.md) — V15 at 16×/64× time gains only +0.35%/+0.41%; EAX genetic rewrite also failed (2026-12-12)
+- [Routing V16 screens](routing-v16-screens.md) — annealer-constant tweaks dead or family-split; V16 = exact speedup only; minifier "C"__declspec hazard
+- [Routing Lagrangian bound](routing-lagrangian-bound.md) — window-aware bound: hard 5.4%/planted 1.9% above V17, can't settle 914; Hall/cuts/Volume dead (2026-12-13)
+- [Routing quarter-time probe](routing-time-probe.md) — judge drop 5.11 pts → 4× search ≈ +1.9 only; tests 5/12/18/25 time- but not algorithm-sensitive; superseded as final by dense gate (2026-12-13)
+- [Routing dense-precedence gate](routing-dense-gate.md) — V17 skipped V7+ search on ≥3N-arc instances; gate removal = official 908.5497, new best (+1.06); dev benches have no dense instances; dense-path retuning flat (2026-12-13)
+- [Routing final choice 2026-12-16](routing-state-2026-12-16.md) — final = v36d on G++20 (912.72); reference and control arm
+- [No submission reminders](no-submission-reminders.md) — never tell the user what to submit or how system testing works

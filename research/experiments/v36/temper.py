@@ -1,0 +1,5 @@
+exec(open("islands.py").read())
+rep('   for(int j=0;j<nn;j++)d.pref.mark(ind[j]);','   nc[i]=nn;for(int j=0;j<nn;j++)d.pref.mark(ind[j]),nbr[i][j]=ind[j];')
+cut(' void scan(State&s,RNG&rng,int l,int r,bool rev,double stop){',' void apply(State&s,RNG&rng,double stop){',inc('temper'))
+rep('   scan(s,rng,l,l+a,dr==2?', '   walk(s,rng,l,l+a,dr==2?')
+rep('w.calls,w.objects,w.length,w.joined,w.won','w.calls,w.visits,w.checked,w.changes,w.won')

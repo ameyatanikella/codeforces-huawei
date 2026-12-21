@@ -1,0 +1,5 @@
+## Complementary frontiers
+
+Assign a tail value φ_i to each old link and the remaining head value ψ_j = reward(i,j)−φ_i to j. Price any connection u→v by its actual linearized reward minus φ_u and ψ_v. On a complete path all these charges cancel. For the reverse sweep use ψ as the reversed tail and φ as the reversed head. This holds algebraically for α=0. With matching sets of agents at a partition, one label completes the other after adding their one unpriced connection.
+
+Each prefix has charged every inversion with all unplaced elements as well as each internal inversion. A prefix and its complementary suffix therefore charge each cross-partition inversion twice. Refund exactly one copy. For each unplaced original run, use its total P times the O of the placed agents to its right minus its O times their P. The refund is independent of the internal order on each side. A 32-bit fingerprint only proposes a match. Rebuild the selected permutation and check original feasibility and score before accepting. The test is whether greater reach at the middle beats two independent search windows in the same time.

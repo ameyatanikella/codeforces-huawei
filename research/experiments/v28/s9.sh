@@ -1,0 +1,1 @@
+bash run.sh 9 'lab,lab:NEW=3:SPAN=1:FROM=30,lab:NEW=5:SPAN=3:FROM=30:BR=8:AT=1,lab:NEW=3:SPAN=2:FROM=20:AT=1,lab:NEW=0:FROM=30:AT=.5' 1.6 7

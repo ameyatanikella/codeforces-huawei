@@ -1,0 +1,11 @@
+# probe_mem.cpp: ns per iteration (six random table reads + cheap accept), 0.25 s per case.
+# Judge: Codeforces Custom Invocation, pasted 2026-12-13. Local: Apple Silicon, clang -O2, median of 3 runs on a quiet machine (load ~2.6).
+case        table     judge   local   judge/local
+u32 n=128    64 KB     8.36    3.91    2.14
+u32 n=256   256 KB     8.67    4.17    2.08
+u32 n=362   512 KB    10.10    4.17    2.42
+u32 n=500   977 KB    10.81    4.21    2.57
+u32 n=724  2048 KB    10.92    4.53    2.41
+u16 n=500   488 KB     8.86    3.58    2.47
+u8  n=500   244 KB     5.64    3.19    1.77
+u32 n=500   977 KB    10.62    4.29    2.48   (repeat)

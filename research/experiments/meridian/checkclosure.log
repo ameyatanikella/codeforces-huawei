@@ -1,0 +1,12 @@
+compiled cpu_learn 113784
+compiled cpu_learnN 114722
+compiled cpu_closure 116341
+compiled cpu_closureN 117279
+compiled learnAud 114068
+compiled learnNAud 115006
+compiled closureAud 116802
+compiled closureNAud 117740
+checked closureAud 77 / 77
+checked closureNAud 77 / 77
+checked learnAud 77 / 77
+checked learnNAud 77 / 77

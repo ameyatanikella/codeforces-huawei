@@ -1,0 +1,247 @@
+--- solver_v38_original.cpp
++++ solver_v46.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1548,6 +1553,58 @@
+ static int dead[505][505];
+ 
+ static int nextK,stepK;
++struct Market46{
++ struct Entry{
++  int winner;
++  double best,other;
++  void add(int y,double a){
++   if(a>best)other=best,best=a,winner=y;
++   else if(a>other)other=a;
++  }
++  double leave(int y)const{return y==winner?other:best;}
++ };
++ Entry row[505],col[505];
++ double r[505],c[505],ar[505],ac[505];
++ // A message to y uses the best alternative other than y.
++ // The runner-up is sufficient for every exclusion in a row or column.
++ static constexpr int frequency=131072,iters=3;
++ static constexpr double blend=.3,use=1.,toll=.09;
++ void run(const State&s,double scale){
++  for(int u=0;u<N;u++)row[u]={-1,res[u],res[u]},col[u]={-1,bid[u],bid[u]};
++  static double value[505][10];
++  for(int x=0;x<N;x++){
++   int i=s.pos[x];
++   for(int k=0;k<min(PREFN[x],10);k++){
++    int y=PREF[24*x+k]&65535,j=s.pos[y];
++    int d=abs(i+1-j);
++    double q=sv(x,y)*s.invQG-.002*rv(x,y);
++    double f=min(3.,d*.021+.17*min(WindowPenalty::distance(y,i+1),WindowPenalty::distance(x,j-1)));
++    value[x][k]=q-scale*toll*f;
++   }
++  }
++  for(int t=0;t<iters;t++){
++   Entry a[505],b[505];
++   for(int x=0;x<N;x++){
++    a[x]={-1,res[x]-.4*scale,res[x]-.4*scale};
++    b[x]={-1,bid[x]-.4*scale,bid[x]-.4*scale};
++   }
++   for(int x=0;x<N;x++)for(int k=0;k<min(PREFN[x],10);k++){
++    int y=PREF[24*x+k]&65535;
++    double q=value[x][k];
++    a[x].add(y,q-col[y].leave(x));
++    b[y].add(x,q-row[x].leave(y));
++   }
++   for(int x=0;x<N;x++){
++    row[x]=a[x];col[x]=b[x];
++   }
++  }
++  for(int x=0;x<N;x++){
++   r[x]=res[x]+blend*(.5*(row[x].best+row[x].other)-res[x]);
++   c[x]=bid[x]+blend*(.5*(col[x].best+col[x].other)-bid[x]);
++   ar[x]=use*r[x];ac[x]=use*c[x];
++  }
++ }
++} market46;
+ 
+ static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
+  if(w.freeAll){applyMove(s,m);return;}
+@@ -1578,6 +1635,7 @@
+  }
+  s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
+ }
++static void log46(const State&,const Move&,int);
+ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
+  int old=w.before(m);
+  oldKey[depth]={s.cost,s.Gi,s.Ei};
+@@ -1592,6 +1650,7 @@
+   int x=s.p[k-1],y=s.p[k];
+   uint32_t e=junction[x][y];
+   double z=(e&524287)*.001*s.invQG-.002*((e>>19)*.001);
++  z-=market46.ar[x]+market46.ac[y];
+   if(z<low)g=k,low=z;
+  }
+ 
+@@ -1657,7 +1716,7 @@
+    {
+     auto weak=[&](int x,int y){
+      if(x==N||y==N)return 0.;
+-     double q=res[x]+bid[y];
++     double q=market46.r[x]+market46.c[y];
+      uint32_t e=junction[x][y];
+      return q-(e&524287)*.001*s.invQG+.002*((e>>19)*.001);
+     };
+@@ -1678,6 +1737,7 @@
+    dead[arg1][arg2]=tick;
+   }
+  }
++ log46(s,m,depth);
+  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+  turn(s,w,inv,-v);return false;
+ }
+@@ -1746,9 +1806,27 @@
+    if(z<505)tag[z]=r.next()&~(U64(J-1)<<((z&3)*12));
+   }
+  }
++ static constexpr int cap46=256;
++ struct Extra{U64 bits,tag;};
++ Extra window46[505][cap46];
++ int slots46[505]={},credit46=0;
++ // Save only the altered interior prefix sets of a failed continuation.
++ // The branch has a topological order. Its temporary window violations
++ // are handled by the same per-position tests as all other proposals.
++ void record(const State&s,const Move&m,int depth){
++  if(!credit46||depth==prevDepth)return;
++  --credit46;
++  U64 a=0,b=0;
++  for(int i=0;i<m.a;i++){a^=key[s.p[i]];b^=tag[s.p[i]];}
++  for(int i=m.a;i<m.c;i++){
++   int u=s.p[i];a^=key[u];b^=tag[u];
++   window46[i][slots46[i]++&(cap46-1)]={a,b};
++  }
++ }
+  void save(const State&s,double frac){
+   if(frac<next||n>=size||n>=M-1)return;
+   copy_n(s.p.data(),N,p[n++]);
++  credit46=6;
+   next+=(.985-start)/size;
+  }
+  void solve(State&s,double stop,int offset=0){
+@@ -1770,6 +1848,11 @@
+     trace[j]^=tag[v];by[j]=y->add(bits[j],trace[j]);
+    }
+ 
++   int nr=min(slots46[k],cap46);
++   for(int j=0;j<nr&&y->count<M;j++){
++    auto h=window46[k][(slots46[k]-1-j)&(cap46-1)];
++    y->add(h.bits,h.tag);
++   }
+    int q=0;
+    int ref=s.p[k],prior=k?s.p[k-1]:N;
+    carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;
+@@ -1808,6 +1891,7 @@
+ };
+ 
+ static Trellis net;
++static void log46(const State&s,const Move&m,int depth){net.record(s,m,depth);}
+ // Collect order ideals during a single walk. Measure both accepted
+ // transitions and the number of distinct changed successors per batch.
+ // A sample tracks novelty among actual successor changes. The one-way
+@@ -2019,7 +2103,7 @@
+  }
+  ;
+  // Try the most recent prefix sets while the walk can still build on a gain.
+- double nextMerge=.625;
++ double nextMerge=.54;
+  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
+  for(;;iters++){
+   if((iters&255)==0){
+@@ -2033,10 +2117,11 @@
+    if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
+    if(mainPass&&shortlist)net.save(s,frac);
+    if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
+-    nextMerge+=.085;
++    nextMerge+=(.975-.54)/6;
+     State b=BEST;
+     double f=BEST_F;
+-    net.solve(b,deadline,max(0,net.n-960));
++    net.solve(b,deadline,max(0,net.n-720));
++    fill_n(net.slots46,N,0);
+     // Keep any better legal answer. Only restart from it if it
+     // also beats the current walk under the current search prices.
+     if(BEST_F>f+1e-12&&BEST_F-s.F()+pressure*win.total>(price-1)*(BEST.cost-s.cost)*INV_B){
+@@ -2053,6 +2138,7 @@
+      BESTV[a]=-1e9;
+      for(int c:preferred[a])BESTV[a]=max(BESTV[a],sv(a,c)*s.invQG-0.002*rv(a,c)-gammaX*bid[c]);
+     }
++     if(mainPass&&shortlist&&!(iters&(market46.frequency-1)))market46.run(s,scale);
+     refreshBad(s);
+    }
+    if(shortlist){
+@@ -2139,7 +2225,7 @@
+      auto loss=[&](int a,int b){
+       if(a<0||b>=N)return 0.;
+       int x=s.p[a],y=s.p[b];uint32_t e=junction[x][y];
+-      return res[x]+bid[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
++      return market46.r[x]+market46.c[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
+      };
+      double opt=max({loss(m.a-1,m.b),loss(m.c,m.a),loss(m.b-1,m.c+1)});
+      grant=gateW*grant+grantW*opt;
+@@ -2821,7 +2907,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v46. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -2959,7 +3045,7 @@
+ 
+    if(N>=50&&!BEST.p.empty()){
+     double tm=elapsed();
+-    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
++    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05),int(net.n*(1.-.97)));
+     static Band w;
+     w.apply(cur,rng,TL*.98);
+    }

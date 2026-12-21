@@ -1,0 +1,14 @@
+Reference v38_original
+run choice100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 500
+100 / 500
+200 / 500
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3600.448621  900.11216  -0.07617  0.14888   35/38/27    0    2.0044    41.78
+v36d      100  3600.533898  900.13347  -0.05485  0.05853   37/38/25    0    2.0030    41.86
+chronochoice 100  3600.756087  900.18902  +0.00070  0.09345   35/41/24    0    2.2414    88.52
+v38_original 100  3600.753293  900.18832  +0.00000  0.00000    0/0/100    0    2.0221    41.83
+chronos   100  3600.983259  900.24581  +0.05749  0.08629   36/34/30    0    2.0004    85.67
+/Users/ameya/Downloads/files/bin/cf_local/runs/choice100/scores.csv

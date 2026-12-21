@@ -1,0 +1,10 @@
+weave1 750 jobs
+arm count   +/25 SE   gain%   mean-ms   calls    successful   maxΔ
+weave:0+LOSS=.45+TOL=.45+DEP=11+DS=.22 150 +0.001 0.001 3.3 200.6 20.0 0.0 0.002
+weave:0+W=9+DEP=7+DS=.22         150 +0.002 0.001 5.3 200.8 26.8 0.1 0.008
+weave:1                          150 +0.001 0.000 1.3 200.5 8.6 0.0 0.002
+weave:1+POST=1+W=8+PAIR=850      150 +0.000 0.000 0.0 200.6 6.2 0.0 0.000
+weave:3+DEP=11+W=8+VIS=1100+PAIR=1200 150 +0.001 0.000 2.0 200.5 4.3 0.0 0.002
+islands1 1500 jobs + 0 cached
+200 68.5 sec
+400 136.6 sec

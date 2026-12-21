@@ -1,0 +1,66 @@
+LF/lines/CRLF/aliases 64785 159 64944 42
+conflict tests 689850 feasible 36823, attempts 67319 repaired 0
+geometry 18586
+paired 73121, rejected 105140
+level 0 entries 110942 accepts 60120
+level 1 entries 29227 accepts 3672
+level 2 entries 25347 accepts 2234
+level 3 entries 22995 accepts 1835
+level 4 entries 21105 accepts 1536
+level 5 entries 19512 accepts 1353
+level 6 entries 18111 accepts 1245
+level 7 entries 16824 accepts 1126
+lifted 6685, gap checks 43097
+1200 small DP comparisons and 858 nested rearrangement checks
+type 0 checked 46195 (20238 feasible)
+type 1 checked 51844 (15594 feasible)
+type 2 checked 46276 (18877 feasible)
+type 3 checked 50753 (18384 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+     159   64785 ../../../versions/v27b.cpp
+fast.csv 280 ['v20', 'v26b', 'v27', 'v27b'] max times 1.921 1.91 1.9076 1.9081
+profile 50 905.9027 907.4568 907.2464 907.5077
+   vs v20: +1.6050 SE 0.3511 WLT 30 6 14  QG C R L 0.2402 -0.1617 0.1113 0.1898
+   vs v26b: +0.0508 SE 0.1748 WLT 19 18 13  QG C R L -0.0134 -0.0008 0.0215 0.0073
+   vs v27: +0.2613 SE 0.1936 WLT 18 19 13  QG C R L 0.0022 -0.0137 0.0439 0.0324
+unplanted 20 958.5897 961.2890 961.5117 961.2935
+   vs v20: +2.7038 SE 0.5212 WLT 19 1 0  QG C R L 0.2859 -0.1094 0.1193 0.2958
+   vs v26b: +0.0045 SE 0.3702 WLT 9 11 0  QG C R L 0.0373 0.0806 -0.1199 -0.002
+   vs v27: -0.2182 SE 0.3717 WLT 8 12 0  QG C R L 0.0783 -0.0114 -0.0757 -0.0088
+profile+unplanted 70 920.9561 922.8375 922.7507 922.8750
+   vs v20: +1.9189 SE 0.2965 WLT 49 7 14  QG C R L 0.2533 -0.1468 0.1136 0.2201
+   vs v26b: +0.0376 SE 0.1618 WLT 28 29 13  QG C R L 0.0011 0.0225 -0.0189 0.0046
+   vs v27: +0.1243 SE 0.1750 WLT 26 31 13  QG C R L 0.024 -0.0131 0.0097 0.0206
+all 70 920.9561 922.8375 922.7507 922.8750
+   vs v20: +1.9189 SE 0.2965 WLT 49 7 14  QG C R L 0.2533 -0.1468 0.1136 0.2201
+   vs v26b: +0.0376 SE 0.1618 WLT 28 29 13  QG C R L 0.0011 0.0225 -0.0189 0.0046
+   vs v27: +0.1243 SE 0.1750 WLT 26 31 13  QG C R L 0.024 -0.0131 0.0097 0.0206
+block 4 1.9758 -0.4875 0.0091
+ind 4 2.6169 0.6367 -1.4825
+mix 4 2.0367 -1.6299 -1.4412
+risk 4 2.5889 0.6266 0.4881
+tight 4 4.3006 0.8763 1.3355
+profiles v20 50 QG cost risk total 2.0249 -1.3983 0.9784 1.605 95% bootstrap 0.9498 2.308
+unplanted v20 20 QG cost risk total 2.5616 -0.9561 1.0983 2.7038 95% bootstrap 1.7691 3.7737
+profiles v26b 50 QG cost risk total -0.1278 0.0122 0.1663 0.0508 95% bootstrap -0.2848 0.3855
+unplanted v26b 20 QG cost risk total 0.2432 1.018 -1.2568 0.0045 95% bootstrap -0.6578 0.7669
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v26b 032bf71cf209035d7dd3119c869e04049f81d3865bcd726ba28006ace684cf18
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.5336331397 mean/max wall, max CPU, peak MiB 4.77275 4.827987 4.744717 17.1094
+v26b 25 valid 25 under 5s 25 total 912.6729020224 mean/max wall, max CPU, peak MiB 4.72662 4.776947 4.713658 26.1562
+v27b 25 valid 25 under 5s 25 total 912.7250840362 mean/max wall, max CPU, peak MiB 4.72616 4.771094 4.706651 27.125
+All 75 outputs independently rescored.
+v20 total 911.5336331397 wall min mean max 4.736641 4.772752 4.827987 slowest shh_05_N434.in CPU max 4.744717 peak MiB 17.1094 shh_03_N497.in under 5s 25
+v26b total 912.6729020224 wall min mean max 4.685008 4.726624 4.776947 slowest shh_05_N434.in CPU max 4.713658 peak MiB 26.1562 shh_03_N497.in under 5s 25
+v27b total 912.7250840362 wall min mean max 4.684409 4.726157 4.771094 slowest shh_05_N434.in CPU max 4.706651 peak MiB 27.125 shh_10_N497.in under 5s 25
+v27b vs v20 1.1914508965 W/L/T 16 2 7
+v27b vs v26b 0.0521820138 W/L/T 10 8 7
+default v20 25 QG cost risk total 1.0233 -0.7439 0.912 1.1915 95% bootstrap 0.5268 1.9251
+default v26b 25 QG cost risk total -0.7547 0.2788 0.528 0.0522 95% bootstrap -0.3706 0.4687

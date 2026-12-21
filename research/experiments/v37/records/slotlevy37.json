@@ -1,0 +1,12 @@
+{
+  "arm": "slotlevy37",
+  "bytes": 64319,
+  "crlf": 64431,
+  "lines": 112,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "1b1797434f85f0f1bef33245199d92168c89b1b88e260536e300a23125da9f37",
+  "sha256": "209fc7f1e52c64eaf2c8fddf16139f57f01dd53281b50b5d3d6a73773d2783c7"
+}

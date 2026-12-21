@@ -1,0 +1,17 @@
+tailshadow 25 cases 25 profiles
+v38_original 913.4804 max 4.7705s errors 0
+v36d 913.6147 max 4.8515s errors 0
+tail 913.3739 max 4.8349s errors 0
+v38_original:ROUTE_RNG=12345 913.5407 max 4.7579s errors 0
+v38 913.3776 max 4.7596s errors 0
+tailtrace 913.3573 max 4.8361s errors 0
+originalMean 913.5106
+tail vs v38_original -0.1065 [-0.3261, +0.1365] 6/12/7
+tail vs v36d -0.2408 [-0.4879, +0.0169] 4/13/8
+tail vs v38_original:ROUTE_RNG=12345 -0.1669 [-0.3676, +0.0039] 5/13/7
+tail vs v38 -0.0037 [-0.2543, +0.2677] 6/11/8
+tail vs tailtrace +0.0165 [-0.2470, +0.3831] 3/12/10
+tail vs originalMean -0.1367 [-0.3283, +0.0518] 6/12/7
+v38_original vs v38_original:ROUTE_RNG=12345 -0.0603 [-0.2477, +0.1026] 8/9/8
+change via gain, cost, risk relative to original mean -0.7247 +0.1539 +0.4341
+tailshadow 25 active 24 wins 0 delta 0.0 max 0.0 ms 77.57 94.18

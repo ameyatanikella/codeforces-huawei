@@ -1,0 +1,5 @@
+adverse.csv 150 invalid 0
+arm | n | 25 equiv | % ± se | wins | proxy0 | proxy1
+v22:DOSE=.90           | 50 | +0.731 | +0.080 ±0.031 | 26 | +0.126 | +0.035
+v21:DOSE=.9335         | 50 | +1.148 | +0.126 ±0.044 | 27 | +0.146 | +0.107
+80/80 upper estimates at least as high as enumerated optimum

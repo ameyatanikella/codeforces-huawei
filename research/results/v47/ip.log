@@ -1,0 +1,13 @@
+bin/v47_study/indexP.cpp:1550:36: error: use of undeclared identifier 'stepK'
+ 1550 |    nr[y]=pinned[y]=min(clamp(mix,0,stepK-1),nc[y]);
+      |                                    ^~~~~
+bin/v47_study/indexP.cpp:1565:30: error: use of undeclared identifier 'stepK'
+ 1565 |    auto &n=nr[y];int k=min(n,stepK-1);
+      |                              ^~~~~
+bin/v47_study/indexP.cpp:1566:10: error: use of undeclared identifier 'stepK'
+ 1566 |    if(n==stepK&&score<=key[y][k])return;
+      |          ^~~~~
+bin/v47_study/indexP.cpp:1569:39: error: use of undeclared identifier 'stepK'
+ 1569 |    key[y][k]=score;invQ[y][k]=x;n=min(stepK,n+1);
+      |                                       ^~~~~
+4 errors generated.

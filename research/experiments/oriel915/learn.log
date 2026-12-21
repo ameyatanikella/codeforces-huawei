@@ -1,0 +1,23 @@
+shapes (41, 1126964) (41, 517502)
+depth 0 wide False 487627 222476 paid 0.275 delta 0.0092 us 3.82
+old by share retained 10-25-50-75% then all, success coverage / time / gain 0.24/0.13/0.13 0.49/0.36/0.34 0.74/0.65/0.61 0.90/0.87/0.88 1.00/1.00/1.00
+bias=0.309 frac=-3.188 temp=3.765 cost=0.494 rebate=-1.248 mid=1.339 low=1.272 peak=1.409 old3=0.294 score=-0.699 score+=1.893 surplus=2.188 surplus+=0.000 small=0.687 mid+=-0.819 old2=-0.712 edge=0.228
+fit by share retained 10-25-50-75% then all, success coverage / time / gain 0.32/0.11/0.75 0.63/0.42/1.10 0.87/0.77/1.05 0.96/0.93/1.01 1.00/1.00/1.00
+time bias=1.872 frac=-1.501 temp=-4.744 cost=0.365 rebate=0.410 mid=0.935 low=0.672 peak=0.042 old3=0.515 score=-0.047 score+=-0.079 surplus=0.213 surplus+=0.000 small=0.607 mid+=-0.666 old2=-0.703 edge=0.084
+net by share retained 10-25-50-75% then all, success coverage / time / gain 0.29/0.10/0.49 0.60/0.34/0.88 0.85/0.68/0.99 0.95/0.88/1.00 1.00/1.00/1.00
+depth 0 wide True 487627 222476 paid 0.275 delta 0.0092 us 3.82
+bias=-0.375 frac=-3.177 temp=1.749 cost=3.045 rebate=-3.766 mid=1.634 low=1.027 peak=1.512 old3=0.418 score=0.643 score+=1.032 surplus=3.915 surplus+=0.000 small=0.067 mid+=-1.104 old2=-0.207 edge=0.246 win=3.008 prior=0.221 old1=-2.658 open=0.321 free=-0.199 dir=-0.015 trustq=0.025 dg=-2.467 de=2.473 depth=0.000 short=-0.373 near=-0.037 dist=0.164 gap=-0.915 wid=-0.055 neighbors=0.189 tax=0.481 scale=0.399 debt=-0.040 pressure=-2.692 shortfall=-0.014 budget=0.211 t=-3.355 above=0.350 bound=1.557
+fit by share retained 10-25-50-75% then all, success coverage / time / gain 0.32/0.11/0.34 0.65/0.41/0.86 0.88/0.78/0.94 0.97/0.94/0.98 1.00/1.00/1.00
+time bias=1.560 frac=-1.424 temp=-2.273 cost=0.529 rebate=-0.091 mid=1.035 low=0.419 peak=0.282 old3=0.444 score=0.207 score+=0.062 surplus=0.434 surplus+=0.000 small=0.295 mid+=-1.053 old2=-0.287 edge=0.064 win=0.477 prior=-0.028 old1=-1.168 open=0.105 free=-0.133 dir=0.004 trustq=0.003 dg=-0.317 de=0.315 depth=0.000 short=0.295 near=0.124 dist=0.129 gap=-0.091 wid=0.108 neighbors=0.031 tax=0.082 scale=-0.119 debt=-0.029 pressure=-1.004 shortfall=0.199 budget=0.083 t=-4.168 above=0.433 bound=-2.223
+net by share retained 10-25-50-75% then all, success coverage / time / gain 0.29/0.10/0.35 0.61/0.32/0.68 0.86/0.68/0.88 0.96/0.89/0.95 1.00/1.00/1.00
+depth 1 wide False 567420 264748 paid 0.316 delta 0.2518 us 8.22
+old by share retained 10-25-50-75% then all, success coverage / time / gain 0.19/0.10/0.17 0.39/0.28/0.36 0.64/0.56/0.60 0.83/0.80/0.80 1.00/1.00/1.00
+bias=-0.198 frac=-1.236 temp=12.781 cost=-0.023 rebate=-0.039 mid=-0.259 low=1.214 peak=1.262 old3=-0.478 score=-0.789 score+=0.588 surplus=4.143 surplus+=0.000 small=-0.287 mid+=-0.061 old2=0.480 edge=0.169
+fit by share retained 10-25-50-75% then all, success coverage / time / gain 0.23/0.08/0.22 0.48/0.25/0.45 0.75/0.54/0.73 0.91/0.80/0.90 1.00/1.00/1.00
+time bias=2.442 frac=-0.965 temp=-5.140 cost=-0.005 rebate=0.040 mid=0.006 low=0.377 peak=0.058 old3=0.155 score=0.410 score+=-0.276 surplus=0.243 surplus+=0.000 small=0.122 mid+=0.021 old2=0.291 edge=0.077
+net by share retained 10-25-50-75% then all, success coverage / time / gain 0.22/0.08/0.20 0.46/0.22/0.43 0.74/0.49/0.71 0.91/0.76/0.90 1.00/1.00/1.00
+depth 1 wide True 567420 264748 paid 0.316 delta 0.2518 us 8.22
+bias=-0.046 frac=-1.510 temp=7.923 cost=0.138 rebate=-0.299 mid=-0.114 low=1.186 peak=1.056 old3=-0.155 score=-0.883 score+=0.630 surplus=4.179 surplus+=0.000 small=-0.292 mid+=0.275 old2=0.646 edge=0.163 win=0.325 prior=0.375 old1=0.454 open=0.253 free=-0.086 dir=0.022 trustq=-0.018 dg=-0.219 de=0.254 depth=-0.618 short=0.372 near=-0.092 dist=-0.127 gap=-0.396 wid=-0.118 neighbors=0.134 tax=-0.026 scale=0.488 debt=0.022 pressure=-1.092 shortfall=-0.356 budget=0.066 t=3.527 above=-0.461 bound=-0.051
+fit by share retained 10-25-50-75% then all, success coverage / time / gain 0.24/0.09/0.23 0.49/0.26/0.48 0.76/0.55/0.75 0.92/0.81/0.92 1.00/1.00/1.00
+time bias=2.464 frac=-0.917 temp=-3.644 cost=0.006 rebate=-0.033 mid=-0.114 low=0.501 peak=0.257 old3=0.028 score=0.335 score+=-0.392 surplus=0.659 surplus+=0.000 small=0.075 mid+=0.504 old2=0.203 edge=0.045 win=0.067 prior=-0.006 old1=-0.248 open=0.221 free=-0.174 dir=0.002 trustq=0.009 dg=0.024 de=-0.019 depth=-0.058 short=0.162 near=-0.014 dist=0.090 gap=-0.182 wid=0.087 neighbors=0.055 tax=0.030 scale=-0.094 debt=0.017 pressure=-2.123 shortfall=0.098 budget=0.043 t=-0.814 above=-0.176 bound=-4.031
+net by share retained 10-25-50-75% then all, success coverage / time / gain 0.22/0.08/0.22 0.47/0.22/0.46 0.75/0.49/0.74 0.92/0.77/0.92 1.00/1.00/1.00

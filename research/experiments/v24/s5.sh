@@ -1,0 +1,1 @@
+bash run.sh 5 'lab,lab:REC=0,lab:REC=0:SK=6:REV=6:BR=16:X=3:NK=72,lab:REC=2:ADJ=2:BR=10:EXTRA=.85,lab:REC=0:FAN=0:RATE=1024:MODE=1,lab:REC=0:FAC=1.82:EXTRA=.87' 1.55 4

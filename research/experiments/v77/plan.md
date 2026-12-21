@@ -1,0 +1,1 @@
+Focused reannealing. Pick a weak connection and explore nearby positions or its neighboring candidate links. During an epoch concentrate proposal origins and allow larger thermal steps there. Keep the true best legal score. Require +0.014 per wide case against the three-run reference and a positive change against the matched controls.

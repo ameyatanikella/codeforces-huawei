@@ -1,0 +1,170 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v39.cpp	2026-12-16 19:29:48
+@@ -2211,6 +2211,13 @@
+  struct Ed{double raw,f;unsigned code;int src;short job;};
+  struct Back{short father,job;};
+  int width=244,degree=15,span=112,cap=6;
++ int both=1;
++ // A label has a score for all links and all token pairs inside one
++ // half, excluding constants internal to each piece. Forward totals
++ // count output tokens. Backward totals count input prices.
++ struct Half{double score;ll sum;unsigned code;short next,father,job;};
++ Half memory[M][W],side[2][W];
++ int rows=0;short start[M][2048];
+ 
+  double fee=0.188,noise=.044,alpha0=.24,disp=.12;
+  int cutbin[W*(K+8)];
+@@ -2337,9 +2344,21 @@
+    for(int j=0;j<nn;j++)d.pref.mark(ind[j]);
+   }
+  }
+- void scan(State&s,RNG&rng,int l,int r,bool rev,double stop){
++ void scan(State&s,RNG&rng,int l,int r,bool rev,double stop,int join=0){
+   prepare(s,rng,l,r,rev);
+   int m=units;
++  int split=-1,first=0,last=0;
++  if(join==1)rows=0;
++  unsigned full=0;
++  double baseCost=0;
++  if(join==2){
++   for(int i=0;i<m;i++){
++    full^=key[i];
++    baseCost+=prior[i]-po[i]*job[i].p*INV_B;
++   }
++   baseCost+=prior[m];
++  }
++  side[0][0]={};
+   Line*x=front,*y=after;
+   x[0]={prefix(m),prefix(m),0,m,0,0};
+   int n=1,best=-1,ix=0;double high=1.e-12,low=-1.;int owner=0,id0=-1;
+@@ -2390,7 +2409,7 @@
+      Mask tail=a;tail.del(i);
+      if(tail.a==suffix.a&&tail.b==suffix.b){
+       double cost=d+value[i][k+1];
+-      if(cost>high)high=cost,best=k,owner=j,id0=i;
++      if(cost>high)high=cost,best=k,owner=j,id0=i,split=-1;
+      }
+      unsigned h=t.hash^key[i];int b=(h+key[i]*13585u)>>16;
+      double fit=d-ev*g+noise0[rng.next()&4095];
+@@ -2409,6 +2428,7 @@
+ 
+    // Reduce the label set by approximate score quantiles. Bounds and
+    // hash matches affect pruning only. Replay the actual cut sequence.
++   if(join==1)rows=k+1,memset(start[k],-1,sizeof start[k]);
+    int cap=width,minbin=255;
+    while(minbin>0&&cap>counts[minbin])cap-=counts[minbin--];
+    if(num>=width)low+=(minbin-84)/bins;else low=max(-2.5,low-.2);
+@@ -2419,9 +2439,61 @@
+     route[k][j]={(short)c.src,(short)i};t.value=c.raw;
+     t.rem.del(i);t.due.del(z.deadline);t.tm+=z.len;t.last=i;t.hash=c.code;
+    }
++   if(join){
++    // The reverse label contains k+1 pieces. A complementary forward label has
++    // m-k-1. Hash matches are filters only, checked again on replay.
++    int h=m-k-2;
++    for(int j=0;j<n;j++){
++     auto e=route[k][j];
++     auto &u=side[k&1][e.father];
++     auto &v=side[1-(k&1)][j];
++     auto &z=job[e.job];
++     int a=x[e.father].last;
++     v.score=u.score+(rev?w(z.from,job[a].last):w(job[a].last,z.from))-u.sum*z.p*INV_B;
++     v.sum=u.sum+z.o;
++     v.code=u.code^key[rev?m-1-e.job:e.job];
++     if(join==1){
++      auto &head=start[k][v.code&2047];
++      v.next=head;v.job=e.job;v.father=e.father;
++      memory[k][j]=v;head=j;
++     }else if(h>=0&&h<rows){
++      unsigned want=full^v.code;
++      for(int b=start[h][want&2047];b>=0;b=memory[h][b].next){
++       auto &q=memory[h][b];
++       if(q.code!=want)continue;
++       // Each left output is billed once at every right input.
++       double total=q.score+v.score+w(job[m-1-q.job].from,z.last)-q.sum*v.sum*INV_B;
++       if(total>baseCost+high*unit+1e-12){
++        high=(total-baseCost)/unit;split=h;first=b;last=j;
++       }
++      }
++     }
++    }
++   }
+    swap(x,y);
+   }
+ 
++  if(split>=0){
++   // Reconstruct piece IDs before writing variable-length pieces.
++   // Reject collisions, then check the true nonlinear objective.
++   Mask used{};
++   int ids[M];
++   for(int k=split;k>=0;k--){
++    auto &e=memory[k][first];ids[k]=m-1-e.job;first=e.father;
++   }
++   for(int k=m-split-2;k>=0;k--){
++    auto e=route[k][last];ids[m-k-1]=e.job;last=e.father;
++   }
++   auto p=s.p;int at=l;
++   for(int i=0;i<m;i++){
++    int j=ids[i];if(used.has(j))return;
++    used.mark(j);
++    auto &z=job[j];
++    for(int a=z.at;a<z.to;a++)p[at++]=s.p[a];
++   }
++   if(validOrder(p)&&fullCost(p)<=B&&scoreF(p)>s.F()+1e-12)s.init(p),offerBest(s);
++   return;
++  }
+   if(best>=0){
+    int ids[M];ids[best]=id0;ix=owner;for(int k=best-1;k>=0;k--){auto z=route[k][ix];ids[k]=z.job;ix=z.father;}
+    auto p=s.p;
+@@ -2437,7 +2509,12 @@
+  void apply(State&s,RNG&rng,double stop){
+   while(elapsed()<stop){
+    auto [l,r]=select(s,rng);int a=r-l;
+-   scan(s,rng,l,l+a,rng.range(2),stop);
++   if(!both)scan(s,rng,l,l+a,rng.range(2),stop);
++   else{
++    double f=s.F();
++    scan(s,rng,l,r,false,stop,1);
++    if(s.F()==f&&elapsed()<stop)scan(s,rng,l,r,true,stop,2);
++   }
+   }
+  }
+ };
+@@ -2821,7 +2898,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v39. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -2951,6 +3028,7 @@
+   }
+   offerBest(cur);
+ 
++  static Band w;
+   {
+    double cutoff=.82;
+ 
+@@ -2960,7 +3038,7 @@
+    if(N>=50&&!BEST.p.empty()){
+     double tm=elapsed();
+     if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
+-    static Band w;
++
+     w.apply(cur,rng,TL*.98);
+    }
+   }
+@@ -2969,6 +3047,11 @@
+   if(!BEST.p.empty()&&elapsed()<TL){
+    s=BEST;
+    polish(s,TL);
++   // Use spare time after polish converges, keeping every legal gain.
++   if(N>=50&&elapsed()<TL-.001){
++    s=BEST;
++    w.apply(s,rng,TL);
++   }
+   }
+  }
+  const vector<int>&out=BEST.p.empty()?cur.p:BEST.p;

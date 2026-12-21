@@ -1,0 +1,10 @@
+Source byte checks passed.
+The two manifests have 100 distinct inputs each and no shared hashes.
+diversify 200 valid
+open 200 valid
+assign 400 valid
+balance 200 valid
+fresh 400 valid, delta -0.01326 without best individual gain at original weight -0.05433 max wall 2.02287
+shadow 100 valid, delta 0.0363 without best individual gain at original weight -0.05284 max wall 4.77311
+slope 240 valid, delta 0.1734 without best individual gain at original weight 0.07038 max wall 2.01776
+Report links exist.

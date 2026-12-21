@@ -1,0 +1,34 @@
+Wed Dec 16 22:17:49 UTC 2026 starting slotlevy37
+Panel candidate passed
+Wed Dec 16 22:18:27 UTC 2026 checked slotlevy37
+Wed Dec 16 22:18:27 UTC 2026 starting billturn37
+Panel candidate passed
+Wed Dec 16 22:19:06 UTC 2026 checked billturn37
+Wed Dec 16 22:19:06 UTC 2026 starting patchshort37
+Panel candidate passed
+Wed Dec 16 22:19:47 UTC 2026 checked patchshort37
+Wed Dec 16 22:19:47 UTC 2026 starting billpatch37
+Panel candidate passed
+Wed Dec 16 22:20:26 UTC 2026 checked billpatch37
+Wed Dec 16 22:20:26 UTC 2026 starting zipwalk37
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+trellis disagreement on test 6 expected 0.00147457 saw 0.0035997
+audit36.sh: line 9: 83526 Abort trap: 6           "$D/check36"
+Wed Dec 16 22:21:04 UTC 2026 starting billzip37
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+trellis disagreement on test 6 expected 0.00147457 saw 0.0035997
+audit36.sh: line 9: 84325 Abort trap: 6           "$D/check36"

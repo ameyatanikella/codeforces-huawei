@@ -1,0 +1,55 @@
+diversify 25 cases, 200 valid. Columns are arm, total, changes over v38 and v36d, W/L/T over v38, change without largest positive case (original weights).
+orig 908.2097 +0.0000 +0.2429 0 0 25 +0.0000
+v36d 907.9669 -0.2429 +0.0000 8 11 6 -0.3335
+pop 907.9389 -0.2709 -0.0280 13 8 4 -0.3442
+two 907.8535 -0.3562 -0.1134 8 12 5 -0.4454
+four 907.8217 -0.3880 -0.1452 9 12 4 -0.4529
+price 908.4202 +0.2105 +0.4533 14 6 5 +0.1222
+light 908.2266 +0.0169 +0.2597 9 12 4 -0.0678
+anchor 908.1141 -0.0956 +0.1472 10 10 5 -0.2014
+open 25 cases, 200 valid. Columns are arm, total, changes over v38 and v36d, W/L/T over v38, change without largest positive case (original weights).
+orig 907.9888 +0.0000 +0.1083 0 0 25 +0.0000
+v36d 907.8805 -0.1083 +0.0000 9 11 5 -0.2655
+disabled 907.9963 +0.0074 +0.1157 8 12 5 -0.1603
+parcel 907.8494 -0.1394 -0.0311 8 12 5 -0.2925
+equal 907.5846 -0.4042 -0.2959 2 18 5 -0.4966
+wide 907.8037 -0.1851 -0.0768 6 14 5 -0.2538
+relay 908.0215 +0.0326 +0.1409 8 11 6 -0.1282
+group 907.9073 -0.0815 +0.0268 10 10 5 -0.2684
+assign 50 cases, 400 valid. Columns are arm, total, changes over v38 and v36d, W/L/T over v38, change without largest positive case (original weights).
+orig 903.4609 +0.0000 +0.0265 0 0 50 +0.0000
+v36d 903.4344 -0.0265 +0.0000 19 20 11 -0.0915
+price 903.6538 +0.1929 +0.2194 18 20 12 +0.0401
+light 903.6867 +0.2258 +0.2523 19 18 13 +0.1495
+entropy 903.7738 +0.3129 +0.3394 22 17 11 +0.1744
+bids 903.8269 +0.3661 +0.3925 25 14 11 +0.2630
+warm 903.6488 +0.1879 +0.2144 18 23 9 +0.0948
+relay 903.6942 +0.2334 +0.2598 24 16 10 +0.1840
+balance 25 cases, 200 valid. Columns are arm, total, changes over v38 and v36d, W/L/T over v38, change without largest positive case (original weights).
+orig 900.9225 +0.0000 +0.1153 0 0 25 +0.0000
+v36d 900.8072 -0.1153 +0.0000 10 9 6 -0.2214
+price 900.8846 -0.0379 +0.0774 9 11 5 -0.1359
+entropy 900.7376 -0.1849 -0.0696 6 13 6 -0.2981
+bids 901.0686 +0.1461 +0.2614 11 9 5 +0.0599
+balance 900.9757 +0.0531 +0.1684 9 12 4 -0.0439
+broad 900.8229 -0.0997 +0.0156 6 14 5 -0.1560
+sharp 900.8266 -0.0960 +0.0193 11 8 6 -0.1697
+Disjoint siblings per configuration. These are selection results.
+pop 25 -0.2709 -0.0280
+two 25 -0.3562 -0.1134
+four 25 -0.3880 -0.1452
+price 100 +0.1396 +0.2424
+light 75 +0.1562 +0.2548
+anchor 25 -0.0956 +0.1472
+disabled 25 +0.0074 +0.1157
+parcel 25 -0.1394 -0.0311
+equal 25 -0.4042 -0.2959
+wide 25 -0.1851 -0.0768
+relay 75 +0.1665 +0.2202
+group 25 -0.0815 +0.0268
+entropy 75 +0.1470 +0.2031
+bids 75 +0.2927 +0.3488
+warm 50 +0.1879 +0.2144
+balance 25 +0.0531 +0.1684
+broad 25 -0.0997 +0.0156
+sharp 25 -0.0960 +0.0193

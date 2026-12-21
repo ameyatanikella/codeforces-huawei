@@ -1,0 +1,22 @@
+sparrow linnet 22 versions 550 judge results 1 under 4500ms
+metric        corr totals  within  slope/1000  score SE versions  SE tests
+ms           +0.323  -0.018  -0.01616  0.02574  0.02114
+capped ms    +0.125  -0.013  -0.02067  0.08028  0.05586
+low runtime  -0.396  +0.017  +0.01334  0.00316  0.00780
+memory MB    +0.303  -0.017  -0.00199  0.00522  0.00378
+falcon stilt 29 versions 725 judge results 13 under 4500ms
+metric        corr totals  within  slope/1000  score SE versions  SE tests
+ms           +0.084  +0.021  +0.00360  0.00557  0.00427
+capped ms    +0.057  +0.026  +0.01926  0.02628  0.02105
+low runtime  +0.025  -0.015  -0.00276  0.00588  0.00507
+memory MB    -0.009  +0.010  +0.00091  0.00361  0.00250
+below 4500 n 13 case residual -0.00247 SE 0.00648 measured at test level
+below 4400 n 13 case residual -0.00247 SE 0.00648 measured at test level
+falcon fulmar 34 versions 850 judge results 14 under 4500ms
+metric        corr totals  within  slope/1000  score SE versions  SE tests
+ms           +0.070  +0.019  +0.00339  0.00530  0.00401
+capped ms    -0.032  +0.025  +0.01939  0.02477  0.01871
+low runtime  -0.025  -0.014  -0.00267  0.00541  0.00463
+memory MB    +0.021  +0.011  +0.00095  0.00334  0.00171
+below 4500 n 14 case residual -0.00274 SE 0.00605 measured at test level
+below 4400 n 14 case residual -0.00274 SE 0.00605 measured at test level

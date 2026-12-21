@@ -1,0 +1,17 @@
+bytes lines CRLF definitions 67128 79 67207 22
+mr14 45643 preprocessed tokens matched after restoring names
+after single-letter aliases mr14 64337
+bin/meridian/mr14_min.cpp: In function 'bool fan(const qb&, RNG&, qw&, double, double, double, double&)':
+bin/meridian/mr14_min.cpp:66:2361: error: 'n8' was not declared in this scope; did you mean 'y8'?
+   66 | ka[k-1];--k;}xa[k]=q1;ka[k]=w6;}}Q S kf(Z qb&s){S wj=0.0;X v=0;v<N;++v)wj+=abs(S(O[v])*s.PP[N]-S(jm[v])*s.PO[N])*q3;Y clamp(0.003*N/(wj+0.1),0.45,4.0);}Q I ui[505][32],ts[25][32];Q V qa[505][505];Q float FV[505][505];Q S q5=0;Q void tt(I u,K sh){I cs=min(sh,(K)pn[u]);X i=0;i<32;++i){I h=ts[cs][i];ui[u][i]=cs?my[u*24+h]:u;}}Q void tu(K sh){X i=0;i<=N;i++)qa[i][N]=qa[N][i]=0;X k=1;k<=24;++k){S gy=0,g=0;I j=0;X i=1;i<=k;++i)g+=1.0/i;X i=0;i<k;++i){gy+=g/k;g-=1.0/(i+1);while(j<32&&(j+.5)<32*gy)ts[k][j++]=i;}}X u=0;u<N;++u){tt(u,sh);X v=0;v<N;++v){qa[u][v]=(sr(u,v)&131071)+((sr(u,v)>>17)<<19);}}}Q I tv=2,GAP=6,tw=3;Q inline bool gz(Z qb&s,RNG&qz,qw&m){A r=qz.qo();I u=I((A(V(r))*N)>>32)R I(r>>56&15)<ue&&na)u=jb[((r>>16&65535)*na)>>16];else if((r&3)==0&&jo)u=wi[((r>>16&65535)*jo)>>16];I id=0,x=s.q2[u],e=ui[u][(r>>35)&31];I v=e&65535;if(I((r>>47)&7)<tv&&qj.qk>=4){id=((r>>56)*qj.qk)>>8;v=qj.qo[u][id]R v<0||s.at(x+1)==v){id=qj.u8(u,id,(r>>4)&255);v=qj.qo[u][id]R v<0)Y T}e=v;}I y=s.q2[v]R y==x||y==x+1)Y T bool q9=x<y;bool za=((e>>16)&&((r>>40)&3))?bool(e>>17):bool(r>>42&1);I ko=1+I(((r>>50&65535)*GAP)>>14)R I((r>>43)&7)<tw)ko=za?zo[v]:zv[u];{if(za?(x+I(q9)<lo[v]-8||x+I(q9)>hi[v]+8):(y-I(q9)<lo[u]-8||y-I(q9)>hi[u]+8))Y T}if(!(e>>16)&&tv>I(r>>47&7)&&qj.qk>=4){I df=id;ko=1;if(za){w
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/meridian/prepare_north.py", line 25, in <module>
+    else:compact(name,z)
+         ~~~~~~~^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/meridian/publish.py", line 36, in compact
+    compile_one(name+'_min',raw.decode(),output=name)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/meridian/build.py", line 22, in compile_one
+    print((B/(name+'.build')).read_text()[:1500]);raise RuntimeError(name)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mr14_min

@@ -1,0 +1,1 @@
+Probe full route DP with active window masks. Dominance uses tangent to log quality and exact cost. If gains over saved v38 on p07/p13 average under 0.01, switch to more general search. Wider families require a different method. Promotion requires matched +0.3/25, SE <=0.1, no profile below -0.05.

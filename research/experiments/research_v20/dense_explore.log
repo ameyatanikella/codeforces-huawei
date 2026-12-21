@@ -1,0 +1,7 @@
+Running 192 jobs across 24 instances x 2 seeds x 4 arms (J=6, TL=1.30)...
+
+Baseline: dg_ctrl
+  dg_ctrl             : ALL +0.0000% [+0.0000%, +0.0000%] (0W/0L/24T) | dr:+0.0000%(0W/0L) tf:+0.0000%(0W/0L) | 9.50M it
+  dg_force            : ALL -0.0078% [-0.0439%, +0.0312%] (8W/12L/4T) | dr:+0.0051%(4W/4L) tf:-0.0183%(4W/8L) | 9.19M it
+  dg_arc              : ALL -0.1661% [-0.2537%, -0.0852%] (5W/16L/3T) | dr:-0.0724%(3W/6L) tf:-0.2434%(2W/10L) | 5.54M it
+  dg_arc_hi           : ALL -0.0600% [-0.1157%, -0.0122%] (7W/13L/4T) | dr:-0.0172%(3W/5L) tf:-0.0953%(4W/8L) | 6.12M it

@@ -1,0 +1,7 @@
+../v37/checkheight.cpp:5:7: error: redefinition of 'B' as different kind of symbol
+    5 | using B=Band;
+      |       ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/dheight37.cpp:132:14: note: previous definition is here
+  132 | static ll L0,B;
+      |              ^
+1 error generated.

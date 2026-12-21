@@ -1,0 +1,201 @@
+--- ../v25/release.cpp	2026-12-14 13:22:57
++++ release.cpp	2026-12-14 13:57:46
+@@ -1502,13 +1502,32 @@
+ // per depth. Failure applies the inverse rotations in reverse order.
+ static int layers;
+ static double origin,extension,recovery;
++
++static double weightR,limitR,pruneR,scal;
++static array<ll,3> oldKey[24];
++static int prevDepth;
+ 
+ static int nextK,stepK;
+ 
+ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
+  int old=w.before(m);
++ oldKey[depth]={s.cost,s.Gi,s.Ei};
++
+  auto no=[](int){return false;};
+- if(!precedenceBlock(s,m))return false;
++ // The second rotation must put all offending X vertices to
++ // the left of all offending Y vertices. Track their extremes.
++ int loX=N,hiX=-1,loY=N,hiY=-1;
++ if(!precedenceBlock(s,m)){
++  int L=m.b-m.a,R=m.c+1-m.b;
++  auto see=[&](int i,int j){
++   if(i<m.a||j>m.c)return;
++   loX=min(loX,i+R);hiX=max(hiX,i+R);
++   loY=min(loY,j-L);hiY=max(hiY,j-L);
++  };
++  if(L<R){for(int i=m.a;i<m.b;i++)for(int y:succ[s.p[i]])if(s.pos[y]>=m.b)see(i,s.pos[y]);}
++  else for(int j=m.b;j<=m.c;j++)for(int x:pred[s.p[j]])if(s.pos[x]<m.b)see(s.pos[x],j);
++  if(hiY<0||min(hiX-loX,hiY-loY)>=1)return false;
++ }
+  int v=w.delta(s,m,old,no);
+  if(v==w.forbidden)return false;
+  applyMove(s,m);w.update(s,m,v);room-=v*pressure;
+@@ -1520,29 +1539,53 @@
+   if(z<low)g=k,low=z;
+  }
+ 
++ bool broken=hiX>=0;
++ if(broken)g=cuts[1];
+  if(g>0){
+   int u=s.p[g-1],v=s.p[g];int limit=min(PREFN[u],stepK);
+   int n=min(invK,nr[v]);
+   // Request u -> successor or predecessor -> v. The third cut
+   // lies between the chosen cuts for a backward arc and outside
+   // them for a forward arc. Vary its distance from either end.
+-  // room already includes the one random draw. Keep the best negative
+-  // remainder above the search cutoff. No extra draw is made at depth.
++  // room contains the one draw. No extra draw is made at depth.
++  // A cap on continuation credit bounds the raw loss worth inspecting.
+   double best=depth?-extension:0.,remain=0;
++  double bound=depth?-extension-limitR*scal:0.;
++  double ceiling=depth?pruneR*scal:0.;
+   Move more;
+   int span=limit+n;
+-  for(int t=0;t<nextK&&span;++t){
+-   int z=(t>>1)%span;
+-   int i=g,j=g;
+-   if(z<limit)j=s.pos[PREF[u*24+z]&65535];
+-   else i=s.pos[invQ[v][z-limit]]+1;
+-   if(j==i||j==i-1)continue;
+-   bool side=t&1;int len=1+t/(2*span);
+-   int a=min(i,j),b=max(i,j),k;
+-   if(i>j)k=side?min(b-1,a+len):max(a+1,b-len);
+-   else k=side?min(N,b+len):max(0,a-len);
+-   if(k==a||k==b)continue;
+-   Move h;h.a=min(a,k);h.c=max(b,k)-1;h.b=a+b+k-h.a-h.c-1;
++  int trials=broken?16:span?nextK:0;
++  for(int t=0;t<trials;t++){
++   Move h;
++   if(broken){
++    bool left=t&1;int sel=t/2;
++    int x=left?loY:hiX;
++    int c=left?hiY+1:loX;
++    if(c<=hiY||c>loX)continue;
++    int d=left?hiX+1:loY;
++    if(sel){
++     int r=sel-1;
++     if(left){if(r>=nr[s.p[x]])continue;d=1+s.pos[invQ[s.p[x]][r]];}
++     else{if(r>=PREFN[s.p[x]])continue;d=s.pos[PREF[s.p[x]*24+r]&65535];}
++    }
++    h.a=left?x:d;h.b=c;h.c=(left?d:x+1)-1;
++    if(h.a>loY||h.c<hiX||h.a<0||h.c>=N)continue;
++   }else{
++    int z=(t>>1)%span;
++    // Interleave forward and backward requests instead of spending
++    // the final partial round only on outgoing links.
++    if(limit==n)z=z/2+(z%2?limit:0);
++    int i=g,j=g;
++    if(z<limit)j=s.pos[PREF[u*24+z]&65535];
++    else i=s.pos[invQ[v][z-limit]]+1;
++    if(j==i||j==i-1)continue;
++    bool side=t&1;int len=1+t/(2*span);
++    int a=min(i,j),b=max(i,j),k;
++    if(i>j)k=side?min(b-1,a+len):max(a+1,b-len);
++    else k=side?min(N,b+len):max(0,a-len);
++    if(k==a||k==b)continue;
++    h.a=min(a,k);h.c=max(b,k)-1;h.b=a+b+k-h.a-h.c-1;
++   }
+    if(h.a==m.a&&h.c==m.c&&h.b==cuts[1])continue;
+    int L=h.a,C=h.b,D=h.c+1;
+    int i1=L?s.p[L-1]:N,i2=s.p[C-1],i3=s.p[D-1],j1=s.p[L],j2=s.p[C],j3=D<N?s.p[D]:N;
+@@ -1553,14 +1596,35 @@
+    // more expensive window, budget and precedence checks.
+    double rem=room+h.dGi*.001*s.invQG-.000002*h.dEi-h.dC*price*INV_B;
+    int d=w.before(h);
+-   if(rem+pressure*d<=best)continue;
++   if(rem+pressure*d<=bound)continue;
+    int p=w.delta(s,h,d,no);
+-   if(p==w.forbidden||rem<=pressure*p+best)continue;
++   if(p==w.forbidden||rem<=pressure*p+bound)continue;
+    double val=room+deltaF(s,h,1,price);
+    double gain=val-pressure*p;
+-   if(gain<=best||!precedenceBlock(s,h))continue;
+-   if(gain>0){applyMove(s,h);w.update(s,h,p);return true;}
+-   best=gain;more=h;remain=val;
++   if(gain<=bound)continue;
++   // Equal triples can be distinct routes. Pruning here is heuristic.
++   array<ll,3> key{s.cost+h.dC,s.Gi+h.dGi,s.Ei+h.dEi};
++   int ix=depth;while(ix<=prevDepth&&oldKey[ix]!=key)ix++;
++   if(ix<=prevDepth)continue;
++   if(gain>0){
++    if(!precedenceBlock(s,h))continue;
++    applyMove(s,h);w.update(s,h,p);return true;
++   }
++   // Treat one transition as provisional. Compare it with the price
++   // of freeing both endpoints. This credit orders partial routes only.
++   {
++    auto weak=[&](int x,int y){
++     if(x==N||y==N)return 0.;
++     double q=res[x]+bid[y];
++     return q-sv(x,y)*s.invQG+.002*rv(x,y);
++    };
++    double opt=max({weak(i1,j2),weak(i2,j3),weak(i3,j1)});
++    gain+=min(ceiling,weightR*opt);
++    if(gain<=best||!precedenceBlock(s,h))continue;
++    // Pass the uncredited score down. If the next step fails,
++    // the inverse rotation will undo all of these changes.
++    best=gain;more=h;remain=val;bound=max(bound,best-ceiling);
++   }
+   }
+   if(more.b&&chainStep(s,w,more,remain,price,pressure,depth-1))return true;
+  }
+@@ -1593,15 +1657,17 @@
+  const int chance=4, GRate=256;
+  therm=1.18;baseNoise=1;lenG=7;keepG=5;
+  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
+- layers=5;origin=.7;recovery=2.2;
+- nextK=48;stepK=4;
++ weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
++ layers=7;origin=.62;recovery=2.2;
++ nextK=30;stepK=5;
+ 
+- const double lose=2.2;
++ const double lose=2.4;
+  invK=stepK;
+  if(invK&&N>=50)prepareIncoming();
+  double fraction=0;
+- const double ramp=4,pivot=.15;
++ const double ramp=4.5,pivot=.15;
+ 
++
+  const int liftR=5;
+  maxBlock=4;extendC=6;
+  multiK=4;rough=0;nShift=6;
+@@ -1737,8 +1803,9 @@
+    auto rescue=[&](double bump){
+     if(m.type||fraction<pivot)return;
+     double grant=coin*(lose+fraction*fraction*ramp);
+-    if(d+grant>bump){
+-     if(chainStep(s,win,m,d+coin,price,pressure,fraction>=origin?layers:0)){
++    if(d+grant>bump&&precedenceBlock(s,m)){
++     prevDepth=fraction>=origin?layers:0;
++     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
+       ++accepted;if(!win.total)offerBest(s);
+      }
+     }
+@@ -1751,6 +1818,12 @@
+    int diff=win.delta(s,m,old,reject);
+    if(diff==WindowPenalty::forbidden||reject(diff))continue;
+    if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m))){
++    if(!m.type&&int(rng.s>>38&15)<4){
++     prevDepth=fraction>=origin?layers:0;
++     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
++      ++accepted;if(!win.total)offerBest(s);continue;
++     }
++    }
+     if(!m.type&&int(rng.s>>50&15)<liftR&&lift(s,m,win,coin,price,pressure,rng)){
+      accepted++;if(!win.total)offerBest(s);
+     }
+@@ -2664,7 +2737,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v25. One instance per process.
++// Multi-Agent Collaboration Routing v26. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

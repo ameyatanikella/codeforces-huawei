@@ -1,0 +1,12 @@
+finish_scan 0_7_.018 v36d wins 0 change per 25 0.0 maximum change 0.0 mean ms 1.34
+finish_scan 0_7_.018 v38_original wins 0 change per 25 0.0 maximum change 0.0 mean ms 1.32
+finish_scan 1_6_.018 v36d wins 1 change per 25 0.000573 maximum change 0.002294 mean ms 9.02
+finish_scan 1_6_.018 v38_original wins 1 change per 25 0.001052 maximum change 0.004209 mean ms 8.99
+finish_scan 2_6_.018 v36d wins 1 change per 25 0.000573 maximum change 0.002294 mean ms 10.0
+finish_scan 2_6_.018 v38_original wins 1 change per 25 0.001052 maximum change 0.004209 mean ms 10.04
+band_scan 3_48_.018 v36d wins 2 change per 25 0.000859 maximum change 0.002294 mean ms 17.3
+band_scan 3_48_.018 v38_original wins 6 change per 25 0.006873 maximum change 0.011589 mean ms 17.3
+band_scan 4_96_.018 v36d wins 2 change per 25 0.000807 maximum change 0.002294 mean ms 17.3
+band_scan 4_96_.018 v38_original wins 1 change per 25 0.001052 maximum change 0.004209 mean ms 17.3
+band_scan 6_72_.018 v36d wins 3 change per 25 0.001485 maximum change 0.002713 mean ms 17.3
+band_scan 6_72_.018 v38_original wins 4 change per 25 0.007616 maximum change 0.014644 mean ms 17.31

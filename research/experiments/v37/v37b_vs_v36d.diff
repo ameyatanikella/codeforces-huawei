@@ -1,0 +1,135 @@
+--- solver_v36d.cpp
++++ solver_v37b.cpp
+@@ -44,14 +44,14 @@
+   lastWall=wall;
+  }
+  double cpu=lastCPU+(wall-lastWall);
+- return max(cpu,wall*(4.75/4.92));
++ return max(cpu,wall*(4.75/4.80));
+ }
+ #else
+ static double elapsed(){
+  double wall=chrono::duration<double>(chrono::steady_clock::now()-T_START).count();
+  if(!CPU_BUDGET)return wall;
+  double cpu=double(clock()-CPU_START)/CLOCKS_PER_SEC;
+- return max(cpu,wall*(4.75/4.92));
++ return max(cpu,wall*(4.75/4.80));
+ }
+ #endif
+ struct RNG{
+@@ -843,7 +843,71 @@
+  }
+ }
+ 
++// Sensitivity of a global assignment, in integer score units.
++// Match dummy N as well. Compare every forced edge with the optimum
++// after reassigning the affected heads by a shortest alternating path.
++struct AssignmentMap{
++ static constexpr double scalef=1.e7;
++ int distance[504][504],row[504],match[504];
++ float regret[504][504];
++ double power=(1.05),cost=(.21),tilt=(.54);
++ double learn=(.7),direct=(.48),front=(0);
++ int weightMode=(0);
++ double fit[505],fee[505];
++ double compute(const vector<double>&w,int n,const vector<int>&p){
++  double total=0.;
++  for(int j=0;j<n;j++){
++   row[j]=p[j+1]-1;match[row[j]]=j;total+=w[row[j]*n+j];
++  }
++  for(int i=0;i<n;i++){
++   double z=w[i*n+match[i]];
++   for(int j=0;j<n;j++)distance[i][j]=int(z-w[i*n+match[j]]);
++  }
++  // All weights are integral. There are no negative cycles. Any
++  // source can reach a target directly, bounding each shortest distance.
++  for(int k=0;k<n;k++)for(int i=0;i<n;i++)if(i!=k){
++   int x=distance[i][k];int*dst=distance[i];const int*via=distance[k];
++   for(int j=0;j<n;j++)dst[j]=min(dst[j],x+via[j]);
++  }
++  for(int i=0;i<n;i++){
++   fit[i]=1.e20;
++   for(int j=0;j<n;j++){
++    double x=w[i*n+match[i]]-w[i*n+j]+distance[row[j]][i];
++    regret[i][j]=float(x/scalef);
++    if(j!=match[i])fit[i]=min(fit[i],x/scalef);
++   }
++   fee[match[i]]=fit[i];
++  }
++  return total;
++ }
++ void prepare(double qq){
++  int n=N+1;vector<double>w(n*n,-1.e8);
++  double unit=.001+38*min(.01,qq);
++  for(int i=0;i<N;i++){
++   if(hi[i]==N-1)w[i*n+N]=0;
++   if(!lo[i])w[N*n+i]=0;
++   for(int j=0;j<N;j++)if(weight[i][j]>-1.e5){
++    double f=sv(i,j)*qq-.002*rv(i,j)-cost*tax[i][j];
++    w[i*n+j]=round(clamp(f,-.1,.1)*scalef);
++   }
++  }
++  auto p=assignment(w,n,-1);compute(w,n,p);
++  for(int i=0;i<N;i++)for(int j=0;j<N;j++){
++   double x=regret[i][j];
++   if(weightMode==1)x-=.5*(fit[i]+fee[j]);
++   if(weightMode==2)x+=.5*(fit[i]+fee[j]);
++   if(weightMode==3)x+=match[i]==j?-fit[i]:0.;
++   regret[i][j]=float(clamp(x,-unit,unit));
++  }
++ }
++ double ranked(int i,int j,bool in){
++  double w=weight[i][j]-alpha*(in?res[i]:bid[j]);
++  return w-power*(regret[i][j]+tilt*(w-(in?bid[j]:res[i])));
++ }
++} atlas;
++
+ static void makeCandidates(){
++ if(N>=50)atlas.prepare(1./QG_EST);
+  preferred.assign(N,{
+  }
+  );
+@@ -852,7 +916,8 @@
+   for(int b=0;b<N;++b)if(canBeAdj(a,b))row.push_back(b);
+   int count=min(24,int(row.size()));
+   partial_sort(row.begin(),row.begin()+count,row.end(),[&](int x,int y){
+-   return weight[a][x]-alpha*bid[x]>weight[a][y]-alpha*bid[y];
++   if(N<50)return weight[a][x]-alpha*bid[x]>weight[a][y]-alpha*bid[y];
++   return atlas.ranked(a,x,false)>atlas.ranked(a,y,false);
+   }
+   );
+   row.resize(count);
+@@ -1242,6 +1307,7 @@
+   fresh-=valuePrice*(.39*clamp(pu,-1.,3.)+.25*clamp(pv,-1.,3.)-.24*clamp(min(pu,pv),-1.,2.)+.71*place+.51*clamp(place,0.,2.));
+   value=(1.-blend)*value*(r*4.9)+blend*fresh-drop*(i+1==j);
+ 
++  value-=atlas.learn*(atlas.regret[u][v]*r+atlas.direct*reg);
+   int k=count++;
+   while(k&&key[k-1]<value){
+    key[k]=key[k-1];
+@@ -1521,7 +1587,7 @@
+   int n=0;double rank[12];
+   for(int u=0;u<N;u++){
+    if(weight[u][v]<-1e6)continue;
+-   double x=weight[u][v]-alpha*res[u];int t=min(11,n);
++   double x=atlas.ranked(u,v,true);int t=min(11,n);
+    if(n==12&&x<=rank[11])continue;
+    while(t&&x>rank[t-1])rank[t]=rank[t-1],invQ[v][t]=invQ[v][t-1],t--;
+    rank[t]=x;invQ[v][t]=u;n=min(12,n+1);
+@@ -2311,6 +2377,7 @@
+     double delta=arc(d.last,job[j].from)-prior[j]+share[j?j-1:m]-share[i];value[i][j]=delta/unit;
+     if(j==m||j==i||j==k)continue;
+     double z=delta-disp*unit*(.014*abs(pi[k]-pi[j])+.2*min(4,max({0,job[j].early-pi[k],pi[k]-job[j].late})));
++    if(d.last<N&&job[j].from<N)z-=atlas.front*(rev?atlas.regret[job[j].from][d.last]:atlas.regret[d.last][job[j].from]);
+     if(nn==degree&&rank[nn-1]>=z)continue;
+     int t=min(nn,degree-1);
+     while(t&&rank[t-1]<z)rank[t]=rank[t-1],ind[t]=ind[t-1],--t;
+@@ -2803,7 +2870,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v36d. One instance per process.
++// Multi-Agent Collaboration Routing v37b. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

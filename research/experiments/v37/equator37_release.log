@@ -1,0 +1,10 @@
+LF, newlines, CRLF, local names, macros 64318 110 64428 69 49
+Verified equator37 64428 2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b
+        4.69 real         4.57 user         0.09 sys
+            43057152  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+valid: yes
+points: 33.0170042725
+Release validation passed

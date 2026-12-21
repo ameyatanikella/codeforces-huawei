@@ -1,0 +1,7 @@
+dir        n 12 avg +0.02406 SE 0.02244 wins 7 overlap 0.654 avg passes 0.0
+plain      n 12 avg +0.02469 SE 0.02414 wins 7 overlap 0.649 avg passes 0.0
+repeat     n 12 avg +0.00891 SE 0.01397 wins 8 overlap 0.645 avg passes 0.0
+use        n 12 avg +0.04053 SE 0.02274 wins 10 overlap 0.662 avg passes 0.0
+v36d       n 12 avg +0.03175 SE 0.03414 wins 9 overlap 0.646 avg passes 0.0
+v38        n 12 avg -0.00891 SE 0.01397 wins 4 overlap 1.000 avg passes 0.0
+weak       n 12 avg +0.02573 SE 0.02398 wins 7 overlap 0.657 avg passes 0.0

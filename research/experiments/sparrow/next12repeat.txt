@@ -1,0 +1,11 @@
+bondC bondL resinA resinH quarryW quarryA 150 local cases 12 versions pochard to robin
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     -0.492 -0.427 -0.414 -0.65 -0.38    22/66  33.3 0.1070 0.2385
+score          +0.194 -0.133 +0.100 -0.46 +0.36    28/66  42.4 0.5985 0.8975
+lower risk     +0.193 +0.168 -0.031 -0.11 +0.58    36/66  54.5 0.5445 0.9005
+quality        +0.558 +0.406 +0.538 +0.44 +0.64    42/66  63.6 0.0685 0.1500
+rank           +0.284 +0.077 +0.200 -0.15 +0.51    34/66  51.5 0.3880 0.7170
+omitting a single test lower bill range -0.593 to -0.355
+omitting a single test score range 0.089 to 0.305
+bill r minus mean r -0.686 with exploratory percentile interval -1.426, +0.759
+cost-risk r -0.774 score-controlled r -0.465

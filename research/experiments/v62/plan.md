@@ -1,0 +1,1 @@
+Move global block optimization into the soft phase. Contract the route into at most 126 chains. Account for each chain's exact bill and its position-dependent window penalty. Replace the walk only when the resulting complete order improves the priced objective. Require positive on the matched panel.

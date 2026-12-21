@@ -1,0 +1,3 @@
+cf_bench p1 465 465 init 0.0819 score 32.33701 T 4.3281 it 14926080 ac 272061 chains 844372 accepted 137797 pts 41.181867 ok 1
+cf_bench p0 465 0 init 0.0829 score 52.20200 T 4.3281 it 21061376 ac 253916 chains 436352 accepted 84663 pts 54.193062 ok 1
+cf_bench p2 465 1860 init 0.0987 score 25.79238 T 3.8950 it 12416512 ac 403656 chains 1188480 accepted 214935 pts 32.341163 ok 1

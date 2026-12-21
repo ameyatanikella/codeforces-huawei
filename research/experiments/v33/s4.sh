@@ -1,0 +1,1 @@
+bash run.sh 4 'lab,lab:BETA=0,lab:BETA=.5:EVERY=128:SPAN=2:SLOPE=1.35,lab:BETA=1:SPAN=2:EVERY=128:WAVE=.7,lab:BETA=.85:WAVE=.7' 1.65

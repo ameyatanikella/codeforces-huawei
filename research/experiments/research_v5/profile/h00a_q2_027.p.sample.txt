@@ -1,0 +1,1044 @@
+Analysis of sampling v5p (pid 18892) every 1 millisecond
+Process:         v5p [18892]
+Path:            /private/tmp/*/v5p
+Load Address:    0x104790000
+Identifier:      v5p
+Version:         ???
+Code Type:       ARM64
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-10 01:24:05.965 -0800
+Launch Time:     2026-12-10 01:24:05.845 -0800
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         13.1M
+Physical footprint (peak):  13.1M
+Idle exit:                  untracked
+----
+
+Call graph:
+    87 Thread_8964414: Main Thread
+    + 83 _dyld_start  (in dyld) + 0  [0x104ac89c0]
+    + 2 start  (in dyld) + 6904  [0x18d73c48c]
+    + ! 2 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x18d73cb30]
+    + !   1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 2216  [0x18d73d3f4]
+    + !   : 1 dyld4::Loader::adjustFunctionVariantsInDyldCache(dyld4::RuntimeState&)  (in dyld) + 184  [0x18d768750]
+    + !   :   1 DyldSharedCache::forEachFunctionVariantPatchLocation(void (void const*, dyld3::MachOFile::PointerMetaData, mach_o::FunctionVariants const&, mach_o::UnsafeHeader const*, int, bool&) block_pointer) const  (in dyld) + 224  [0x18d76edb4]
+    + !   :     1 invocation function for block in dyld4::Loader::adjustFunctionVariantsInDyldCache(dyld4::RuntimeState&)  (in dyld) + 292  [0x18d7688a8]
+    + !   :       1 dyld4::ProcessConfig::DyldCache::makeDataConstWritable(dyld4::ProcessConfig::Logging const&, dyld4::SyscallDelegate const&, bool) const  (in dyld) + 124  [0x18d7424cc]
+    + !   :         1 DyldSharedCache::forEachCache(void (DyldSharedCache const*, bool&) block_pointer) const  (in dyld) + 168  [0x18d76d2b8]
+    + !   :           1 invocation function for block in dyld4::ProcessConfig::DyldCache::makeDataConstWritable(dyld4::ProcessConfig::Logging const&, dyld4::SyscallDelegate const&, bool) const  (in dyld) + 124  [0x18d742b20]
+    + !   :             1 DyldSharedCache::forEachRegion(void (void const*, unsigned long long, unsigned long long, unsigned int, unsigned int, unsigned long long, unsigned long long, bool&) block_pointer) const  (in dyld) + 244  [0x18d76d1d4]
+    + !   1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 3996  [0x18d73dae8]
+    + !     1 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld) + 528  [0x18d74cc8c]
+    + !       1 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 1084  [0x18d757c80]
+    + !         1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x18d757524]
+    + !           1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x18d79dc90]
+    + !             1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x18d79d904]
+    + !               1 mach_msg_overwrite  (in dyld) + 244  [0x18d7b718c]
+    + !                 1 mach_msg2_internal  (in dyld) + 76  [0x18d7b6fe4]
+    + !                   1 mach_msg2_trap  (in dyld) + 8  [0x18d71d72c]
+    + 1 start  (in dyld) + 4700  [0x104ae3bf0]
+    + ! 1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x104afec54]
+    + !   1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x104aff524]
+    + !     1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x104b45c90]
+    + !       1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x104b45904]
+    + !         1 mach_msg_overwrite  (in dyld) + 244  [0x104b5f18c]
+    + !           1 mach_msg2_internal  (in dyld) + 76  [0x104b5efe4]
+    + !             1 mach_msg2_trap  (in dyld) + 8  [0x104ac572c]
+    + 1 start  (in dyld) + 4028  [0x18d73b950]
+    +   1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 1476  [0x18d7569d4]
+    +     1 dyld4::ExternallyViewableState::gatherAtlasProcessInfo(unsigned long long, DyldSharedCache const*, PropertyList::Dictionary&)  (in dyld) + 304  [0x18d757060]
+    +       1 mach_o::UnsafeHeader::platformAndVersions() const  (in dyld) + 176  [0x18d7b0b4c]
+    +         1 mach_o::UnsafeHeader::forEachPlatformLoadCommand(void (mach_o::Platform, mach_o::Version32, mach_o::Version32) block_pointer) const  (in dyld) + 144  [0x18d7b0c34]
+    +           1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld) + 208  [0x18d7b29a4]
+    +             1 invocation function for block in mach_o::UnsafeHeader::forEachPlatformLoadCommand(void (mach_o::Platform, mach_o::Version32, mach_o::Version32) block_pointer) const  (in dyld) + 88  [0x18d7b3f48]
+    +               1 mach_o::Platform::Platform(unsigned int)  (in dyld) + 36  [0x18d7af390]
+    2246 Thread_8964414   DispatchQueue_1: com.apple.main-thread  (serial)
+      2246 start  (in dyld) + 6992  [0x18d73c4e4]
+        1467 main  (in v5p) + 25688  [0x104796d24]  v5prof.cpp:1755
+        ! 1358 anneal(State&, RNG&, double, double)  (in v5p) + 980  [0x10479dc88]  v5prof.cpp:854
+        ! : 256 propose(State const&, RNG&, Move&)  (in v5p) + 72,476,...  [0x1047a2cbc,0x1047a2e50,...]  v5prof.cpp:0
+        ! : 133 anneal(State&, RNG&, double, double)  (in v5p) + 1452,1400,...  [0x10479de60,0x10479de2c,...]  v5prof.cpp:856
+        ! : 126 propose(State const&, RNG&, Move&)  (in v5p) + 132  [0x1047a2cf8]  v5prof.cpp:724
+        ! : 124 propose(State const&, RNG&, Move&)  (in v5p) + 504,604,...  [0x1047a2e6c,0x1047a2ed0,...]  v5prof.cpp:745
+        ! : 109 propose(State const&, RNG&, Move&)  (in v5p) + 644  [0x1047a2ef8]  v5prof.cpp:746
+        ! : | 55 deltaBlock(State const&, Move&)  (in v5p) + 96,20,...  [0x1047a3030,0x1047a2fe4,...]  v5prof.cpp:636
+        ! : | 17 deltaBlock(State const&, Move&)  (in v5p) + 452  [0x1047a3194]  v5prof.cpp:643
+        ! : | 12 deltaBlock(State const&, Move&)  (in v5p) + 128,156,...  [0x1047a3050,0x1047a306c,...]  v5prof.cpp:637
+        ! : | 10 deltaBlock(State const&, Move&)  (in v5p) + 400,396,...  [0x1047a3160,0x1047a315c,...]  v5prof.cpp:642
+        ! : | 6 deltaBlock(State const&, Move&)  (in v5p) + 224,200,...  [0x1047a30b0,0x1047a3098,...]  v5prof.cpp:638
+        ! : | 5 deltaBlock(State const&, Move&)  (in v5p) + 376,388  [0x1047a3148,0x1047a3154]  v5prof.cpp:641
+        ! : | 4 deltaBlock(State const&, Move&)  (in v5p) + 0,8  [0x1047a2fd0,0x1047a2fd8]  v5prof.cpp:635
+        ! : 85 anneal(State&, RNG&, double, double)  (in v5p) + 1344,1100,...  [0x10479ddf4,0x10479dd00,...]  v5prof.cpp:855
+        ! : 85 anneal(State&, RNG&, double, double)  (in v5p) + 1468  [0x10479de70]  v5prof.cpp:857
+        ! : 78 propose(State const&, RNG&, Move&)  (in v5p) + 440  [0x1047a2e2c]  v5prof.cpp:740
+        ! : 48 propose(State const&, RNG&, Move&)  (in v5p) + 828  [0x1047a2fb0]  v5prof.cpp:773
+        ! : | 14 deltaBlock(State const&, Move&)  (in v5p) + 64,96,...  [0x1047a3010,0x1047a3030,...]  v5prof.cpp:636
+        ! : | 10 deltaBlock(State const&, Move&)  (in v5p) + 224,200,...  [0x1047a30b0,0x1047a3098,...]  v5prof.cpp:638
+        ! : | 9 deltaBlock(State const&, Move&)  (in v5p) + 176,152,...  [0x1047a3080,0x1047a3068,...]  v5prof.cpp:637
+        ! : | 7 deltaBlock(State const&, Move&)  (in v5p) + 400,436  [0x1047a3160,0x1047a3184]  v5prof.cpp:642
+        ! : | 7 deltaBlock(State const&, Move&)  (in v5p) + 452  [0x1047a3194]  v5prof.cpp:643
+        ! : | 1 deltaBlock(State const&, Move&)  (in v5p) + 376  [0x1047a3148]  v5prof.cpp:641
+        ! : 41 propose(State const&, RNG&, Move&)  (in v5p) + 208  [0x1047a2d44]  v5prof.cpp:728
+        ! : 41 propose(State const&, RNG&, Move&)  (in v5p) + 832  [0x1047a2fb4]  v5prof.cpp:775
+        ! : 25 anneal(State&, RNG&, double, double)  (in v5p) + 808  [0x10479dbdc]  v5prof.cpp:845
+        ! : 24 propose(State const&, RNG&, Move&)  (in v5p) + 288  [0x1047a2d94]  v5prof.cpp:756
+        ! : | 6 deltaSwap(State const&, Move&)  (in v5p) + 564,596,...  [0x1047a3430,0x1047a3450,...]  v5prof.cpp:681
+        ! : | 5 deltaSwap(State const&, Move&)  (in v5p) + 84,24  [0x1047a3250,0x1047a3214]  v5prof.cpp:673
+        ! : | 3 deltaSwap(State const&, Move&)  (in v5p) + 464,448  [0x1047a33cc,0x1047a33bc]  v5prof.cpp:677
+        ! : | 3 deltaSwap(State const&, Move&)  (in v5p) + 604  [0x1047a3458]  v5prof.cpp:682
+        ! : | 2 deltaSwap(State const&, Move&)  (in v5p) + 156  [0x1047a3298]  v5prof.cpp:0
+        ! : | 2 deltaSwap(State const&, Move&)  (in v5p) + 112  [0x1047a326c]  v5prof.cpp:624
+        ! : | 2 deltaSwap(State const&, Move&)  (in v5p) + 252,276  [0x1047a32f8,0x1047a3310]  v5prof.cpp:675
+        ! : | 1 deltaSwap(State const&, Move&)  (in v5p) + 516  [0x1047a3400]  v5prof.cpp:680
+        ! : 20 propose(State const&, RNG&, Move&)  (in v5p) + 12,8  [0x1047a2c80,0x1047a2c7c]  v5prof.cpp:720
+        ! : 20 propose(State const&, RNG&, Move&)  (in v5p) + 48,56  [0x1047a2ca4,0x1047a2cac]  v5prof.cpp:723
+        ! : 16 propose(State const&, RNG&, Move&)  (in v5p) + 184,204  [0x1047a2d2c,0x1047a2d40]  v5prof.cpp:727
+        ! : 16 propose(State const&, RNG&, Move&)  (in v5p) + 344,320,...  [0x1047a2dcc,0x1047a2db4,...]  v5prof.cpp:732
+        ! : 16 propose(State const&, RNG&, Move&)  (in v5p) + 692  [0x1047a2f28]  v5prof.cpp:761
+        ! : | 7 pickDist(RNG&)  (in v5p) + 4,8  [0x1047a31a0,0x1047a31a4]  v5prof.cpp:699
+        ! : | 6 pickDist(RNG&)  (in v5p) + 92  [0x1047a31f8]  v5prof.cpp:704
+        ! : | 3 pickDist(RNG&)  (in v5p) + 60  [0x1047a31d8]  v5prof.cpp:702
+        ! : 12 propose(State const&, RNG&, Move&)  (in v5p) + 428  [0x1047a2e20]  v5prof.cpp:738
+        ! : 12 propose(State const&, RNG&, Move&)  (in v5p) + 548  [0x1047a2e98]  v5prof.cpp:741
+        ! : 11 propose(State const&, RNG&, Move&)  (in v5p) + 444,468  [0x1047a2e30,0x1047a2e48]  v5prof.cpp:744
+        ! : 11 propose(State const&, RNG&, Move&)  (in v5p) + 244  [0x1047a2d68]  v5prof.cpp:750
+        ! : | 6 pickDist(RNG&)  (in v5p) + 4  [0x1047a31a0]  v5prof.cpp:699
+        ! : | 3 pickDist(RNG&)  (in v5p) + 60  [0x1047a31d8]  v5prof.cpp:702
+        ! : | 1 pickDist(RNG&)  (in v5p) + 40  [0x1047a31c4]  v5prof.cpp:700
+        ! : | 1 pickDist(RNG&)  (in v5p) + 92  [0x1047a31f8]  v5prof.cpp:704
+        ! : 9 propose(State const&, RNG&, Move&)  (in v5p) + 396,384  [0x1047a2e00,0x1047a2df4]  v5prof.cpp:736
+        ! : 6 anneal(State&, RNG&, double, double)  (in v5p) + 800,980  [0x10479dbd4,0x10479dc88]  v5prof.cpp:854
+        ! : 6 propose(State const&, RNG&, Move&)  (in v5p) + 796,788  [0x1047a2f90,0x1047a2f88]  v5prof.cpp:772
+        ! : 5 propose(State const&, RNG&, Move&)  (in v5p) + 156  [0x1047a2d10]  v5prof.cpp:725
+        ! : 5 propose(State const&, RNG&, Move&)  (in v5p) + 648,116  [0x1047a2efc,0x1047a2ce8]  v5prof.cpp:760
+        ! : 4 propose(State const&, RNG&, Move&)  (in v5p) + 348  [0x1047a2dd0]  v5prof.cpp:734
+        ! : 4 propose(State const&, RNG&, Move&)  (in v5p) + 680  [0x1047a2f1c]  v5prof.cpp:761
+        ! : 3 propose(State const&, RNG&, Move&)  (in v5p) + 292  [0x1047a2d98]  v5prof.cpp:730
+        ! : 2 anneal(State&, RNG&, double, double)  (in v5p) + 960  [0x10479dc74]  v5prof.cpp:853
+        ! : 2 propose(State const&, RNG&, Move&)  (in v5p) + 368,380  [0x1047a2de4,0x1047a2df0]  v5prof.cpp:735
+        ! : 2 propose(State const&, RNG&, Move&)  (in v5p) + 636  [0x1047a2ef0]  v5prof.cpp:746
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 244  [0x1047a2d68]  v5prof.cpp:750
+        ! 51 anneal(State&, RNG&, double, double)  (in v5p) + 1540  [0x10479deb8]  v5prof.cpp:857
+        ! : 14 feasibleBlock(State const&, Move const&)  (in v5p) + 372  [0x1047a35d4]  v5prof.cpp:0
+        ! : 6 feasibleBlock(State const&, Move const&)  (in v5p) + 72  [0x1047a34a8]  v5prof.cpp:647
+        ! : 6 feasibleBlock(State const&, Move const&)  (in v5p) + 60  [0x1047a349c]  v5prof.cpp:648
+        ! : 5 feasibleBlock(State const&, Move const&)  (in v5p) + 84  [0x1047a34b4]  v5prof.cpp:649
+        ! : 4 feasibleBlock(State const&, Move const&)  (in v5p) + 324  [0x1047a35a4]  v5prof.cpp:653
+        ! : 3 anneal(State&, RNG&, double, double)  (in v5p) + 1540  [0x10479deb8]  v5prof.cpp:857
+        ! : 3 feasibleBlock(State const&, Move const&)  (in v5p) + 144  [0x1047a34f0]  v5prof.cpp:650
+        ! : 3 feasibleBlock(State const&, Move const&)  (in v5p) + 252  [0x1047a355c]  v5prof.cpp:658
+        ! : 2 feasibleBlock(State const&, Move const&)  (in v5p) + 12  [0x1047a346c]  v5prof.cpp:646
+        ! : 2 feasibleBlock(State const&, Move const&)  (in v5p) + 220  [0x1047a353c]  v5prof.cpp:659
+        ! : 1 anneal(State&, RNG&, double, double)  (in v5p) + 808  [0x10479dbdc]  v5prof.cpp:845
+        ! : 1 feasibleBlock(State const&, Move const&)  (in v5p) + 168  [0x1047a3508]  v5prof.cpp:651
+        ! : 1 feasibleBlock(State const&, Move const&)  (in v5p) + 368  [0x1047a35d0]  v5prof.cpp:652
+        ! 20 anneal(State&, RNG&, double, double)  (in v5p) + 1556  [0x10479dec8]  v5prof.cpp:858
+        ! : 10 applyBlock(State&, Move const&)  (in v5p) + 52  [0x1047a36e8]  v5prof.cpp:667
+        ! : | 7 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5p) + 436,364,...  [0x1047a39cc,0x1047a3984,...]  rotate.h:190
+        ! : | 2 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5p) + 328  [0x1047a3960]  rotate.h:190
+        ! : | + 2 _platform_memmove  (in libsystem_platform.dylib) + 684,700  [0x18db1160c,0x18db1161c]
+        ! : | 1 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5p) + 276  [0x1047a392c]  rotate.h:190
+        ! : |   1 _platform_memmove  (in libsystem_platform.dylib) + 396  [0x18db114ec]
+        ! : 7 applyBlock(State&, Move const&)  (in v5p) + 172,128,...  [0x1047a3760,0x1047a3734,...]  v5prof.cpp:668
+        ! : 2 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5p) + 468  [0x1047a39ec]  rotate.h:193
+        ! : 1 anneal(State&, RNG&, double, double)  (in v5p) + 1676  [0x10479df40]  v5prof.cpp:860
+        ! 19 propose(State const&, RNG&, Move&)  (in v5p) + 848  [0x1047a2fc4]  v5prof.cpp:775
+        ! 7 anneal(State&, RNG&, double, double)  (in v5p) + 1488  [0x10479de84]  v5prof.cpp:857
+        ! : 2 feasibleSwap(State const&, Move const&)  (in v5p) + 132  [0x1047a3660]  v5prof.cpp:690
+        ! : 1 anneal(State&, RNG&, double, double)  (in v5p) + 1488  [0x10479de84]  v5prof.cpp:857
+        ! : 1 feasibleSwap(State const&, Move const&)  (in v5p) + 60  [0x1047a3618]  v5prof.cpp:0
+        ! : 1 feasibleSwap(State const&, Move const&)  (in v5p) + 36  [0x1047a3600]  v5prof.cpp:684
+        ! : 1 feasibleSwap(State const&, Move const&)  (in v5p) + 48  [0x1047a360c]  v5prof.cpp:685
+        ! : 1 feasibleSwap(State const&, Move const&)  (in v5p) + 84  [0x1047a3630]  v5prof.cpp:686
+        ! 6 anneal(State&, RNG&, double, double)  (in v5p) + 820  [0x10479dbe8]  v5prof.cpp:846
+        ! : 6 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+        ! :   6 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+        ! :     5 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+        ! :     | 5 mach_continuous_time  (in libsystem_kernel.dylib) + 96,100  [0x18dac4084,0x18dac4088]
+        ! :     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 316  [0x18d996118]
+        ! 3 anneal(State&, RNG&, double, double)  (in v5p) + 1504  [0x10479de94]  v5prof.cpp:858
+        ! : 3 applySwap(State&, Move const&)  (in v5p) + 156,144  [0x1047a3814,0x1047a3808]  v5prof.cpp:696
+        ! 2 anneal(State&, RNG&, double, double)  (in v5p) + 1692  [0x10479df50]  v5prof.cpp:860
+        ! : 1 offerBest(State const&)  (in v5p) + 112  [0x10479bc60]  v5prof.cpp:811
+        ! : | 1 log  (in libsystem_m.dylib) + 128  [0x19d8bc200]
+        ! : 1 offerBest(State const&)  (in v5p) + 176  [0x10479bca0]  v5prof.cpp:812
+        ! 1 anneal(State&, RNG&, double, double)  (in v5p) + 936  [0x10479dc5c]  v5prof.cpp:849
+        !   1 pow  (in libsystem_m.dylib) + 236  [0x19d8c00ec]
+        407 main  (in v5p) + 25884  [0x104796de8]  v5prof.cpp:1757
+        ! 386 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 1116  [0x10479e434]  v5prof.cpp:1110
+        ! : 137 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 104  [0x1047a3aa8]  v5prof.cpp:940
+        ! : | 75 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 256,220,...  [0x1047a5244,0x1047a5220,...]  v5prof.cpp:1079
+        ! : | 45 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 320,336,...  [0x1047a5284,0x1047a5294,...]  v5prof.cpp:1080
+        ! : | 12 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 52  [0x1047a5178]  v5prof.cpp:1075
+        ! : | + 12 <deduplicated_symbol>  (in v5p) + 364  [0x10479ac3c]
+        ! : | 4 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 196,184  [0x1047a5208,0x1047a51fc]  v5prof.cpp:1078
+        ! : | 1 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 140  [0x1047a51d0]  v5prof.cpp:1076
+        ! : 5 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 320  [0x1047a3b80]  v5prof.cpp:944
+        ! : | 3 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 512  [0x1047a3c40]  v5prof.cpp:950
+        ! : | 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 592,608  [0x1047a3c90,0x1047a3ca0]  v5prof.cpp:948
+        ! : 3 ???  (in <unknown binary>)  [0xaf]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 3 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 4276  [0x1047a4af4]  v5prof.cpp:1070
+        ! : | 3 State::init(std::vector<int> const&)  (in v5p) + 136  [0x10479b97c]  v5prof.cpp:614
+        ! : |   3 std::vector<long long>::assign(unsigned long, long long const&)  (in v5p) + 312,332  [0x1047a20a0,0x1047a20b4]  vector.h:1083
+        ! : 2 ???  (in <unknown binary>)  [0x23]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 2 ???  (in <unknown binary>)  [0x35]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 2 ???  (in <unknown binary>)  [0x4f]
+        ! : | 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980,1988  [0x1047a41fc,0x1047a4204]  v5prof.cpp:999
+        ! : 2 ???  (in <unknown binary>)  [0x5a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 2 ???  (in <unknown binary>)  [0x127]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 2 ???  (in <unknown binary>)  [0x204]
+        ! : | 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 2 ???  (in <unknown binary>)  [0x23b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 2 ???  (in <unknown binary>)  [0x27a]
+        ! : | 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 2 ???  (in <unknown binary>)  [0xb411204b8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 2 ???  (in <unknown binary>)  [0xb41120ec0]
+        ! : | 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 2 ???  (in <unknown binary>)  [0xb41121118]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1676  [0x1047a40cc]  v5prof.cpp:0
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2440  [0x1047a43c8]  v5prof.cpp:980
+        ! : 2 ???  (in <unknown binary>)  [0xb411211a8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2336  [0x1047a4360]  v5prof.cpp:977
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 2 ???  (in <unknown binary>)  [0xb41121250]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2328  [0x1047a4358]  v5prof.cpp:976
+        ! : 2 ???  (in <unknown binary>)  [0xb4112161c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2300  [0x1047a433c]  v5prof.cpp:0
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2264  [0x1047a4318]  v5prof.cpp:973
+        ! : 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1352  [0x1047a3f88]  v5prof.cpp:965
+        ! : | 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+        ! : |   1 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+        ! : |   + 1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+        ! : |   +   1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+        ! : |   1 clock_gettime  (in libsystem_c.dylib) + 32  [0x18d9a3d44]
+        ! : 1 ???  (in <unknown binary>)  [0x21]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x28]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x29]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x2a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x2b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x2c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x3a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x42]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x4e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x54]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2028  [0x1047a422c]  v5prof.cpp:1002
+        ! : 1 ???  (in <unknown binary>)  [0x61]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 1 ???  (in <unknown binary>)  [0x69]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x6c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2100  [0x1047a4274]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x86]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 1 ???  (in <unknown binary>)  [0x9d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0xa2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xa4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xb6]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xc9]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0xdf]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0xe7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2028  [0x1047a422c]  v5prof.cpp:1002
+        ! : 1 ???  (in <unknown binary>)  [0xee]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xf1]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0xf2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xf3]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x106]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x10c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x118]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x11a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x12e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x138]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x13e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x158]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x161]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x16e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x193]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x1b7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x1d5]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1888  [0x1047a41a0]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x1db]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x1de]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x1e4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x1ee]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2060  [0x1047a424c]  v5prof.cpp:1003
+        ! : 1 ???  (in <unknown binary>)  [0x1f5]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2100  [0x1047a4274]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x208]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 1 ???  (in <unknown binary>)  [0x20c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x221]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x224]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x238]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x23a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x24b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x28c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x290]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2044  [0x1047a423c]  v5prof.cpp:1003
+        ! : 1 ???  (in <unknown binary>)  [0x29a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x2bc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2108  [0x1047a427c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x2c6]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x2ca]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1888  [0x1047a41a0]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x2f3]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1900  [0x1047a41ac]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x2fa]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x31a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x334]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x35e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x361]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x366]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x380]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x38f]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x515]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x568]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x56e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x57a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x5ba]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x5c2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x659]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x67d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x67f]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x69b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2008  [0x1047a4218]  v5prof.cpp:1001
+        ! : 1 ???  (in <unknown binary>)  [0x6b7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1912  [0x1047a41b8]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x6c0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x6e6]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1844  [0x1047a4174]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x6f3]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x744]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x794]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 1 ???  (in <unknown binary>)  [0x79b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1888  [0x1047a41a0]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x84c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x851]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1888  [0x1047a41a0]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x86a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x87c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1944  [0x1047a41d8]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x8a7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x8ae]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x8b7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0x906]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2212  [0x1047a42e4]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x956]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xa3a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xac6]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xb19]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xb61]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xb8b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xba2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0xbf7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2004  [0x1047a4214]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xc1f]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xc31]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1952  [0x1047a41e0]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0xc37]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xca4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2008  [0x1047a4218]  v5prof.cpp:1001
+        ! : 1 ???  (in <unknown binary>)  [0xcbc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0xcc9]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xcdc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2008  [0x1047a4218]  v5prof.cpp:1001
+        ! : 1 ???  (in <unknown binary>)  [0xeaf]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1912  [0x1047a41b8]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xf4d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xfc4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x1035]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x10dc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x10f3]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x116e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1884  [0x1047a419c]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x11a1]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x11f7]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x1285]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1844  [0x1047a4174]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x14a5]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x16de]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2112  [0x1047a4280]  v5prof.cpp:1006
+        ! : 1 ???  (in <unknown binary>)  [0x1837]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1608  [0x1047a4088]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x1920]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1968  [0x1047a41f0]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x1b9a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x1e92]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x2444]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1780  [0x1047a4134]  v5prof.cpp:991
+        ! : 1 ???  (in <unknown binary>)  [0x24a8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x2796]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1868  [0x1047a418c]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0x581a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1516  [0x1047a402c]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xb411200ec]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2400  [0x1047a43a0]  v5prof.cpp:979
+        ! : 1 ???  (in <unknown binary>)  [0xb411201dc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2356  [0x1047a4374]  v5prof.cpp:977
+        ! : 1 ???  (in <unknown binary>)  [0xb41120218]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb4112023c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120254]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb4112026c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120278]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2328  [0x1047a4358]  v5prof.cpp:976
+        ! : 1 ???  (in <unknown binary>)  [0xb411202b4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2472  [0x1047a43e8]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411202f0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120350]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2464  [0x1047a43e0]  v5prof.cpp:981
+        ! : 1 ???  (in <unknown binary>)  [0xb41120368]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120398]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2416  [0x1047a43b0]  v5prof.cpp:979
+        ! : 1 ???  (in <unknown binary>)  [0xb411203f8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120458]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2300  [0x1047a433c]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xb4112047c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb411204d0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120578]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2392  [0x1047a4398]  v5prof.cpp:978
+        ! : 1 ???  (in <unknown binary>)  [0xb411205a8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411205fc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120680]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb411206bc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411206f8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2416  [0x1047a43b0]  v5prof.cpp:979
+        ! : 1 ???  (in <unknown binary>)  [0xb41120704]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2472  [0x1047a43e8]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120734]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411207ac]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120824]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120848]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120860]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120884]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411208d8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120938]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2276  [0x1047a4324]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120950]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120968]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2276  [0x1047a4324]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120974]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411209c8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a40]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a64]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a7c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2416  [0x1047a43b0]  v5prof.cpp:979
+        ! : 1 ???  (in <unknown binary>)  [0xb41120ad0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2368  [0x1047a4380]  v5prof.cpp:977
+        ! : 1 ???  (in <unknown binary>)  [0xb41120b3c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120bb4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2448  [0x1047a43d0]  v5prof.cpp:980
+        ! : 1 ???  (in <unknown binary>)  [0xb41120bcc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120bd8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120c44]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120d34]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2448  [0x1047a43d0]  v5prof.cpp:980
+        ! : 1 ???  (in <unknown binary>)  [0xb41120d94]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120dd0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120e3c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120e54]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120eb4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120ed8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2336  [0x1047a4360]  v5prof.cpp:977
+        ! : 1 ???  (in <unknown binary>)  [0xb41120efc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120fb0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120fd4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2472  [0x1047a43e8]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb41120fe0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120fec]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb4112101c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411210ac]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121160]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb4112116c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2472  [0x1047a43e8]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411211cc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb411211e4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411211f0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411211fc]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121220]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411212a4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1676  [0x1047a40cc]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xb41121394]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411213f4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121400]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1676  [0x1047a40cc]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xb4112146c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411214b4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2300  [0x1047a433c]  v5prof.cpp:0
+        ! : 1 ???  (in <unknown binary>)  [0xb41121520]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb4112152c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121550]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411215ec]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121604]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121640]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41121694]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb411216e8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2336  [0x1047a4360]  v5prof.cpp:977
+        ! : 1 ???  (in <unknown binary>)  [0xb41121730]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121778]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2300  [0x1047a433c]  v5prof.cpp:0
+        ! : 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 3212  [0x1047a46cc]  v5prof.cpp:1035
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 3664  [0x1047a4890]  v5prof.cpp:1040
+        ! : 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 756  [0x1047a3d34]  v5prof.cpp:958
+        ! :   1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 868  [0x1047a3da4]  v5prof.cpp:958
+        ! 20 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 2680  [0x10479ea50]  v5prof.cpp:1138
+        ! : 20 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 2792,2848,...  [0x10479eac0,0x10479eaf8,...]  v5prof.cpp:1138
+        ! 1 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 720  [0x10479e2a8]  v5prof.cpp:1102
+        !   1 <deduplicated_symbol>  (in v5p) + 180  [0x10479f274]
+        !     1 _platform_memmove  (in libsystem_platform.dylib) + 88  [0x18db113b8]
+        182 main  (in v5p) + 26400  [0x104796fec]  v5prof.cpp:1761
+        ! 176 anneal(State&, RNG&, double, double)  (in v5p) + 980  [0x10479dc88]  v5prof.cpp:854
+        ! : 40 propose(State const&, RNG&, Move&)  (in v5p) + 72,476,...  [0x1047a2cbc,0x1047a2e50,...]  v5prof.cpp:0
+        ! : 19 propose(State const&, RNG&, Move&)  (in v5p) + 132  [0x1047a2cf8]  v5prof.cpp:724
+        ! : 15 anneal(State&, RNG&, double, double)  (in v5p) + 1468  [0x10479de70]  v5prof.cpp:857
+        ! : 14 anneal(State&, RNG&, double, double)  (in v5p) + 1452,1376,...  [0x10479de60,0x10479de14,...]  v5prof.cpp:856
+        ! : 14 propose(State const&, RNG&, Move&)  (in v5p) + 504,508,...  [0x1047a2e6c,0x1047a2e70,...]  v5prof.cpp:745
+        ! : 14 propose(State const&, RNG&, Move&)  (in v5p) + 644  [0x1047a2ef8]  v5prof.cpp:746
+        ! : | 8 deltaBlock(State const&, Move&)  (in v5p) + 36,20,...  [0x1047a2ff4,0x1047a2fe4,...]  v5prof.cpp:636
+        ! : | 2 deltaBlock(State const&, Move&)  (in v5p) + 128,176  [0x1047a3050,0x1047a3080]  v5prof.cpp:637
+        ! : | 2 deltaBlock(State const&, Move&)  (in v5p) + 452  [0x1047a3194]  v5prof.cpp:643
+        ! : | 1 deltaBlock(State const&, Move&)  (in v5p) + 200  [0x1047a3098]  v5prof.cpp:638
+        ! : | 1 deltaBlock(State const&, Move&)  (in v5p) + 420  [0x1047a3174]  v5prof.cpp:642
+        ! : 13 anneal(State&, RNG&, double, double)  (in v5p) + 1148,996,...  [0x10479dd30,0x10479dc98,...]  v5prof.cpp:855
+        ! : 8 propose(State const&, RNG&, Move&)  (in v5p) + 440  [0x1047a2e2c]  v5prof.cpp:740
+        ! : 5 propose(State const&, RNG&, Move&)  (in v5p) + 208  [0x1047a2d44]  v5prof.cpp:728
+        ! : 4 propose(State const&, RNG&, Move&)  (in v5p) + 288  [0x1047a2d94]  v5prof.cpp:756
+        ! : | 2 deltaSwap(State const&, Move&)  (in v5p) + 84  [0x1047a3250]  v5prof.cpp:673
+        ! : | 2 deltaSwap(State const&, Move&)  (in v5p) + 596  [0x1047a3450]  v5prof.cpp:681
+        ! : 4 propose(State const&, RNG&, Move&)  (in v5p) + 648,116  [0x1047a2efc,0x1047a2ce8]  v5prof.cpp:760
+        ! : 4 propose(State const&, RNG&, Move&)  (in v5p) + 828  [0x1047a2fb0]  v5prof.cpp:773
+        ! : | 2 deltaBlock(State const&, Move&)  (in v5p) + 152,156  [0x1047a3068,0x1047a306c]  v5prof.cpp:637
+        ! : | 2 deltaBlock(State const&, Move&)  (in v5p) + 224  [0x1047a30b0]  v5prof.cpp:638
+        ! : 3 propose(State const&, RNG&, Move&)  (in v5p) + 8,12  [0x1047a2c7c,0x1047a2c80]  v5prof.cpp:720
+        ! : 3 propose(State const&, RNG&, Move&)  (in v5p) + 48  [0x1047a2ca4]  v5prof.cpp:723
+        ! : 3 propose(State const&, RNG&, Move&)  (in v5p) + 184  [0x1047a2d2c]  v5prof.cpp:727
+        ! : 3 propose(State const&, RNG&, Move&)  (in v5p) + 832  [0x1047a2fb4]  v5prof.cpp:775
+        ! : 2 propose(State const&, RNG&, Move&)  (in v5p) + 692  [0x1047a2f28]  v5prof.cpp:761
+        ! : | 1 pickDist(RNG&)  (in v5p) + 4  [0x1047a31a0]  v5prof.cpp:699
+        ! : | 1 pickDist(RNG&)  (in v5p) + 92  [0x1047a31f8]  v5prof.cpp:704
+        ! : 1 anneal(State&, RNG&, double, double)  (in v5p) + 808  [0x10479dbdc]  v5prof.cpp:845
+        ! : 1 anneal(State&, RNG&, double, double)  (in v5p) + 816  [0x10479dbe4]  v5prof.cpp:846
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 292  [0x1047a2d98]  v5prof.cpp:730
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 548  [0x1047a2e98]  v5prof.cpp:741
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 444  [0x1047a2e30]  v5prof.cpp:744
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 244  [0x1047a2d68]  v5prof.cpp:750
+        ! : | 1 pickDist(RNG&)  (in v5p) + 92  [0x1047a31f8]  v5prof.cpp:704
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 244  [0x1047a2d68]  v5prof.cpp:750
+        ! : 1 propose(State const&, RNG&, Move&)  (in v5p) + 680  [0x1047a2f1c]  v5prof.cpp:761
+        ! 6 anneal(State&, RNG&, double, double)  (in v5p) + 1540  [0x10479deb8]  v5prof.cpp:857
+        !   3 feasibleBlock(State const&, Move const&)  (in v5p) + 372  [0x1047a35d4]  v5prof.cpp:0
+        !   1 feasibleBlock(State const&, Move const&)  (in v5p) + 72  [0x1047a34a8]  v5prof.cpp:647
+        !   1 feasibleBlock(State const&, Move const&)  (in v5p) + 356  [0x1047a35c4]  v5prof.cpp:652
+        !   1 feasibleBlock(State const&, Move const&)  (in v5p) + 252  [0x1047a355c]  v5prof.cpp:658
+        100 main  (in v5p) + 26792  [0x104797174]  v5prof.cpp:1764
+        ! 93 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 1116  [0x10479e434]  v5prof.cpp:1110
+        ! : 30 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 104  [0x1047a3aa8]  v5prof.cpp:940
+        ! : | 16 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 256,264  [0x1047a5244,0x1047a524c]  v5prof.cpp:1079
+        ! : | 11 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 320,328  [0x1047a5284,0x1047a528c]  v5prof.cpp:1080
+        ! : | 3 buildLimit(State const&, ExchScratch&, int)  (in v5p) + 52  [0x1047a5178]  v5prof.cpp:1075
+        ! : |   3 <deduplicated_symbol>  (in v5p) + 364  [0x10479ac3c]
+        ! : 1 ???  (in <unknown binary>)  [0x38]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x52]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x54]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x58]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x59]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0x5b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x6c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x7b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xa8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xe2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0xf9]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x104]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x11c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x135]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x166]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x16e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x1a5]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x1a8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x1e1]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x1f4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x25d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x271]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x28d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x2e0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x320]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2068  [0x1047a4254]  v5prof.cpp:1004
+        ! : 1 ???  (in <unknown binary>)  [0x459]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x47d]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1744  [0x1047a4110]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x51e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1840  [0x1047a4170]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x556]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x595]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x5c9]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x65a]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0x78b]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1980  [0x1047a41fc]  v5prof.cpp:999
+        ! : 1 ???  (in <unknown binary>)  [0x83e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x8e0]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x9b9]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1768  [0x1047a4128]  v5prof.cpp:990
+        ! : 1 ???  (in <unknown binary>)  [0x9d2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xb16]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0xb90]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xe30]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2096  [0x1047a4270]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x11ee]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2076  [0x1047a425c]  v5prof.cpp:1005
+        ! : 1 ???  (in <unknown binary>)  [0x12d5]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 ???  (in <unknown binary>)  [0x19e2]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0x1a5e]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1996  [0x1047a420c]  v5prof.cpp:1000
+        ! : 1 ???  (in <unknown binary>)  [0xb4112011c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411201b8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411202d8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2492  [0x1047a43fc]  v5prof.cpp:982
+        ! : 1 ???  (in <unknown binary>)  [0xb411202e4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2332  [0x1047a435c]  v5prof.cpp:976
+        ! : 1 ???  (in <unknown binary>)  [0xb41120380]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb4112053c]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a10]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a70]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2276  [0x1047a4324]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120a94]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2416  [0x1047a43b0]  v5prof.cpp:979
+        ! : 1 ???  (in <unknown binary>)  [0xb41120c08]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41120e78]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2288  [0x1047a4330]  v5prof.cpp:975
+        ! : 1 ???  (in <unknown binary>)  [0xb41120f68]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121100]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411211b4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411212c8]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb411215a4]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 2248  [0x1047a4308]  v5prof.cpp:973
+        ! : 1 ???  (in <unknown binary>)  [0xb41121790]
+        ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1788  [0x1047a413c]  v5prof.cpp:992
+        ! : 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 3148  [0x1047a468c]  v5prof.cpp:1035
+        ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+        ! : |   1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 88  [0x18d928f94]
+        ! : 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 1352  [0x1047a3f88]  v5prof.cpp:965
+        ! :   1 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+        ! :     1 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+        ! :       1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+        ! :         1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+        ! 6 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 2680  [0x10479ea50]  v5prof.cpp:1138
+        ! : 6 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 2792,2848  [0x10479eac0,0x10479eaf8]  v5prof.cpp:1138
+        ! 1 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 412  [0x10479e174]  v5prof.cpp:1101
+        !   1 exchangeSearch(State&, RNG&, double, double&)  (in v5p) + 628  [0x10479e24c]  v5prof.cpp:1101
+        40 main  (in v5p) + 27212  [0x104797318]  v5prof.cpp:1769
+        ! 2 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 616  [0x10479bf98]  v5prof.cpp:1310
+        ! : 2 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 800,816  [0x10479c050,0x10479c060]  v5prof.cpp:1315
+        ! 1 ???  (in <unknown binary>)  [0x129]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2184  [0x10479c5b8]  v5prof.cpp:1352
+        ! 1 ???  (in <unknown binary>)  [0x150]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x185]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2096  [0x10479c560]  v5prof.cpp:1349
+        ! 1 ???  (in <unknown binary>)  [0x2ef]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0x438]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2184  [0x10479c5b8]  v5prof.cpp:1352
+        ! 1 ???  (in <unknown binary>)  [0x66b]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0x833]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x88c]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2216  [0x10479c5d8]  v5prof.cpp:1354
+        ! 1 ???  (in <unknown binary>)  [0x8c4]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2424  [0x10479c6a8]  v5prof.cpp:1369
+        ! 1 ???  (in <unknown binary>)  [0x8fe]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2184  [0x10479c5b8]  v5prof.cpp:1352
+        ! 1 ???  (in <unknown binary>)  [0x97f]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x9d2]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2364  [0x10479c66c]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0xb28]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2380  [0x10479c67c]  v5prof.cpp:1362
+        ! 1 ???  (in <unknown binary>)  [0xcc2]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0xdc4]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0xec7]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2096  [0x10479c560]  v5prof.cpp:1349
+        ! 1 ???  (in <unknown binary>)  [0xfa0]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x1057]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2176  [0x10479c5b0]  v5prof.cpp:1367
+        ! 1 ???  (in <unknown binary>)  [0x105b]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2208  [0x10479c5d0]  v5prof.cpp:1354
+        ! 1 ???  (in <unknown binary>)  [0x1098]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0x10ba]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x115c]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2176  [0x10479c5b0]  v5prof.cpp:1367
+        ! 1 ???  (in <unknown binary>)  [0x1315]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x13a7]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2364  [0x10479c66c]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x13de]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0x144e]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2208  [0x10479c5d0]  v5prof.cpp:1354
+        ! 1 ???  (in <unknown binary>)  [0x1800]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2372  [0x10479c674]  v5prof.cpp:1361
+        ! 1 ???  (in <unknown binary>)  [0x18da]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x18f5]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x19b0]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x1e0c]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2176  [0x10479c5b0]  v5prof.cpp:1367
+        ! 1 ???  (in <unknown binary>)  [0x208f]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x2175]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x265a]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2352  [0x10479c660]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x277d]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x2ba8]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2364  [0x10479c66c]  v5prof.cpp:1360
+        ! 1 ???  (in <unknown binary>)  [0x2ccf]
+        ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2384  [0x10479c680]  v5prof.cpp:0
+        ! 1 ???  (in <unknown binary>)  [0x35da]
+        !   1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 2184  [0x10479c5b8]  v5prof.cpp:1352
+        9 main  (in v5p) + 19368  [0x104795474]  v5prof.cpp:1717
+        ! 9 main  (in v5p) + 19004,19012,...  [0x104795308,0x104795310,...]  v5prof.cpp:1717
+        5 main  (in v5p) + 16784  [0x104794a5c]  v5prof.cpp:1716
+        ! 4 assignment(std::vector<double> const&, int, double)  (in v5p) + 920,672,...  [0x1047a1b1c,0x1047a1a24,...]  v5prof.cpp:525
+        ! 1 assignment(std::vector<double> const&, int, double)  (in v5p) + 1732  [0x1047a1e48]  v5prof.cpp:529
+        4 main  (in v5p) + 27008  [0x10479724c]  v5prof.cpp:1770
+        ! 1 ???  (in <unknown binary>)  [0xb40cc0000]
+        ! : 1 mergeChains(State&, RNG&, int, int, double)  (in v5p) + 1412  [0x10479d218]  v5prof.cpp:1190
+        ! 1 ???  (in <unknown binary>)  [0xb40cc2000]
+        ! : 1 mergeChains(State&, RNG&, int, int, double)  (in v5p) + 1412  [0x10479d218]  v5prof.cpp:1190
+        ! 1 mergeChains(State&, RNG&, int, int, double)  (in v5p) + 512  [0x10479ce94]  v5prof.cpp:1167
+        ! : 1 std::vector<long long>::push_back[abi:nqe210106](long long&&)  (in v5p) + 132  [0x1047a2a18]  vector.h:457
+        ! :   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+        ! :     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 116  [0x18d928fb0]
+        ! 1 mergeChains(State&, RNG&, int, int, double)  (in v5p) + 908  [0x10479d020]  v5prof.cpp:1183
+        !   1 _platform_memset_pattern16  (in libsystem_platform.dylib) + 84  [0x18db0f174]
+        3 main  (in v5p) + 13468  [0x104793d68]  v5prof.cpp:1712
+        ! 1 main  (in v5p) + 13172  [0x104793c40]  v5prof.cpp:1712
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 216  [0x1047a12c0]  vector.h:457
+        ! : 1 _platform_memmove  (in libsystem_platform.dylib) + 204  [0x18db1142c]
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 236  [0x1047a12d4]  vector.h:457
+        !   1 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18d924530]
+        !     1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18dac410c]
+        3 main  (in v5p) + 32896,33472,...  [0x10479894c,0x104798b8c,...]  v5prof.cpp:1772
+        2 main  (in v5p) + 2396  [0x104791228]  v5prof.cpp:1692
+        ! 1 main  (in v5p) + 2536  [0x1047912b4]  v5prof.cpp:1693
+        ! 1 main  (in v5p) + 2928  [0x10479143c]  v5prof.cpp:1694
+        2 main  (in v5p) + 8448  [0x1047929cc]  v5prof.cpp:1707
+        ! 2 main  (in v5p) + 8420,8760  [0x1047929b0,0x104792b04]  v5prof.cpp:1707
+        2 main  (in v5p) + 13572  [0x104793dd0]  v5prof.cpp:1712
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 172  [0x1047a1294]  vector.h:457
+        ! : 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+        ! :   1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 192  [0x18d923a10]
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 236  [0x1047a12d4]  vector.h:457
+        !   1 _xzm_free  (in libsystem_malloc.dylib) + 960  [0x18d9244d8]
+        2 main  (in v5p) + 13624  [0x104793e04]  v5prof.cpp:1712
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 236  [0x1047a12d4]  vector.h:457
+        ! : 1 _free  (in libsystem_malloc.dylib) + 0  [0x18d933cd0]
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 144  [0x1047a1278]  vector.h:457
+        2 main  (in v5p) + 13740  [0x104793e78]  v5prof.cpp:1712
+        ! 2 Dinic::bfs(int, int)  (in v5p) + 188,200  [0x1047a13b0,0x1047a13bc]  v5prof.cpp:351
+        1 ???  (in <unknown binary>)  [0x1]
+        ! 1 main  (in v5p) + 33440  [0x104798b6c]  v5prof.cpp:1772
+        1 main  (in v5p) + 560  [0x104790afc]  v5prof.cpp:1685
+        ! 1 fread  (in libsystem_c.dylib) + 136  [0x18d9a9c5c]
+        !   1 __fread  (in libsystem_c.dylib) + 336  [0x18d9a1308]
+        !     1 __srefill1  (in libsystem_c.dylib) + 36  [0x18d9a10f0]
+        !       1 _sread  (in libsystem_c.dylib) + 32  [0x18d9a115c]
+        !         1 __sread  (in libsystem_c.dylib) + 24  [0x18d9c3a08]
+        !           1 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x18dac5cac]
+        1 main  (in v5p) + 7552  [0x10479264c]  v5prof.cpp:1701
+        ! 1 _xzm_free  (in libsystem_malloc.dylib) + 684  [0x18d9243c4]
+        1 main  (in v5p) + 9260  [0x104792cf8]  v5prof.cpp:1709
+        ! 1 scheduleBy(std::function<double (int, int)> const&)  (in v5p) + 568  [0x10479b368]  v5prof.cpp:318
+        !   1 std::__function::__func<main::$_0, double (int, int)>::operator()(int&&, int&&)  (in v5p) + 36  [0x1047a7ad0]  function.h:174
+        1 main  (in v5p) + 12212  [0x104793880]  v5prof.cpp:1712
+        ! 1 main  (in v5p) + 12032  [0x1047937cc]  v5prof.cpp:1712
+        1 main  (in v5p) + 13288  [0x104793cb4]  v5prof.cpp:1712
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 236  [0x1047a12d4]  vector.h:457
+        !   1 _xzm_free  (in libsystem_malloc.dylib) + 1048  [0x18d924530]
+        !     1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18dac410c]
+        1 main  (in v5p) + 13412  [0x104793d30]  v5prof.cpp:1712
+        ! 1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 216  [0x1047a12c0]  vector.h:457
+        !   1 DYLD-STUB$$memcpy  (in v5p) + 4  [0x1047a7fb4]
+        1 main  (in v5p) + 15972  [0x104794730]  v5prof.cpp:1714
+        ! 1 scheduleBy(std::function<double (int, int)> const&)  (in v5p) + 464  [0x10479b300]  v5prof.cpp:318
+        1 main  (in v5p) + 16404  [0x1047948e0]  v5prof.cpp:1716
+        ! 1 main  (in v5p) + 16624  [0x1047949bc]  v5prof.cpp:1716
+        1 main  (in v5p) + 17340  [0x104794c88]  v5prof.cpp:1716
+        ! 1 main  (in v5p) + 17216  [0x104794c0c]  v5prof.cpp:1716
+        1 main  (in v5p) + 17712  [0x104794dfc]  v5prof.cpp:1716
+        ! 1 repairToward(std::vector<int> const&)  (in v5p) + 176  [0x10479b830]  v5prof.cpp:323
+        !   1 scheduleBy(std::function<double (int, int)> const&)  (in v5p) + 464  [0x10479b300]  v5prof.cpp:318
+        1 main  (in v5p) + 26552  [0x104797084]  v5prof.cpp:1762
+        ! 1 ???  (in <unknown binary>)  [0xb40cc9188]
+        !   1 commonIntervalCrossover(State&, std::vector<int> const&, std::vector<int> const&, double)::$_1::operator()(std::vector<int> const&, std::vector<int> const&, double) const  (in v5p) + 2520  [0x1047a7590]  v5prof.cpp:0
+        1 main  (in v5p) + 26604  [0x1047970b8]  v5prof.cpp:1762
+        ! 1 ???  (in <unknown binary>)  [0xb40cc9348]
+        !   1 commonIntervalCrossover(State&, std::vector<int> const&, std::vector<int> const&, double)::$_1::operator()(std::vector<int> const&, std::vector<int> const&, double) const  (in v5p) + 2076  [0x1047a73d4]  v5prof.cpp:0
+        1 main  (in v5p) + 33196  [0x104798a78]  v5prof.cpp:1772
+        ! 1 main  (in v5p) + 33196  [0x104798a78]  v5prof.cpp:1772
+        1 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5p) + 252  [0x1047a12e4]  vector.h:457
+        1 std::vector<int>::push_back[abi:nqe210106](int const&)  (in v5p) + 208  [0x10479b120]  vector.h:455
+
+Total number in stack (recursive counted multiple, when >=5):
+        49       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:973
+        45       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:1005
+        32       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:999
+        29       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:1000
+        29       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:990
+        21       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:0
+        17       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:975
+        17       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:982
+        15       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:1004
+        11       frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 0  [0x10479bd30]  v5prof.cpp:1360
+        8       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:992
+        7       frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 0  [0x10479bd30]  v5prof.cpp:0
+        6       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:1006
+        6       frontierSearch(State&, RNG&, int, int, double, double)  (in v5p) + 0  [0x10479bd30]  v5prof.cpp:1361
+        5       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:977
+        5       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p) + 0  [0x1047a3a40]  v5prof.cpp:979
+
+Sort by top of stack, same collapsed (when >= 5):
+        propose(State const&, RNG&, Move&)  (in v5p)        940
+        anneal(State&, RNG&, double, double)  (in v5p)        386
+        exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5p)        305
+        deltaBlock(State const&, Move&)  (in v5p)        175
+        buildLimit(State const&, ExchScratch&, int)  (in v5p)        152
+        _dyld_start  (in dyld)        83
+        feasibleBlock(State const&, Move const&)  (in v5p)        53
+        frontierSearch(State&, RNG&, int, int, double, double)  (in v5p)        40
+        pickDist(RNG&)  (in v5p)        30
+        deltaSwap(State const&, Move&)  (in v5p)        28
+        exchangeSearch(State&, RNG&, double, double&)  (in v5p)        27
+        main  (in v5p)        22
+        <deduplicated_symbol>  (in v5p)        15
+        std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5p)        9
+        applyBlock(State&, Move const&)  (in v5p)        7
+        mach_continuous_time  (in libsystem_kernel.dylib)        7
+        feasibleSwap(State const&, Move const&)  (in v5p)        6
+        _platform_memmove  (in libsystem_platform.dylib)        5
+        assignment(std::vector<double> const&, int, double)  (in v5p)        5
+
+Binary images description not available
+

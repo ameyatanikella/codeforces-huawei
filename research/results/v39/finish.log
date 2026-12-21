@@ -1,0 +1,7 @@
+single minus start +0.1692 [+0.1047,+0.2407] 46 0 54
+double minus start +0.1826 [+0.1115,+0.2583] 47 0 53
+single_extra minus single +0.0053 [+0.0000,+0.0158] 1 0 99
+double_extra minus double +0.0010 [+0.0000,+0.0028] 2 0 98
+double minus single +0.0134 [-0.0193,+0.0502] 21 10 69
+double_extra minus single +0.0144 [-0.0187,+0.0516] 21 10 69
+double_extra minus single_extra +0.0092 [-0.0254,+0.0477] 20 11 69

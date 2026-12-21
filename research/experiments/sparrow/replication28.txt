@@ -1,0 +1,11 @@
+juniperV juniperM 50 local cases 28 versions falcon to teal
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     -0.015 -0.054 -0.079 -0.10 +0.07  183/378  48.4 0.9420 1.0000
+score          -0.316 -0.311 -0.311 -0.39 -0.26  146/378  38.6 0.1055 0.3480
+lower risk     -0.209 -0.159 -0.232 -0.29 -0.15  172/378  45.5 0.2995 0.7155
+quality        +0.129 +0.085 +0.206 +0.07 +0.21  199/378  52.6 0.5115 0.9265
+rank           -0.302 -0.388 -0.344 -0.38 -0.26  138/377  36.6 0.1160 0.3985
+omitting a single test lower bill range -0.102 to 0.069
+omitting a single test score range -0.367 to -0.203
+bill r minus mean r +0.301 with exploratory percentile interval -0.106, +0.694
+cost-risk r -0.279 score-controlled r 0.061

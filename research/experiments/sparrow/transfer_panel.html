@@ -1,0 +1,9 @@
+<section class="panel" style="margin-bottom:16px" id="repeat">
+<h2>Does a local signal survive a change of solver?</h2>
+<p>These groups ran on the same 100 generated inputs. Each number is a correlation with official points. Select any row to see the individual solvers in the chart above.</p>
+<div style="overflow-x:auto"><table style="min-width:650px"><thead><tr><th>Group</th><th>Versions</th><th>Local score</th><th>Lower cost</th><th>Lower risk</th><th>Quality</th></tr></thead>
+<tbody id="transfer"></tbody></table></div>
+<p style="margin:14px 0 0">The three cheapest versions from Pochard through Robin gained 0.916 points from cost relative to the three most expensive. Higher risk cost 0.334 points and lower quality cost 0.759. The cheaper group averaged 0.177 fewer local points and 0.174 fewer official points.</p>
+<p>For the 28 versions from Falcon through Teal, I split 250 inputs into two groups of 125, keeping related seeds together. Over 26 balanced splits, the halves agreed on 84.5% of pairwise cost rankings, 58.4% of average ranks and 53.3% of total scores. A reproducible cost measurement can still reward a poor trade.</p>
+<p>Two runs of Dunlin using identical inputs and seeds give an estimated standard error of 0.183 points over 25 cases from timing variation alone. On 100 similar independent cases, that falls to 0.091. Different responses across problem families can add further uncertainty.</p>
+</section>

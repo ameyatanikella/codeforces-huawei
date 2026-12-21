@@ -1,0 +1,4 @@
+
+The separate [Chronos comparison](../experiments/mosaic/shadowclock_summary.log) scored **913.6706** against 913.6550 and 913.4228 for original v38 and 913.5363 for v36d. Its gain was +0.1318 with SE 0.1081 and 12 wins, 6 losses and 7 ties. This second comparison used the same 25 shadow inputs as the first. The sets of control outputs differ between runs.
+
+[Chronos](../experiments/mosaic/clock_peak.log) and [ArcMarket](../experiments/mosaic/arc_peak.log) each ran in 4.67 seconds on p23_s00_N497 at the local default budget, using 70,893,568 and 42,024,960 bytes of peak resident memory respectively. [AddressSanitizer and UndefinedBehaviorSanitizer](../experiments/mosaic/sanitize.log) found no issue in two examples and ten modeled inputs with the readable Chronos solver. Each of those outputs passed the scorer.

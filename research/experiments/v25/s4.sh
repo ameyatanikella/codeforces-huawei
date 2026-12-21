@@ -1,0 +1,1 @@
+bash run.sh 4 'lab,lab:RIM=6:SKIP=3:SEL=1:SPAN=32,lab:RIM=3:SKIP=3:SPAN=80,lab:RIM=5:SKIP=3:SEL=1:SPAN=12:NK=32,lab:RIM=2:SPAN=32:SK=5:NK=60'

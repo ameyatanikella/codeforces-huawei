@@ -1,0 +1,10 @@
+arm | sums/4 of disjoint high values by screen: all, region, segmentation, choices, unpruned, and frequency>=10, >=20
+ordinary 0.56875 0.56875 0.49443 0.28084 0.0 0.29837 0.19162
+full:SCATTER=0:SPAN=158 0.56875 0.41327 0.41327 0.25569 0.0 0.29837 0.19162
+sparse:SCATTER=1:SPAN=91 0.56875 0.56875 0.41399 0.24085 0.0 0.29837 0.19162
+more:SCATTER=1:SPAN=156:CAP=8:DEG=23 0.56875 0.56875 0.44953 0.35025 0.0 0.29837 0.19162
+arm | sums/4 of disjoint high values by screen: all, region, segmentation, choices, unpruned, and frequency>=10, >=20
+ordinary:DRAWS=160 0.56875 0.56875 0.47895 0.25095 0.12143 0.29837 0.19162
+trials, compatible count, recovered, gain-weighted rate 803 249 199 0.1943
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8 0.56875 0.56875 0.48279 0.373 0.12299 0.29837 0.19162
+trials, compatible count, recovered, gain-weighted rate 1248 378 209 0.1007

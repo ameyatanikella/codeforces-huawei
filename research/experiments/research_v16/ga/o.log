@@ -1,0 +1,35 @@
+seed edf     F=9.706397 cost/B=0.5873
+seed sidney  F=9.721337 cost/B=0.5865
+seed nn      F=9.895686 cost/B=0.9369
+seed cc      F=9.267804 cost/B=1.1160
+seed joint   F=10.198696 cost/B=0.6316
+seed joint   F=10.214883 cost/B=0.6076
+seed joint   F=10.166900 cost/B=0.6811
+seed joint   F=10.202930 cost/B=0.5945
+seed joint   F=10.227574 cost/B=0.6233
+seed joint   F=10.203383 cost/B=0.6382
+seed joint   F=10.101065 cost/B=0.7257
+seed joint   F=10.174732 cost/B=0.5922
+seed joint   F=10.203540 cost/B=0.6283
+seed joint   F=10.229842 cost/B=0.6003
+seed joint   F=10.238934 cost/B=0.6414
+seed joint   F=9.943559 cost/B=0.5907
+chosen seed joint; cycle-cover bound (x1/QG) 42609.176
+anneal: iters=12382720 accepted=65889 T0=0.000617
+anneal: iters=12382464 accepted=65727 T0=0.000617
+anneal: iters=12691712 accepted=67739 T0=0.000617
+anneal: iters=12264192 accepted=65631 T0=0.000617
+init pop 4 best 10.410014 mean 10.408348 t=1.79
+gen 20 t=1.81 best 10.410014 mean 10.408348 children 596 invalid 588 improved 0
+gen 40 t=1.83 best 10.410014 mean 10.408348 children 1196 invalid 1182 improved 0
+gen 60 t=1.85 best 10.410014 mean 10.408348 children 1780 invalid 1760 improved 0
+gen 80 t=1.87 best 10.410014 mean 10.408348 children 2380 invalid 2352 improved 0
+gen 100 t=1.88 best 10.410014 mean 10.408348 children 2960 invalid 2927 improved 0
+gen 120 t=1.90 best 10.410014 mean 10.408348 children 3540 invalid 3500 improved 0
+gen 140 t=1.92 best 10.410014 mean 10.408348 children 4122 invalid 4078 improved 0
+gen 160 t=1.94 best 10.410014 mean 10.408348 children 4700 invalid 4653 improved 0
+gen 180 t=1.96 best 10.410014 mean 10.408348 children 5298 invalid 5245 improved 0
+gen 200 t=1.97 best 10.410014 mean 10.408348 children 5874 invalid 5814 improved 0
+why: window 5989 prec 5770 budget 2436 | invalid mean dF -0.43144 | valid 65 mean dF -0.00091 better 0
+ga: gens=206 children=6054 invalid=5989 improved=0 merges=22614 cycles/pair=7.3
+final F=10.411225 cost/B=0.61205 points~44.386801 time=1.98

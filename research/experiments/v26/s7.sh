@@ -1,0 +1,1 @@
+bash run.sh 7 'lab,lab:SKIP=0,lab:SKIP=1:WID=.97:DP=6:WR=.98,lab:SKIP=9:WID=.48:PAY=.65,lab:SKIP=3:WID=.85:DP=8:STA=.52:WR=1:X=1.8:Y=3,lab:SKIP=8:WID=.97:PAY=.25:FINE=.2:NK=24:SK=4' 1.45 19

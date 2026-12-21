@@ -1,0 +1,174 @@
+--- research/sources/solver_spinnaker.cpp	2026-12-18 20:08:37
++++ research/sources/solver_regatta.cpp	2026-12-19 00:46:36
+@@ -2555,6 +2555,7 @@
+ 
+   return {left,right};
+  }
++ int saved=0;
+  int generation=0,tab[H]={},loc[H],own[505],dueOrder[M],units;
+  unsigned key[M];
+  double value[M][M],share[M],prior[M],slope,unit;
+@@ -2698,6 +2699,31 @@
+     t.rem.del(i);t.due.del(z.deadline);t.tm+=z.len;t.last=i;t.hash=c.code;
+    }
+    swap(x,y);
++   // Keep partial beam paths, including those that cannot complete
++   // in reference order. The trellis enforces windows at each arc.
++   if(net.n&&n&&k%13==9){
++    for(int j=0;j<min(n,6);j++){
++     int h=(j*n+n/2)/min(n,6);
++     auto &t=x[h];
++     if(t.rem.a==suffix.a&&t.rem.b==suffix.b)continue;
++     auto *p=net.p[net.n-1-(saved++%min(net.n,1536))];
++     copy_n(s.p.data(),N,p);
++     int pos=rev?r-t.tm:l+t.tm;
++     for(int b=k;b>=0;b--){
++      auto z=route[b][h];auto &c=job[z.job];h=z.father;
++      if(!rev)pos-=c.len;
++      copy_n(s.p.data()+c.at,c.len,p+pos);
++      if(rev)pos+=c.len;
++     }
++     pos=rev?l:l+t.tm;
++     for(int b=0;b<m;b++){
++      int a=rev?m-1-b:b;
++      if(t.rem.has(a)){
++       auto &c=job[a];copy_n(s.p.data()+c.at,c.len,p+pos);pos+=c.len;
++      }
++     }
++    }
++   }
+   }
+ 
+   if(best>=0){
+@@ -2720,6 +2746,9 @@
+   while(elapsed()<stop){
+    auto [l,r]=select(s,rng);int a=r-l;
+    scan(s,rng,l,l+a,rng.range(2),stop);
++   if(saved>=768&&elapsed()<stop){
++    net.solve(s,stop,max(0,net.n-1536));saved=0;
++   }
+   }
+  }
+ };
+@@ -2996,85 +3025,6 @@
+   offerBest(s);
+  }
+ }
+-static void exactBitmaskDP(State&s,double deadline){
+- if(N<2||N>15||elapsed()>=deadline)return;
+- const int size=1<<N;
+- vector<ll>ctx(size,L0);
+- for(int m=1;m<size;++m)ctx[m]=ctx[m&(m-1)]+O[__builtin_ctz(m)];
+- vector<int>need(N,0);
+- for(int v=0;v<N;++v)for(int u:pred[v])need[v]|=1<<u;
+- auto solveLinear=[&](double slope,double price)->vector<int>{
+-  const double NEG=-1e100;
+-  vector<double>dp((size_t)size*N,NEG);
+-  vector<uint8_t>par((size_t)size*N,255);
+-  double cw=price*INV_B;
+-  for(int v=0;v<N;++v)if(!need[v]&&lo[v]==0)dp[(size_t)(1<<v)*N+v]=-cw*(double)(L0*PIN[v]+O[v]*POUT[v]);
+-  for(int m=1;m<size;++m){
+-   if((m&1023)==0&&elapsed()>=deadline)return{
+-   }
+-   ;
+-   int pos=__builtin_popcount(m);
+-   if(pos>=N)continue;
+-   ll c=ctx[m];
+-   const double*row=&dp[(size_t)m*N];
+-   for(int bits=((size-1)^m);bits;bits&=bits-1){
+-    int v=__builtin_ctz(bits);
+-    if((need[v]&~m)||pos<lo[v]||pos>hi[v])continue;
+-    double costTerm=cw*(double)(c*PIN[v]+O[v]*POUT[v]),bestV=NEG;
+-    int bestU=-1;
+-    for(int ub=m;ub;ub&=ub-1){
+-     int u=__builtin_ctz(ub);
+-     double val=row[u];
+-     if(val<=-1e90)continue;
+-     double nv=val+slope*sv(u,v)-0.002*rv(u,v)-costTerm;
+-     if(nv>bestV){
+-      bestV=nv;
+-      bestU=u;
+-     }
+-    }
+-    if(bestU>=0){
+-     size_t idx=(size_t)(m|(1<<v))*N+v;
+-     if(bestV>dp[idx]){
+-      dp[idx]=bestV;
+-      par[idx]=(uint8_t)bestU;
+-     }
+-    }
+-   }
+-  }
+-  int bestLast=-1;
+-  double bestVal=NEG;
+-  for(int v=0;v<N;++v){
+-   double val=dp[(size_t)(size-1)*N+v];
+-   if(val>bestVal){
+-    bestVal=val;
+-    bestLast=v;
+-   }
+-  }
+-  if(bestLast<0)return{
+-  }
+-  ;
+-  vector<int>p(N);
+-  int m=size-1,cur=bestLast;
+-  for(int k=N-1;k>=0;--k){
+-   p[k]=cur;
+-   int prev=par[(size_t)m*N+cur];
+-   m^=(1<<cur);
+-   cur=prev;
+-  }
+-  return p;
+- }
+- ;
+- double price=1.0;
+- for(int iter=0;iter<5&&elapsed()<deadline;++iter){
+-  double slope=1.0/max(1.0,Qsum+(BEST.p.empty()?s.G:BEST.G));
+-  auto p=solveLinear(slope,price);
+-  if(p.empty())break;
+-  ll c=fullCost(p);
+-  considerRoute(s,p);
+-  if(c>B)price=min(1e6,price*2.5+0.5);
+-  else if(price>1.0)price=max(1.0,0.5*(1.0+price));
+- }
+-}
+ static bool smallSearch(State&s,double deadline){
+  vector<int>order(N),need(N);
+  for(int v=0;v<N;++v)for(int u:pred[v])need[v]|=1<<u;
+@@ -3106,7 +3056,7 @@
+ // Multi-Agent Collaboration Routing v38. One instance per process.
+ 
+ static void exactWindowDP(State&s,double deadline){
+- if(N<=15||elapsed()>=deadline)return;
++ if(elapsed()>=deadline)return;
+  vector<vector<int>>C(N+1);
+  vector<ll>forcedO(N+1,L0);
+  int maxC=0;
+@@ -3329,8 +3279,7 @@
+  if(N>=2&&!exact){
+ 
+   exactBudget(cur);
+-  if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));
+-  else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
++  exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
+   if(cur.cost>B){
+    frontierSearch(cur,rng,7,1,1e10,TL*0.2);
+    for(int pass=0;pass<8&&cur.cost>B&&elapsed()<TL*0.18;++pass)mergeChains(cur,rng,0,N,1e6);
+@@ -3359,12 +3308,12 @@
+     double tm=elapsed();
+     if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
+     buildNetEdges();
+-    double preBF=BEST_F;
++
+     static Band w;
+-    w.apply(cur,rng,TL*.98);
+-    if(net.n&&BEST_F>preBF+1e-12&&elapsed()<TL*.990){
++    w.apply(cur,rng,TL*.971);
++    if(net.n&&w.saved&&elapsed()<TL*.990){
+      cur=BEST;
+-     net.solve(cur,min(TL*.992,elapsed()+TL*0.015),max(0,net.n-960));
++     net.solve(cur,min(TL*.992,elapsed()+TL*0.021),max(0,net.n-1536));
+     }
+    }
+   }

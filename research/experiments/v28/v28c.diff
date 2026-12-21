@@ -1,0 +1,55 @@
+--- release_b.cpp	2026-12-14 17:42:56
++++ release_c.cpp	2026-12-14 17:50:59
+@@ -1653,6 +1653,7 @@
+ 
+ // A provisional missing agent moves between holes. Charge it once on closure.
+ static int stepH,reachH;
++static bool secondPass;
+ static double detour,penaltyH;
+ static bool hole(State&s,WindowPenalty&w,int anchor,double room,double price){
+  static State t;
+@@ -1875,7 +1876,7 @@
+   extension=recovery/invT;
+   Move m;
+   double carry=-1;
+-  if(soft&&fraction>hStart&&iters%hStep==13){
++  if(soft&&!secondPass&&fraction>hStart&&iters%hStep==13){
+    int i=BADN&&rng.range(2)?s.pos[BADA[rng.range(BADN)]]+rng.range(2):rng.range(N);
+    if(i<N&&hole(s,win,i,coins[rng.next()&4095]*heatH/invT,price)){
+     accepted++;if(!win.total)offerBest(s);
+@@ -2849,7 +2850,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v28b. One instance per process.
++// Multi-Agent Collaboration Routing v28c. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -2981,12 +2982,26 @@
+   {
+    double cutoff=.925,until=.974;
+    int len=24,cap=2,skip=1;
++   // Split the remaining annealing time only after a feasible start.
++   // Keep the two winners and merge the other one into the leader.
++   State first;
++   if(N>=50&&cur.cost<=B&&elapsed()<TL*.2){
++    State q=cur;
++    anneal(q,rng,(TL*cutoff+elapsed())*.5,.7);
++    first=BEST;BEST=cur;BEST_F=cur.F();
++    secondPass=true;
++    memset(dead,0,sizeof(dead));
++   }
+    anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
++   if(secondPass){if(BEST_F<first.F()){swap(BEST,first);BEST_F=BEST.F();}}
+    cur=BEST.p.empty()?cur:BEST;
+    int loops=0;
+ 
+    if(N>=50&&!BEST.p.empty()){
+     const double f=.949;
++    if(secondPass){
++     splice(cur,first,TL*f,153,1.);
++    }
+     for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j+=2)
+      splice(cur,stash[(ns-1-j)%64],TL*f,153,1.);
+    }

@@ -1,0 +1,13 @@
+L matched max/min time min median max 1.696 2.178 3.232
+1-63 on 25 cases. speed r -0.078 948/1952. Per doubling, SE, leave out one input
+  cases          +0.7187 0.1421 [+0.660,+0.755]
+  cases+versions +0.7026 0.1378 [+0.644,+0.736]
+23-63 on 25 cases. speed r -0.175 361/819. Per doubling, SE, leave out one input
+  cases          +0.6797 0.1352 [+0.624,+0.713]
+  cases+versions +0.6673 0.1320 [+0.615,+0.700]
+23-51 on 25 cases. speed r -0.270 165/406. Per doubling, SE, leave out one input
+  cases          +0.6907 0.1491 [+0.623,+0.727]
+  cases+versions +0.6702 0.1409 [+0.609,+0.705]
+52-63 on 25 cases. speed r -0.083 30/66. Per doubling, SE, leave out one input
+  cases          +0.6976 0.1331 [+0.639,+0.733]
+  cases+versions +0.7029 0.1375 [+0.649,+0.749]

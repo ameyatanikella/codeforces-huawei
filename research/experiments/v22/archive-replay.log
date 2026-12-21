@@ -1,0 +1,44 @@
+LF/lines/CRLF/aliases 64806 134 64940 20
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+1200 small DP comparisons, 95722 quick rotations (44729 feasible), 103039 separated exchanges (31969 feasible)
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+corr -0.2494
+corr 0.0964
+corr -0.4372
+corr -0.3762
+corr -0.3655
+corr 0.0783
+corr 0.0116
+MAE diff 0.08602415601160848 const 0.0600434570959996
+v21 0.082 0.208 -0.301 0.175
+v21:DOSE=.78 0.064 0.274 -0.302 0.092
+v20:DOSE=3.5 0.113 0.049 0.015 0.049

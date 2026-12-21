@@ -1,0 +1,12 @@
+{
+  "arm": "patchshort37",
+  "bytes": 64294,
+  "crlf": 64416,
+  "lines": 122,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "60e2f9dfedc0c001c8aa8d37b556ccd7002ada17e9b182ac59f564ada03bea55",
+  "sha256": "5657f256e6dec5d4351f28381548cfa678d5fa917ae879f2d3e86b925c49c5a3"
+}

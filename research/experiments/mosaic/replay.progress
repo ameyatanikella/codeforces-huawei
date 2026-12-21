@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/mosaic/bench.py", line 4, in <module>
+    root=Path('bin/mosaic');dest=root/tag;dest.mkdir()
+                                          ~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: 'bin/mosaic/replay'

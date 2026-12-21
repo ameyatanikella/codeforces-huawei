@@ -1,0 +1,245 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v42.cpp	2026-12-16 20:50:33
+@@ -1179,7 +1179,10 @@
+    return weight[a]*u+weight[c]*v-D[a]-D[c];
+   }
+   int diff=-old;
+-  if(!run(a,b-1,c-b+1,diff,reject)||!run(b,c,a-b,diff,reject))return forbidden;
++  // The shorter run has farther to go. Test it first.
++  if(b-a>c+1-b){
++   if(!run(b,c,a-b,diff,reject)||!run(a,b-1,c-b+1,diff,reject))return forbidden;
++  }else if(!run(a,b-1,c-b+1,diff,reject)||!run(b,c,a-b,diff,reject))return forbidden;
+   return diff;
+  }
+  void update(const State&s,const Move&m,int diff){
+@@ -1300,13 +1303,15 @@
+  bool side=((e>>16)&&((r>>40)&3))?bool(e>>17):bool(r>>42&1);
+  int gap=1+int(((r>>50&65535)*GAP)>>14);
+  if(int((r>>43)&7)<coalP)gap=side?coalFwd[v]:coalBwd[u];
+- {
+-  if(side?(x+int(left)<lo[v]-8||x+int(left)>hi[v]+8):(y-int(left)<lo[u]-8||y-int(left)>hi[u]+8))return false;
+- }
++
+  int z=side?y+gap:x+1-gap;
+  int a=m.a=left?min(x+1,max(0,z)):y;
+  int b=m.b=left?(side?y:x+1):min(x,max(y+1,z));
+  int c=left?max(y,min(N,z)):x+1;m.c=c-1;
++ // Backward requests place the two agents on opposite sides of
++ // the new internal boundary, which depends on the third cut.
++ int dst=left?(side?x+1:y):x+1+y-b;
++ if(WindowPenalty::distance(side?v:u,dst-!side)>8)return false;
+  int i=a?s.p[a-1]:N,j=s.p[b-1],k=s.p[c-1],A=s.p[a],D=s.p[b],C=c==N?N:s.p[c];
+  uint32_t g=junction[i][D]+junction[j][C]+junction[k][A],h=junction[i][A]+junction[j][D]+junction[k][C];
+  m.dGi=int(g&524287)-int(h&524287);
+@@ -1386,22 +1391,32 @@
+  }
+  int j=s.pos[v];if(i==j||i-1==j)return false;
+  bool side=e>>16&&(a>>40&3)?bool(e>>17):bool(a>>42&1);
+- if(side?WindowPenalty::distance(v,i-(i>j))>8:WindowPenalty::distance(u,j-(i<=j))>8)return false;
++ if(i<j){
++  if(side?WindowPenalty::distance(v,i-(i>j))>8:WindowPenalty::distance(u,j-(i<=j))>8)return false;
++ }
+  int x=i==N?N:s.p[i],y=!j?N:s.p[j-1];
+  ll q=s.PO[j]-s.PO[i],p=s.PP[j]-s.PP[i];
+  double P=INV_B*price*p,Q=INV_B*price*q;
+  int gap=int(a>>43&7)<coalP?(side?coalFwd[v]:coalBwd[u]):1+int(((a>>50)*nShift)>>14);
+  int mn=i<j?(side?j+1:0):j+1,mx=i<j?(side?N:i-1):i-1;
++ // For a backward request the head goes to i+j-k and the tail
++ // to i+j-k-1. Intersect both windows before sampling any cut.
++ if(i>j){
++  mn=max(mn,i+j-8-min(hi[v],hi[u]+1));
++  mx=min(mx,i+j+8-max(lo[v],lo[u]+1));
++ }
+  if(mn>mx)return false;
+- int k=side?min(mx,j+gap):max(mn,i-gap);
++ int k=clamp(side?j+gap:i-gap,mn,mx);
+  uint32_t l=junction[u][v],h=junction[u][x]+junction[y][v];
+  const double scale=s.invQG*.001;
+  double th=1/invT,best=0;
+  int kept=-1;
+  for(int t=0;t<multiK;t++){
+   int w=k+(side?t:-t);
+-  if(w>mx||w<mn)w=side?mn+t-1:mx-t+1;
+-  if(w<mn||w>mx)break;
++  if(w>mx||w<mn){
++   if(t>mx-mn)break;
++   w+=side?mn-mx-1:mx-mn+1;
++  }
+   int o=w?s.p[w-1]:N,d=w<N?s.p[w]:N;
+   uint32_t ge=l+junction[y][d]+junction[o][x],old=h+junction[o][d];
+   int dg=int(ge&524287)-int(old&524287),dr=int(ge>>19)-int(old>>19);
+@@ -1449,14 +1464,17 @@
+    if(n>=maxBlock)return false;
+    t[n++]=x;
+    if(spread&&((right?coalFwd[x]:coalBwd[x])>1))prev=k+(right?1:-1);
+-  }else p[a+f++]=x;
++  }else{
++   // The backward scan fills the retained suffix from the right.
++   p[right?a+f:c-1-f]=x;
++   ++f;
++  }
+  }
+  if(!n||!f)return false;
+  if(right){
+   copy(s.p.begin()+a,s.p.begin()+b,p+a+f);
+   copy(t,t+n,p+c-n);
+  }else{
+-  reverse(p+a,p+a+f);copy_backward(p+a,p+a+f,p+c);
+   reverse_copy(t,t+n,p+a);
+   copy(s.p.begin()+b,s.p.begin()+c,p+a+n);
+  }
+@@ -1626,7 +1644,7 @@
+    int k0=i>j?max(a+1,b-gap):max(0,a-gap),k1=i>j?min(b-1,a+gap):min(N,b+gap);
+    for(int side=0;side<2;side++){
+     int k=side?k1:k0;
+-    if(k==a||k==b)continue;
++    if(k==a||k==b||(side&&k0==k1))continue;
+     Move h;
+     int L=h.a=min(a,k),D=max(b,k),C=h.b=a+b+k-L-D;h.c=D-1;
+     if(L==m.a&&D-1==m.c&&C==cuts[1])continue;
+@@ -1639,7 +1657,7 @@
+    double rem=room+h.dGi*.001*s.invQG-.000002*h.dEi-h.dC*price*INV_B;
+    int d=w.before(h);
+    if(rem+pressure*d<=bound)continue;
+-   int p=w.delta(s,h,d,no);
++   int p=w.delta(s,h,d,[&](int t){return rem<=pressure*t+bound;});
+    if(p==w.forbidden||rem<=pressure*p+bound)continue;
+    double val=room+deltaF(s,h,1,price);
+    double gain=val-pressure*p;
+@@ -1701,6 +1719,13 @@
+ // A trellis of order ideals seen at different times along one trajectory.
+ // Store only candidate prefix membership at each cardinality. A new arc
+ // is admitted if it grows one such ideal into another by exactly one job.
++static constexpr double liveStart=0.48;
++static constexpr double mergeInterval=0.05;
++static constexpr int recentRows=780;
++static constexpr double windowWeight=1.5;
++static constexpr double frontLoad=0.8;
++static constexpr double deepStart=0.22;
++static constexpr double rateFactor=2.09;
+ struct Trellis{
+  using U64=uint64_t;
+  static constexpr int M=3841,H=8192,K=12288,J=4096;
+@@ -1751,7 +1776,10 @@
+   copy_n(s.p.data(),N,p[n++]);
+   next+=(.985-start)/size;
+  }
+- void solve(State&s,double stop,int offset=0){
++ void solve(State&s,double stop,int offset=0,WindowPenalty*win=nullptr,double price=1.,double pressure=0.){
++  // Both paths pay the same slot prices. Only a live call may finish outside a window.
++  auto windowCharge=[&](int u,int k){return win?pressure*win->multiplier[u]*win->distance(u,k):0.;};
++  double costRate=INV_B*price;
+   copy_n(s.p.data(),N,p[n]);int r=n+1-offset;
+   fill_n(bits,r,0);fill_n(trace,r,0);
+   Map*x=tables,*y=tables+1;
+@@ -1772,20 +1800,20 @@
+ 
+    int q=0;
+    int ref=s.p[k],prior=k?s.p[k-1]:N;
+-   carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;
++   carry+=w(prior,ref)-s.PO[k]*PIN[ref]*costRate-windowCharge(ref,k);
+    for(int h=1;h<=x->count;h++){
+     Set&from=x->cells[h];if(from.head<0)continue;
+ 
+     for(int b=0;b<4;b++)for(int t=y->first[b][(from.sig>>(12*b))&(J-1)];t;t=y->next[b][t]){
+ 
+      U64 diff=from.key^y->cells[t].key;int z=diff&511;
+-     if((z&3)!=b||z>=N||diff!=key[z]||lo[z]>k||hi[z]<k)continue;
++     if((z&3)!=b||z>=N||diff!=key[z]||WindowPenalty::distance(z,k)>(win?8:0))continue;
+      double val=-1e30;int arg=0;
+      for(int i=from.head;i>=0;i=u[i].next){
+       double f=u[i].score+w(u[i].tail,z);
+       if(f>val)val=f,arg=i;
+      }
+-     val-=from.tokens*PIN[z]*INV_B;
++     val-=from.tokens*PIN[z]*costRate+windowCharge(z,k);
+      Set&to=y->cells[t];to.tokens=from.tokens+O[z];
+      if(q>=K)continue;
+      choice[k][q]={(short)z,(short)arg};v[q]={z,to.head,val};to.head=q;
+@@ -1803,7 +1831,25 @@
+   if(end<0)return;
+   auto ans=s.p;
+   for(int k=end;k>=0;k--){auto a=choice[k][idx];idx=a.prev;ans[k]=a.v;}
+-  if(validOrder(ans)&&fullCost(ans)<=B&&scoreF(ans)>s.F()+1e-12)s.init(ans),offerBest(s);
++  if(!win){
++   if(validOrder(ans)&&fullCost(ans)<=B&&scoreF(ans)>s.F()+1e-12)s.init(ans),offerBest(s);
++   return;
++  }
++  // Only an explicitly checked complete order may enter the walk.
++  int rank[505],sum=0;fill_n(rank,N,-1);
++  for(int k=0;k<N;k++){
++   int u=ans[k],d=win->distance(u,k);
++   if(d>8||rank[u]>=0)return;
++   for(int x:pred[u])if(rank[x]<0)return;
++   sum+=win->multiplier[u]*d;rank[u]=k;
++  }
++  State t;t.init(ans);
++  if(t.cost>B)return;
++  if(!sum)offerBest(t);
++  if(t.F()-s.F()-(price-1.)*(t.cost-s.cost)*INV_B-pressure*(sum-win->total)<=1e-12)return;
++  s=std::move(t);
++  win->init(s);win->total=sum;
++  for(int k=0;k<N;k++)win->prefix[k+1]=win->prefix[k]+win->D[k];
+  }
+ };
+ 
+@@ -1938,7 +1984,7 @@
+  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
+  const int mode=1,width=4,bias=6;
+- const double factor=2.09,initprice=0.71,pEnd=0.747;
++ const double factor=rateFactor,initprice=0.71,pEnd=0.747;
+ 
+  scan=2;term=.6;
+  double qq=1./QG_EST;edgeScale=29000/(qq*100+.002);
+@@ -1956,7 +2002,7 @@
+  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
+  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
+  layers=7;recovery=2.18;
+- nextK=30;stepK=5;origin=.34;
++ nextK=30;stepK=5;origin=deepStart;
+ 
+  const double grantW=0.76,gateW=1,radiusW=1.5;
+  const int freq=8;
+@@ -2019,21 +2065,29 @@
+  }
+  ;
+  // Try the most recent prefix sets while the walk can still build on a gain.
+- double nextMerge=.625;
++ double nextMerge=.625,nextSoft=liveStart;
+  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
+  for(;;iters++){
+   if((iters&255)==0){
+    double t=elapsed();
+    tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+-   double frac=(t-start)*invDur;fraction=frac;
++   double frac=(t-start)*invDur;
++   // Spend less time at high temperature, preserving both endpoints.
++   if(shortlist)frac+=frontLoad*frac*(1-frac)*(1-frac);
++   fraction=frac;
+    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+        &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
+    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
+    if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
+    if(mainPass&&shortlist)net.save(s,frac);
++   // Merge recent prefixes into the working order while shifts are allowed.
++   if(soft&&frac>=nextSoft&&frac<.965&&net.n){
++    nextSoft+=mergeInterval;
++    net.solve(s,deadline,max(0,net.n-recentRows),&win,price,pressure*windowWeight);
++   }
+    if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
+-    nextMerge+=.085;
++    nextMerge=frac+.085;
+     State b=BEST;
+     double f=BEST_F;
+     net.solve(b,deadline,max(0,net.n-960));
+@@ -2821,7 +2875,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v42. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

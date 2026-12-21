@@ -1,0 +1,59 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2809:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2809 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:190:15: warning: unused function 'scoreF' [-Wunused-function]
+  190 | static double scoreF(const vector<int>&p){
+      |               ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:299:13: warning: unused function 'edfFrom' [-Wunused-function]
+  299 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:474:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  474 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:545:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  545 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:617:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  617 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:1092:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1092 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:1689:13: warning: unused function 'anneal' [-Wunused-function]
+ 1689 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:1912:13: warning: unused function 'polish' [-Wunused-function]
+ 1912 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2001:12: warning: unused function 'chart' [-Wunused-function]
+ 2001 | static int chart(State&s,RNG&rng,int width,int cap,int skip,double stop,double mu){
+      |            ^~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2073:12: warning: unused function 'splice' [-Wunused-function]
+ 2073 | static int splice(State&s,const State&D,double stop,int limit,double mul){
+      |            ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2127:13: warning: unused function 'diagram' [-Wunused-function]
+ 2127 | static void diagram(State&s,RNG&rng,int L,int R,int m,int W,double stop,double costWeight=1.0){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2249:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2249 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2317:13: warning: unused function 'assignFragments' [-Wunused-function]
+ 2317 | static void assignFragments(State&s,RNG&rng,int len,double costWeight){
+      |             ^~~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2434:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2434 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2536:13: warning: unused function 'reinsertK' [-Wunused-function]
+ 2536 | static void reinsertK(State&s,RNG&rng,int K,double costWeight,double deadline){
+      |             ^~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2663:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2663 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2697:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2697 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/learnfeat.cpp:2776:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2776 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+19 warnings generated.
+bytes 519150608

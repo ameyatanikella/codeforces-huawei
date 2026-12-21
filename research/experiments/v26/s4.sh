@@ -1,0 +1,1 @@
+bash run.sh 4 'lab,lab:WR=.97:BO=1.4:STA=.76:NK=48:SK=4:DP=7,lab:WR=.98:BO=1.7:STA=.38:PR=1.3:LIM=1.2,lab:WR=.8:BO=2.2:STA=.6:DP=7:NK=48:SK=4:PR=1:LIM=.7,lab:WR=.76:BO=2.2:STA=.62:DP=5:NK=30:SK=5:X=2.4:Y=4.5' 1.75 14

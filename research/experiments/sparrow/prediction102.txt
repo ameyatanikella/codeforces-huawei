@@ -1,0 +1,6 @@
+2026-12-20 17:17:49.664450+00:00 meridianI palmchat gallinule sapsucker
+score gallinule 31.70181 31.70689 31.70486
+rank gallinule,sapsucker 1.42000 1.54000 1.54000
+lower bill sapsucker -0.65107 -0.65071 -0.65067
+lower risk gallinule -0.14613 -0.14559 -0.14669
+quality sapsucker 4.23749 4.23685 4.23779

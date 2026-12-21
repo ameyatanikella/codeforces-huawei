@@ -1,0 +1,5 @@
+exec(open('orbit.py').read())
+exec(open('orbitfreeze.py').read())
+fixorbit(diagnostics=False)
+tmp=measure()
+print('Fixed bytes',len(s),'packed',len(tmp))

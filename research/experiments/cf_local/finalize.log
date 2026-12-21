@@ -1,0 +1,37 @@
+assign.py: OK
+decision.py: OK
+alternative.md: OK
+alternative.sh: OK
+fit.py: OK
+catalog.py: OK
+families_first.json: OK
+identities.md: OK
+patch_history.py: OK
+history_views.py: OK
+historical.sh: OK
+exact_replay.sh: OK
+eval_second.sh: OK
+eval_third.sh: OK
+audit.sh: OK
+alternative_matched.sh: OK
+Installed lock 97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64 /Users/ameya/Downloads/files/research/tools/cfbench/profiles.json
+mix01 0 of 300 inputs in affected blocks
+mix02 0 of 300 inputs in affected blocks
+archive01 37 of 300 inputs in affected blocks
+archive02 37 of 300 inputs in affected blocks
+mix03 66 of 400 inputs in affected blocks
+repeat03 0 of 400 inputs in affected blocks
+tune04 1 of 100 inputs in affected blocks
+refine 1 of 100 inputs in affected blocks
+reviewlock 0 of 100 inputs in affected blocks
+reviewprior 0 of 100 inputs in affected blocks
+reviewlegacy 0 of 100 inputs in affected blocks
+auditupdated1 0 of 100 inputs in affected blocks
+auditupdated2 0 of 100 inputs in affected blocks
+auditlegacy1 0 of 100 inputs in affected blocks
+auditlegacy2 0 of 100 inputs in affected blocks
+auditoldlaw1 0 of 100 inputs in affected blocks
+auditoldlaw2 0 of 100 inputs in affected blocks
+auditprior1 0 of 100 inputs in affected blocks
+auditprior2 0 of 100 inputs in affected blocks
+Sensitivity only, 66 affected pairs of inputs, 3 of 25 finalist choices change [1, 6, 25]

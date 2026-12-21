@@ -1,0 +1,12 @@
+slope 60 cases 10 profiles
+v38_original 953.8939 max 2.0023s errors 0
+v36d 953.6973 max 2.0059s errors 0
+release 953.7345 max 2.0038s errors 0
+v38_original:ROUTE_TL=2.0 953.8461 max 2.0002s errors 0
+originalMean 953.8700
+release vs v38_original -0.1594 [-0.6046, +0.2264] 30/29/1
+release vs v36d +0.0372 [-0.7543, +0.8506] 28/30/2
+release vs v38_original:ROUTE_TL=2.0 -0.1116 [-0.6482, +0.4349] 29/30/1
+release vs originalMean -0.1355 [-0.5955, +0.2933] 28/32/0
+v38_original vs v38_original:ROUTE_TL=2.0 +0.0478 [-0.3249, +0.4323] 30/29/1
+change via gain, cost, risk relative to original mean -0.2597 +0.2130 -0.0887

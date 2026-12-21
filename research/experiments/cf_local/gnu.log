@@ -1,0 +1,88 @@
+x86_64
+13.2.0
+x86_64-linux-gnu
+Python 3.11.2
+test_balance (__main__.Contract.test_balance) ... ok
+test_clock_readings (__main__.Contract.test_clock_readings) ... ok
+test_components (__main__.Contract.test_components) ... ok
+test_identity (__main__.Contract.test_identity) ... ok
+test_probe_finite (__main__.Contract.test_probe_finite) ... ok
+test_rates (__main__.Contract.test_rates) ... ok
+test_scorer (__main__.Contract.test_scorer) ... ok
+test_timer (__main__.Contract.test_timer) ... ok
+test_token_rules (__main__.Contract.test_token_rules) ... ok
+test_verdict (__main__.Contract.test_verdict) ... ok
+test_control_scorer (__main__.Engine.test_control_scorer) ... ok
+test_launch_and_kill (__main__.Engine.test_launch_and_kill) ... ok
+test_outputs (__main__.Engine.test_outputs) ... ok
+test_witness (__main__.Engine.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.733s
+
+OK
+gnu-x86_64-cxx20 work ratios {'base': 1.412, 'o3': 1.389, 'mem': 1.732} seconds at 4.75 CPU 3.364
+{"engine": "gnu", "compiler": "g++ (GCC) 13.2.0", "driver": "/usr/local/bin/g++", "triple": "x86_64-linux-gnu", "arch": "x86_64", "standard": "20", "os": "Linux", "flags": ["-Wall", "-std=c++20", "-O2", "-DONLINE_JUDGE", "-static"]}
+{"name": "v20", "path": "/output/build/gnu-x86_64-cxx20/v20-sim-fc56256d69b7c956", "sha256": "6873960d3ec9b46abf85063c96e5028f5d7f04a7ec98fb56e165ed47df9eb0a7", "source": "/cf/versions/v20.cpp", "source_sha": "dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa", "size": 64134, "lines": 29, "crlf": 64163, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "5.8"], "flags": ["-Wall", "-std=c++20", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v27b", "path": "/output/build/gnu-x86_64-cxx20/v27b-sim-e3a7ad0e5bc7b381", "sha256": "16c420f926137a4caa60581177e3f7517fbe617b83680f06490b8f90fca4c41b", "source": "/cf/versions/v27b.cpp", "source_sha": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d", "size": 64785, "lines": 159, "crlf": 64944, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "4.92"], "flags": ["-Wall", "-std=c++20", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v36", "path": "/output/build/gnu-x86_64-cxx20/v36-sim-b9d7bfd8eae17be0", "sha256": "c55471557b7fed972005083a2bb490d52666314de68dd21b060e75aa0712a34e", "source": "/cf/versions/v36.cpp", "source_sha": "2b75a3544eed5f3a6718db499b552b58782f5555893203eba3e80bb968d78d40", "size": 64870, "lines": 123, "crlf": 64993, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "4.92"], "flags": ["-Wall", "-std=c++20", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v36b", "path": "/output/build/gnu-x86_64-cxx20/v36b-sim-3b1314801320d00d", "sha256": "f3880507d52ce1067029339ab9347258625c3aca6c1fc627c6bb568dbc605d19", "source": "/cf/versions/v36b.cpp", "source_sha": "031e80cf77703d0994dc30047192c084e18fa61e9873d67777e167fe8879f92a", "size": 64786, "lines": 72, "crlf": 64858, "fits": true, "default": "4.69", "branch": "processCPU", "wall_ratio": ["4.69", "4.77"], "flags": ["-Wall", "-std=c++20", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+scorer /output/build/gnu-x86_64-cxx20/score-d408f709b4e3e9e1
+run public gnu-x86_64-cxx20 sim rate 1.412 workers 1 jobs 8
+work check 1 rate 1.4658 host cpu share 1.0 workers 1
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    35.95
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0175    38.82
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0167    24.96
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0146    25.00
+/output/runs/public/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    35.95
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0175    38.82
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0167    24.96
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0146    25.00
+x86_64
+14.2.0
+x86_64-linux-gnu
+Python 3.11.2
+test_balance (__main__.Contract.test_balance) ... ok
+test_clock_readings (__main__.Contract.test_clock_readings) ... ok
+test_components (__main__.Contract.test_components) ... ok
+test_identity (__main__.Contract.test_identity) ... ok
+test_probe_finite (__main__.Contract.test_probe_finite) ... ok
+test_rates (__main__.Contract.test_rates) ... ok
+test_scorer (__main__.Contract.test_scorer) ... ok
+test_timer (__main__.Contract.test_timer) ... ok
+test_token_rules (__main__.Contract.test_token_rules) ... ok
+test_verdict (__main__.Contract.test_verdict) ... ok
+test_control_scorer (__main__.Engine.test_control_scorer) ... ok
+test_launch_and_kill (__main__.Engine.test_launch_and_kill) ... ok
+test_outputs (__main__.Engine.test_outputs) ... ok
+test_witness (__main__.Engine.test_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 71.419s
+
+OK
+gnu-x86_64-cxx23 work ratios {'base': 1.378, 'o3': 1.678, 'mem': 1.732} seconds at 4.75 CPU 3.447
+{"engine": "gnu", "compiler": "g++ (GCC) 14.2.0", "driver": "/usr/local/bin/g++", "triple": "x86_64-linux-gnu", "arch": "x86_64", "standard": "23", "os": "Linux", "flags": ["-Wall", "-std=c++23", "-O2", "-DONLINE_JUDGE", "-static"]}
+{"name": "v20", "path": "/output/build/gnu-x86_64-cxx23/v20-sim-e2cbec777b7d9b7d", "sha256": "a62032715774e47fdaa204fae33e33bb35b5c411a935831e44874d1666f2e751", "source": "/cf/versions/v20.cpp", "source_sha": "dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa", "size": 64134, "lines": 29, "crlf": 64163, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "5.8"], "flags": ["-Wall", "-std=c++23", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v27b", "path": "/output/build/gnu-x86_64-cxx23/v27b-sim-a705502ff44adeda", "sha256": "a9a976719fc6096a9012bd9ea29f8626b22dfa989811c88a64e177f0189fa450", "source": "/cf/versions/v27b.cpp", "source_sha": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d", "size": 64785, "lines": 159, "crlf": 64944, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "4.92"], "flags": ["-Wall", "-std=c++23", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v36", "path": "/output/build/gnu-x86_64-cxx23/v36-sim-9e18ddb863a39cce", "sha256": "10c746a8a28085ea99e6af3a6b0aedd9d3d5b094c992f3b081bbcb22dc93f59b", "source": "/cf/versions/v36.cpp", "source_sha": "2b75a3544eed5f3a6718db499b552b58782f5555893203eba3e80bb968d78d40", "size": 64870, "lines": 123, "crlf": 64993, "fits": true, "default": "4.75", "branch": "processCPU", "wall_ratio": ["4.75", "4.92"], "flags": ["-Wall", "-std=c++23", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+{"name": "v36b", "path": "/output/build/gnu-x86_64-cxx23/v36b-sim-562474229445a234", "sha256": "5d2b86f3c4efd07b6f8b066ba3c24346e32f89fb94b0faa2cfe275962ea70366", "source": "/cf/versions/v36b.cpp", "source_sha": "031e80cf77703d0994dc30047192c084e18fa61e9873d67777e167fe8879f92a", "size": 64786, "lines": 72, "crlf": 64858, "fits": true, "default": "4.69", "branch": "processCPU", "wall_ratio": ["4.69", "4.77"], "flags": ["-Wall", "-std=c++23", "-O2", "-DONLINE_JUDGE", "-static", "-DMOCK_WIN"], "mode": "sim", "modified": true}
+scorer /output/build/gnu-x86_64-cxx23/score-8ba211a8bef96fd0
+run public gnu-x86_64-cxx23 sim rate 1.3781 workers 1 jobs 8
+work check 1 rate 1.3846 host cpu share 1.0 workers 1
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    36.01
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0177    38.84
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0163    25.39
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0161    25.43
+/output/runs/public/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    36.01
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0177    38.84
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0163    25.39
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0161    25.43

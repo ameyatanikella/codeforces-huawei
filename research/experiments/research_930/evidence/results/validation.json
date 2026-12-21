@@ -1,0 +1,21 @@
+{
+  "exact_validation": "ASan/UBSan PASS: 60 cases, 172800 permutations; uncapped subset repair agrees with exhaustive neighborhood optimum",
+  "timed_runs": 140,
+  "all_timed_outputs_scorer_valid": true,
+  "judge_validation": false,
+  "holdout_confirmation": false,
+  "production_source_unchanged": true,
+  "source_sha256": {
+    "verify_subset.cpp": "4333d19d48f1da04e324b71e04729a3019142b29a49c481d96ae6b51d71c667f",
+    "probe.cpp": "6b3d9074a624b60ebecb16dd3d72f71ce904d15133ddbbde4c07c8628f870c49",
+    "subset_probe.cpp": "085c832cc7eeeab02efb765fd6f30a8000d27a1e98bac642f9444e92665e71fa",
+    "subset.inc": "188f2b71968e1c7e108f28ec0659c60d18c033253b5fff34e4a47e5a8b4bcf25",
+    "targeted_probe.cpp": "8aae32822f47308b753d90647f2cb407d37c72c62ac8650ce1c19128064b6098"
+  },
+  "experiment_source_bytes": {
+    "verify_subset.cpp": 1594,
+    "probe.cpp": 65181,
+    "subset_probe.cpp": 70190,
+    "targeted_probe.cpp": 70868
+  }
+}

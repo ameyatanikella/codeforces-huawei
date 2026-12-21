@@ -1,0 +1,23 @@
+seed edf     F=9.166531 cost/B=0.7260
+seed sidney  F=9.206384 cost/B=0.7240
+seed nn      F=9.605813 cost/B=1.0375
+seed cc      F=9.096537 cost/B=0.9424
+seed joint   F=9.799290 cost/B=0.7607
+seed joint   F=9.679037 cost/B=0.7349
+seed joint   F=9.794676 cost/B=0.8010
+seed joint   F=9.471183 cost/B=0.7293
+seed joint   F=9.741155 cost/B=0.7458
+seed joint   F=9.797133 cost/B=0.7700
+seed joint   F=9.786248 cost/B=0.8314
+seed joint   F=9.399416 cost/B=0.7284
+seed joint   F=9.781000 cost/B=0.7499
+seed joint   F=9.589484 cost/B=0.7344
+seed joint   F=9.808301 cost/B=0.7765
+seed joint   F=9.234926 cost/B=0.7281
+chosen seed joint; cycle-cover bound (x1/QG) 38097.068
+anneal: iters=44556800 accepted=1071015 T0=0.00593
+exchange: rounds=1066 overs=0 mu=0
+anneal: iters=6184704 accepted=87268 T0=0.00298
+exchange: rounds=261 overs=0 mu=0
+final F=10.093711 cost/B=0.79900 points~32.416344 time=2.96
+anneal-counts prop=50741504 false=4676011 metro_rej=42608194 infeasible=2299016 accepted=1158283

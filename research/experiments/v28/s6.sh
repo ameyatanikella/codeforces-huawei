@@ -1,0 +1,1 @@
+bash run.sh 6 'lab:HEAT=1,lab:STEP=256:AT=.5,lab:BR=8:AT=1,lab:STEP=128:K=10:LEN=10:LOSS=.44:AT=.66:BR=6,lab:BR=24:K=5:SKIP=.7:STEP=256' 1.44 12

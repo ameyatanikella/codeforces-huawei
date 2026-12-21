@@ -1,0 +1,6 @@
+22176 directed pair costs agree with brute force on each relaxed instance
+115234 114219
+compiled cpu_bill 114291
+compiled cpu_contract 115306
+compiled contractAud 115590
+checked contractAud 102 / 102

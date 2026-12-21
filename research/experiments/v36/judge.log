@@ -1,0 +1,14 @@
+v35b 911.1770270001 v27b 911.7276417861 v26b 911.5375963054 delta 26b -0.3605693053
+count, delta, W L T median
+all [25, Decimal('-0.5506147860'), 8, 17, 0, -0.0199] 
+under3s [3, Decimal('-0.1420320993'), 0, 3, 0, -0.04478] [2, 17, 25]
+rest [22, Decimal('-0.4085826867'), 8, 14, 0, -0.01304] 
+N497 [5, Decimal('-0.4118206312'), 1, 4, 0, -0.10426] [3, 6, 10, 13, 23]
+all prior 9 losses [5, Decimal('-0.4750482601'), 0, 5, 0, -0.09429] [3, 4, 5, 10, 23]
+remainder [20, Decimal('-0.0755665259'), 8, 12, 0, -0.01104] 
+SE 0.2988664497252381 corr with ms 0.0938 avg/max ms 4210.2 4609 max MB 18
+worst and best [(10, Decimal('-0.1200624891')), (23, Decimal('-0.1198550717')), (6, Decimal('-0.1042561844')), (4, Decimal('-0.0942944422')), (3, Decimal('-0.0842644202'))] [(15, Decimal('0.1218413600')), (19, Decimal('0.0813872725')), (12, Decimal('0.0418446809')), (22, Decimal('0.0383748208'))]
+gap 2.2723582139 best of any 912.8092295556
+standard sum 0.0055820413 MAE 0.050707 corr -0.013 sign agreement excluding ties 8 / 18
+fresh sum -0.171084375600 MAE 0.049936 corr 0.086 sign agreement excluding ties 12 / 19
+zero sum 0 MAE 0.04933 corr - sign agreement excluding ties 0 / 0

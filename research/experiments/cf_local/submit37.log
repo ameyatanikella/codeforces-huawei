@@ -1,0 +1,35 @@
+/Users/ameya/Downloads/files/bin/cf_local/portable 39 source and example files
+x86_64
+13.2.0
+x86_64-linux-gnu
+Python 3.11.2
+run submit37 gnu-x86_64-cxx20 release rate 1.0 workers 1 jobs 8
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0194    51.78
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0171    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0158    25.05
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0139    25.07
+/output/runs/submit37/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0194    51.78
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0171    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0158    25.05
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0139    25.07
+x86_64
+14.2.0
+x86_64-linux-gnu
+Python 3.11.2
+run submit37 gnu-x86_64-cxx23 release rate 1.0 workers 1 jobs 8
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0202    51.70
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0175    49.58
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0172    25.42
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0144    25.46
+/output/runs/submit37/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0202    51.70
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0175    49.58
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0172    25.42
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0144    25.46

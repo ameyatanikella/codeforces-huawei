@@ -1,0 +1,14 @@
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    35.95
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0175    38.82
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0167    24.96
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0146    25.00
+Verified from Linux GCC g++ (GCC) 13.2.0 8 attempts
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0193    36.01
+v36b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0177    38.84
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0163    25.39
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0161    25.43
+Verified from Linux GCC g++ (GCC) 14.2.0 8 attempts

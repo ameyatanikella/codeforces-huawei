@@ -1,0 +1,14 @@
+1 51 51 all omit panels wakeF wakeD
+signal filter       pairs wins   pct    gain  leave 1 out min/max
+score  first       1275  835  65.5 +0.2450 +0.2295 +0.2671 ties 0
+score  disagree     440  150  34.1 -0.0926 -0.1177 -0.0615 
+score  agree        835  685  82.0 +0.4228 +0.4055 +0.4396 
+score  both 1SE     259  249  96.1 +0.6370 +0.6093 +0.6610 
+rank   first       1274  905  71.0 +0.2836 +0.2722 +0.2991 ties 1
+rank   disagree     468  237  50.6 +0.0369 +0.0080 +0.0585 
+rank   agree        806  668  82.9 +0.4268 +0.4090 +0.4455 
+rank   both 1SE     284  265  93.3 +0.6210 +0.5974 +0.6516 
+bill   first       1275  502  39.4 -0.1273 -0.1470 -0.1128 ties 0
+bill   disagree     399  212  53.1 +0.1073 +0.0717 +0.1416 
+bill   agree        876  290  33.1 -0.2341 -0.2566 -0.2151 
+bill   both 1SE     286   80  28.0 -0.3021 -0.3527 -0.2719 

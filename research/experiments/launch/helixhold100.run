@@ -1,0 +1,14 @@
+Reference v38_original
+run helixhold100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 500
+100 / 500
+200 / 500
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3621.863103  905.46578  -0.09496  0.11966   40/37/23    0    2.0098    42.00
+v36d      100  3621.956579  905.48914  -0.07159  0.08978   34/42/24    0    2.0081    42.03
+helix     100  3622.500994  905.62525  +0.06451  0.09080   39/38/23    0    2.0069    42.05
+v38_original 100  3622.242942  905.56074  +0.00000  0.00000    0/0/100    0    2.0101    41.98
+v39b      100  3621.887609  905.47190  -0.08883  0.11537   33/43/24    0    2.0117    42.64
+/Users/ameya/Downloads/files/bin/cf_local/runs/helixhold100/scores.csv

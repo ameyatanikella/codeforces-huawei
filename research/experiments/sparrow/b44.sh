@@ -1,0 +1,13 @@
+set -eo pipefail
+D=research/experiments/sparrow
+B=bin/sparrow
+{ python3 "$D"/alder.py && bash "$D"/compile.sh alder; } || exit 1; { python3 "$D"/caracara.py caracara parula silvereye && bash "$D"/compile.sh caracara caracara_min parula parula_min silvereye silvereye_min; } || exit 1
+{ python3 "$D"/check.py caracara && python3 "$D"/check.py parula && python3 "$D"/check.py silvereye && python3 "$D"/lexcmp.py caracara parula silvereye; } || exit 1
+base='kagu_min kagu_min:r spinnaker spinnaker:r v36d v38_original v38_original:r ibis_min kite_min harrier_min eagle_min aimH:511 crane_min vireo_min auk_min falcon_min sora_min petrel_min plume_min skua_min grebe_min avocet_min murre_min redpoll_min loon_min scoter_min ruff_min wigeon_min guillemot_min curlew_min lapwing_min jacana_min chough_min turnstone_min godwit_min teal_min gannet_min eider_min stilt_min pochard_min sanderling_min puffin_min fulmar_min razorbill_min coot_min egret_min drongo_min kiwi_min starling_min dipper_min robin_min redstart_min scaup_min cuckoo_min myna_min macaw_min dunlin_min thrush_min jay_min bittern_min gull_min barbet_min munia_min manakin_min lorikeet_min jacamar_min whimbrel_min swan_min goldcrest_min caracara_min parula_min silvereye_min ibisbill_min spoonbill_min hawfinch_min waxwing_min tinamou_min auklet_min pitta_min potoo_min bushtit_min fulvetta_min pintail_min roller_min seriema_min grosbeak_min fantail_min courser_min sunbird_min kinglet_min palmchat_min gallinule_min sapsucker_min woodlark_min reedling_min goldeneye_min'
+SEED=2585433 PANEL=1,2,4,7,8,12,14,18,21,24 python3 "$D"/bench.py alderTest @"$B"/mixed 1 .63 $base alder:16777216 alder:16777217 alder:16777218 alder:16777472 alder:16777728 alder:16778240 alder:16779264 alder:16842752 alder:17039360 alder:17301504
+python3 "$D"/alder_results.py alderTest
+arms="$base alder:0 alder:1 alder:2 alder:4 alder:8 alder:9 alder:10 alder:16 alder:17 alder:18 alder:32 alder:33 alder:34 alder:64 alder:72 alder:80 alder:96 alder:128 alder:136 alder:144 alder:160 alder:256 alder:512 alder:513 alder:514 alder:576 alder:640 alder:1024 alder:2048 alder:4096 alder:8192 alder:16384 alder:32768 alder:65536 alder:65537 alder:65538 alder:65600 alder:65664 alder:131072 alder:131073 alder:131074 alder:131136 alder:131200 alder:262144 alder:262145 alder:262146 alder:262208 alder:262272 alder:524288 alder:1048576"
+SEED=8586150 python3 "$D"/bench.py alderC @"$B"/canyon 0 1.88 $arms
+SEED=8793035 python3 "$D"/bench.py alderH @"$B"/heath 0 1.88 $arms
+python3 "$D"/alder_results.py alderC alderH
+python3 "$D"/release_pairs.py kagu_min,dunlin_min,spinnaker,v36d,v38_original,caracara_min,parula_min,silvereye_min,alder:0,alder:1048576,alder:1,alder:262146 alderC alderH

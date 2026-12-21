@@ -1,0 +1,23 @@
+# Four new structures and combinations, N=500, full speed
+# 1. budget near the cheapest cost achievable under the constraints
+minc1.0       500 2 bmode=1 slack=1.0
+minc1.05      500 2 bmode=1 slack=1.05
+minc1.2       500 2 bmode=1 slack=1.2
+# 2. high-gain chains whose internal order runs against Smith order (anti=0 is the control)
+anti8         500 2 chain=8 anti=1
+anti8s11      500 2 chain=8 anti=1 slack=1.1
+anti20s11     500 2 chain=20 anti=1 slack=1.1
+pro8s11       500 2 chain=8 anti=0 slack=1.1
+anti8minc     500 2 chain=8 anti=1 bmode=1 slack=1.05
+# 3. heavy-tailed cost
+tail12s11     500 2 otail=1.2 pinlog=1 omax=50000 pin=10000 pout=10000 slack=1.1
+tail15s11     500 2 otail=1.5 pinlog=1 omax=50000 pin=10000 pout=10000 slack=1.1
+tail12minc    500 2 otail=1.2 pinlog=1 omax=50000 pin=10000 pout=10000 bmode=1 slack=1.05
+tail12anti8   500 2 otail=1.2 pinlog=1 omax=50000 pin=10000 pout=10000 chain=8 anti=1 slack=1.1
+# 4. interacting constraints, narrow but not trivial
+con3s60w10    500 2 edges=3 span=60 win=0.1 slack=1.1
+con2s100w15   500 2 edges=2 span=100 win=0.15 slack=1.1
+con3minc      500 2 edges=3 span=60 win=0.1 bmode=1 slack=1.05
+con3anti8     500 2 edges=3 span=60 win=0.1 chain=8 anti=1 slack=1.1
+# everything at once
+allmix        500 2 otail=1.2 pinlog=1 omax=50000 pin=10000 pout=10000 chain=8 anti=1 edges=2 span=100 win=0.15 bmode=1 slack=1.05

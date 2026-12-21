@@ -1,0 +1,39 @@
+     111   64315 ../../../versions/v21.cpp
+5cbc4efda3e80a36d6347bd2d915025f49dd5d3d9efe9ca0505af04745359947  ../../../versions/v21.cpp
+2 1 3 4
+valid: yes
+points: 14.0714859355
+2 3 1
+valid: yes
+points: 0.1836316438
+2 1 3 4
+valid: yes
+points: 14.0714859355
+2 3 1
+valid: yes
+points: 0.1836316438
+holdout.csv 200 invalid 0
+arm | n | 25 equiv | % ± se | wins | hold1 | hold2 | hold3 | hold4
+v21                    | 100 | +0.550 | +0.061 ±0.018 | 54 | +0.097 | +0.036 | +0.028 | +0.081
+v21 100 delta 0.5780 [0.2957, 0.8818] by seed, [0.2277, 0.9282] scenario sensitivity
+anchor 910.2270; log components Q,C,E 2.8041 -3.2623 1.0345
+w/l/t 54 21 25
+hold1 906.3927 907.2738
+hold2 904.4936 904.8174
+hold3 906.4706 906.7281
+hold4 907.1655 907.9039
+        4.74 real         4.45 user         0.28 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+points: 32.6248951574
+        4.74 real         4.45 user         0.28 sys
+time: sysctl kern.clockrate: Operation not permitted
+        4.73 real         4.48 user         0.24 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+points: 32.5462919688
+        4.73 real         4.48 user         0.24 sys
+time: sysctl kern.clockrate: Operation not permitted
+full.csv 50 invalid 0
+arm | n | 25 equiv | % ± se | wins | bench_shadow_holdout
+v21                    | 25 | +0.430 | +0.047 ±0.024 | 12 | +0.047

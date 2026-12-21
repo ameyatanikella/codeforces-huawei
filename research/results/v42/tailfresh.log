@@ -1,0 +1,17 @@
+tailfresh 100 cases 25 profiles
+v38_original 904.2293 max 2.0113s errors 0
+v36d 904.3339 max 2.0150s errors 0
+tail 904.3986 max 2.0198s errors 0
+v38_original:ROUTE_TL=2.0 904.2746 max 2.0157s errors 0
+v38 904.3909 max 2.0107s errors 0
+tailtrace 904.2850 max 2.0244s errors 0
+originalMean 904.2519
+tail vs v38_original +0.1693 [+0.0187, +0.3567] 48/34/18
+tail vs v36d +0.0647 [-0.0793, +0.2113] 45/33/22
+tail vs v38_original:ROUTE_TL=2.0 +0.1240 [-0.0537, +0.3233] 41/38/21
+tail vs v38 +0.0077 [-0.2159, +0.2253] 38/41/21
+tail vs tailtrace +0.1136 [-0.0473, +0.2762] 46/34/20
+tail vs originalMean +0.1467 [-0.0094, +0.3307] 51/31/18
+v38_original vs v38_original:ROUTE_TL=2.0 -0.0453 [-0.1553, +0.0732] 34/44/22
+change via gain, cost, risk relative to original mean +0.0150 +0.0403 +0.0914
+tailfresh 100 active 96 wins 1 delta 0.003307 max 0.013229 ms 23.89 39.48

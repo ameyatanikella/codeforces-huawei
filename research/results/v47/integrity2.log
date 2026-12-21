@@ -1,0 +1,8 @@
+confirm 400 hashes verified, Counter({'OK': 400})
+shadow 100 hashes verified, Counter({'OK': 100})
+choice 250 hashes verified, Counter({'OK': 250})
+ind2 300 hashes verified, Counter({'OK': 300})
+feedback 250 hashes verified, Counter({'OK': 250})
+opposite 250 hashes verified, Counter({'OK': 250})
+learned 225 hashes verified, Counter({'OK': 225})
+Distinct inputs 250

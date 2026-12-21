@@ -1,0 +1,11 @@
+version,trial,arm,cases,wins,ties,losses,per25_delta_vs_average_prism,paired_standard_error_per25
+summit,arch1,sweep,50,22,11,17,0.279225,0.118722
+crest,fork1,wide,50,22,10,18,0.153989,0.175134
+summit,sky1,summit,100,40,18,42,-0.015285,0.090042
+crest,sky1,wide,100,42,19,39,0.010588,0.081849
+union,sky1,union,100,37,17,46,0.008243,0.077977
+network,sky1,network,100,33,19,48,0.003662,0.088329
+crest,vortex1,crest,50,22,10,18,0.077048,0.131951
+summit,gravity1,summit,50,22,9,19,-0.200985,0.147125
+summit,all,,200,84,38,78,0.011917,0.072747
+crest,all,,200,86,39,75,0.063053,0.069867

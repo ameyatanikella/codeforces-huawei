@@ -1,0 +1,56 @@
+bytes lines CRLF definitions 67080 114 67194 58
+mr03 48318 preprocessed tokens matched after restoring names
+after single-letter aliases mr03 64396
+compiled mr03_min 64282
+mr03 CRLF 64396 29ac100bcda6b24b063e2c4b94c05d05caf289f76b07f65c8c6e5ef9be72b7a9
+v36d 64499
+v38_original 64238
+kagu 64406
+mr01 64318
+mr02 64421
+mr03 64354
+dunlin 64406
+vacancy 116232
+gapval 114022
+pricing 112772
+compiled cpu_kagu 64406
+compiled cpu_mr01 64318
+compiled cpu_v38_original 64238
+compiled cpu_v36d 64499
+compiled cpu_mr03 64354
+compiled cpu_mr02 64421
+compiled cpu_dunlin 64406
+compiled cpu_vacancy 116232
+compiled cpu_pricing 112772
+compiled cpu_gapval 114022
+compiled gapAud 114306
+compiled vacAud 117012
+checked gapAud 77 / 77
+checked vacAud 77 / 77
+complete 25
+complete 50
+group vac1  50/50  delta vs kagu, per 25, SE  W/L/T  cost risk quality, ms
+dunlin              +0.056 0.115  26/ 23/  1 -0.385 +0.578 -0.137 2652 mix72913 +0.17 order30256 -0.06
+gapval:0            +0.105 0.115  31/ 18/  1 -0.017 +0.416 -0.295 2551 mix72913 +0.24 order30256 -0.03
+gapval:1            +0.118 0.119  23/ 26/  1 +0.007 -0.308 +0.418 2559 mix72913 +0.08 order30256 +0.16
+gapval:12           +0.119 0.103  27/ 22/  1 +0.119 +0.054 -0.053 2575 mix72913 +0.22 order30256 +0.02
+gapval:17           +0.111 0.089  28/ 21/  1 -0.014 +0.265 -0.140 2541 mix72913 +0.23 order30256 -0.01
+gapval:2            -0.104 0.119  23/ 26/  1 -0.150 +0.184 -0.137 2596 mix72913 -0.00 order30256 -0.20
+gapval:3            +0.045 0.117  25/ 24/  1 -0.063 +0.067 +0.041 2549 mix72913 +0.03 order30256 +0.06
+gapval:35           +0.258 0.112  34/ 15/  1 -0.109 +0.037 +0.330 2603 mix72913 +0.32 order30256 +0.20
+gapval:4            +0.148 0.096  29/ 20/  1 +0.070 +0.113 -0.035 2598 mix72913 +0.08 order30256 +0.21
+kagu                +0.064 0.082  27/ 22/  1 -0.001 +0.260 -0.195 2567 mix72913 +0.01 order30256 +0.12
+mr01                +0.299 0.123  33/ 16/  1 -0.288 +0.272 +0.315 2541 mix72913 +0.38 order30256 +0.21
+mr02                +0.088 0.108  26/ 23/  1 +0.025 -0.067 +0.130 2572 mix72913 +0.21 order30256 -0.04
+mr03                +0.082 0.114  27/ 22/  1 -0.244 +0.233 +0.093 2530 mix72913 +0.11 order30256 +0.05
+pricing:0           +0.089 0.115  26/ 23/  1 -0.147 +0.251 -0.015 2582 mix72913 -0.04 order30256 +0.21
+v36d                -1.015 0.208   8/ 41/  1 -0.328 -0.045 -0.642 2560 mix72913 -1.15 order30256 -0.88
+v38_original        -0.757 0.191  14/ 35/  1 -0.704 -0.254 +0.202 2580 mix72913 -0.79 order30256 -0.73
+vacancy:0           -0.029 0.087  22/ 27/  1 -0.432 +0.871 -0.467 2539 mix72913 +0.07 order30256 -0.12
+vacancy:1           +0.045 0.117  29/ 20/  1 +0.055 +0.147 -0.157 2634 mix72913 +0.04 order30256 +0.05
+vacancy:100         +0.045 0.090  29/ 20/  1 -0.232 -0.298 +0.574 2622 mix72913 +0.06 order30256 +0.02
+vacancy:2           +0.131 0.105  28/ 21/  1 +0.054 +0.360 -0.283 2617 mix72913 +0.22 order30256 +0.04
+vacancy:23          +0.139 0.121  28/ 21/  1 -0.146 -0.216 +0.500 2602 mix72913 +0.09 order30256 +0.19
+vacancy:308         -0.026 0.125  22/ 27/  1 -0.202 -0.114 +0.290 2572 mix72913 +0.08 order30256 -0.14
+vacancy:4           +0.281 0.119  33/ 16/  1 -0.018 -0.302 +0.601 2556 mix72913 +0.11 order30256 +0.45
+vacancy:42          +0.060 0.109  23/ 26/  1 -0.090 -0.036 +0.186 2650 mix72913 +0.14 order30256 -0.02

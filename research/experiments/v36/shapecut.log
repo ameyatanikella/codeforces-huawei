@@ -1,0 +1,16 @@
+seeds 72 gain, cycles, cuts, largest, pairs, only1, only1<=11, sorted, rotations lower bound
+0.0053 2.0139 13.625 10.0278 0.2778 0.3333 0.1667 0.6806 5.8056
+0.0029 2.0 13.5 8.5 0.0 0.0 0.0 0.0 6.0
+n counts [(1, 24), (2, 32), (3, 7), (4, 9)]
+short 139 gain, cycles, cuts, largest, pairs, only1, only1<=11, sorted, rotations lower bound
+0.0081 2.2302 16.259 10.9784 0.3597 0.2878 0.1799 0.6331 7.0144
+0.0052 2 15 9 0 0 0 1 6
+n counts [(1, 40), (2, 49), (3, 32), (4, 17), (8, 1)]
+snapshots 76 gain, cycles, cuts, largest, pairs, only1, only1<=11, sorted, rotations lower bound
+0.0062 2.0395 14.25 10.6711 0.3684 0.3684 0.2632 0.5 6.1053
+0.004 2.0 12.0 9.0 0.0 0.0 0.0 0.0 5.0
+n counts [(1, 28), (2, 25), (3, 18), (4, 4), (7, 1)]
+tiny 773 gain, cycles, cuts, largest, pairs, only1, only1<=11, sorted, rotations lower bound
+0.0102 2.1475 14.7555 10.238 0.4049 0.3182 0.2316 0.5149 6.304
+0.0067 2 13 9 0 0 0 0 6
+n counts [(1, 246), (2, 292), (3, 160), (4, 44), (5, 21), (6, 4), (7, 3), (8, 3)]

@@ -1,0 +1,131 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64447 86 64533 23 34
+blue2 64533 d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+mutual 64531 9eb8c7c6e685b85f0fd82e67e6a8c5a123eddf78b92dab77eb6791d626140b06
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64410 113 64523 107 61
+partway 64523 5758c96973cb853a106731feba4070fdcf9feb44987e0fa34fe6b18dd1574f0b
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64410 113 64523 107 61
+parted 64523 86aaee864eef16b9aacd981af7e5728cf74aaa81e1d9baec9a2668c4e784facd
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64403 103 64506 80 51
+rowsopt 64506 567a7eefc94b80621a203f00178229a7fa512fb2e76b0e3bf9dcf9d347e43958
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64447 86 64533 23 34
+blue2 64533 d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+mutual 64531 9eb8c7c6e685b85f0fd82e67e6a8c5a123eddf78b92dab77eb6791d626140b06
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64410 113 64523 107 61
+partway 64523 5758c96973cb853a106731feba4070fdcf9feb44987e0fa34fe6b18dd1574f0b
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64410 113 64523 107 61
+parted 64523 86aaee864eef16b9aacd981af7e5728cf74aaa81e1d9baec9a2668c4e784facd
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64403 103 64506 80 51
+rowsopt 64506 567a7eefc94b80621a203f00178229a7fa512fb2e76b0e3bf9dcf9d347e43958
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/coherent01
+Validated 100 feasible witnesses with the official scorer
+run coherent01 native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 1000
+work check 1 rate 2.1768 host cpu share 0.987 workers 4
+100 / 1000
+work check 2 rate 2.1729 host cpu share 0.992 workers 4
+200 / 1000
+work check 3 rate 2.193 host cpu share 0.993 workers 4
+300 / 1000
+work check 4 rate 2.1907 host cpu share 0.992 workers 4
+400 / 1000
+work check 5 rate 2.2003 host cpu share 0.993 workers 4
+500 / 1000
+work check 6 rate 2.2022 host cpu share 0.992 workers 4
+600 / 1000
+work check 7 rate 2.2181 host cpu share 0.991 workers 4
+700 / 1000
+work check 8 rate 2.1662 host cpu share 0.986 workers 4
+800 / 1000
+work check 9 rate 2.198 host cpu share 0.989 workers 4
+900 / 1000
+work check 10 rate 2.1634 host cpu share 0.983 workers 4
+1000 / 1000
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+rotary    100  3620.044585  905.01115  +1.00101  0.15266   73/11/16    0    2.4210    40.20
+v20       100  3609.483907  902.37098  -1.63916  0.29615    8/78/14    0    2.2578    17.28
+parted    100  3619.676903  904.91923  +0.90909  0.16955   71/13/16    0    2.8902    39.97
+rowsopt   100  3619.990746  904.99769  +0.98755  0.15555   69/14/17    0    2.6878    40.83
+v27b      100  3616.040531  904.01013  +0.00000  0.00000    0/0/100    0    2.2481    26.89
+mutual    100  3619.623221  904.90581  +0.89567  0.14483    74/8/18    0    2.4304    40.14
+partway   100  3619.332757  904.83319  +0.82306  0.14114   70/13/17    0    2.4768    40.25
+v36       100  3618.963413  904.74085  +0.73072  0.13134   66/17/17    0    2.1921    32.66
+v36b      100  3619.296372  904.82409  +0.81396  0.14606   68/16/16    0    2.2024    33.67
+blue2     100  3620.209847  905.05246  +1.04233  0.17504   73/11/16    0    2.2371    40.75
+Verified 1000 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+rotary    100  3620.044585  905.01115  +1.00101  0.15266   73/11/16    0    2.4210    40.20
+v20       100  3609.483907  902.37098  -1.63916  0.29615    8/78/14    0    2.2578    17.28
+parted    100  3619.676903  904.91923  +0.90909  0.16955   71/13/16    0    2.8902    39.97
+rowsopt   100  3619.990746  904.99769  +0.98755  0.15555   69/14/17    0    2.6878    40.83
+v27b      100  3616.040531  904.01013  +0.00000  0.00000    0/0/100    0    2.2481    26.89
+mutual    100  3619.623221  904.90581  +0.89567  0.14483    74/8/18    0    2.4304    40.14
+partway   100  3619.332757  904.83319  +0.82306  0.14114   70/13/17    0    2.4768    40.25
+v36       100  3618.963413  904.74085  +0.73072  0.13134   66/17/17    0    2.1921    32.66
+v36b      100  3619.296372  904.82409  +0.81396  0.14606   68/16/16    0    2.2024    33.67
+blue2     100  3620.209847  905.05246  +1.04233  0.17504   73/11/16    0    2.2371    40.75
+per 25 vs v27b coherent01
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+blue2 1.0423 0.7157 1.3863 1.0335 -0.5886 0.5974 73/11/16 0.9434 2e-05 4/4
+rotary 1.001 0.7158 1.296 1.2075 -0.4927 0.2861 73/11/16 0.933 2e-05 4/4
+rowsopt 0.9876 0.6968 1.2874 1.2385 -0.5379 0.2869 69/14/17 0.9209 2e-05 4/4
+parted 0.9091 0.5967 1.2384 1.0948 -0.4169 0.2311 71/13/16 0.8129 5e-05 4/4
+mutual 0.8957 0.6256 1.1759 0.918 -0.3329 0.3106 74/8/18 0.8349 2e-05 4/4
+partway 0.8231 0.558 1.0953 0.9541 -0.614 0.4829 70/13/17 0.7661 3e-05 4/4
+per 25 vs v36 coherent01
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+blue2 0.3116 0.1309 0.4986 0.4571 -0.0163 -0.1292 46/33/21 0.2681 0.0088 4/4
+rotary 0.2703 0.1403 0.4037 0.6311 0.0797 -0.4405 50/25/25 0.2433 0.00145 4/4
+rowsopt 0.2568 0.0669 0.4807 0.6624 0.0344 -0.44 52/26/22 0.1791 0.10164 4/4
+parted 0.1784 -0.069 0.4285 0.5188 0.155 -0.4954 48/31/21 0.1119 0.54961 4/4
+mutual 0.165 -0.0526 0.3678 0.3416 0.2394 -0.4161 47/30/23 0.1056 0.45038 3/4
+partway 0.0923 -0.1005 0.2734 0.3779 -0.0419 -0.2437 39/38/23 0.0531 0.83386 3/4
+per 25 vs v36b coherent01
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+blue2 0.2284 0.027 0.4271 -0.012 -0.2581 0.4985 44/33/23 0.1837 0.13191 4/4
+rotary 0.1871 0.0315 0.3425 0.1623 -0.1621 0.1869 45/29/26 0.1479 0.10973 3/4
+rowsopt 0.1736 -0.0059 0.4038 0.1933 -0.2075 0.1877 44/30/26 0.0837 0.39606 3/4
+parted 0.0951 -0.1415 0.3448 0.0495 -0.0866 0.1322 44/30/26 0.0165 0.94644 2/4
+mutual 0.0817 -0.1526 0.3211 -0.1278 -0.0023 0.2118 44/32/24 0.0103 0.97052 3/4
+partway 0.0091 -0.1965 0.2089 -0.0916 -0.2835 0.3842 37/37/26 -0.0423 1.0 2/4
+Paired against v27b. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+blue2    100   +1.0423    [+0.716,+1.386]  +1.0335  -0.5886  +0.5974  +0.0000   73/11/16 4/4
+mutual   100   +0.8957    [+0.626,+1.176]  +0.9180  -0.3329  +0.3106  +0.0000    74/8/18 4/4
+parted   100   +0.9091    [+0.597,+1.238]  +1.0948  -0.4169  +0.2311  +0.0000   71/13/16 4/4
+partway  100   +0.8231    [+0.558,+1.095]  +0.9541  -0.6140  +0.4829  +0.0000   70/13/17 4/4
+rotary   100   +1.0010    [+0.716,+1.296]  +1.2075  -0.4927  +0.2861  +0.0000   73/11/16 4/4
+rowsopt  100   +0.9876    [+0.697,+1.287]  +1.2385  -0.5379  +0.2869  +0.0000   69/14/17 4/4
+v20      100   -1.6392    [-2.239,-1.129]  -1.6606  +1.2184  -1.1969  +0.0000    8/78/14 0/4
+v36      100   +0.7307    [+0.492,+0.988]  +0.5765  -0.5722  +0.7265  +0.0000   66/17/17 4/4
+v36b     100   +0.8140    [+0.540,+1.098]  +1.0454  -0.3306  +0.0992  +0.0000   68/16/16 4/4
+per 25 vs blue2 coherent01
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+rotary -0.0413 -0.2176 0.138 0.174 0.0961 -0.3115 38/37/25 -0.0826 0.98824 2/4
+rowsopt -0.0548 -0.2447 0.1243 0.2054 0.0507 -0.3109 34/41/25 -0.0999 0.96594 2/4
+parted -0.1332 -0.3852 0.1005 0.0611 0.1716 -0.366 32/44/24 -0.1825 0.68091 1/4
+mutual -0.1467 -0.392 0.0892 -0.1157 0.2559 -0.2868 35/39/26 -0.1878 0.61266 1/4
+partway -0.2193 -0.4327 -0.0417 -0.0796 -0.0254 -0.1142 30/45/25 -0.247 0.12106 0/4
+effect and per-25 contributions from paired orders
+effect delta gain cost risk failure se loo_min loo_max profile_wins profile_losses p adj
+pivot -0.09399 0.02916 0.17598 -0.29913 0.0 0.10106 -0.1352 -0.05357 8 13 0.36308 0.88132
+split -0.17625 -0.00924 0.07309 -0.24011 0.0 0.10833 -0.20788 -0.1044 7 14 0.12035 0.3631
+rotations -0.05478 0.20541 0.05068 -0.31086 0.0 0.0969 -0.09992 -0.00338 8 13 0.58379 0.98801
+joint_only -0.10534 -0.28992 0.15973 0.02485 0.0 0.09344 -0.13762 -0.02241 8 13 0.31566 0.75461
+two_directions 0.08604 0.14077 0.19707 -0.2518 0.0 0.08118 0.03945 0.12021 13 8 0.31104 0.8026

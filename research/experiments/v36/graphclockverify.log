@@ -1,0 +1,5 @@
+graphclock 4 cases, 4 arms, 16 hashes and scores checked, 16 feasible, 12 timely and feasible.
+coldcountgraph per25 685.908179849 max wall, cpu, RSS 5.51779 4.683413 34.0625
+coldv20 per25 683.393033645 max wall, cpu, RSS 5.165476 4.539507 15.125
+coldv27b per25 685.171051321 max wall, cpu, RSS 5.053596 4.704589 27.1094
+coldv36 per25 685.543085719 max wall, cpu, RSS 5.769479 4.678494 31.0156

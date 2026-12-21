@@ -1,0 +1,22 @@
+Wed Dec 16 04:30:35 UTC 2026
+response
+0
+full r1 t30 n 1169 coverage 0.9914 CE 1.75286 rank 3.355 top 0.4850 top5 0.8469 top12 0.9461
+full r1 t50 n 993 coverage 0.9950 CE 1.74639 rank 3.155 top 0.4723 top5 0.8570 top12 0.9557
+full r1 t70 n 864 coverage 0.9942 CE 1.69701 rank 3.306 top 0.4919 top5 0.8588 top12 0.9572
+full r1 t90 n 891 coverage 0.9978 CE 1.79918 rank 3.292 top 0.4523 top5 0.8530 top12 0.9562
+Wed Dec 16 04:30:52 UTC 2026
+graphrep
+0
+rows WLT [251, 48, 101] groups WLT 21 0 4 2-sided grouped sign p 9.54e-07
+panels 0.5164 1.2775 0.9333 1.2112 1.1141 1.0135 1.3892 1.1341 0.7652 1.0653 0.7349 0.7551 0.5212 0.7752 0.6072 1.0508
+worst, best [(0.0, '07'), (0.0, '11')] [(0.07745047199999933, '23'), (0.14536403380624963, '17')] minimum w/o one 0.8163
+95% group bootstrap 0.62564 1.27118
+Wed Dec 16 04:37:40 UTC 2026
+egraph
+0
+rows WLT [8, 9, 8] groups WLT 8 9 8 2-sided grouped sign p 1
+panels -44.7345
+worst, best [(-45.0351651554, '01'), (-0.0424645850999994, '22')] [(0.0821628860000061, '06'), (0.12312944479999999, '17')] minimum w/o one -46.72668
+95% group bootstrap -135.00731 0.60366
+Wed Dec 16 04:43:07 UTC 2026

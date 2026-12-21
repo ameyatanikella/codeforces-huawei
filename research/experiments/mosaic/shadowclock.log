@@ -1,0 +1,4 @@
+chronos    n 25 avg +0.00527 SE 0.00432 wins 12 overlap 0.839 avg passes 0.0
+repeat     n 25 avg -0.00464 SE 0.00272 wins 6 overlap 0.823 avg passes 0.0
+v36d       n 25 avg -0.00010 SE 0.00367 wins 12 overlap 0.823 avg passes 0.0
+v38        n 25 avg +0.00464 SE 0.00272 wins 11 overlap 1.000 avg passes 0.0

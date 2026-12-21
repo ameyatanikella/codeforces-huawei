@@ -1,0 +1,1 @@
+Estimate replacements, conditioned on the current search state. For each tail whose link changes before the final answer, train a softmax over outgoing alternatives using route displacement, bill, window distance, dual prices, stationary rank and observed link stability. Training uses new runs on seed 381268. Test on the 91217 untouched routes and local score.

@@ -1,0 +1,55 @@
+LF, newlines, CRLF, local names, macros 64318 110 64428 69 49
+Verified equator37 64428 2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b
+LF, newlines, CRLF, local names, macros 64296 117 64413 92 56
+Verified stride37 64413 9a32db5a20500e2c15f411a8083236138e5750e34d56247213ecc5bdd00a5d47
+LF, newlines, CRLF, local names, macros 64279 127 64406 133 66
+Verified together37 64406 33d9d2846d76d303628706d58a6071ead3c164044796999f8e18607b1134c10d
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/maps37first
+Validated 50 feasible witnesses with the official scorer and checked every input field
+run maps37first native-arm64-cxx20 sim rate 2.2199 workers 6 jobs 350
+work check 1 rate 2.1813 host cpu share 0.989 workers 6
+100 / 350
+work check 2 rate 1.8324 host cpu share 0.992 workers 6
+200 / 350
+300 / 350
+work check 3 rate 1.8203 host cpu share 0.991 workers 6
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+equator37  50  1814.162994  907.08150  -0.00551  0.10090   18/19/13    0    2.6458    43.12
+v36c       50  1814.197459  907.09873  +0.01172  0.15369   22/16/12    0    2.6422    41.39
+v36d       50  1814.174020  907.08701  +0.00000  0.00000     0/0/50    0    2.6172    41.47
+together37  50  1814.145466  907.07273  -0.01428  0.14877   21/17/12    0    2.6983    49.53
+stride37   50  1814.382576  907.19129  +0.10428  0.18585   20/17/13    0    2.6456    47.53
+v20        50  1808.319948  904.15997  -2.92704  0.44936     0/43/7    0    2.6616    16.55
+v27b       50  1812.583255  906.29163  -0.79538  0.15022     6/36/8    0    2.6534    26.88
+Verified 350 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+equator37  50  1814.162994  907.08150  -0.00551  0.10090   18/19/13    0    2.6458    43.12
+v36c       50  1814.197459  907.09873  +0.01172  0.15369   22/16/12    0    2.6422    41.39
+v36d       50  1814.174020  907.08701  +0.00000  0.00000     0/0/50    0    2.6172    41.47
+together37  50  1814.145466  907.07273  -0.01428  0.14877   21/17/12    0    2.6983    49.53
+stride37   50  1814.382576  907.19129  +0.10428  0.18585   20/17/13    0    2.6456    47.53
+v20        50  1808.319948  904.15997  -2.92704  0.44936     0/43/7    0    2.6616    16.55
+v27b       50  1812.583255  906.29163  -0.79538  0.15022     6/36/8    0    2.6534    26.88
+per 25 vs v36d maps37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+stride37 0.1043 -0.2696 0.4493 -0.2829 0.1635 0.2237 20/17/13 0.0243 0.91533 1/2
+equator37 -0.0055 -0.1998 0.1892 -0.7355 0.297 0.433 18/19/13 -0.0539 0.99983 1/2
+together37 -0.0143 -0.3375 0.2354 -0.1461 0.1924 -0.0606 21/17/12 -0.0612 0.99934 1/2
+per 25 vs v36c maps37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+stride37 0.0926 -0.0866 0.2913 -0.042 -0.3154 0.4499 21/18/11 0.0283 0.75302 1/2
+equator37 -0.0172 -0.2577 0.2086 -0.4951 -0.182 0.6598 17/21/12 -0.0905 0.99878 1/2
+together37 -0.026 -0.2587 0.1813 0.0945 -0.2866 0.1661 22/16/12 -0.0761 0.99564 1/2
+per 25 vs v27b maps37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+stride37 0.8997 0.3751 1.3869 0.4017 -0.4471 0.9451 34/8/8 0.8008 0.00432 2/2
+equator37 0.7899 0.4831 1.1007 -0.0511 -0.3138 1.1547 36/6/8 0.7129 0.00015 2/2
+together37 0.7811 0.3194 1.1726 0.538 -0.4181 0.6612 35/7/8 0.6962 0.00313 2/2
+Paired against v36d. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+equator37  50   -0.0055    [-0.200,+0.189]  -0.7355  +0.2970  +0.4330  +0.0000   18/19/13 1/2
+stride37  50   +0.1043    [-0.270,+0.449]  -0.2829  +0.1635  +0.2237  +0.0000   20/17/13 1/2
+together37  50   -0.0143    [-0.338,+0.235]  -0.1461  +0.1924  -0.0606  +0.0000   21/17/12 1/2
+v20       50   -2.9270    [-3.799,-2.111]  -2.8533  +1.9269  -2.0006  +0.0000     0/43/7 0/2
+v27b      50   -0.7954    [-1.090,-0.520]  -0.6840  +0.6109  -0.7223  +0.0000     6/36/8 0/2
+v36c      50   +0.0117    [-0.296,+0.293]  -0.2407  +0.4790  -0.2266  +0.0000   22/16/12 1/2

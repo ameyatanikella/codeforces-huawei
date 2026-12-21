@@ -1,0 +1,10 @@
+# Local reference (Apple Silicon, Apple Clang 21, -O2), 2026-12-09
+# normal = v3 as submitted; slow = exp/log padded to ~55 ns like the judge (PAD=13); fast = v3.1 math
+it1=22607872 it2=2457600 pts=50.442 F=10.54615 wall=1.97 clk=1.95 mul=1.42 div=3.57 exp=2.21 rr=1.42 pexp=2.19 mode=normal sleep:clk=0.00,wall=0.30 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=22330624 it2=2533632 pts=50.099 F=10.53933 wall=1.97 clk=1.95 mul=1.40 div=3.86 exp=2.25 rr=1.52 pexp=2.28 mode=normal sleep:clk=0.00,wall=0.31 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=8162304 it2=823040 pts=50.050 F=10.53836 wall=2.02 clk=2.00 mul=1.42 div=3.59 exp=2.21 rr=1.44 pexp=54.86 mode=slow sleep:clk=0.00,wall=0.31 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=8051456 it2=829440 pts=50.278 F=10.54291 wall=2.02 clk=2.00 mul=1.41 div=3.52 exp=2.20 rr=1.48 pexp=55.03 mode=slow sleep:clk=0.00,wall=0.31 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=24171776 it2=2736640 pts=50.575 F=10.54879 wall=1.98 clk=1.95 mul=1.44 div=3.58 exp=2.20 rr=1.44 pexp=0.92 mode=fast sleep:clk=0.00,wall=0.30 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=25069824 it2=2640640 pts=50.514 F=10.54759 wall=1.98 clk=1.96 mul=1.43 div=3.54 exp=2.21 rr=1.45 pexp=0.93 mode=fast sleep:clk=0.00,wall=0.31 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=25452544 it2=2805504 pts=50.733 F=10.55190 wall=1.97 clk=1.96 mul=1.41 div=3.56 exp=2.20 rr=1.44 pexp=2.18 mode=v3.1 sleep:clk=0.00,wall=0.30 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)
+it1=25453824 it2=2828288 pts=50.235 F=10.54204 wall=1.97 clk=1.95 mul=1.43 div=3.54 exp=2.24 rr=1.42 pexp=2.25 mode=v3.1 sleep:clk=0.00,wall=0.31 ptr=8 long=8 gcc=Apple LLVM 21.0.0 (clang-2100.1.1.101)

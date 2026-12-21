@@ -1,0 +1,15 @@
+fresh all 100 joint v38 links 28102 dropped 2911 outside both 5731 score gain cost risk -0.0901 -0.007 0.2063 -0.2894
+fresh higher risk 43 joint v38 links 12613 dropped 1497 outside both 3185 score gain cost risk -0.0581 0.7919 0.2864 -1.1365
+fresh same/lower risk 57 joint v38 links 15489 dropped 1414 outside both 2546 score gain cost risk -0.032 -0.7989 -0.0802 0.8471
+shadow all 25 joint v38 links 7386 dropped 856 outside both 1347 score gain cost risk 0.1401 -0.2463 0.2522 0.1342
+shadow higher risk 10 joint v38 links 3137 dropped 520 outside both 754 score gain cost risk 0.1856 0.6252 0.0637 -0.5033
+shadow same/lower risk 15 joint v38 links 4249 dropped 336 outside both 593 score gain cost risk -0.0455 -0.8715 0.1885 0.6375
+stress all 60 joint v38 links 13789 dropped 3640 outside both 9045 score gain cost risk 0.035 -0.2933 0.7847 -0.4564
+stress same/lower risk 28 joint v38 links 6852 dropped 1486 outside both 3735 score gain cost risk 0.1895 -0.7646 0.1662 0.7879
+stress higher risk 32 joint v38 links 6937 dropped 2154 outside both 5310 score gain cost risk -0.1545 0.4713 0.6185 -1.2443
+spanConfirm all 75 joint v38 links 21441 dropped 2415 outside both 4301 score gain cost risk -0.1049 0.2363 0.0498 -0.391
+spanConfirm same/lower risk 37 joint v38 links 9483 dropped 1017 outside both 1804 score gain cost risk 0.0276 -0.4391 -0.15 0.6167
+spanConfirm higher risk 38 joint v38 links 11958 dropped 1398 outside both 2497 score gain cost risk -0.1325 0.6754 0.1998 -1.0077
+spanShadow all 25 joint v38 links 7182 dropped 601 outside both 1100 score gain cost risk 0.0113 0.8444 -0.1068 -0.7264
+spanShadow same/lower risk 13 joint v38 links 3288 dropped 141 outside both 257 score gain cost risk 0.031 -0.1893 -0.0657 0.2859
+spanShadow higher risk 12 joint v38 links 3894 dropped 460 outside both 843 score gain cost risk -0.0197 1.0337 -0.0411 -1.0123

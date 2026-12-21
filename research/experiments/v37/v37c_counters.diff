@@ -1,0 +1,119 @@
+--- crown37.cpp
++++ k3.cpp
+@@ -1578,8 +1578,9 @@
+  }
+  s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
+ }
++static long long cc=0,ci=0,hit=0;
+ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
+- int old=w.before(m);
++ int old=w.before(m);cc++;ci+=depth==prevDepth;
+  oldKey[depth]={s.cost,s.Gi,s.Ei};
+ 
+  auto no=[](int){return false;};
+@@ -1937,6 +1938,7 @@
+ // order. A sequence of cut choices is only a proposal. Until the final
+ // reconnection, neither the route nor the penalty state is touched.
+ struct CutSearch{
++ long long called=0,checked=0,sewn=0,afford=0,dad=0,visits=0,chosen[40]={};
+  static constexpr int D=40,W=32;
+  int depth=(15),need=(3);
+  int degree=(6),near=(2),width=(10);
+@@ -1948,6 +1950,7 @@
+  struct Plan{int a,b,diff,n,p[505];double val;Move m;};
+  int adj[505],later[505],loc[505];
+  bool check(const State&s,const WindowPenalty&w,const short*cuts,int n,bool rev,double price,double pressure,double coin,Plan&best){
++  ++checked;
+   int a[D];
+   Move m;
+   for(int i=0;i<n;i++){
+@@ -1969,9 +1972,11 @@
+    m.dC+=(tokens-s.PO[j])*(s.PP[u]-s.PP[j]);tokens+=s.PO[u]-s.PO[j];
+   }
+   if(adj[u]!=a[n-1])return false;
++  ++sewn;
+   double gain=deltaF(s,m,1,price)+coin;
+   int diff=-w.before(m);
+   if(gain-pressure*diff<=best.val)return false;
++  ++afford;
+   int tmp[505],t=u=a[0];
+   auto no=[](int){return false;};
+   for(int i=1;i<n;i++){
+@@ -1982,6 +1987,7 @@
+     int v=s.p[k];tmp[t]=v;loc[v]=t++;
+    }
+   }
++  ++dad;
+   for(int i=m.a;i<=m.c;i++)for(int v:pred[tmp[i]]){
+    int b=s.pos[v];if(b>=m.a&&b<=m.c&&loc[v]>=i)return false;
+   }
+@@ -2000,6 +2006,7 @@
+  bool drive(State&s,WindowPenalty&w,RNG&r,double price,double pressure,double temp){
+   bool rev=dir==2?r.range(2):dir;
+   int root=BADN&&r.range(2)?s.pos[BADA[r.range(BADN)]]+1:r.range(N+1);
++  ++called;
+   Path g[W]={},h[W]={};auto*x=g,*y=h;
+   Edge edges[W*32];
+   x[0].a[0]=root;
+@@ -2035,6 +2042,7 @@
+      edges[count++]={draw,v,k};
+     }
+    }
++   visits+=count;
+    labels=min(width,count);
+    if(count>labels)nth_element(edges,edges+labels,edges+count);
+    for(int k=0;k<labels;k++){
+@@ -2045,6 +2053,7 @@
+    swap(x,y);
+   }
+   if(!best.n)return false;
++  ++chosen[best.n];
+   commit(s,w,best);return true;
+  }
+ } cutSearch;
+@@ -2247,7 +2256,7 @@
+     }
+     if(d+grant>bump&&precedenceBlock(s,m)){
+      prevDepth=fraction>=origin?layers:0;
+-     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
++     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){hit++;
+       ++accepted;if(!win.total)offerBest(s);
+      }
+     }
+@@ -2278,6 +2287,13 @@
+  }
+  closeWindows();
+  offerBest(s);
++ if(mainPass&&shortlist){
++  auto &c=cutSearch;fprintf(stderr,"CIRCUIT %lld %lld %lld %lld %lld %lld",c.called,c.visits,c.checked,c.sewn,c.afford,c.dad);
++  for(int k=3;k<40;k+=2)fprintf(stderr," %lld",c.chosen[k]);
++  fprintf(stderr,"\n");
++ }
++ if(mainPass&&shortlist)fprintf(stderr,"LOOP %ld %ld %lld %lld %lld %.5f\n",iters,accepted,ci,cc,hit,elapsed()-start);
++ if(mainPass&&shortlist)fprintf(stderr,"TRIGGER %.5f\n",origin);
+  BADN=0;
+ }
+ // A beam over arbitrary ordered prefixes of up to 126 variable-size pieces.
+@@ -2922,7 +2938,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v37. One instance per process.
++// Multi-Agent Collaboration Routing v36c. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -3060,9 +3076,13 @@
+ 
+    if(N>=50&&!BEST.p.empty()){
+     double tm=elapsed();
++    double was=BEST_F;
+     if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
++    double value=BEST_F;
++    fprintf(stderr,"NET %d 0 0 0 0 %.10f %.10f %.6f\n",net.n,100*exp(was)/U,100*exp(value)/U,elapsed()-tm);
+     static Band w;
+     w.apply(cur,rng,TL*.98);
++    fprintf(stderr,"SCAN 0 0 0 %.10f %.10f\n",100*exp(value)/U,100*exp(BEST_F)/U);
+    }
+   }
+   State s=BEST.p.empty()?cur:BEST;

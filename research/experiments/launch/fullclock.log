@@ -1,0 +1,6 @@
+helix      n 25 avg +0.00144 SE 0.00509 wins 9 overlap 0.841 avg passes 0.0
+meridian   n 25 avg +0.00829 SE 0.00895 wins 10 overlap 0.824 avg passes 0.0
+repeat     n 25 avg +0.00394 SE 0.00476 wins 8 overlap 0.832 avg passes 0.0
+sundial    n 25 avg +0.00608 SE 0.00684 wins 11 overlap 0.829 avg passes 0.0
+v36d       n 25 avg -0.00235 SE 0.00536 wins 9 overlap 0.827 avg passes 0.0
+v38        n 25 avg -0.00394 SE 0.00476 wins 10 overlap 1.000 avg passes 0.0

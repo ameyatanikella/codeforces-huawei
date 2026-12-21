@@ -1,0 +1,211 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v41.cpp	2026-12-16 20:21:38
+@@ -1933,6 +1933,181 @@
+  }
+ };
+ 
++// Separate selected runs into two ordered queues. All other agents form a third.
++struct Weave {
++ static constexpr int K=10,W=(K+1)/2+1,S=W*W;
++ struct Label{double f;int prev;};
++ Label dp[S][505][3];
++ int a[K+1],b[K+1];
++ int width=96;
++ int count=10;
++ int every=32768;
++ int length=7;
++ double noise=.42;
++ double start=0.24;
++ double credit=1.0;
++ double fuzz=.12;
++ bool solve(State&s,WindowPenalty&w,RNG&r,int l,int h,int k,double invT,double price,double pressure,double stop){
++  int id[505]={},rank[505],fixed[505],n=0;
++  int pre[K+1]={},low[K+1]={},high[K+1];
++  ll po[505]={},charge[K+1]={};
++  for(int j=1;j<=k;j++)for(int i=a[j];i<b[j];i++)id[s.p[i]]=j;
++  for(int i=l;i<h;i++){
++   int v=s.p[i];rank[v]=n;
++   if(!id[v])fixed[n+1]=v,po[n+1]=po[n]+O[v],++n;
++  }
++  fixed[0]=l?s.p[l-1]:N;
++  int after=h<N?s.p[h]:N;
++  for(int j=1;j<=k;j++){
++   high[j]=n;
++   charge[j]=s.PP[b[j]]-s.PP[a[j]];
++   for(int i=a[j];i<b[j];i++){
++    int u=s.p[i];
++    for(int v:pred[u])if(s.pos[v]>=l&&id[v]!=j){
++     if(id[v])pre[j]|=1<<(id[v]-1);
++     else low[j]=max(low[j],rank[v]+1);
++    }
++    for(int v:succ[u])if(s.pos[v]<h&&!id[v])high[j]=min(high[j],rank[v]);
++   }
++  }
++  int span[S];
++  ll tokens[S];
++  const double bad=-1.e50;
++  double slope=s.invQG*.001,unit=price*INV_B,amp=noise/invT;
++  unsigned salt=r.next();
++  auto edge=[&](int u,int v){
++   unsigned q=junction[u][v];
++   return (q&524287)*slope-(q>>19)*2.e-6+amp*shock[((u*509u+v+salt)*0x9e3779b9u)>>16];
++  };
++  // Odd and even runs each form a queue in original route order.
++  // For each pair of queue prefixes, record the winning predecessor
++  // for each possible last source and length of the fixed subsequence.
++  for(int y=0;y<=k/2;++y)for(int x=0;x<=(k+1)/2;++x){
++   int m=y*W+x,tail[3]={0,x?2*x-1:0,2*y};
++   if(!(x&3)&&elapsed()>=stop)return false;
++   int first=0,last=n;
++   unsigned mask=0;
++   span[m]=0;tokens[m]=0;
++   for(int j=1;j<=k;j++){
++    if(j<=tail[(j&1)?1:2]){
++     mask|=1u<<(j-1);
++     first=max(first,low[j]);span[m]+=b[j]-a[j];tokens[m]+=s.PO[b[j]]-s.PO[a[j]];
++    }else last=min(last,high[j]);
++   }
++   for(int i=0;i<=n;i++){
++    auto t=dp[m][i];
++    for(int j=0;j<3;j++)t[j].f=bad;
++    if(i<first||i>last)continue;
++    if(!m&&!i){t[0]={0,-1};continue;}
++    for(int d=0;d<3;d++){
++     int cell=m,f=i,u,cost=0;
++     ll bill;
++     if(d){
++      int j=tail[d];
++      if(!j||(pre[j]&~mask)||i>high[j])continue;
++      cell-=d==1?1:W;u=s.p[a[j]];bill=charge[j];
++      for(int x=a[j];x<b[j];x++){
++       int v=s.p[x],z=w.distance(v,l+i+span[cell]+x-a[j]);
++       if(z>8){cost=-1;break;}
++       cost+=w.multiplier[v]*z;
++      }
++      if(cost<0)continue;
++     }else{
++      if(!i)continue;
++      u=fixed[i];--f;bill=PIN[u];
++      int z=w.distance(u,l+f+span[m]);
++      if(z>8)continue;
++      cost=w.multiplier[u]*z;
++     }
++     // Removing the last piece fixes the preceding cell. That cell
++     // determines the position, emitted tokens and available last jobs.
++     auto p=dp[cell][f];
++     double best=bad;int prev=-1;
++     for(int q=0;q<3;q++)if(p[q].f>bad){
++      // If both pieces use the same queue, its previous tail is two
++      // run indices earlier. An empty queue has no finite label here.
++      int v=q?s.p[b[tail[q]-2*(d==q)]-1]:fixed[f];
++      double val=p[q].f+edge(v,u);
++      if(val>best)best=val,prev=q;
++     }
++     if(prev>=0)t[d]={best-(tokens[cell]+po[f])*bill*unit-cost*pressure,prev};
++    }
++   }
++  }
++  int m=k/2*W+(k+1)/2,tail[3]={0,k-(k%2==0),k-k%2};
++  double best=bad;int at=-1;
++  for(int j=0;j<3;j++){
++   auto &q=dp[m][n][j];if(q.f==bad)continue;
++   double f=q.f+edge(j?s.p[b[tail[j]]-1]:fixed[n],after);
++   if(f>best)best=f,at=j;
++  }
++  if(at<0)return false;
++  auto p=s.p;
++  int pos=h;
++  while(m||n){
++   int q=dp[m][n][at].prev;
++   if(!at)p[--pos]=fixed[n--];
++   else{
++    int j=tail[at];tail[at]-=2;
++    for(int x=b[j];x>a[j];)p[--pos]=s.p[--x];
++    m-=at==1?1:W;
++   }
++   at=q;
++  }
++  if(s.p==p)return false;
++  State z;z.init(p);
++  if(z.cost>B)return false;
++  int sum=0;
++  for(int i=0;i<N;i++)sum+=w.distance(p[i],i)*w.multiplier[p[i]];
++  if(!sum)offerBest(z);
++  double gain=z.F()-s.F()-(price-1)*(z.cost-s.cost)*INV_B-pressure*(sum-w.total);
++  if(gain+coins[r.next()&4095]/invT<=0)return false;
++  s=std::move(z);
++  w.init(s);
++  for(int i=0;i<N;i++)w.prefix[i+1]=w.prefix[i]+w.D[i];
++  w.total=w.prefix[N];
++  return true;
++ }
++ bool drive(State&s,WindowPenalty&w,RNG&r,double invT,double price,double pressure,double stop){
++  int x=BADN&&r.range(4)?s.pos[BADA[r.range(BADN)]]:r.range(N-1);
++  if(count<2||count>K||width<2||length<1)return false;
++  int l=clamp(x-r.range(width),0,max(0,N-width)),h=min(N,l+width);
++  // Rank runs by the cost of closing the gap behind them. Estimate
++  // the value of the two exposed ends using the assignment prices.
++  struct Run{double val;int first,last;};
++  Run runs[505];
++  double slope=.001*s.invQG;
++  auto value=[&](int u,int v){
++   unsigned q=junction[u][v];
++   return slope*(q&524287)-.000002*(q>>19);
++  };
++  for(int i=l;i<h;++i){
++   int p=i?s.p[i-1]:N,u=s.p[i];
++   Run opt={-1.e9,i,i};
++   for(int j=i+1;j<=min(i+length,h);++j){
++    int q=j<N?s.p[j]:N,t=s.p[j-1];
++    double gap=value(p,q)-value(p,u)-value(t,q);
++    double val=gap+credit*(bid[u]+res[t])+scal*(fuzz*shock[r.next()&65535]-.025*(j-i));
++    if(val>opt.val)opt={val,i,j};
++   }
++   runs[i-l]=opt;
++  }
++  auto cmp=[](const Run&u,const Run&v){return u.val>v.val;};
++  int n=min(h-l,count*3);
++  partial_sort(runs,runs+n,runs+h-l,cmp);
++  int k=0;
++  for(int t=0;t<n&&k<count;t++){
++   auto q=runs[t];
++   int j=1;
++   while(j<=k&&b[j]<=q.first)++j;
++   if(j<=k&&a[j]<q.last)continue;
++   for(int z=k;z>=j;--z)a[z+1]=a[z],b[z+1]=b[z];
++   a[j]=q.first;b[j]=q.last;++k;
++  }
++  return k>=2&&solve(s,w,r,l,h,k,invT,price,pressure,stop);
++ }
++};
++
+ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+ 
+  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+@@ -2019,6 +2194,8 @@
+  }
+  ;
+  // Try the most recent prefix sets while the walk can still build on a gain.
++ static Weave mix;
++ RNG wr(rng.s^0x6742fd13ULL);
+  double nextMerge=.625;
+  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
+  for(;;iters++){
+@@ -2027,6 +2204,8 @@
+    tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+    double frac=(t-start)*invDur;fraction=frac;
++   if(soft&&frac>=mix.start&&frac<stopsoft&&!(iters&(mix.every-1))
++       &&mix.drive(s,win,wr,invT,price,pressure,deadline))++accepted;
+    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+        &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
+    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
+@@ -2821,7 +3000,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v41. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

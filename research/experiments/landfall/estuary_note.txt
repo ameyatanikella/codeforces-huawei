@@ -1,0 +1,5 @@
+The combination averaged -0.0044 against Tempo and lost on three seeds.
+It was excluded from submission. Eddy gained +0.0651 on the same cases.
+The earlier 100-case validation used a different CPU budget, so its
+results are kept separate. Across these experiments the change most
+consistently supported by fresh data is Eddy's window repair.

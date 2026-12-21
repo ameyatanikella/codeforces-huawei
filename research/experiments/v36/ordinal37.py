@@ -1,0 +1,6 @@
+exec(open('v37base.py').read())
+exec(open('observe37.py').read())
+add('static void slotPrices(){',inc('../v37/ordinal'))
+rep('static void slotPrices(){','static void slotPrices(){\n ordinal.init();')
+rep('a[n++]=O[v]*PIN[u]-O[u]*PIN[v];','a[n++]=ordinal.effective(v,u);')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"ORD %.10f %.10f %.10f\n",ordinal.spent,ordinal.scale*ordinal.first/B,ordinal.scale*ordinal.lower/B);''')

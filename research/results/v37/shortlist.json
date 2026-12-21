@@ -1,0 +1,13 @@
+{
+  "method": "input-weighted delta vs v36d",
+  "ranking": [
+    "equator37",
+    "stride37",
+    "together37"
+  ],
+  "effects": {
+    "equator37": 0.05280319050000178,
+    "stride37": 0.022656606533330372,
+    "together37": -0.01480418143333869
+  }
+}

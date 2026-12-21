@@ -1,0 +1,7 @@
+version,submission,points,max_ms,max_mb,crlf_size,source,sha256
+tempo,https://codeforces.com/contest/2291/submission/402752446,913.070,4734,53,64980,/Users/ameya/Downloads/files/research/experiments/landfall/tempo_402752446.cpp,463b5191d0b2a78a8560ad1b34f0f515c1b2b68dcf3dd1801c72d02ad5a05dae
+eddy,https://codeforces.com/contest/2291/submission/402761932,913.029,4718,53,64980,versions/eddy.cpp,bcdb5e7ffea8c5e548eb3d5e6280741cc0a8205dc9d1a395e0dccfe48eff6e77
+rime,https://codeforces.com/contest/2291/submission/402762088,912.939,4781,53,65018,versions/rime.cpp,4513e76c5244fa1564347531f9548b87d199b707d68dd8141c4f990d43f5f45f
+fjord,https://codeforces.com/contest/2291/submission/402762565,912.940,4781,53,65163,versions/fjord.cpp,34e085eb8e58d18c2c221e7bf29730b2fe4f47761a9a54d68ca8f738bc92985e
+canal,https://codeforces.com/contest/2291/submission/402763139,912.832,4734,53,64979,versions/canal.cpp,f184df9d624859a0a7ee54a2fbc53f14fa54e8a273264af0a1751347f0491f7a
+tidal,https://codeforces.com/contest/2291/submission/402763712,912.984,4750,53,64975,versions/tidal.cpp,b78252bbd5ed3e70ba07f54af5d61f3ef60a1c7357f1474f2bca53bd52aaf2ef

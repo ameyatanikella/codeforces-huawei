@@ -1,0 +1,66 @@
+{
+  "configuration": "97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64",
+  "digests": {
+    "v20": "dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa",
+    "v27b": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+    "v36": "2b75a3544eed5f3a6718db499b552b58782f5555893203eba3e80bb968d78d40",
+    "v36b": "031e80cf77703d0994dc30047192c084e18fa61e9873d67777e167fe8879f92a",
+    "v36c": "d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565",
+    "v36d": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+    "v37b": "2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b"
+  },
+  "exclude": "e8087c137cfe6f7d9550314280ab890b661d90b53af4437ebcfca36f9c21e421",
+  "methods": [
+    "v36c",
+    "v36d",
+    "v37b"
+  ],
+  "panels": [
+    {
+      "seed": 9499526723,
+      "shuffle": 780332,
+      "tag": "confirm37b1"
+    },
+    {
+      "seed": 3157969894,
+      "shuffle": 407320,
+      "tag": "confirm37b2"
+    },
+    {
+      "seed": 6532430599,
+      "shuffle": 628435,
+      "tag": "confirm37b3"
+    },
+    {
+      "seed": 7562847998,
+      "shuffle": 30581,
+      "tag": "confirm37b4"
+    }
+  ],
+  "precision": {
+    "batches": 4,
+    "detectable_12": 0.18178003674255594,
+    "detectable_24": 0.12853789666500107,
+    "empirical_panels": 0.31587565096420184,
+    "first": "v36b",
+    "halfwidth_12": 0.12724602571978916,
+    "mean": 0.1531221755250045,
+    "observed": 8,
+    "raw_siblings": 14,
+    "second": "v36",
+    "sensitivity_leave_one_family": [
+      0.19433093717464037,
+      0.22489447102846014
+    ],
+    "single_estimate": 0.22489447102846014
+  },
+  "shh": {
+    "shuffle": 785342,
+    "tag": "confirm37bshh"
+  },
+  "stress": {
+    "share": "0.55",
+    "shuffle": 418277,
+    "tag": "confirm37blimit"
+  }
+}

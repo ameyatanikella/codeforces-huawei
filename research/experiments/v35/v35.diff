@@ -1,0 +1,136 @@
+--- ../../sources/solver_v27b.cpp	2026-12-14 17:12:31
++++ ../../sources/solver_v35.cpp	2026-12-15 13:46:56
+@@ -1630,6 +1630,64 @@
+  }
+  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+  applyMove(s,inv);w.update(s,inv,-v);return false;
++}
++
++// Project a relaxed route to the legal domain. A DP edge is either a
++// singleton left in place or a rotation followed by one untouched agent.
++// That separator makes every changed arc belong to just one DP edge.
++// Charge exactly the reversed token pairs and use one common gain slope.
++// Rebuild and rescore the winner before publishing any improvement.
++static bool project(const State&s,int width,double stop){
++ if(s.F()<BEST_F-.0001)return false;
++ int next[506],left[505],right[505],prev[506],turn[506];
++ double dp[507];
++ int n=N;next[n]=n;
++ for(int i=n-1;i>=0;--i){
++  int u=s.p[i];
++  left[i]=i-lo[u];right[i]=hi[u]-i;
++  next[i]=(left[i]<0||right[i]<0)?i:next[i+1];
++ }
++ if(next[0]==n)return false;
++ fill_n(dp,n+2,-1e8);dp[0]=0;
++ for(int l=0;l<n;l++){
++  if((l&31)==0&&elapsed()>=stop)return false;
++  if(dp[l]<-1e6)continue;
++  int bad=next[l];
++  if(bad>l&&dp[l]>dp[l+1])dp[l+1]=dp[l],prev[l+1]=l,turn[l+1]=0;
++  if(bad>=n||bad-l>=width)continue;
++  // The first block shifts by r-b, in the intersection [loR,hiR].
++  // The second shifts by l-b. Its first violation or a crossed arc
++  // rules out every longer suffix for the same l,b.
++  int hiR=n,loR=1;
++  for(int b=l+1;b<min(n,l+width);b++){
++   loR=max(loR,-left[b-1]);hiR=min(hiR,right[b-1]);
++   if(loR>hiR)break;
++   int end=min({l+width,n,hiR+b});
++   if(end<=bad)continue;
++   for(int r=b+1;r<=end;r++){
++    if(left[r-1]<b-l||right[r-1]<l-b)break;
++    if(r<b+loR||r<=bad||(r<n&&next[r]==r))continue;
++    Move h{0,l,b,r-1};deltaBlock(s,h);
++    double z=dp[l]+h.dGi*.001*s.invQG-h.dEi*2e-6-h.dC*INV_B;
++    if(z<=dp[r+1])continue;
++    if(!precedenceBlock(s,h))break;
++    dp[r+1]=z;prev[r+1]=l;turn[r+1]=b;
++   }
++  }
++ }
++ int t=dp[n+1]>dp[n]?n+1:n;
++ if(dp[t]<-1e6)return false;
++ if(s.F()+dp[t]<=BEST_F+1e-12)return false;
++ auto q=s.p;
++ while(t){
++  int l=prev[t];
++  if(turn[t])rotate(q.begin()+l,q.begin()+turn[t],q.begin()+t-1);
++  t=l;
++ }
++ State result;result.init(q);
++ if(result.cost>B||result.F()<=BEST_F+1e-12||!validOrder(q))return false;
++ offerBest(result);
++ return true;
+ }
+ 
+ static State stash[64];
+@@ -1668,6 +1726,13 @@
+  const double lose=2.4;
+  invK=stepK;
+  if(invK&&N>=50)prepareIncoming();
++ // Four cycles give the late search repeated chances to leave a basin.
++ // Preserve the incumbent, history, and fast candidate tables. Only the
++ // current order and its window state roll back between cycles.
++ const double when=.63,amp=1.4;
++ const int pulses=4;
++ double pulse=.5;
++ int epoch=-1;
+  double fraction=0;
+  const double ramp=4.5,pivot=.15;
+ 
+@@ -1728,6 +1793,20 @@
+    tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+    double frac=(t-start)*invDur;fraction=frac;
++   if(soft&&frac>when&&frac<stopsoft){
++    double f=(frac-when)*pulses/(stopsoft-when);
++    pulse=f-int(f);
++    if(int(f)!=epoch){
++     if(epoch>=0&&!BEST.p.empty()){
++      s=BEST;
++      win.total=0;
++      win.init(s);
++      feasibleSamples=0;
++      for(int i=0;i<N;i++)hist[s.p[i]]=s.at(i+1);
++     }
++     epoch=int(f);
++    }
++   }else pulse=.5;
+    if(N>=20&&(iters&16383)==0){
+     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
+      BESTV[a]=-1e9;
+@@ -1758,6 +1837,9 @@
+     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
+    }
+    if(soft){
++    // A repaired route can improve BEST even if the ongoing search
++    // has not returned to feasibility. Continue from the live order.
++    if(frac>.48&&win.total&&!(iters&16383))project(s,36,deadline);
+     double u=frac/stopsoft;
+     if(u>=1.0)closeWindows();
+     else{
+@@ -1784,10 +1866,12 @@
+     if(ema<0)ema=ratio;
+     ema+=(ratio-ema)*rho;
+     double step=clamp(-lambda*log(.025+live*ema+(1-live)*rate/(target+1e-6)),-.06,.06);
+-    adj=clamp(adj+step,-1.8,1.0);
++    // Dampen feedback during a cycle so it cannot cancel the reheat.
++    adj=clamp(adj+(epoch<0?step:step*.14),-1.8,1.0);
+     last=accepted;
+    }
+-   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
++   double burst=epoch<0?0:amp*(.4-pulse);
++   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj+burst));
+   }
+   extension=recovery/invT;
+   Move m;
+@@ -2751,7 +2835,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27b. One instance per process.
++// Multi-Agent Collaboration Routing v35. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

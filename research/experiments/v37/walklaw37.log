@@ -1,0 +1,39 @@
+Verified 120 distributions with 965393 paths, 2282 site marginals, 777 link marginals and 20 larger instances.
+Verified 120 distributions with 965393 paths, 2282 site marginals, 777 link marginals and 20 larger instances.
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/walklaw37
+Validated 50 feasible witnesses with the official scorer
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v36/cftrial.py", line 219, in <module>
+    run_trial(args)
+    ~~~~~~~~~^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/v36/cftrial.py", line 102, in run_trial
+    run(tc, versions, inputs, a.tag, "sim", a.workers, a.share, a.rate, "default", a.shuffle, None,
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        baseline="v36d" if a.tag not in ("onset01", "structure01") else "v27b")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/tools/cfbench/runner.py", line 279, in run
+    arms = [build_arm(tc, v, mode) for v in labels]
+            ~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/tools/cfbench/build.py", line 166, in build_arm
+    binary = tc.compile(path, name + "-" + mode, script, flags)
+  File "/Users/ameya/Downloads/files/research/tools/cfbench/build.py", line 112, in compile
+    raise RuntimeError("Build failed for " + name + "\n" + p.stderr[-1700:])
+RuntimeError: Build failed for w0-sim
+/Users/ameya/Downloads/files/bin/cf_local/build/native-arm64-cxx20/w0-sim-45a511f7f2638a41.cpp:948:4: error: use of undeclared identifier 'assert'
+  948 |    assert(isfinite(partition));
+      |    ^~~~~~
+1 error generated.
+

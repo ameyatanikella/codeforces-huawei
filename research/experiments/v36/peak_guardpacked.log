@@ -1,0 +1,23 @@
+        4.64 real         4.50 user         0.10 sys
+            35602432  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2339  page reclaims
+                  13  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+                3429  involuntary context switches
+         39003763825  instructions retired
+         13223824463  cycles elapsed
+            35062120  peak memory footprint
+valid: yes
+cost: 3697082917 / 5373114855
+gain: 32302.946000
+risk: 46.266000
+points: 33.0482699513

@@ -1,0 +1,1 @@
+Determine how much of the trajectory is lost to soft feasibility. Measure three interventions that jointly perturb which global order is formed, by relaxing or tightening windows, paired with rapid collapse of late search temperature and full DP. Compare the best strategy on held-out siblings.

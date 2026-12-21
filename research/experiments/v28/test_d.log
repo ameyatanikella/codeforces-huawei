@@ -1,0 +1,56 @@
+Mon Dec 14 17:56:43 PST 2026
+after all 64980
+LF/lines/CRLF/aliases 64816 164 64980 47
+conflict tests 778470 feasible 37879, attempts 67351 repaired 0
+geometry 19598
+paired 79431, rejected 104664
+level 0 entries 116744 accepts 63324
+level 1 entries 29983 accepts 4169
+level 2 entries 25727 accepts 2591
+level 3 entries 23093 accepts 2208
+level 4 entries 20850 accepts 2132
+level 5 entries 18687 accepts 1896
+level 6 entries 16763 accepts 1615
+level 7 entries 15132 accepts 1496
+lifted 7689, gap checks 45635
+1200 small DP comparisons and 843 nested rearrangement checks
+type 0 checked 50204 (22587 feasible)
+type 1 checked 50915 (16414 feasible)
+type 2 checked 50251 (20433 feasible)
+type 3 checked 48995 (20452 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 17:57:22 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v28d efb2ae88ab84ee27ca35a50adf4ab07590b1d8ec688926000075245f15332db3
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.28272089 mean/max wall, max CPU, peak MiB 4.75224 4.770524 4.743647 18.2656
+v27b 25 valid 25 under 5s 25 total 912.8457221688 mean/max wall, max CPU, peak MiB 4.70604 4.728504 4.702848 26.0625
+v28d 25 valid 25 under 5s 25 total 912.7669193986 mean/max wall, max CPU, peak MiB 4.70629 4.726374 4.700922 27.1406
+All 75 outputs independently rescored.
+v20 total 911.2827208900 wall min mean max 4.74116 4.752236 4.770524 slowest shh_03_N497.in CPU max 4.743647 peak MiB 18.2656 shh_03_N497.in under 5s 25
+v27b total 912.8457221688 wall min mean max 4.689974 4.706037 4.728504 slowest shh_03_N497.in CPU max 4.702848 peak MiB 26.0625 shh_03_N497.in under 5s 25
+v28d total 912.7669193986 wall min mean max 4.689979 4.706289 4.726374 slowest shh_03_N497.in CPU max 4.700922 peak MiB 27.1406 shh_23_N497.in under 5s 25
+v28d vs v20 1.4841985086 W/L/T 17 1 7
+v28d vs v27b -0.0788027702 W/L/T 8 10 7
+default v20 25 QG cost risk total 1.8965 -1.2483 0.836 1.4842 95% bootstrap 0.8127 2.2279
+default v27b 25 QG cost risk total 0.5743 -0.6023 -0.0509 -0.0788 95% bootstrap -0.4855 0.3116
+Mon Dec 14 17:58:27 PST 2026
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v28d efb2ae88ab84ee27ca35a50adf4ab07590b1d8ec688926000075245f15332db3
+15 runs completed
+30 runs completed
+45 runs completed
+v27b 25 valid 25 under 5s 25 total 907.8567722184 mean/max wall, max CPU, peak MiB 4.72198 4.761917 4.71031 27.9844
+v28d 25 valid 25 under 5s 25 total 907.5801919601 mean/max wall, max CPU, peak MiB 4.72195 4.755763 4.709698 27.1406
+50 holdout orders checked
+v27b total 907.85677222 delta 0.000000 se 0.000000 WLT 0 0 25 95% interval 0.00000 0.00000
+max wall 4.761917 max cpu 4.71031 max RSS 27.9844
+v28d total 907.58019196 delta -0.276580 se 0.242577 WLT 6 12 7 95% interval -0.74717 0.16835
+max wall 4.755763 max cpu 4.709698 max RSS 27.1406
+v28d paired changes across two pools total -0.17769151 delta -0.177692 se 0.133698 WLT 6 13 6 95% interval -0.43812 0.07689

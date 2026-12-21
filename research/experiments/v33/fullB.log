@@ -1,0 +1,40 @@
+Mon Dec 14 21:52:57 PST 2026
+LF/lines/CRLF/aliases 64877 166 65043 49
+conflict tests 689850 feasible 36823, attempts 67319 repaired 0
+geometry 18586
+paired 73121, rejected 105140
+level 0 entries 110942 accepts 60120
+level 1 entries 29227 accepts 3672
+level 2 entries 25347 accepts 2234
+level 3 entries 22995 accepts 1835
+level 4 entries 21105 accepts 1536
+level 5 entries 19512 accepts 1353
+level 6 entries 18111 accepts 1245
+level 7 entries 16824 accepts 1126
+lifted 6685, gap checks 43097
+1200 small DP comparisons and 858 nested rearrangement checks
+type 0 checked 46195 (20238 feasible)
+type 1 checked 51844 (15594 feasible)
+type 2 checked 46276 (18877 feasible)
+type 3 checked 50753 (18384 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 21:53:36 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v33b acf042be705305a317107cca0137c17e920ebe8ba382e0d51f13d5340af66b63
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.5193955868 mean/max wall, max CPU, peak MiB 4.79684 4.863804 4.744703 17.0156
+v27b 25 valid 25 under 5s 25 total 912.6434304311 mean/max wall, max CPU, peak MiB 4.75129 4.81874 4.700893 26.125
+v33b 25 valid 25 under 5s 25 total 912.8223092286 mean/max wall, max CPU, peak MiB 4.74976 4.82065 4.706953 27.125
+All 75 outputs independently rescored.
+v20 total 911.5193955868 wall min mean max 4.751765 4.796841 4.863804 slowest shh_23_N497.in CPU max 4.744703 peak MiB 17.0156 shh_06_N497.in under 5s 25
+v27b total 912.6434304311 wall min mean max 4.709746 4.75129 4.81874 slowest shh_23_N497.in CPU max 4.700893 peak MiB 26.125 shh_13_N497.in under 5s 25
+v33b total 912.8223092286 wall min mean max 4.709601 4.749762 4.82065 slowest shh_23_N497.in CPU max 4.706953 peak MiB 27.125 shh_23_N497.in under 5s 25
+v33b vs v20 1.3029136418 W/L/T 16 2 7
+v33b vs v27b 0.1788787975 W/L/T 9 9 7
+Mon Dec 14 21:54:41 PST 2026

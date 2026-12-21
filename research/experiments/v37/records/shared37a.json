@@ -1,0 +1,11 @@
+{
+  "arm": "shared37a",
+  "bytes": 64385,
+  "crlf": 64507,
+  "lines": 122,
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "5aa64b61e282d25858db825af94aa1f7f48b798ca6d774d035309a9b16732a6f",
+  "sha256": "3c5d086e3c9c875540787dc6666ba6fdf9bd975b92a93ab023c3455395adf520"
+}

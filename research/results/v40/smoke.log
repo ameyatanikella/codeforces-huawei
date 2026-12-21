@@ -1,0 +1,57 @@
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 3659368871 / 5984973841
+gain: 33312.468000
+risk: 46.627000
+points: 36.4785466217
+        4.69 real         4.58 user         0.09 sys
+            37634048  maximum resident set size
+            37093736  peak memory footprint
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 3679642224 / 5984973841
+gain: 33344.181000
+risk: 46.190000
+points: 36.4121251072
+        4.68 real         4.59 user         0.07 sys
+            39780352  maximum resident set size
+            39240040  peak memory footprint
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 3642561378 / 5984973841
+gain: 33127.644000
+risk: 46.313000
+points: 36.4566772424
+        4.67 real         4.61 user         0.06 sys
+            39141376  maximum resident set size
+            38601064  peak memory footprint
+480 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+120 compact and readable orders agree.

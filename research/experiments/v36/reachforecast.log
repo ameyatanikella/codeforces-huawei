@@ -1,0 +1,13 @@
+prior n 168 r 0.7097 MAE 0.3976 with all 0.1612 0.8841
+size n 168 r -0.0012 MAE 0.6674 with all 1.1325 1.1604
+prior lag0.16 n 168 r 0.7107 MAE 0.3853 with all -0.2434 0.545 0.4411
+prior lag0.24 n 168 r 0.7248 MAE 0.3761 with all -0.2568 0.4917 0.5212
+prior lag0.36 n 168 r 0.7428 MAE 0.3612 with all -0.2267 0.4678 0.5962
+prior lag0.48 n 168 r 0.758 MAE 0.3468 with all -0.1803 0.4696 0.6516
+prior lag0.64 n 168 r 0.7609 MAE 0.3394 with all -0.1187 0.4941 0.6852
+prior short0.16 n 168 r 0.6882 MAE 0.3963 with all -0.0351 0.7335 0.2191
+prior short0.24 n 168 r 0.6891 MAE 0.3929 with all -0.0375 0.7229 0.2528
+prior short0.36 n 168 r 0.6888 MAE 0.3878 with all -0.0327 0.7165 0.3077
+prior short0.48 n 168 r 0.6878 MAE 0.3873 with all -0.0083 0.7202 0.3432
+prior short0.64 n 168 r 0.6848 MAE 0.393 with all 0.0529 0.7636 0.325
+fixed 0.7487

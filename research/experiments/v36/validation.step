@@ -1,0 +1,10 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/validation.cpp:2893:45: warning: variable 'rk' set but not used [-Wunused-but-set-variable]
+ 2893 |      int n=0,want=flip?u:v;int row[505];int rk=1,pk=1,ck=1;
+      |                                             ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/validation.cpp:2880:37: warning: unused variable 'limit' [-Wunused-variable]
+ 2880 |   FILE*outp=fopen(argv[3],"wb");int limit=atoi(envs("NEG","32"));
+      |                                     ^~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/validation.cpp:2883:7: warning: unused variable 'scores' [-Wunused-variable]
+ 2883 |   int scores[7][2][5]={};
+      |       ^~~~~~
+3 warnings generated.

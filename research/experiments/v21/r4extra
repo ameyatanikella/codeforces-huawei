@@ -1,0 +1,42 @@
+insert('static bool propose(','''struct Alternatives {
+ int key[505][8],sz[505]={};
+ void add(int u,int v){
+  if(u<0||v<0)return;
+  int *q=key[u],n=min(sz[u],8);
+  for(int k=0;k<n;++k)if(q[k]==v)return;
+  q[sz[u]++&7]=v;
+ }
+ int get(int u,RNG&rng){
+  int n=min(sz[u],8);
+  return n?key[u][rng.range(n)]:-1;
+ }
+};
+static Alternatives memory,past;
+static int hist,ph,alt,rangeh;
+static void remember(const State&s,Move&m){
+ auto link=[&](int i){int x=s.at(i-1),y=s.at(i);memory.add(x,y);past.add(y,x);};
+ link(m.a);link(m.c+1);
+ if(m.type==0)link(m.b);
+ if(m.type==1){link(m.a+1);link(m.c);}
+ if(m.type==2){link(m.j);link(m.b);}
+}''')
+rep('if(shortlist&&recent.count>=4&&(r1>>32)<1073741824u){','''if(shortlist && int((r1>>32)&31)<hist){
+   bool rev=ph && (r1&1);
+   int v=rev?past.get(px,rng):memory.get(px,rng);
+   if(v<0)return false;
+   y=s.pos[v];if(rev)swap(x,y);
+  }
+  else if(shortlist&&recent.count>=4&&(r1>>32)<1073741824u){''')
+rep('coalBwd[px]', 'coalBwd[s.p[x]]')
+rep('  Move m;\n  if(shortlist &&','  Move m;\n  if(shortlist &&')
+rep('   applyMove(s,m);\n   win.update','   if(hist)remember(s,m);\n   applyMove(s,m);\n   win.update')
+rep('   applyMove(s,m);\n  }\n  if(m.type==2)','   if(hist)remember(s,m);\n   applyMove(s,m);\n  }\n  if(m.type==2)')
+insert(' const int mode=atoi', ''' hist=atoi(envs("HIST","8"));ph=atoi(envs("PH","1"));alt=atoi(envs("ALT","0"));rangeh=atoi(envs("RANGE","0"));''')
+rep('if(hist)remember(s,m);\n   applyMove(s,m);\n   win.update','if(hist&&(!alt||win.total==0))remember(s,m);\n   applyMove(s,m);\n   win.update')
+rep('if(soft){\n   int old=win.before(m);','''if(rangeh&&d*invT> -rangeh&&d<0){
+   auto add=[&](int i,int j){int u=s.at(i-1),v=s.at(j);memory.add(u,v);past.add(v,u);};
+   if(m.type==0){add(m.a,m.b);add(m.b,m.c+1);add(m.c+1,m.a);}
+  }
+  if(soft){
+   int old=win.before(m);''')
+Path('lab.cpp').write_text(s)

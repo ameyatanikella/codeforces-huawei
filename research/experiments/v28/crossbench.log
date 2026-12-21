@@ -1,0 +1,6 @@
+('v20', 'v27b') weave pairs 25 better 3 gain 0.0190662 largest 0.0171801
+('v20', 'v28') weave pairs 25 better 4 gain 0.0214748 largest 0.0091317
+('v27b', 'v28') weave pairs 25 better 2 gain 0.0032619 largest 0.0021051
+('v20', 'v27b') splice pairs 25 better 4 gain 0.0617917 largest 0.0427255
+('v20', 'v28') splice pairs 25 better 5 gain 0.0402797 largest 0.0212565
+('v27b', 'v28') splice pairs 25 better 5 gain 0.0288556 largest 0.0191939

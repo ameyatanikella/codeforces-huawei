@@ -1,0 +1,19 @@
+v36c trellis 3156 28dd33645abbfe9923c598614a4946ca9fe4a93138486fb8f821df3e80d9c407
+quarry CRLF 64900 packed sha256 da86e1431a35910bfc4f3af705f2b39f68acc14cf11c5fb42ae94412ac169cab
+strata36 CRLF 64903 packed sha256 ebfe787170e9cfa8dae90440d062e2138cf55e3a164f1e03752ede234ce14a54
+contrast36 CRLF 64915 packed sha256 c3c505ccbf42d37a0c478725bb5cc3117aa829582196ec76120cd6c144d5f5ad
+reference 25 5 125
+capture1 12 9 108
+early 25 8 200
+shifts 12 9 108
+intermediates 12 8 96
+feedback 12 9 108
+combined 25 8 200
+turnover 12 9 108
+policy 12 9 108
+learn25 25 7 175
+identical 25 5 125
+linked 12 9 108
+contest25 25 8 200
+shadow 25 7 175
+depth25 25 5 125

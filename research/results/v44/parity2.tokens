@@ -1,0 +1,14 @@
+versions/v38_original.cpp 38153 tokens 0 renames
+versions/v36d.cpp 38009 tokens 83 renames
+bin/v44_study/receiver.cpp 38420 tokens 0 renames
+bin/v44_study/fixed_receiver.cpp 38437 tokens 0 renames
+bin/v44_study/thermal.cpp 38489 tokens 0 renames
+bin/v44_study/fixed_thermal.cpp 38506 tokens 0 renames
+bin/v44_study/thaw.cpp 38744 tokens 4 renames
+bin/v44_study/fixed_thaw.cpp 38761 tokens 4 renames
+bin/v44_study/quint.cpp 39773 tokens 22 renames
+bin/v44_study/fixed_quint.cpp 39790 tokens 22 renames
+bin/v44_study/quintLite.cpp 39773 tokens 22 renames
+bin/v44_study/fixed_quintLite.cpp 39790 tokens 22 renames
+bin/v44_study/quintHead.cpp 40040 tokens 30 renames
+bin/v44_study/fixed_quintHead.cpp 40057 tokens 30 renames

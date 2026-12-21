@@ -1,0 +1,202 @@
+Current search queue
+--------------------
+b19      Horizon1, latB/X, Weft, Island and Veil
+b19b     Siskin and Linnet. Hop and Blink checks, Zipper offline oracle
+         and legality, Pedigree, Ladder, latI, Aim, AimH, Beacon.
+b19c     New holdout panels, Loom comparison, Blink, Incline.
+b19d     Long-run timings, Estuary, Compass, Escrow and Zipper.
+b19e     Paired, tunnel, auction, joint, graft.
+b20      Eddy, Perch, Spark, Current, Wicket.
+b20b     Flare, Bend, Bridge.
+b21      Cairn, Triangle, Strand, Hop, Shoal and Fence.
+b21b     Tollgate, Facet, Zone.
+b22      Plover, Sextant, Crux.
+Use bash scripts as run manifests. New runs require new output names.
+Only one CPU-intensive block runs at a time, with 7 solver workers.
+New direction — price forced arcs by reoptimizing the assignment
+-----------------------------------------------------------------
+assignment_test.py verifies the exact gap lost by demanding one edge.
+Use the dummy end vertex N to obtain a perfect assignment respecting
+canBeAdj. Score each arc as gain minus risk and a small movement tax.
+Find the best cycle cover with a Hungarian solve and a separate dummy
+row/column. Compute nonnegative reduced costs. A complete assignment
+with i taking the match of j can be obtained by one alternating cycle,
+so use the cost of that arc plus the shortest return path. Distances
+with no use in the candidate list need only a cap. Try the effect on
+shortlisting, on the outgoing and incoming dual prices, and on the
+credit of poor links during multi-step repairs. Recompute or transpose
+at mirror time. The relaxed assignment need not itself be a route.
+b19c     Added the Nest and Ford probes on saved Harrier routes and
+         a short Beacon rerun with the diagnostic output enabled.
+b23      Cinder and Kiln reuse frequent directed links. Tether tests
+         complete scans of insertion gaps as a source of later proposals.
+b24      Spectrum, a shared implementation with 28 structural choices
+         and a prespecified interaction analysis on generated cases.
+b25      Flint, Amber and Spool. Use observed early adjacencies in the
+         candidate ranking or objective. Try to make two predicted
+         connections at the start of a single rotation. Each run starts
+         by forgetting everything that happened on previous instances.
+b26      Latitude and Caldera. Temporarily tilt the relative prices
+         of quality, risk and bill. Vary the cooling schedule with
+         measured score movement. Pair every intervention with its
+         exact opposite sign on each family and retain neutral controls.
+b24      Also verify the union-of-prefixes dynamic program (Fringe)
+         against small exhaustive instances and large saved order pairs.
+         Basin ranks candidate transfers with an approximate cycle cover
+         that shares rank preferences and global capacity constraints.
+         Retain the same group of candidates for each competing ranking.
+b27      Fringe and Basin live search. Includes a short diagnostic pass
+         that checks the DAG explicitly for partially relaxed solutions.
+b24      Retest the learned ranking on Alpine and Heath.
+b27      Prioritize Harbor. Use a logarithmic probability in both the
+         incoming and outgoing candidate orders. Measure whether more
+         frequent updates improve the actual score enough to pay for them.
+b26      Use antithetic.py inclination inclinationB inclinationX for
+         the three-term tilt. Reserve latitude for latB, latX, latI.
+b27      Test Jetty. Sample both ends of the proposed join with the
+         estimated matching frequencies, using the rank estimate to
+         decide which end to move. Compare against the same solver with
+         only the candidate list ranking changed (Ruff and Harbor).
+b27      Verify Prism with the same tests as Fringe and compare the
+         best triplet with its three constituent pairs. Use only the
+         14 saved orders in fringeRaw. Never infer a simulation gain
+         from the best point in a large portfolio of costly runs.
+b27r     Direct 2 by 2 study of scheduling and location-aware ranking.
+         From the b24 Broad and Mixed experiment select faster expiration
+         for chain failures, more frequent trials of consecutive cuts, and
+         a learned eligibility threshold. Fix this combination before
+         examining the second half on Indigo and Alpine. Test the four
+         solvers separately on the previously unused Canyon and Lagoon.
+         cross.py studyCanyon studyLagoon gives the pair effects.
+         Follow with live Basin, Fringe, Jetty. Harbor remains in b27.
+b29      Test 32 policy changes around Vireo, with paired opposite signs
+         across six panels and preselected interactions in gradient_results.
+b28      Tower adds a history of unsolved gaps with the required score
+         margin. Dispatch chooses amongst repairs requested in one
+         unchanged state. Prism adds a third topological order to Fringe.
+06:48 UTC standings, first at 915.283 and rank 15 at 915.017. Falcon
+at 913.786 is rank 165. No more recent personal entries than Kite.
+b27r     Two further checks. Glen finishes a prefix early by appending
+         unused pieces in order. Compare to regular beam search on
+         the same high-quality saved Falcon orders as Prism. The choice
+         of order is held fixed across algorithms. Arm 4194304 is the
+         unexpanded control. Quill isolates accepted vs skipped repairs,
+         while journaling the write history of hypothetical searches.
+b30      Use Quill labels to load fast local ranking models in Rail.
+         Test Glen during the final full solver search.
+
+07:22 UTC. Use b29 after b27r. Codeforces compiler timed out twice for
+Vireo. Sora moves GCC's optimization directive below the includes and
+limits optimization on nine initializers or alternatives. The main walk
+keeps O3. Petrel changes early depth and archive use on Kite. Plume
+implements the compact Quill reward rule on Sora. Spray also fits work-
+weighted logistic ranks for a subsequent timing test.
+b30   Run Rail at both fixed and phase-dependent rates, including the
+      reversed schedule. Keep 6 Glen variants, add 39 Marsh variants and
+      a full reconstruction check. Marsh tracks returns to a set of
+      successor choices by hashing groups instead of only the full route.
+b31   Spray, comparing repair reward to estimated work. Opposite local
+      training panels followed by four other evaluation panels.
+b32   Tile live screen, plus independent Flock reconstruction tests.
+b33   Flock live screen, varying piece selection and temperature.
+b34   Pinwheel equal-length cycles, rejecting intersecting slots and
+      verifying all incident precedences. The experiments vary
+      the budget for searching long cycles or the range of the slots.
+b35   Crescent extends a successful chain or chooses among additional
+      legal completions. Check saved gains, penalties, edges and
+      precedence during crescentTest, then run both independent panels.
+      Use crescent_results.py crescentTest crescentB crescentX.
+b29 gradient prospect. Use Canyon, Lagoon and Broad for learned policy
+    directions. Reserve Mixed, Indigo and Heath to evaluate them. For
+    one fixed policy, estimate the scaled effects with ridge .035,
+    choose at most the five strongest with |t| >= 1.8 that agree in
+    sign with the raw average. Only judge that joint direction on the
+    reserve. Also test prediction with a shrunk interaction between
+    each sign and the current instance's features from regime.py,
+    withholding each whole generator. Do not use observed judge values
+    to learn a conditional rule.
+b36   Moraine replaces the fixed proportional correction for the
+      placement-window price. It compares rolling legal fractions with
+      the average log of the weighted distance outside the windows,
+      and gradually raises the desired fraction of fully legal output.
+      Try independently of changing how placement limits are charged.
+      Use moraine_results.py moraineL moraineP 4 0 8192 16384 to review.
+b36   Ferry records old ranks as well as links, then tries to restore
+      the prior placement of an archived join. It may move either end
+      of that connection. Compare with controls that keep the coin
+      flip or deliberately move the other way at the same rates.
+b37   Schedule next, between b29 and b30. Salmon runs 4 archive rates
+      or schedules x 4 repair rates x 3 treatments of failed branches.
+      Mode 48 also has a long transposition lifetime. Analyze the
+      within-input main effects using salmon_results.py.
+b38   Canopy scores changes in the archive's diversity objective for
+      every alternative replacement. Use canopy_math.py as an independent
+      check, then canopy_results.py canopyTest and live Canyon and Tundra.
+b37   Loon, Dunlin, Scoter and Salmon with panels salmonP, salmonT,
+      salmonF and salmonD. Generate new families in fjord.py.
+b39   wake_results.py wakeTest, then wakeF wakeD. Uses Loon. Check
+      orientation continuity at both ends of every visited link.
+b37 splits after salmonT so b37f can include new contenders. A useful
+    summary is release_pairs.py - salmonP salmonT salmonF salmonD.
+    Run gradient_close.sh first and generate Cedar training data after
+    the release checks. Do not overwrite completed timing panels.
+b40 Cedar compares learned orders with observed link frequencies,
+    against Loon and switched-off controls. Requires cedar.dat.
+b41 Hazel estimates a movement rate at each endpoint, then forecasts
+    the number of distinct changes in one and fifteen periods. Compare
+    simple shrinkage, the opposite adjustment, and no correction. Run
+    hazel_math.py, then hazel_results.py hazelTest and hazelC hazelD.
+b42 Hinge moves both duplicated endpoints through an open directed
+    route exchange. Evaluate all ways of closing the two defects.
+    Compare different lengths, directions, history availability,
+    repeat suppression and heat. Mode 0 disables the move. Mode
+    8388608 uses the default move. With 16777216, check every
+    complete reconstruction against fullGEi and fullCost.
+    hinge_math.py found exactly 612 single paths in 3488 matchings.
+    Verify hingeTest, then hingeT and hingeF under hinge_results.py.
+b40 launches b43a ahead of Cedar. Rowan measures counterfactual decisions
+    at the internal nodes of Dunlin's search. Check that the original
+    continuation gives exactly the same gains, cost, risk and window
+    debt in the shadow search. Audit every returned route. Compare a
+    feature subset using only link quality with one that includes the
+    failed-rotation memo, age, window effects, and proposal source.
+    Use the reverse direction of each training panel to verify the
+    row-centered ridge estimates. No live selection from summing best
+    observed outcomes, which would be an unavailable comparison.
+b43 live Rowan on Prairie and Tundra. Run rowan_results.py rowanP
+    rowanT. Mode 0 disables reordering. Modes 1-12 use each of four
+    feature sets with win probability, a mixed reward, or that reward
+    minus an effort charge. 2050/2060 add the computational cost with
+    zero weight. 1026/1035 move deliberately the opposite way.
+b44 Alder. A single alternative is chosen from every level along the
+    first path. On backtracking, spend the retry at the selected depth.
+    Compare deepest (1024), earliest (2048), best predicted (1048576)
+    and various priority rules. The first two are useful controls.
+    Run alder_results.py alderTest and alderC alderH.
+b45 Linden solves the joint ordering and insertion of up to eight
+    free pieces among a fixed sequence by dynamic programming. Compare
+    all insertion locations with those suggested by nearby high-value
+    links. Check the window charges, order and score of reconstructions,
+    including full enumeration in small cases. lindenPostF and D on
+    saved routes, followed by live lindenCheck and lindenP and D.
+    Mode 0 disables, 12 ordinary, 13 greedy only, 67108864 random gap.
+b43 begins with a small paired check of four window optimizations. Use
+    wind_results.py windTest. In meter4 on Custom Invocation, try modes
+    1, 2, 3, 4, 0, then put each family number and 16 mean/SE pairs into
+    meter4.tsv, and use wind_results.py judge to read the differences.
+    All comparisons occur within each search, in a random order of all
+    sixteen settings per group. Mode bits 1 reuse prior charge, 2 direct
+    scalar charge, 4 one-sided shift bound, 8 skip the horizontal sum.
+b47a Juniper collects counterfactuals at the true retry point after
+    backtracking. Hold the rejected path's touched memo and rotation
+    history in place, compare against the actual second choice, mask
+    the spent retry and check that its score and state exactly match.
+    Select using only cross-validated synthetic groups. Compare 0..2
+    compact scores, 3..5 with shared link variables, 6..8 wider score,
+    9..11 using the existing priority plus a few corrections.
+b47 uses two new generators with independent seeds for the same input
+    models, Vale (tight) and Mesa (planted). Select alternatives with the
+    retry-specific model and no extra retry. Confirm priority equivalence
+    when ranking rewards are set to 0, validate stored gain and charges.
+    Use juniper_results.py juniperTest and juniperV juniperM. Mode 0 is
+    original, 69 zero change, 32773 overlap and 65541 cache only.

@@ -1,0 +1,63 @@
+seed edf     F=9.013542 cost/B=0.8217
+seed sidney  F=9.013542 cost/B=0.8217
+seed nn      F=9.814565 cost/B=0.8677
+seed cc      F=9.152736 cost/B=0.8794
+seed joint   F=9.931020 cost/B=0.8447
+seed joint   F=9.921976 cost/B=0.8391
+seed joint   F=9.904334 cost/B=0.8593
+seed joint   F=9.928515 cost/B=0.8294
+seed joint   F=9.884163 cost/B=0.8451
+seed joint   F=9.920270 cost/B=0.8453
+seed joint   F=9.838486 cost/B=0.8625
+seed joint   F=9.928471 cost/B=0.8256
+seed joint   F=9.918655 cost/B=0.8397
+seed joint   F=9.919352 cost/B=0.8333
+seed joint   F=9.903718 cost/B=0.8520
+seed joint   F=9.776166 cost/B=0.8219
+chosen seed joint; cycle-cover bound (x1/QG) 45256.699
+anneal: iters=794880 accepted=3530 T0=0.000628
+anneal: iters=826880 accepted=3745 T0=0.000628
+anneal: iters=800512 accepted=3900 T0=0.000628
+anneal: iters=900608 accepted=4114 T0=0.000628
+anneal: iters=798208 accepted=3849 T0=0.000628
+anneal: iters=840448 accepted=4013 T0=0.000628
+anneal: iters=838656 accepted=4019 T0=0.000628
+anneal: iters=872192 accepted=4176 T0=0.000628
+anneal: iters=840704 accepted=3877 T0=0.000628
+anneal: iters=824576 accepted=3652 T0=0.000628
+anneal: iters=820480 accepted=3598 T0=0.000628
+anneal: iters=817920 accepted=3875 T0=0.000628
+anneal: iters=829952 accepted=3813 T0=0.000628
+anneal: iters=798976 accepted=3754 T0=0.000628
+anneal: iters=875520 accepted=4086 T0=0.000628
+anneal: iters=873728 accepted=3904 T0=0.000628
+anneal: iters=858112 accepted=3959 T0=0.000628
+anneal: iters=862208 accepted=4035 T0=0.000628
+anneal: iters=850944 accepted=3878 T0=0.000628
+anneal: iters=774912 accepted=3582 T0=0.000628
+anneal: iters=833024 accepted=4011 T0=0.000628
+anneal: iters=892416 accepted=4006 T0=0.000628
+anneal: iters=793856 accepted=3679 T0=0.000628
+anneal: iters=856576 accepted=3974 T0=0.000628
+anneal: iters=805888 accepted=4120 T0=0.000628
+anneal: iters=821248 accepted=3560 T0=0.000628
+anneal: iters=783104 accepted=3764 T0=0.000628
+anneal: iters=825088 accepted=3773 T0=0.000628
+anneal: iters=816896 accepted=3814 T0=0.000628
+anneal: iters=834816 accepted=3636 T0=0.000628
+init pop 30 best 10.290401 mean 10.282913 t=1.01
+gen 20 t=1.08 best 10.291222 mean 10.283486 children 3357 invalid 3134 improved 30
+gen 40 t=1.15 best 10.291222 mean 10.283583 children 6623 invalid 6230 improved 36
+gen 60 t=1.22 best 10.291222 mean 10.283583 children 9911 invalid 9371 improved 36
+gen 80 t=1.29 best 10.291222 mean 10.283583 children 13255 invalid 12565 improved 36
+gen 100 t=1.37 best 10.291222 mean 10.283588 children 16535 invalid 15676 improved 37
+gen 120 t=1.44 best 10.291222 mean 10.283588 children 19928 invalid 18904 improved 37
+gen 140 t=1.51 best 10.291222 mean 10.283588 children 23170 invalid 21969 improved 37
+gen 160 t=1.58 best 10.291222 mean 10.283588 children 26368 invalid 25009 improved 37
+gen 180 t=1.66 best 10.291222 mean 10.283588 children 29633 invalid 28112 improved 37
+gen 200 t=1.73 best 10.291222 mean 10.283588 children 32932 invalid 31238 improved 37
+gen 220 t=1.81 best 10.291222 mean 10.283588 children 36209 invalid 34343 improved 37
+gen 240 t=1.88 best 10.291222 mean 10.283588 children 39470 invalid 37453 improved 37
+gen 260 t=1.96 best 10.291222 mean 10.283588 children 42777 invalid 40602 improved 37
+ga: gens=266 children=43767 invalid=41544 improved=37 merges=92424 cycles/pair=5.5
+final F=10.291274 cost/B=0.82529 points~38.913695 time=1.98

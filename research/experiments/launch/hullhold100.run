@@ -1,0 +1,14 @@
+Reference v38_original
+run hullhold100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 500
+100 / 500
+200 / 500
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3621.873929  905.46848  -0.01039  0.06920   39/35/26    0    2.0097    42.02
+v36d      100  3621.749770  905.43744  -0.04143  0.11424   37/40/23    0    2.0099    41.97
+meridian  100  3622.151893  905.53797  +0.05910  0.08320   40/33/27    0    2.0125    45.84
+v38_original 100  3621.915500  905.47888  +0.00000  0.00000    0/0/100    0    2.0100    41.83
+sundial   100  3622.422959  905.60574  +0.12686  0.05477   49/30/21    0    2.0102    45.94
+/Users/ameya/Downloads/files/bin/cf_local/runs/hullhold100/scores.csv

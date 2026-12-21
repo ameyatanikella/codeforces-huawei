@@ -1,0 +1,52 @@
+/Users/ameya/Downloads/files/research/results/cf_local/validation.md 27e30dd9952a9f91813bc939aeacf616c43977990d618c8fa200aa2eb08b95cb
+Report arithmetic, input formats, replay, failed attempts and invalid histories passed.
+Wed Dec 16 18:36:38 UTC 2026
+check_new
+0
+fold_study 1
+    raise ValueError((f, p.returncode, p.stderr[-250:]))
+ValueError: (PosixPath('/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/drift1/hollow0_11_N240_thermalpath:ROUTE_RNG=93871.bin'), -6, ' 157 177 34 50 54 68 219 48 178 176 227 98 182 163 19 214 99 185 201 13 170 146 5 36 193 87 113 192 186 144 155 46 206 \nAssertion failed: (abs(pick.profit-value)<1.e-9&&value<pick.upper+1.e-9), function measureMotion, file fold_study.cpp, line 2951.\n')
+Wed Dec 16 18:37:12 UTC 2026
+Wed Dec 16 18:37:12 UTC 2026
+coherent
+0
+split -0.17625 -0.00924 0.07309 -0.24011 0.0 0.10833 -0.20788 -0.1044 7 14 0.12035 0.3631
+rotations -0.05478 0.20541 0.05068 -0.31086 0.0 0.0969 -0.09992 -0.00338 8 13 0.58379 0.98801
+joint_only -0.10534 -0.28992 0.15973 0.02485 0.0 0.09344 -0.13762 -0.02241 8 13 0.31566 0.75461
+two_directions 0.08604 0.14077 0.19707 -0.2518 0.0 0.08118 0.03945 0.12021 13 8 0.31104 0.8026
+Wed Dec 16 18:47:08 UTC 2026
+submission_holdout_d
+0
+v36d vs v36c 25 -33.3285 fixed families mix -99.7392 -0.0461 positive panels 0 / 1
+v36d vs v36 25 -32.8412 fixed families mix -99.163 0.4827 positive panels 0 / 1
+v36d vs v36b 25 -33.0708 fixed families mix -99.5738 0.3282 positive panels 0 / 1
+v36d vs v20 25 -31.2081 fixed families mix -97.9128 2.5647 positive panels 0 / 1
+Wed Dec 16 18:53:14 UTC 2026
+regression_d
+0
+shh36d 25 v36c-v36b 0 0.25772 0.62544 -0.36772 0.03888 0.06558 0.3912 0.00162
+shh36d 25 v36d-v27b 1 -32.6506 0.67015 -33.32075 1.38381 6.59644 0.36107 -1.32232
+shh36d 25 v36d-v36c 1 -33.32855 -0.03178 -33.29677 1.35639 6.63046 0.11422 -1.32902
+/Users/ameya/Downloads/files/research/results/cf_local/validation.md 3aef4a786b61d049e5410561435904768cb5653f85c08d0dd6a4150bcf09c4c6
+Wed Dec 16 18:53:16 UTC 2026
+related
+0
+selected strong
+held by profile strong ordinary 0.007253 0.009404 5 5
+held by profile balanced ordinary 0.01239 0.005761 7 3
+held by profile denseb dense 0.001352 0.02185 5 5
+Wed Dec 16 18:53:40 UTC 2026
+compact2
+0
+scatter 0.03973 0.04175 0.19816 -0.20018 0.0 0.09808 0.00198 0.10148 12 9 0.6982 0.98734
+cut -0.06401 -0.06037 0.13794 -0.14157 0.0 0.08433 -0.09141 -0.0098 12 9 0.47467 0.88708
+group_moves -0.06392 -0.04345 0.12983 -0.15029 0.0 0.10338 -0.103 0.00021 11 10 0.55916 0.94307
+scores -0.04639 -0.03995 0.07066 -0.0771 0.0 0.07476 -0.07079 -0.00068 13 8 0.55849 0.94244
+Wed Dec 16 19:03:43 UTC 2026
+bill_study
+0
+held 6 0 0.4 0 11 -0.075807 0.023376 0.005561 0.001196 0.002672 0.000709 0.005246 0.00114
+held 6 0 0.4 1 11 -0.137464 0.041173 0.009388 0.003201 0.007643 0.001687 0.006444 0.001409
+held 14 8 0.4 0 11 -0.049744 0.015694 0.007213 0.00138 0.004105 0.001669 0.005714 0.001535
+held 14 8 0.4 1 11 -0.087317 0.026001 0.014978 0.003015 0.009025 0.003482 0.00768 0.002048
+Wed Dec 16 19:03:51 UTC 2026

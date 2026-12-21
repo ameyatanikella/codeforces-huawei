@@ -1,0 +1,71 @@
+CRLF after 62 66428
+after all 64997
+LF/lines/CRLF/aliases 64748 249 64997 131
+conflict tests 778470 feasible 37879, attempts 67166 repaired 0
+hole accept 59438 reject 6562 long 17664
+geometry 19598
+paired 79826, rejected 104227
+level 0 entries 116887 accepts 63841
+level 1 entries 29326 accepts 4017
+level 2 entries 25266 accepts 2629
+level 3 entries 22603 accepts 2276
+level 4 entries 20301 accepts 2081
+level 5 entries 18205 accepts 1799
+level 6 entries 16397 accepts 1730
+level 7 entries 14650 accepts 1453
+lifted 7689, gap checks 45635
+1200 small DP comparisons and 843 nested rearrangement checks
+type 0 checked 50204 (22587 feasible)
+type 1 checked 50915 (16414 feasible)
+type 2 checked 50251 (20433 feasible)
+type 3 checked 48995 (20452 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 17:43:38 PST 2026
+confirm_b.csv 280 ['v20', 'v27b', 'v28', 'v28b'] max times 1.9151 1.9073 1.9092 1.9105
+profile 50 906.0629 907.4067 907.5606 907.6702
+   vs v20: +1.6073 SE 0.3906 WLT 31 7 12  QG C R L 0.3579 -0.2568 0.0854 0.1864
+   vs v27b: +0.2635 SE 0.1587 WLT 24 12 14  QG C R L 0.0952 -0.0813 0.0149 0.0289
+   vs v28: +0.1097 SE 0.1502 WLT 18 20 12  QG C R L 0.0944 -0.0857 0.003 0.0117
+unplanted 20 956.5675 958.9736 959.3214 959.0426
+   vs v20: +2.4750 SE 0.3481 WLT 19 1 0  QG C R L 0.1963 -0.1337 0.1979 0.2605
+   vs v27b: +0.0690 SE 0.2332 WLT 11 9 0  QG C R L -0.0374 0.0519 -0.002 0.0125
+   vs v28: -0.2788 SE 0.3608 WLT 9 11 0  QG C R L 0.014 0.0207 -0.058 -0.0233
+profile+unplanted 70 920.4928 922.1401 922.3494 922.3481
+   vs v20: +1.8553 SE 0.2982 WLT 50 8 12  QG C R L 0.3117 -0.2216 0.1175 0.2076
+   vs v27b: +0.2079 SE 0.1307 WLT 35 21 14  QG C R L 0.0573 -0.0432 0.0101 0.0242
+   vs v28: -0.0013 SE 0.1490 WLT 27 31 12  QG C R L 0.0714 -0.0553 -0.0144 0.0017
+all 70 920.4928 922.1401 922.3494 922.3481
+   vs v20: +1.8553 SE 0.2982 WLT 50 8 12  QG C R L 0.3117 -0.2216 0.1175 0.2076
+   vs v27b: +0.2079 SE 0.1307 WLT 35 21 14  QG C R L 0.0573 -0.0432 0.0101 0.0242
+   vs v28: -0.0013 SE 0.1490 WLT 27 31 12  QG C R L 0.0714 -0.0553 -0.0144 0.0017
+block 4 3.0652 0.9814 1.2102
+ind 4 3.359 -0.2091 -0.7934
+mix 4 2.3321 -0.6804 -0.4669
+risk 4 1.7725 0.1584 -0.7825
+tight 4 1.8464 0.0946 -0.5615
+profiles v20 50 QG cost risk total 3.2769 -2.3454 0.6758 1.6073 95% bootstrap 0.9271 2.4116
+unplanted v20 20 QG cost risk total 1.6098 -1.1336 1.9988 2.475 95% bootstrap 1.8126 3.1327
+profiles v27b 50 QG cost risk total 0.8693 -0.6913 0.0855 0.2635 95% bootstrap -0.0156 0.5945
+unplanted v27b 20 QG cost risk total -0.285 0.5716 -0.2177 0.069 95% bootstrap -0.381 0.5096
+Mon Dec 14 17:44:47 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v28b c3104642b368c26d5b839ffb418f7f07b99ad45438a18a6a9c7fe9a99632d2ed
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.15732149 mean/max wall, max CPU, peak MiB 4.79269 4.883629 4.748321 17.2188
+v27b 25 valid 25 under 5s 25 total 912.7987381435 mean/max wall, max CPU, peak MiB 4.7466 4.837353 4.709837 27.5469
+v28b 25 valid 25 under 5s 25 total 912.5416311211 mean/max wall, max CPU, peak MiB 4.74494 4.827032 4.712347 26.7188
+All 75 outputs independently rescored.
+v20 total 911.1573214900 wall min mean max 4.744506 4.792686 4.883629 slowest shh_06_N497.in CPU max 4.748321 peak MiB 17.2188 shh_18_N478.in under 5s 25
+v27b total 912.7987381435 wall min mean max 4.700625 4.746601 4.837353 slowest shh_06_N497.in CPU max 4.709837 peak MiB 27.5469 shh_15_N493.in under 5s 25
+v28b total 912.5416311211 wall min mean max 4.698456 4.744938 4.827032 slowest shh_05_N434.in CPU max 4.712347 peak MiB 26.7188 shh_15_N493.in under 5s 25
+v28b vs v20 1.3843096311 W/L/T 17 2 6
+v28b vs v27b -0.2571070224 W/L/T 7 11 7
+default v20 25 QG cost risk total 1.4963 -0.8488 0.7368 1.3843 95% bootstrap 0.7931 2.0779
+default v27b 25 QG cost risk total -0.1825 0.4243 -0.4989 -0.2571 95% bootstrap -0.7608 0.2356
+Mon Dec 14 17:45:52 PST 2026

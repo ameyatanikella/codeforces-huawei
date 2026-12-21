@@ -1,0 +1,9 @@
+plain      n 12 avg -0.43468 SE 0.05741 wins 0 overlap 0.608 avg passes 0.0
+pop        n 12 avg -0.59175 SE 0.08520 wins 0 overlap 0.579 avg passes 0.0
+price      n 12 avg -0.34181 SE 0.05383 wins 0 overlap 0.618 avg passes 0.0
+rank       n 12 avg -0.41146 SE 0.05533 wins 0 overlap 0.598 avg passes 0.0
+relay      n 12 avg -0.52962 SE 0.08342 wins 0 overlap 0.586 avg passes 0.0
+repeat     n 12 avg -0.01167 SE 0.01166 wins 4 overlap 0.660 avg passes 0.0
+short      n 12 avg -0.49594 SE 0.07372 wins 0 overlap 0.580 avg passes 0.0
+v36d       n 12 avg +0.00894 SE 0.01577 wins 7 overlap 0.670 avg passes 0.0
+v38        n 12 avg +0.01167 SE 0.01166 wins 8 overlap 1.000 avg passes 0.0

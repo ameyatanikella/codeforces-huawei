@@ -1,0 +1,14 @@
+52 63 12 all omit panels bondC bondL resinA resinH quarryW quarryA
+signal filter       pairs wins   pct    gain  leave 1 out min/max
+score  first         66   28  42.4 -0.0288 -0.0836 -0.0032 ties 0
+score  disagree      16    6  37.5 -0.0864 -0.1204 -0.0097 
+score  agree         50   22  44.0 -0.0104 -0.0825 +0.0350 
+score  both 1SE      17   12  70.6 +0.1116 -0.1330 +0.1667 
+rank   first         66   32  48.5 +0.0017 -0.0469 +0.0363 ties 0
+rank   disagree      23    8  34.8 -0.0564 -0.1199 +0.0339 
+rank   agree         43   24  55.8 +0.0328 -0.0401 +0.0894 
+rank   both 1SE      12   11  91.7 +0.2413 +0.1480 +0.2906 
+bill   first         66   29  43.9 -0.0376 -0.0848 +0.0004 ties 0
+bill   disagree      20   14  70.0 +0.0878 +0.0071 +0.1361 
+bill   agree         46   15  32.6 -0.0921 -0.1345 -0.0522 
+bill   both 1SE      30    8  26.7 -0.1323 -0.1757 -0.0872 

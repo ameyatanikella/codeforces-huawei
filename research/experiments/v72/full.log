@@ -1,0 +1,14 @@
+Reference v38_original
+run screen72 native-arm64-cxx23 sim rate 1.9578 workers 9 jobs 400
+work check 1 rate 1.7082 host cpu share 0.996 workers 9
+100 / 400
+200 / 400
+work check 2 rate 1.4115 host cpu share 0.974 workers 9
+300 / 400
+400 / 400
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3600.731402  900.18285  -0.11357  0.08627   31/46/23    0    3.4443    41.88
+v36d      100  3601.043703  900.26093  -0.03550  0.06934   43/34/23    0    3.4366    41.72
+v72       100  3600.990361  900.24759  -0.04883  0.10914   38/41/21    0    3.4488    41.81
+v38_original 100  3601.185699  900.29642  +0.00000  0.00000    0/0/100    0    3.4354    41.45
+/Users/ameya/Downloads/files/bin/cf_local/runs/screen72/scores.csv

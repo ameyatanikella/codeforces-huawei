@@ -1,0 +1,5 @@
+Cuts (1, 7, 9, 5) A [1, 8, 9, 6, 7, 10] B [2, 3, 4, 5] slot 4 rotation 2 final cuts 6 3
+Enumerated 40320 fixed-end permutations.
+other 1 6 4 5 2 3 7 8 9 10 492 points: 68.6256092445
+reference 1 2 3 4 5 6 7 8 9 10 540 points: 71.9462032402
+winner 1 8 9 6 4 5 2 3 7 10 564 points: 73.6065002380

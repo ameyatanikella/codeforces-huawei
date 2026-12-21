@@ -1,0 +1,1 @@
+Learn the positions and displacement of each agent from the distribution of near-optimal sampled routes. Use it to constrain selected windows and to center restricted state-space searches. Progressively widen the search in uncertain regions. Compare directly to unmodified v38.

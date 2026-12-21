@@ -1,0 +1,15 @@
+N 28 SD score bill risk quality judge 0.066 0.315 0.178 0.256 0.118
+bill r     risk quality local official -0.643 -0.88 -0.379 0.508
+bill slope risk quality local official -0.363 -0.716 -0.08 0.19
+cheap chough,gannet,lapwing,teal,turnstone,curlew,jacana costly eagle,auk,grebe,petrel,skua,avocet,wigeon
+diff -0.057 0.777 -0.27 -0.565 0.115
+N 12 SD score bill risk quality judge 0.104 0.385 0.229 0.353 0.146
+bill r     risk quality local official -0.606 -0.896 -0.673 -0.417
+bill slope risk quality local official -0.36 -0.822 -0.182 -0.159
+cheap robin,coot,kiwi costly pochard,puffin,sanderling
+diff -0.177 0.916 -0.334 -0.759 -0.174
+N 41 SD score bill risk quality judge 0.078 0.382 0.196 0.318 0.132
+bill r     risk quality local official -0.656 -0.912 -0.476 -0.035
+bill slope risk quality local official -0.338 -0.759 -0.097 -0.012
+cheap lapwing,teal,stilt,turnstone,curlew,razorbill,jacana,robin,coot,kiwi costly eagle,auk,grebe,petrel,skua,avocet,wigeon,eider,guillemot,plume
+diff -0.118 0.917 -0.312 -0.723 -0.0

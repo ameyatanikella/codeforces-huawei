@@ -1,0 +1,769 @@
+// Relay: a single permutation walk with reversible transactions and an archive of prefix sets.
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <limits>
+#include <numeric>
+#include <utility>
+#include <vector>
+using namespace std;
+using I=long long;
+using U=uint64_t;
+constexpr int M=504;
+static clock_t CPU_START;
+static chrono::steady_clock::time_point T_START;
+static double knob(const char*key,double fallback){
+ auto ptr=getenv(key);return ptr?atof(ptr):fallback;
+}
+static double elapsed(){
+ double wall=chrono::duration<double>(chrono::steady_clock::now()-T_START).count();
+ double cpu=double(clock()-CPU_START)/CLOCKS_PER_SEC;
+ return max(wall,cpu);
+}
+static double budget;
+static bool trace,check;
+struct Random{
+ U a=123456789;
+ U bits(){ U x=(a+=0xa0761d6478bd642fULL);__uint128_t w=__uint128_t(x)*(x^0xe7037ed1a0b428dbULL);return U(w)^U(w>>64); }
+ int pick(int n){return int((uint64_t(uint32_t(bits()))*n)>>32);}
+ double uniform(){return ((bits()>>11)+.5)*0x1p-53;}
+} dice;
+struct Input {
+ unsigned char data[65536];int at=0,end=0;
+ int next(){
+  if(at==end){at=0;end=int(fread(data,1,sizeof data,stdin));if(!end)return 0;}
+  return data[at++];
+ }
+ I num(int places=0){
+  int c=next();while(c&&c<33)c=next();
+  I v=0;
+  while(c>='0'&&c<='9'){v=v*10+c-'0';c=next();}
+  if(c=='.'){
+   c=next();
+   while(c>='0'&&c<='9'){
+    if(places>0){v=v*10+c-'0';--places;}
+    c=next();
+   }
+  }
+  while(places-->0)v*=10;
+  return v;
+ }
+} input;
+struct Task {
+ int len,rate,lo,hi;
+ vector<int> before,after;
+ bitset<M> prev,next;
+} job[M];
+static int n,arcs;
+static I base,cap;
+static double fixedQ,mu,unit;
+static uint32_t edge[M][M];
+constexpr unsigned mask=(1u<<19)-1;
+inline int benefit(unsigned w){return w&mask;}
+inline int risk(unsigned w){return w>>19;}
+inline double cash(unsigned w,double slope){return benefit(w)*slope-2.*risk(w);}
+static double logScore(I g,I e,I cost){
+ return 1e6*log(max(.000001,fixedQ+g))-2.*e-cost*mu;
+}
+static void load(){
+ n=int(input.num());I init=input.num();cap=input.num();mu=1.e6/cap;
+ for(int i=1;i<=n;i++){
+  fixedQ+=input.num(3);auto&x=job[i];x.len=int(input.num());x.rate=int(input.num());
+  base+=x.len*input.num()+init*x.rate;
+ }
+ for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)edge[i][j]=unsigned(input.num(3));
+ for(int i=1;i<=n;i++)for(int j=1;j<=n;j++)edge[i][j]+=unsigned(input.num(3))<<19;
+ arcs=int(input.num());
+ for(int k=0;k<arcs;k++){
+  int i=int(input.num()),j=int(input.num());job[i].after.push_back(j);job[j].before.push_back(i);
+ }
+ int cnt[M]={},seq[M],tail=0;
+ for(int i=1;i<=n;i++){
+  auto&x=job[i];x.lo=input.num()-1;x.hi=input.num()-1;
+  if(!(cnt[i]=int(x.before.size())))seq[tail++]=i;
+ }
+ for(int k=0;k<tail;k++){
+  int a=seq[k];
+  for(int b:job[a].after){
+   job[b].prev|=job[a].prev;job[b].prev.set(a);
+   if(!--cnt[b])seq[tail++]=b;
+  }
+ }
+ for(int k=n;k-->0;){
+  int a=seq[k];
+  for(int b:job[a].after){job[a].next|=job[b].next;job[a].next.set(b);}
+ }
+ for(int pass=0;pass<2;pass++)for(int dir:{1,-1}){
+  for(int k=0;k<n;k++){
+   auto&x=job[seq[dir==1?k:n-1-k]];int list[M],u=0;
+   const auto& closure=dir==1?x.prev:x.next;
+   for(int j=1;j<=n;j++)if(closure[j])list[u++]=dir==1?job[j].lo:n-1-job[j].hi;
+   sort(list,list+u);int t=0;
+   for(int j=0;j<u;j++)t=max(t,list[j])+1;
+   if(dir==1)x.lo=max(x.lo,t);else x.hi=min(x.hi,n-1-t);
+  }
+ }
+}
+struct Result{
+ int p[M];double score=-1.e100;
+ I bill=0,g=0,e=0;
+ bool evaluate(const int*order,bool always=false){
+  int loc[M];fill_n(loc,n+1,-1);
+  I tok=0,c=base,b=0,r=0;int last=0;
+  for(int k=0;k<n;k++){
+   int u=order[k];if(u<1||u>n||loc[u]>=0)return false;
+   auto&x=job[u];if(k<x.lo||k>x.hi)return false;
+   for(int a:x.before)if(loc[a]<0)return false;
+   loc[u]=k;unsigned w=edge[last][u];
+   b+=benefit(w);r+=risk(w);last=u;c+=tok*x.rate;tok+=x.len;
+  }
+  if(!always&&c>cap)return false;
+  double f=logScore(b,r,c);
+  if(!always&&score>=f-1e-8)return false;
+  copy_n(order,n,p);bill=c;g=b;e=r;score=f;return true;
+ }
+} answer,cheap;
+static double points(double f){return 100*exp(f/1.e6)/max(1.,fixedQ+100000.*(n-1));}
+// Every schedule respects remaining deadline capacity and precedence.
+static bool construct(double slope,double loadPrice,double noise,int mode){
+ int in[M],due[M]={},ready[M],out[M],nr=0,cur=0,limit=-1;
+ double key[M]={};I debit[M]={};
+ for(int a=1;a<=n;a++){
+  auto&x=job[a];++due[x.hi];in[a]=int(x.before.size());
+  if(!in[a])ready[nr++]=a;
+  key[a]=double(x.rate)/max(1,x.len);
+  if(!mode)for(int b=1;b<=n;b++)debit[a]+=max(0LL,I(x.len)*job[b].rate-I(x.rate)*job[b].len);
+ }
+ for(int k=0;k<n;k++){
+  {
+   int demand=0;limit=k;
+   while(limit<n){demand+=due[limit];if(demand>=limit+1-k)break;++limit;}
+  }
+  int who=-1;double best=-1.e100;
+  for(int t=0;t<nr;t++){
+   int a=ready[t];auto&x=job[a];if(x.lo>k||x.hi>limit)continue;
+   double pr=mode==1?key[a]:mode==2?-double(x.hi):cash(edge[cur][a],slope)-loadPrice*debit[a]*mu+noise*dice.uniform();
+   if(pr>best){best=pr;who=t;}
+  }
+  if(who<0)return false;
+  int v=out[k]=cur=ready[who];ready[who]=ready[--nr];--due[job[v].hi];
+  for(int a:job[v].after)if(!--in[a])ready[nr++]=a;
+  if(!mode)for(int a=1;a<=n;a++)debit[a]-=max(0LL,I(job[a].len)*job[v].rate-I(job[a].rate)*job[v].len);
+ }
+ Result test;if(!test.evaluate(out,true))return false;
+ if(cheap.score<-1e90||test.bill<cheap.bill)cheap=test;
+ if(test.bill<=cap&&test.score>answer.score)answer=test;
+ return true;
+}
+static void seed(){
+ double g=fixedQ;
+ for(int a=1;a<=n;a++){
+  int best=0;for(int b=1;b<=n;b++)best=max(best,benefit(edge[a][b]));
+  g+=.8*best;
+ }
+ double slope=1e6/max(1.,g);unit=1000+38000*slope;
+ construct(slope,0,0,2);construct(slope,0,0,1);
+ for(double c:{.75,.15,2.,.04,6.,1.4,0.,24.,.5,80.,4.,1.e5}){
+  if(elapsed()>.08*budget)break;
+  construct(slope,c,.015*unit,0);
+ }
+}
+// Small exact base case for tight budgets and arbitrary reward.
+static void tiny(){
+ int v[M],used[M]={};bool done=false;int calls=0;
+ auto dfs=[&](auto&&self,int k,I c,I tok,I g,I r)->void{
+  if(c>cap||done)return;
+  if(!(++calls&8191)&&elapsed()>.9*budget)done=true;
+  if(k==n){if(logScore(g,r,c)>answer.score)answer.evaluate(v);return;}
+  for(int i=1;i<=n;i++)if(!used[i]&&job[i].hi<k)return;
+  for(int i=1;i<=n;i++)if(!used[i]&&job[i].lo<=k){
+   bool ok=true;for(int p:job[i].before)if(!used[p])ok=false;
+   if(!ok)continue;
+   used[i]=1;v[k]=i;unsigned w=k?edge[v[k-1]][i]:0;
+   self(self,k+1,c+tok*job[i].rate,tok+job[i].len,g+benefit(w),r+risk(w));used[i]=0;
+  }
+ };
+ dfs(dfs,0,base,0,0,0);
+}
+// Cut slots are numbered 0..n. Exchange [a,b) with [b,c).
+struct Change{
+ int a,b,c,dg,dr,violation;I cost;
+};
+struct Order {
+ int id[M],pos[M],due[M],early[M],pen[M],load[M],pref[M];
+ I tokens[M],rates[M],bill,g,r;double slope;int debt;
+ inline int left(int k)const{return k?id[k-1]:0;}
+ void prices(){slope=1.e6/max(1.,fixedQ+g);}
+ void sync(int i){
+  int v=id[i];pos[v]=i;auto&x=job[v];
+  early[i]=x.lo-i;due[i]=i-x.hi;
+  tokens[i+1]=tokens[i]+x.len;rates[i+1]=rates[i]+x.rate;
+  pref[i+1]=pref[i]+load[v]*max({0,early[i],due[i]});
+ }
+ void init(const Result&z){
+  copy_n(z.p,n,id);id[n]=0;
+  tokens[0]=rates[0]=pref[0]=0;fill_n(load,n+1,1);
+  for(int k=0;k<n;k++)sync(k);
+  bill=z.bill;g=z.g;r=z.e;debt=pref[n];prices();
+ }
+ inline Change make(int a,int b,int c)const{
+  int x=left(a),y=left(b),z=left(c),u=id[a],v=id[b],w=id[c];
+  unsigned prev=edge[x][u]+edge[y][v]+edge[z][w],cur=edge[x][v]+edge[z][u]+edge[y][w];
+  I dc=(tokens[c]-tokens[b])*(rates[b]-rates[a])-(rates[c]-rates[b])*(tokens[b]-tokens[a]);
+  return {a,b,c,benefit(cur)-benefit(prev),risk(cur)-risk(prev),0,dc};
+ }
+ inline double upper(const Change&h,double price)const{return h.dg*slope-2.*h.dr-price*h.cost;}
+ inline double delta(const Change&h,double price)const{
+  double x=h.dg*slope*1e-6;
+  double gain=fabs(x)<.025?x*(1.-x*(.5-x*(1./3-x*.25))):log(max(.000001,fixedQ+g+h.dg)/max(.000001,fixedQ+g));
+  return gain*1e6-h.dr*2.-h.cost*price;
+ }
+ bool precedes(const Change&h)const{
+  if(!arcs)return true;
+  int a=h.a,b=h.b,c=h.c;
+  if(b-a<c-b){
+   for(int i=a;i<b;i++)for(int v:job[id[i]].after)if(unsigned(pos[v]-b)<unsigned(c-b))return false;
+  }else for(int i=b;i<c;i++)for(int v:job[id[i]].before)if(unsigned(pos[v]-a)<unsigned(b-a))return false;
+  return true;
+ }
+ inline int refund(int a,int c)const{return debt?pref[c]-pref[a]:0;}
+ inline bool assess(Change&h,int maxDist,double room,double fee)const{
+  int acc=-refund(h.a,h.c);
+  if(room<=fee*acc)return false;
+  for(int step=0;step<2;step++){
+   int i=step?h.b:h.a,end=step?h.c:h.b,shift=step?h.a-h.b:h.c-h.b;
+   for(;i<end;i++){
+    int d=max(early[i]-shift,due[i]+shift);
+    if(d>0){
+     if(d>maxDist)return false;
+     acc+=d*load[id[i]];
+     if(acc*fee>=room)return false;
+    }
+   }
+  }
+  h.violation=acc;return true;
+ }
+ void verify()const{
+  I G=0,R=0,C=base,t=0,h=0;int D=0;
+  for(int i=0;i<n;i++){
+   int v=id[i];unsigned e=edge[left(i)][v];G+=benefit(e);R+=risk(e);
+   if(pos[v]!=i||tokens[i]!=t||rates[i]!=h||pref[i]!=D){fprintf(stderr,"prefix pos %d vs %d spent %lld vs %lld debt %d vs %d\n",pos[v],i,tokens[i],t,pref[i],D);abort();}
+   for(int x:job[v].before)if(pos[x]>=i)abort();
+   D+=max({0,job[v].lo-i,i-job[v].hi})*load[v];C+=t*job[v].rate;t+=job[v].len;h+=job[v].rate;
+  }
+  if(D!=debt||G!=g||R!=r||C!=bill||pref[n]!=D){fprintf(stderr,"D %d/%d G %lld/%lld R %lld/%lld C %lld/%lld\n",D,debt,G,g,R,r,C,bill);abort();}
+ }
+ inline void move(Change h){
+  int a=h.a,l=h.b-a,d=h.c-h.b,buf[M];int*p=id+a;
+  if(l<=d){memcpy(buf,p,4*l);memmove(p,p+l,d*4);memcpy(p+d,buf,l*4);}
+  else{memcpy(buf,p+l,d*4);memmove(p+d,p,l*4);memcpy(p,buf,d*4);}
+  for(int i=a;i<h.c;i++)sync(i);
+  if(h.violation)for(int j=h.c+1;j<=n;j++)pref[j]+=h.violation;
+  debt+=h.violation;g+=h.dg;r+=h.dr;bill+=h.cost;prices();
+  if(check)verify();
+ }
+ void undo(Change h){
+  move({h.a,h.a+(h.c-h.b),h.c,-h.dg,-h.dr,-h.violation,-h.cost});
+ }
+ inline void record(){
+  if(!debt&&bill<=cap&&logScore(g,r,bill)>answer.score+1e-7)answer.evaluate(id);
+ }
+} route;
+
+static void rescueBudget(){
+ if(answer.score>-1e90||cheap.score<-1e90)return;
+ route.init(cheap);
+ double stop=budget*.96;
+ for(int it=0;elapsed()<stop;it++){
+  double best=0;Change chosen{};
+  for(int k=0;k<5000;k++){
+   int a=dice.pick(n-1),c=a+2+dice.pick(n-1-a);
+   if(dice.bits()&1)c=min(n,a+2+dice.pick(16));
+   int b=(dice.bits()&1)?a+1:c-1;
+   auto h=route.make(a,b,c);
+   double f=double(h.cost)-double(cap)*.00005*dice.uniform();
+   if(f>=best||!route.assess(h,0,1,0)||!route.precedes(h))continue;
+   best=f;chosen=h;
+  }
+  if(chosen.b)route.move(chosen);
+  else route.init(cheap);
+  if(route.bill<=cap){route.record();break;}
+  if(route.bill<cheap.bill)cheap.evaluate(route.id,true);
+  if(it%30==29)route.init(cheap);
+ }
+}
+constexpr int L=24;
+struct List {
+ int cnt=0,v[L]={};float weight[L]={};
+ inline void add(int x,float f,int lim=L){
+  int j=cnt;
+  if(j>=lim){if(weight[lim-1]>=f)return;j=lim-1;}else ++cnt;
+  while(j&&weight[j-1]<f){v[j]=v[j-1];weight[j]=weight[j-1];--j;}
+  v[j]=x;weight[j]=f;
+ }
+};
+struct Menu {
+ List out[M],in[M],choice[M],enter[M];
+ double value[M][M],ask[M],pay[M];
+ int strong[M],where[M],last[M][16]={},hist=0;
+ void prepare(){
+  double w0=route.slope;
+  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++){
+   auto &x=job[u],&y=job[v];
+   bool valid=u!=v&&!x.prev[v]&&max(x.lo+1,y.lo)<=min(x.hi+1,y.hi)&&(x.next&y.prev).none();
+   value[u][v]=valid?cash(edge[u][v],w0):-1.e20;
+  }
+  for(int t=0;t<6;t++){
+   for(int i=1;i<=n;i++){
+    double a=-1.e10,b=a;
+    for(int j=1;j<=n;j++){
+     double f=t%2?value[j][i]-ask[j]:value[i][j]-pay[j];
+     if(f>a)b=a,a=f;else b=max(f,b);
+    }
+    if(a<-1.e8)a=0;if(b<-1.e8)b=a;
+    double &z=t%2?pay[i]:ask[i];z=.5*z+.26*b+.24*a;
+   }
+  }
+  for(int u=1;u<=n;u++)for(int v=1;v<=n;v++)if(value[u][v]>-1.e10){
+   out[u].add(v,value[u][v]-.76*pay[v]);
+   in[v].add(u,value[u][v]-.76*ask[u],12);
+  }
+  for(int u=1;u<=n;u++){choice[u]=out[u];enter[u]=in[u];}
+ }
+ void sample(){
+  for(int i=0;i<n;i++)last[route.id[i]][hist&15]=route.id[i+1];
+  ++hist;
+ }
+ int backward[M],forward[M],weak[M],nweak=0;
+ void pack(){
+  nweak=0;
+  for(int i=0;i<n;i++){
+   int u=route.id[i],v=route.id[i+1],h=0;
+   if(hist>=4)for(int j=0;j<min(hist,16);j++)h+=last[u][j]==v;
+   strong[u]=h;
+   double f=cash(edge[u][v],route.slope)-ask[u]-pay[v];
+   if(v&&f<-.10*unit&&h<=9)weak[nweak++]=u;
+  }
+  auto tight=[&](int u,int v){
+   return strong[u]>=11||(out[u].cnt&&out[u].v[0]==v&&in[v].v[0]==u&&strong[u]>=3);
+  };
+  for(int i=0;i<n;i++){
+   int u=route.id[i],v=route.left(i);
+   backward[u]=i&&tight(v,u)?min(14,backward[v]+1):1;
+  }
+  for(int i=n;i-->0;){
+   int u=route.id[i],v=route.id[i+1];
+   forward[u]=v&&tight(u,v)?min(14,forward[v]+1):1;
+  }
+ }
+ void update(int u){
+  auto &a=choice[u];a.cnt=0;
+  int i=route.pos[u];
+  auto &row=out[u];
+  for(int k=0;k<row.cnt;k++){
+   int v=row.v[k],j=route.pos[v],old=route.left(j);
+   int l=min(i,j)+1,r=max(i,j);I x=route.tokens[r]-route.tokens[l],y=route.rates[r]-route.rates[l];
+   double sign=i<j?mu:-mu;
+   double ca=(x*job[u].rate-y*job[u].len)*sign,cb=(y*job[v].len-x*job[v].rate)*sign;
+   int da=max({0,job[u].lo-j+int(i<j),j-int(i<j)-job[u].hi});
+   int db=max({0,job[v].lo-i-int(i<j),i+int(i<j)-job[v].hi});
+   double wa=.55*ca+unit*min(1.35,.12*da),wb=.55*cb+unit*min(1.35,.12*db);
+   double opportunity=old?cash(edge[old][v],route.slope)-ask[old]:0.;
+   double f=cash(edge[u][v],route.slope)-.48*opportunity-.40*pay[v]-min(wa,wb);
+   f+=unit*(.40*(k==0)-.11*strong[old]/16.-.41*abs(i-j)/n-.63*(i+1==j));
+   a.add(v+((wb<wa?2:1)<<10),f);
+  }
+ }
+} menu;
+// One draw pays for every cut in a transaction, including temporary losses.
+struct Walk {
+ double price,fee,temperature,exponential[4096];
+ int depth,dist,trials;
+ long long attempts=0,closed=0,nested=0,iterations=0;
+ I seen[18];int path[18];
+ double window(const Change&h)const{return route.refund(h.a,h.c)*fee;}
+ int weak(const Change&h)const{
+  int found=-1;double worst=1.e30;
+  for(int p:{h.a,h.a+h.c-h.b,h.c})if(p&&p<n){
+   int a=route.id[p-1],b=route.id[p];double f=cash(edge[a][b],route.slope);
+   if(f<worst)worst=f,found=p;
+  }
+  return found;
+ }
+ double loss(int i,int j)const{
+  int a=route.left(i),b=route.id[j];
+  return a&&b?menu.ask[a]+menu.pay[b]-cash(edge[a][b],route.slope):0.;
+ }
+ bool follow(Change h,double room,int level){
+  seen[level]=route.bill;path[level]=route.g;
+  route.move(h);
+  int pivot=weak(h);
+  double high=-2.3*temperature,free=0;Change more{};
+  if(pivot>0){
+   auto &o=menu.choice[route.id[pivot-1]],&e=menu.enter[route.id[pivot]];
+   int no=min(5,o.cnt),ne=min(5,e.cnt);
+   for(int t=0;t<trials&&ne+no;t++){
+    bool forward=t%2==0;
+    int m=forward?no:ne;if(!m)continue;
+    int rank=(t/2)%m,d=1+t/(2*m);
+    int i=forward?pivot:route.pos[e.v[rank]]+1;
+    int j=forward?route.pos[o.v[rank]&1023]:pivot;
+    if(i==j||i==j+1)continue;
+    for(int s=0;s<2;s++){
+     int k=s?j+d:i-d;
+     if(i<j){if(k<0||k>n)continue;}else if(k<=j||k>=i)continue;
+     int a=min(i,k),c=max(j,k);
+     if(i>j)a=j,c=i;
+     int b=i+j+k-a-c;
+     if(a==h.a&&c==h.c&&b==a+c-h.b)continue;
+     Change z=route.make(a,b,c);
+     double top=room+route.upper(z,price);
+     double floor=level?min(0.,high-.8*unit):0.;
+     if(top+window(z)<=floor||!route.assess(z,dist,top-floor,fee))continue;
+     double rem=room+route.delta(z,price)-fee*z.violation;
+     if(rem<=floor)continue;
+     bool loop=false;
+     for(int r=level;r<=depth;r++)if(seen[r]==route.bill+z.cost&&path[r]==route.g+z.dg){loop=true;break;}
+     if(loop)continue;
+     if(rem>0){
+      if(!route.precedes(z))continue;
+      route.move(z);nested+=level<depth;return true;
+     }
+     if(level){
+      double opt=rem+min(.8*unit,.92*max({loss(a,b),loss(b,c),loss(c,a)}));
+      if(opt>high&&route.precedes(z)){high=opt;more=z;free=rem;}
+     }
+    }
+   }
+  }
+  if(more.b&&follow(more,free,level-1))return true;
+  route.undo(h);return false;
+ }
+ double swaps;int exchangeK;
+ // Interchange the outer pieces in [a,b),[b,c),[c,d).
+ bool exchange(){
+  int u=menu.nweak&&dice.pick(4)==0?menu.weak[dice.pick(menu.nweak)]:1+dice.pick(n);
+  auto &row=menu.choice[u];if(!row.cnt)return false;
+  int i=route.pos[u]+1,j=route.pos[row.v[dice.pick(1+dice.pick(min(11,row.cnt)))]&1023];
+  if(i>j)swap(i,j);
+  if(j-i<2)return false;
+  auto arc=[&](int x,int y){return edge[route.left(x)][route.id[y]];};
+  double coin=temperature*exponential[dice.bits()&4095];
+  auto raw=arc(i,j)+arc(j,i),old=arc(i,i)+arc(j,j);
+  bool dir=dice.bits()&1;
+  for(int t=0;t<exchangeK;t++){
+   int len=1+dice.pick(min(6,j-i-1)),len2=(dice.bits()&1)?len:1+dice.pick(5);
+   int a=i-(dir?len:0),b=a+len,c=j-(dir?len2:0),d=c+len2;
+   dir=!dir;
+   if(a<0||b>=c||d>n)continue;
+   int x=dir?b:a,y=dir?d:c;
+   auto add=raw+arc(x,y)+arc(y,x),rem=old+arc(x,x)+arc(y,y);
+   I dc=(route.tokens[d]-route.tokens[b])*(route.rates[c]-route.rates[a])-(route.tokens[c]-route.tokens[a])*(route.rates[d]-route.rates[b]);
+   Change h={a,b,d,benefit(add)-benefit(rem),risk(add)-risk(rem),0,dc};
+   int penalty=-route.refund(a,d);
+   if(coin+route.upper(h,price)<=fee*penalty)continue;
+   double room=coin+route.delta(h,price);
+   auto shift=[&](int l,int r,int step){
+    if(!step)return true;
+    for(int k=l;k<r;k++){
+     int z=max(route.early[k]-step,route.due[k]+step);
+     if(z>0){
+      penalty+=route.load[route.id[k]]*z;
+      if(z>dist||penalty*fee>=room)return false;
+     }
+    }
+    return true;
+   };
+   if(!shift(a,b,d-b)||!shift(c,d,a-c)||!shift(b,c,len2-len)||room<=penalty*fee)continue;
+   bool legal=true;
+   for(int z=a;z<b;z++)for(int v:job[route.id[z]].after)if(route.pos[v]<d&&route.pos[v]>=b)legal=false;
+   for(int z=c;z<d;z++)for(int v:job[route.id[z]].before)if(route.pos[v]>=b&&route.pos[v]<c)legal=false;
+   if(!legal)continue;
+   int tmp[M],*q=route.id;
+   copy(q+a,q+b,tmp);copy(q+c,q+d,tmp+len);
+   memmove(q+a+len2,q+b,(c-b)*sizeof(int));
+   copy(tmp,tmp+len,q+d-len);copy(tmp+len,tmp+len+len2,q+a);
+   for(int k=a;k<d;k++)route.sync(k);
+   for(int k=d+1;k<=n;k++)route.pref[k]+=penalty;
+   route.bill+=dc;route.r+=h.dr;route.g+=h.dg;route.debt+=penalty;route.prices();
+   if(check){fprintf(stderr,"exchange %d %d %d %d\n",a,b,c,d);route.verify();}
+   swaps++;return true;
+  }
+  return false;
+ }
+ bool propose(double progress){
+  U x=dice.bits();
+  int a=int((uint64_t(uint32_t(x))*n)>>32)+1;
+  if(((x>>56)&7)==0&&menu.nweak)a=menu.weak[dice.pick(menu.nweak)];
+  int i=route.pos[a]+1,j,d=1+int((x&65535)*6>>16);bool right=(x>>49)&1;
+  auto&row=menu.choice[a];
+  if((x>>60)==15||!row.cnt){
+   j=dice.pick(n);
+  }else{
+   int enc;
+   if((x>>60)<4&&menu.hist>=4){
+    enc=menu.last[a][dice.pick(min(16,menu.hist))];
+    if(!enc)return false;
+   }else{
+    int m=min(row.cnt,arcs*4<n?7:13);
+    int y=(x>>32)&255,z=(x>>40)&255;
+    int rank=((1+((y*m)>>8))*z)>>8;
+    enc=row.v[rank];
+   }
+   j=route.pos[enc&1023];
+   if(enc>1023&&((x>>51)&3))right=enc>>11;
+   if(((x>>53)&7)<5)d=right?menu.forward[route.id[j]]:menu.backward[a];
+  }
+  if(i==j||i==j+1)return false;
+  int v=route.id[j],u=right?v:a,at=right?i-int(i>j):j-int(i<j);
+  if(at+dist<job[u].lo||at>job[u].hi+dist)return false;
+  int k=right?j+d:i-d;
+  if(i>j)k=clamp(k,j+1,i-1);else k=clamp(k,0,n);
+  int l=i>j?j:min(k,i),r=i>j?i:max(k,j),mid=i+j+k-l-r;
+  Change h=route.make(l,mid,r);
+  double coin=temperature*exponential[dice.bits()&4095];
+  double val=route.upper(h,price);
+  double room=val+coin;
+  bool repair=room+window(h)<=0;
+  if(repair){
+   if(progress<.016||trials==0)return false;
+   double credit=coin*(2.45+4.45*progress*progress);
+   if(val+credit<0){
+    if(!depth||!(x&131072)||val+credit<-1.3*unit)return false;
+    if(val+credit+.78*max({loss(l,mid),loss(mid,r),loss(r,l)})<=0)return false;
+   }
+   if(!route.precedes(h)||!route.assess(h,dist,1.e40,fee))return false;
+   ++attempts;
+   if(follow(h,coin+route.delta(h,price)-h.violation*fee,depth)){++closed;return true;}
+   return false;
+  }
+  if(!route.assess(h,dist,room,fee)||!route.precedes(h))return false;
+  if(coin+route.delta(h,price)<=h.violation*fee)return false;
+  route.move(h);return true;
+ }
+ void run(double stop);
+} walk;
+
+struct Archive{
+ static constexpr int S=5504,A=18000,B=4096,H=16384;
+ struct Vertex{U hash;int sum,head;I tokens;};
+ struct Label{double value;short last,next;};
+ struct Step{short prev,x,y;};
+ struct Layer{
+  int count,labels;short table[H],first[3][B],next[3][S];
+  Vertex cells[S];Label states[A];
+  void clear(){
+   count=labels=0;memset(table,0,sizeof table);memset(first,0,sizeof first);
+  }
+  static int bucket(U h,int j){return (h>>(j*12))&(B-1);}
+  int get(U h,int sum){
+   unsigned slot=(h*0x9e3779b97f4a7c15ULL)>>50;
+   while(table[slot]){
+    int q=table[slot];if(cells[q].hash==h&&cells[q].sum==sum)return q;
+    slot=(slot+1)&(H-1);
+   }
+   int q=table[slot]=++count;
+   cells[q]={h,sum,-1,0};
+   for(int j=0;j<3;j++){
+    auto &v=first[j][bucket(h,j)];next[j][q]=v;v=q;
+   }
+   return q;
+  }
+ } layer[3];
+ Step path[M][A];
+ struct Path{U key;int sum,latest;};
+ Path active[S];
+ unsigned short keyAt[M][S],due[M][S];
+ int count=0,limit=clamp(int(knob("SAVES",3100)),0,S-3);
+ double next=knob("BEGIN",.27),step=(.986-next)/max(limit,1);
+ U tag[M];int pairs[1024][1024];
+ void init(){
+  Random r;r.a=137391;
+  for(int u=1;u<=n;u++){
+   U noise=r.bits();
+   // Differences involving two jobs leave one of three fields intact.
+   tag[u]=(U(u)<<55)|((noise>>12&524287ULL)<<36)|((noise&4095ULL)<<(12*(u%3)));
+   for(int v=1;v<u;v++)pairs[u+v][(tag[u]^tag[v])>>36&1023]=u;
+  }
+ }
+ void save(int j,const int*p){
+  int end=n;
+  for(int k=n-1;k>=0;k--){
+   int a=p[k];keyAt[k][j]=a;due[k][j]=end;end=min(end,job[a].hi);
+  }
+ }
+ void push(double f){
+  if(count<limit&&f>=next){save(count++,route.id);next+=step;}
+ }
+ long long hits=0,two=0,steps=0;
+ void solve(double stop){
+  if(count==0||elapsed()>=stop)return;
+  double t0=elapsed();init();save(count,answer.p);
+  bool bridge=knob("GAPS",0)>0;
+  int num=count+1;fill_n(active,num,Path{0,0,-1});
+  auto &root=layer[0];root.clear();root.get(0,0);root.cells[1].head=0;
+  root.states[0]={0,0,-1};root.labels=1;
+  double rate=1.e6/max(1.,fixedQ+answer.g);
+  double ref=0,high=1e-6;I tok=0;int last=0,at=-1;
+  double baseline=answer.score;
+  for(int k=1;k<=n;k++){
+   if(elapsed()>=stop)break;
+   auto&to=layer[k%3];to.clear();
+   int target=0;
+   for(int i=0;i<num;i++){
+    int a=keyAt[k-1][i];auto&h=active[i];h.key^=tag[a];h.sum+=a;
+    h.latest=max(h.latest,job[a].lo);
+    if(h.latest>=k||due[k-1][i]<k)continue;
+    target=to.get(h.key,h.sum);
+   }
+   for(int skip=1;skip<=1+int(bridge&&k>=2);skip++){
+    auto&src=layer[(k-skip)%3];
+    for(int i=1;i<=src.count;i++){
+     auto&old=src.cells[i];if(old.head<0)continue;
+     auto visit=[&](int q,int x,int y){
+      int a=k-skip;
+      if(a<job[x].lo||a>job[x].hi)return;
+      if(y&&(k-1<job[y].lo||k-1>job[y].hi||job[x].prev[y]))return;
+      double best=-1.e100;int from=-1;
+      for(int s=old.head;s>=0;s=src.states[s].next){
+       auto&w=src.states[s];double e=w.value+cash(edge[w.last][x],rate);
+       if(e>best){best=e;from=s;}
+      }
+      I tokens=old.tokens+job[x].len;
+      best-=old.tokens*job[x].rate*mu;
+      if(y){best+=cash(edge[x][y],rate)-tokens*job[y].rate*mu;tokens+=job[y].len;two++;}
+      ++hits;
+      int v=y?y:x;auto&dest=to.cells[q];dest.tokens=tokens;
+      int z=dest.head;while(z!=-1&&to.states[z].last!=v)z=to.states[z].next;
+      if(z<0){
+       if(to.labels>=A)return;
+       z=to.labels++;to.states[z]={(double)-1e110,(short)v,(short)dest.head};dest.head=z;
+      }
+      if(best>to.states[z].value){
+       to.states[z].value=best;path[k][z]={(short)from,(short)x,(short)y};
+      }
+     };
+     for(int j=0;j<(skip==1?2:3);j++){
+      int b=Layer::bucket(old.hash,j);
+      for(int q=to.first[j][b];q;q=to.next[j][q]){
+       auto&v=to.cells[q];U h=old.hash^v.hash;
+       if(j&&((h&4095U)==0||(j==2&&!(h&0xfff000U))))continue;
+       int sum=v.sum-old.sum;
+       if(skip==1){
+        if(sum<=0||sum>n||tag[sum]!=h)continue;
+        visit(q,sum,0);
+       }else{
+        if(sum<3||sum>=2*n)continue;
+        int x=pairs[sum][(h>>36)&1023],y=sum-x;if(!x||(tag[x]^tag[y])!=h)continue;
+        visit(q,x,y);visit(q,y,x);
+       }
+      }
+     }
+    }
+   }
+   steps+=to.labels;
+   int u=answer.p[k-1],w=k<n?answer.p[k]:0;
+   ref+=cash(edge[k>1?answer.p[k-2]:0][u],rate)-tok*job[u].rate*mu;tok+=job[u].len;
+   for(int i=to.cells[target].head;i>=0;i=to.states[i].next){
+    auto&z=to.states[i];
+    double improvement=z.value-ref+cash(edge[z.last][w],rate)-cash(edge[u][w],rate);
+    if(improvement>high){high=improvement;last=i;at=k;}
+   }
+  }
+  if(at>0){
+   int seq[M];copy_n(answer.p,n,seq);int k=at;
+   while(k>0){auto x=path[k][last];last=x.prev;if(x.y)seq[--k]=x.y;seq[--k]=x.x;}
+   answer.evaluate(seq);
+  }
+  if(trace)fprintf(stderr,"dp %.5f samples %d reached %lld pairs %lld labels %lld improvement %.9f\n",elapsed()-t0,count,hits,two,steps,points(answer.score)-points(baseline));
+ }
+} library;
+void Walk::run(double stop){
+ for(int i=0;i<4096;i++)exponential[i]=-log((i+.5)/4096.);
+ int cross=knob("X",18);exchangeK=knob("XK",4);
+ trials=knob("TRIES",15);
+ int maxDepth=clamp(int(knob("DEPTH",7)),0,14);
+ double rate0=knob("RATE",.047),cool=knob("COOL",.048),on=knob("DEEP",.355);
+ double start=elapsed(),span=max(.00001,stop-start),factor=.38;
+ int prev[M]={},pass=0,shift=0;
+ bitset<M> used[M];double novel=1.,change=1.,penalty=1.;
+ int valid=0,idx=0;depth=0;
+ menu.sample();menu.pack();
+ double bias=max(0.,min(3.,(route.bill*mu/1e6-.87)*6.))+knob("BRAKE",0);
+ for(int u=1;u<=n;u++)menu.update(u);
+ while(true){
+  double f=(elapsed()-start)/span;
+  if(f>=1)break;
+  if((iterations&8191)==0){
+   if(iterations){
+    int edits=0,news=0,travel=0;
+    for(int k=0;k<n;k++){
+     int u=route.id[k],v=route.id[k+1];edits+=prev[u]!=v;news+=!used[u][v];
+     travel+=min(12,abs(k-menu.where[u]));
+     menu.where[u]=k;prev[u]=v;used[u].set(v);
+    }
+    novel+=.17*(news/(edits+.03*n)-novel);
+    if(f>.18&&novel<.06)on=min(f,on);
+    double goal=rate0*pow(cool,f*(1.1-.1*f));
+    double total=n*(1-exp(-1.4*goal*8192/n));
+    double adj=exp(.47*clamp(travel/(9.*edits+.27*n)-(1.2-.42*f),-.6,.6));
+    change+=.27*(edits*adj/(total+.1)-change);
+    double ratio=.88*change+.12*pass/(8192*goal);
+    factor=clamp(factor*exp(clamp(-.052*log(.02+ratio),-.06,.06)),.012,.64);
+    penalty=clamp(penalty*exp(.105*(.012-valid/32.)),.04,5.);
+    valid=pass=0;
+   }
+   if((iterations&65535)==0){
+    menu.sample();
+    for(int k=0;k<n;k++){
+     int&x=route.load[route.id[k]];
+     x=clamp(x+(max(route.early[k],route.due[k])>0?1:-1),1,5);
+     route.sync(k);
+    }
+    route.debt=route.pref[n];
+   }
+   menu.pack();
+  }
+  if(f>=on)depth=maxDepth;
+  if(f>=.985&&iterations&&dist!=0&&answer.score>-1e90){
+   if(route.debt)route.init(answer);
+  }
+  dist=f<.985?8:0;
+  temperature=unit*factor;
+  fee=unit*.072*penalty*exp(3.5*f*f);
+  price=mu*(1+bias*max(0.,1-f/.74));
+  valid+=route.debt==0;
+  library.push(f);
+  if(!shift){menu.update(++idx);if(idx==n)idx=0;}
+  shift^=1;
+  for(int j=0;j<256;j++)if(((j*97+19)%256<cross&&n>=12)?exchange():propose(f)){pass++;route.record();}
+  iterations+=256;
+ }
+ if(trace)fprintf(stderr,"swaps %.0f ",swaps);
+ if(trace)fprintf(stderr,"iters %lld tried %lld closed %lld deep %lld temp %.4f walk %.8f\n",iterations,attempts,closed,nested,temperature/unit,points(answer.score));
+}
+int main(){
+ CPU_START=clock();T_START=chrono::steady_clock::now();
+ budget=knob("ROUTE_TL",4.75);check=getenv("CHECK");trace=getenv("TRACE");
+ dice.a=U(knob("ROUTE_RNG",12345))*11995408973635179863ull+1;
+ load();seed();
+ if(n<11)tiny();
+ else{
+  rescueBudget();
+  if(answer.score>-1e90){
+   route.init(answer);menu.prepare();
+   if(trace)fprintf(stderr,"initial %.7f cost %.5f unit %.4f\n",points(answer.score),route.bill*mu/1e6,unit);
+   walk.run(budget*knob("WALK",.94));
+   library.solve(budget*.997);
+  }
+ }
+ auto&res=answer.score<-1e90?cheap:answer;
+ for(int k=0;k<n;k++)printf("%d%c",res.p[k],k==n-1?'\n':' ');
+}

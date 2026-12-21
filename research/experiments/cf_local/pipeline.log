@@ -1,0 +1,47 @@
+Wed Dec 16 06:27:30 UTC 2026
+first
+v17d      300 11087.572594  923.96438  -1.83971  0.16346  27/211/62    0    2.6164    16.98
+v6        300 10935.942127  911.32851 -14.47559  1.04686   4/245/51    0    2.5913    15.69
+v4        300 10871.000771  905.91673 -19.88737  1.25085   4/245/51    0    2.5601    17.05
+v20       300 11090.450946  924.20425  -1.59985  0.13461  36/204/60    0    2.7126    17.08
+/Users/ameya/Downloads/files/bin/cf_local/runs/mix02/scores.csv
+Wed Dec 16 07:15:42 UTC 2026
+second
+mix03 v20cf as historical v20 mix03 400 matched rows
+repeat03 v20cf as historical v20 repeat03 400 matched rows
+complete families 100 kept 25 selected pre-update MAE {'dense': 0.2342, 'early': 0.4685, 'extension': 0.1982, 'later': 0.1857, 'level': 0.8324, 'middle': 0.3938, 'modern': 0.1, 'overall': 0.3888, 'time': 0.2351}
+families [('price', 4), ('incumbent-law', 3), ('roles', 3), ('p1-228', 2), ('p2-316', 1), ('p2-35', 1)]
+wrote families_finalist.json af658a6abce2228d7a19f30fcf7c899f6d1d50ee5ea3241f99d060027dd98df2
+Wed Dec 16 16:30:55 UTC 2026
+third
+alternative.md: OK
+alternative.sh: OK
+fit.py: OK
+catalog.py: OK
+families_first.json: OK
+Wed Dec 16 16:39:41 UTC 2026
+unchanged families_first e7583ba7c41b5420fce11e6ce0feb87c03bf13ca1c6228a0f439374a03eb105c
+mix01 v20cf as historical v20 archive01 300 matched rows
+mix02 v20cf as historical v20 archive02 300 matched rows
+unchanged families_second 06e6899c15411a3c9ba855b45685d5d47624e97250e1044653f1a1205d839f0d
+mix03 v20cf as historical v20 mix03 400 matched rows
+repeat03 v20cf as historical v20 repeat03 400 matched rows
+unchanged families_finalist af658a6abce2228d7a19f30fcf7c899f6d1d50ee5ea3241f99d060027dd98df2
+tune04 v20cf as historical v20 tune04 100 matched rows
+unchanged families_lock 97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64
+dense mean 0.51854 dense 4 borrowed 9
+unchanged families_assigned f7fe405076105121b0501d73d1a23d480c193e824b4e48bbe46ab592b87f6905
+Wed Dec 16 16:39:42 UTC 2026
+audit
+oldlaw v36b-v36 0.0147 -0.0903 0.0005 -0.0033 0.0052 9
+rebuilt v27b-v20 1.552 2.0787 0.0336 0.0102 0.0567 19
+rebuilt v36-v27b 0.813 0.2937 -0.0035 -0.016 0.0077 16
+rebuilt v36b-v27b 0.9662 0.2034 -0.0008 -0.0185 0.014 15
+rebuilt v36b-v36 0.1531 -0.0903 0.0003 -0.0059 0.0085 9
+Wed Dec 16 17:15:52 UTC 2026
+Verified 2700 saved attempts including 0 zeroed failures
+Verified 2700 saved attempts including 0 zeroed failures
+Verified 4000 saved attempts including 0 zeroed failures
+Verified 1600 saved attempts including 0 zeroed failures
+Verified 1000 saved attempts including 0 zeroed failures
+Wed Dec 16 17:17:59 UTC 2026

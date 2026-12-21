@@ -1,0 +1,7 @@
+variant,panel,cases,wins,losses,delta_spinnaker,delta_v38_1,delta_v38_2,delta_v36d
+catamaran,catamaran/s0,25,5,12,-0.08418,0.0672,0.21427,0.0854
+regatta,regatta/s1,25,9,10,-0.09066,0.23157,0.09602,0.48845
+flotilla,flotilla/s2,25,12,6,0.19371,0.55044,0.22977,0.32354
+flotilla,flotilla/s3,25,8,11,-0.18243,0.36412,0.25145,0.51119
+flotilla2,armada/paired,25,6,13,-0.29188,-0.09437,-0.04563,0.36269
+armada,armada/paired,25,6,12,-0.16764,0.02987,0.0786,0.48693

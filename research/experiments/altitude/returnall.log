@@ -1,0 +1,6 @@
+closer     n 25 avg +0.00118 SE 0.00548 wins 9 overlap 0.770 avg passes 0.0
+kick       n 25 avg -0.01129 SE 0.00668 wins 6 overlap 0.783 avg passes 0.0
+ref        n 25 avg +0.00265 SE 0.00526 wins 10 overlap 0.786 avg passes 0.0
+repeat     n 25 avg -0.00328 SE 0.00270 wins 7 overlap 0.782 avg passes 0.0
+v36d       n 25 avg +0.00939 SE 0.00430 wins 12 overlap 0.792 avg passes 0.0
+v38        n 25 avg +0.00328 SE 0.00270 wins 11 overlap 1.000 avg passes 0.0

@@ -1,0 +1,2 @@
+set -e
+bash run.sh 4 'lab,lab:DEEP=0,lab:DEEP=3:BARRIER=3.6,lab:BARRIER=1:SEQ=1:SK=4,lab:DEEP=1:BARRIER=2.6:SEQ=1:FAC=1.55,lab:DEEP=5:BARRIER=1.8:BR=10:X=2.1' 1.45 3

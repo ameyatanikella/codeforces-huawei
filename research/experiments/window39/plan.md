@@ -1,0 +1,4 @@
+# Wider window DP
+Verify whether v39b reaches the state ceiling, width ceiling or deadline on cases before changing the search. The proposal is width at most 26, retain the best states when a layer exceeds 24,000, and protect predecessor reconstruction. Require at least one new viable DP result among previously skipped or aborted cases. Measure the final output separately on the modeled families with original v38 (twice), v36d and v39b as references. Keep 25-case score differences separate from single-case changes. A screen must gain +1 per 25 before browser testing. Only the user submits.
+
+If the cap is not the limiting factor, check a second explanation. A single-best-prefix optimization of a linearized score can choose an over-budget path or repeat a suboptimal slope. Log cost, feasibility and quality at each solve. Evaluate alternative prices only if they change the number or quality of feasible routes.

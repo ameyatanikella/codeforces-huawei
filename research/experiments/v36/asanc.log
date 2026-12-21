@@ -1,0 +1,11 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64447 86 64533 23 34
+blue2 64533 d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565
+Verified launch source, extra spaces in working copy: 1
+v36c compact and readable match the recorded candidate.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.

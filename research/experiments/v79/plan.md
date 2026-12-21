@@ -1,0 +1,1 @@
+Avoid starting the same failed repair while its cut boundaries are unchanged and the previous draw gave it at least as much latitude. Direct mapped short-lived table, no stored penalty values. Aim to increase useful repairs per second. Require positive difference vs contemporaneous controls and +0.014 per wide case against historical reference.

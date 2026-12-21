@@ -1,0 +1,2 @@
+Measure which stage contributes by logging exact before/after differences. Probe a new global algorithm on saved routes. Require positive gains in multiple families to integrate.
+Remove 6–11 related jobs, preserve the backbone order and jointly reinsert the pool at arbitrary positions by subset DP. This permits shifts of every backbone agent, unlike fixed-slot assignment. Test 0.5 seconds extra on saved routes, require +0.10/25 or expand neighborhood.

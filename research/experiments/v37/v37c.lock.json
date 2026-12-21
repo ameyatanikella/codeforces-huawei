@@ -1,0 +1,20 @@
+{
+  "arm": "crown37",
+  "bytes": 64299,
+  "crlf": 64422,
+  "initial_screen": {
+    "instrumented_source": "d64b289f7fef962b3c89c83455e01042f1811163aba6341e6c26e51cfce17052",
+    "method": "k3",
+    "tag": "reroute37"
+  },
+  "lines": 123,
+  "packer": "micro37",
+  "panels": [],
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "published_source": "cabcdbc8f0e30f9c97c447b04504668467f6c121afce81273725b8f28f9f778e",
+  "readable_sha256": "599ce5723c3fec696384cac10c04e8424c8b147165f5bd53b38bd36cddbb11f5",
+  "sha256": "ff259ea54789c45448887ffa11c3274380a2f2251a0f969ba02a18c08c0759e6",
+  "version": "v37c"
+}

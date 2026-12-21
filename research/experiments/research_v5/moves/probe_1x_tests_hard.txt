@@ -1,0 +1,6 @@
+swap(v5 has)           valid moves    309194  improving     0  best 0.0000%
+orOpt1-3 fwd(v5 has)   valid moves    771625  improving     0  best 0.0000%
+reverse len2           valid moves     10053  improving     0  best 0.0000%
+reverse len3-8         valid moves     42087  improving     0  best 0.0000%
+reverse len9+          valid moves     18596  improving     0  best 0.0000%
+orOpt2-3 reversed      valid moves    362505  improving     2  best 0.0234%

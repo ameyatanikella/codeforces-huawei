@@ -1,0 +1,6 @@
+200 unique inputs 25 profiles
+v38_original 200 mean 902.752815, diff +0.065594, SE 0.039090, profile SE 0.047622 88 70 42
+repeat38 200 mean 902.621627, diff -0.065594, SE 0.039090, profile SE 0.047622 70 88 42
+v36d 200 mean 902.766560, diff +0.079339, SE 0.060358, profile SE 0.045778 88 74 38
+helix 200 mean 902.721574, diff +0.034353, SE 0.071370, profile SE 0.064067 87 76 37
+v39b 100 mean 905.471902, diff -0.041353, SE 0.086295, profile SE 0.088887 44 34 22

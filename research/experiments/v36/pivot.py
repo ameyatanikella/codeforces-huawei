@@ -1,0 +1,6 @@
+exec(open('counter.py').read())
+add('static void anneal(State&s,RNG&rng,double deadline',inc('pivot'))
+add(' for(;;iters++){',' static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);')
+add('   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);','''   if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+       &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;''')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"PIVOT %lld %lld %lld %lld %lld %lld %lld %lld %lld\n",dual.calls,dual.examined,dual.combos,dual.admissible,dual.both,dual.single,dual.positive,dual.more,dual.paid);''')

@@ -1,0 +1,128 @@
+guide 100767 built
+tri 100654 built
+debt 100668 built
+debtcheck 25 jobs + 0 cached
+INVALID dag2573-p04_s00_N355_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p09_s00_N344_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p14_s00_N347_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p07_s00_N417_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p16_s00_N377_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p23_s00_N479_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p20_s00_N344_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p19_s00_N438_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p01_s00_N330_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p24_s00_N378_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p17_s00_N430_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p10_s00_N427_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p22_s00_N458_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p06_s00_N448_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p25_s00_N384_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p12_s00_N479_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p08_s00_N444_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag2573-p02_s00_N414_debt:15 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+Done 1.8 s 18 invalid
+vs debt:15                  count    +/25    SE    W/L  med*25   min/max
+structure1 1800 jobs + 0 cached
+INVALID dag65037-p06_s00_N386_debt:7 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag65037-p03_s00_N349_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag65037-p24_s00_N345_debt:7 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID flat64031-p12_s00_N481_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID traits80315-p04_s00_N417_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID flat64031-p23_s00_N409_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag65037-p02_s00_N433_debt:7 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID traits80315-p22_s00_N454_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID traits80315-p07_s00_N303_debt:7 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID tight671293-p23_s00_N446_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID dag65037-p15_s00_N500_debt:7 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+INVALID traits80315-p06_s00_N323_debt:7+FEE=.04 -10 valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+ b''
+research/experiments/oriel915/walk2.sh: line 11: 30176 Terminated: 15          python3 $D/bench.py structure1 'flat64031:0,traits80315:0,dag65037:0,tight671293:0' 1.04 kagu lean lean:r tri:1 tri:3 tri:4 'tri:3+REACH=1+TOP=2+NEXT=24' debt:0 debt:3 debt:7 'debt:7+FEE=.04' guide:0 guide:1 guide:2 guide:4 'guide:1+COST=-.045' 'guide:5+COST=-.08' 'guide:3+COST=.065'

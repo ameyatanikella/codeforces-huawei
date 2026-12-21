@@ -1,0 +1,28 @@
+1 pochard sanderling puffin official pochard score/rank sanderling/sanderling sanderling/pochard sanderling/sanderling
+2 coot fulmar razorbill official razorbill score/rank razorbill/razorbill coot/fulmar coot/razorbill
+3 egret drongo kiwi official drongo score/rank egret/egret egret/drongo egret/egret
+4 starling dipper robin official starling score/rank starling/starling starling/starling starling/starling
+5 redstart scaup cuckoo official redstart score/rank scaup/cuckoo cuckoo/redstart+cuckoo scaup/cuckoo
+6 kagu myna macaw official kagu score/rank kagu/kagu+macaw kagu/kagu kagu/kagu
+7 thrush jay bittern official bittern score/rank bittern/bittern jay/jay jay/jay
+8 gull barbet munia official munia score/rank barbet/gull munia/gull gull/gull
+9 manakin lorikeet jacamar official manakin score/rank manakin/manakin jacamar/jacamar jacamar/jacamar
+10 whimbrel swan goldcrest official whimbrel score/rank whimbrel/whimbrel whimbrel/whimbrel whimbrel/whimbrel
+11 ibisbill spoonbill hawfinch official spoonbill score/rank ibisbill/ibisbill+spoonbill ibisbill/hawfinch ibisbill/spoonbill
+versions 52 to 84 trios 11 best possible lift 0.1551
+measure      set      lift  SE   hit actual pairs local repeat
+score       first  +0.0685 0.0428  6.0  21/33  21/33
+score       second +0.0355 0.0457  4.0  19/33  21/33
+score       both   +0.0282 0.0446  3.0  19/33  21/33
+rank        first  +0.0803 0.0246  6.0  23/30  18/29
+rank        second +0.0709 0.0378  5.5  20/32  18/29
+rank        both   +0.0829 0.0388  5.0  22/33  18/29
+lower bill  first  +0.0006 0.0352  2.0  17/33  20/33
+lower bill  second -0.0424 0.0491  3.0  16/33  20/33
+lower bill  both   -0.0244 0.0397  3.0  17/33  20/33
+lower risk  first  +0.0186 0.0408  5.0  20/33  15/33
+lower risk  second +0.0490 0.0518  6.0  18/33  15/33
+lower risk  both   +0.0543 0.0374  7.0  23/33  15/33
+quality     first  +0.0146 0.0488  4.0  17/33  21/33
+quality     second +0.0188 0.0364  4.0  19/33  21/33
+quality     both   +0.0028 0.0467  2.0  16/33  21/33

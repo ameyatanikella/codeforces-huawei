@@ -1,0 +1,9 @@
+bytes lines CRLF definitions 64258 121 64379 75
+     121   64276 bin/v42_study/release.cpp
+Exact trellis checks 1926 (480 hard), complete orders 324178, charged starts 758, moves 990, budget rejections 33, nonlinear rejections 5, timeouts 480.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 49667 16989 14880, feasible with slack 30743 9660 4874.
+Chain checks 7665, deep 6729, accepted 7422. Band orders 2697, units 136942.
+All search tokens agree after macro expansion.
+Identical outputs from previous builds: bin/v42_study/before_copy.cpp
+27 validated inputs with identical readable and compact orders and scores.

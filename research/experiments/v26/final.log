@@ -1,0 +1,122 @@
+LF/lines/CRLF/aliases 64820 156 64976 39
+conflict tests 606227 feasible 29583, attempts 66772 repaired 16920
+geometry 17339
+paired 94494, rejected 89452
+level 0 entries 183946 accepts 70974
+level 1 entries 44115 accepts 8706
+level 2 entries 35056 accepts 3557
+level 3 entries 31315 accepts 2858
+level 4 entries 28348 accepts 2462
+level 5 entries 25818 accepts 2145
+level 6 entries 23617 accepts 1975
+level 7 entries 21581 accepts 1817
+lifted 7233, gap checks 45741
+1200 small DP comparisons and 879 nested rearrangement checks
+type 0 checked 49223 (22009 feasible)
+type 1 checked 51888 (16629 feasible)
+type 2 checked 49249 (20043 feasible)
+type 3 checked 50291 (20099 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+     156   64820 ../../../versions/v26.cpp
+Mon Dec 14 13:58:33 PST 2026
+confirm.csv 510 ['v20', 'v25', 'v26'] max times 2.0118 2.0131 2.0124
+profile 100 906.9071 908.4876 908.5681
+   vs v20: +1.6610 SE 0.4029 WLT 67 8 25  QG C R L 0.1971 -0.0957 0.094 0.1954
+   vs v25: +0.0805 SE 0.1778 WLT 37 38 25  QG C R L -0.0165 -0.0055 0.0342 0.0121
+unplanted 40 951.0302 953.9089 954.5934
+   vs v20: +3.5632 SE 0.3681 WLT 39 1 0  QG C R L 0.2646 -0.1345 0.2425 0.3726
+   vs v25: +0.6845 SE 0.2274 WLT 29 11 0  QG C R L -0.079 0.0299 0.1197 0.0706
+controlled 30 953.4724 955.5706 955.9776
+   vs v20: +2.5051 SE 0.4581 WLT 25 4 1  QG C R L 0.1332 -0.0102 0.1465 0.2696
+   vs v25: +0.4070 SE 0.2187 WLT 19 8 3  QG C R L 0.0555 -0.0055 -0.0093 0.0407
+profile+unplanted 140 919.5137 921.4651 921.7182
+   vs v20: +2.2045 SE 0.3188 WLT 106 9 25  QG C R L 0.2164 -0.1068 0.1364 0.246
+   vs v25: +0.2530 SE 0.1446 WLT 66 49 25  QG C R L -0.0344 0.0046 0.0586 0.0288
+all 170 925.5064 927.4837 927.7639
+   vs v20: +2.2576 SE 0.2751 WLT 131 13 26  QG C R L 0.2017 -0.0897 0.1382 0.2502
+   vs v25: +0.2802 SE 0.1253 WLT 85 57 28  QG C R L -0.0185 0.0028 0.0466 0.0309
+block 8 3.0238 0.1547
+budget 6 3.5457 0.6348
+gain 6 1.9318 0.6942
+hazard 6 1.8015 0.7585
+ind 8 5.6704 1.8412
+mix 8 3.3056 0.2916
+risk 8 2.271 0.4844
+roles 6 3.0832 0.6302
+ties 6 2.1636 -0.6828
+tight 8 3.5454 0.6506
+Mon Dec 14 14:00:45 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v25 e4df0246a2c089e694fb83f0426889e44ace495dc7964f968d868cd399aa470e
+v26 8ddf605dc08dd85dc2bc3440e059f8af992af333f820d041e4683d508bef2396
+Resuming from the first default-time batch after interruption.
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v25 e4df0246a2c089e694fb83f0426889e44ace495dc7964f968d868cd399aa470e
+v26 8ddf605dc08dd85dc2bc3440e059f8af992af333f820d041e4683d508bef2396
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.3188868894 mean/max wall, max CPU, peak MiB 4.7614 4.790712 4.743034 15.0938
+v25 25 valid 25 under 5s 25 total 912.6928693433 mean/max wall, max CPU, peak MiB 4.71373 4.737904 4.700195 25.7969
+v26 25 valid 25 under 5s 25 total 912.4530166674 mean/max wall, max CPU, peak MiB 4.7142 4.735523 4.70099 25.8438
+All 75 outputs independently rescored.
+v20 total 911.3188868894 wall min mean max 4.74428 4.761397 4.790712 slowest shh_22_N424.in CPU max 4.743034 peak MiB 15.0938 shh_23_N497.in under 5s 25
+v25 total 912.6928693433 wall min mean max 4.694658 4.713732 4.737904 slowest shh_13_N497.in CPU max 4.700195 peak MiB 25.7969 shh_23_N497.in under 5s 25
+v26 total 912.4530166674 wall min mean max 4.694766 4.7142 4.735523 slowest shh_13_N497.in CPU max 4.70099 peak MiB 25.8438 shh_23_N497.in under 5s 25
+v26 vs v20 1.1341297780 W/L/T 17 1 7
+v26 vs v25 -0.2398526759 W/L/T 8 10 7
+profiles v20 100 QG cost risk total 1.7474 -0.8542 0.7678 1.661 95% bootstrap 0.932 2.4665
+unplanted v20 40 QG cost risk total 2.5105 -1.3149 2.3676 3.5632 95% bootstrap 2.8499 4.2858
+controlled v20 30 QG cost risk total 1.208 -0.0851 1.3823 2.5051 95% bootstrap 1.657 3.4401
+profiles v25 100 QG cost risk total -0.1146 -0.0634 0.2584 0.0805 95% bootstrap -0.3118 0.3749
+unplanted v25 40 QG cost risk total -0.6864 0.2322 1.1387 0.6845 95% bootstrap 0.2528 1.1318
+controlled v25 30 QG cost risk total 0.4991 -0.0271 -0.0651 0.407 95% bootstrap -0.0256 0.8223
+default v20 25 QG cost risk total 1.96 -0.901 0.0751 1.1341 95% bootstrap 0.6524 1.7094
+default v25 25 QG cost risk total -0.1151 -0.0203 -0.1044 -0.2399 95% bootstrap -0.8604 0.2888
+standard.csv 75 ['v20', 'v25', 'v26'] max times 4.790712 4.737904 4.735523
+all 25 911.3189 912.6929 912.4530
+   vs v20: +1.1341 SE 0.2762 WLT 17 1 7  QG C R L 0.2017 -0.1054 0.0332 0.1294
+   vs v25: -0.2399 SE 0.3052 WLT 8 10 7  QG C R L -0.0278 0.0038 -0.0064 -0.0303
+bench_shadow_holdout 25 1.1341 -0.2399
+v20 ../../tests/tests/cost_500.in 4.747 4.74 14008320 13.359 MiB
+valid: yes
+cost: 1280761996219 / 1297106054108
+gain: 45172.182000
+risk: 35.322000
+points: 32.5575391873
+
+v25 ../../tests/tests/cost_500.in 4.698 4.696 25329664 24.156 MiB
+valid: yes
+cost: 1280264480038 / 1297106054108
+gain: 45578.731000
+risk: 35.625000
+points: 32.7356432921
+
+v26 ../../tests/tests/cost_500.in 4.698 4.696 25395200 24.219 MiB
+valid: yes
+cost: 1277961808174 / 1297106054108
+gain: 45390.409000
+risk: 35.302000
+points: 32.7289360897
+
+        4.69 real         4.54 user         0.15 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+cost: 1283768342128 / 1297106054108
+gain: 45480.602000
+risk: 33.711000
+points: 32.7277602067
+Mon Dec 14 14:02:33 PST 2026
+cross-scores verified 250
+v20 direct,reverse,averaged,hindsight gap 955.66151 955.56275 955.61213 0.63364
+delta v26 2.68105 SE 0.4488 95% 1.8478 3.5705 W/L 23 2
+v25 direct,reverse,averaged,hindsight gap 958.60344 958.11903 958.36123 0.71485
+delta v26 -0.06805 SE 0.2624 95% -0.5955 0.395 W/L 14 11
+v26 direct,reverse,averaged,hindsight gap 958.07931 958.50705 958.29318 0.57059
+noCredit direct,reverse,averaged,hindsight gap 958.38575 957.98191 958.18383 0.56566
+delta v26 0.10935 SE 0.1999 95% -0.2859 0.4832 W/L 13 12
+noRepair direct,reverse,averaged,hindsight gap 958.8906 958.54713 958.71887 0.57665
+delta v26 -0.42569 SE 0.2463 95% -0.9155 0.0382 W/L 11 14

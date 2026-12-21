@@ -1,0 +1,8 @@
+fifo       n 12 avg -0.16168 SE 0.05160 wins 2 overlap 0.631 avg passes 0.0
+flat       n 12 avg -0.03017 SE 0.01169 wins 2 overlap 0.653 avg passes 0.0
+high       n 12 avg -0.07194 SE 0.02019 wins 1 overlap 0.644 avg passes 0.0
+long       n 12 avg -0.03604 SE 0.02767 wins 6 overlap 0.650 avg passes 0.0
+med        n 12 avg -0.16098 SE 0.04347 wins 2 overlap 0.635 avg passes 0.0
+repeat     n 12 avg -0.01714 SE 0.01068 wins 3 overlap 0.645 avg passes 0.0
+v36d       n 12 avg +0.01787 SE 0.01372 wins 7 overlap 0.654 avg passes 0.0
+v38        n 12 avg +0.01714 SE 0.01068 wins 9 overlap 1.000 avg passes 0.0

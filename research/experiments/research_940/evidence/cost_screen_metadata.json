@@ -1,0 +1,107 @@
+{
+  "tl": 1.1,
+  "rng": 12345,
+  "input_seeds": [
+    940100,
+    940101
+  ],
+  "N": 500,
+  "arms": {
+    "base": [
+      "baseline",
+      {}
+    ],
+    "control": [
+      "cost_experiment",
+      {}
+    ],
+    "cost": [
+      "cost_experiment",
+      {
+        "ROUTE_CANDIDATES": "4"
+      }
+    ],
+    "costmix": [
+      "cost_experiment",
+      {
+        "ROUTE_CANDIDATES": "5"
+      }
+    ],
+    "cost25": [
+      "cost_experiment",
+      {
+        "ROUTE_CANDIDATES": "6"
+      }
+    ]
+  },
+  "configs": [
+    [
+      "base",
+      []
+    ],
+    [
+      "slack11",
+      [
+        "slack=1.1"
+      ]
+    ],
+    [
+      "minc100",
+      [
+        "bmode=1",
+        "slack=1.0"
+      ]
+    ],
+    [
+      "minc105",
+      [
+        "bmode=1",
+        "slack=1.05"
+      ]
+    ],
+    [
+      "anti8",
+      [
+        "chain=8",
+        "anti=1",
+        "slack=1.1"
+      ]
+    ],
+    [
+      "sparse",
+      [
+        "gexp=8",
+        "slack=1.05"
+      ]
+    ],
+    [
+      "correlated",
+      [
+        "rcorr=0.9"
+      ]
+    ],
+    [
+      "precedence",
+      [
+        "edges=8",
+        "span=25"
+      ]
+    ],
+    [
+      "windows",
+      [
+        "win=0.05"
+      ]
+    ],
+    [
+      "constrained",
+      [
+        "edges=3",
+        "span=60",
+        "win=0.1",
+        "slack=1.1"
+      ]
+    ]
+  ],
+  "order_seed": 940
+}

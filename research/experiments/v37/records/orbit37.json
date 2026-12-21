@@ -1,0 +1,12 @@
+{
+  "arm": "orbit37",
+  "bytes": 64295,
+  "crlf": 64407,
+  "lines": 112,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "b055adec0cf6bee87da6a04117e76b5367123c8b7ba2699ae5166c25b940ec0f",
+  "sha256": "77c1f4b345a3fbdccc8afec41cbb758a3cc9bf4fb0894e34978a9b438447f159"
+}

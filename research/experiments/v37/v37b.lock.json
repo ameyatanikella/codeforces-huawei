@@ -1,0 +1,18 @@
+{
+  "arm": "equator37",
+  "bytes": 64318,
+  "crlf": 64428,
+  "lines": 110,
+  "packer": "micro37",
+  "panels": [
+    "maps37first",
+    "maps37shh"
+  ],
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "published_source": "93383aee21a48e815441973ef2d67a7b2829866ea931771d818e1b7b4a4bc5d7",
+  "readable_sha256": "36be2aad51e5f725903292a691b0bc91fa401b7e07bc0b038fae8295bb8dc49c",
+  "sha256": "2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b",
+  "version": "v37b"
+}

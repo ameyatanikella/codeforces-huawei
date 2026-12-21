@@ -1,0 +1,4 @@
+solver,submission,display,max_ms,max_MB,file,bytes,CRLF,sha256,url
+hawser_g23,402765729,912.727,4718,53,versions/hawser.cpp,64468,64977,0363f7d0941bc73fa1194670d195980753008e7d1d81e197ed7e1d0603e07184,https://codeforces.com/contest/2291/submission/402765729
+spinnaker_g23,402766482,913.059,4703,53,versions/spinnaker.cpp,64608,65181,252f19482a902a9c370dfc3d9dbd8c1f7913acb45a7c48b830319e9107c170e1,https://codeforces.com/contest/2291/submission/402766482
+ketch_g23,402769284,913.016,4734,53,versions/ketch.cpp,64439,64978,68e8a38e55ad128e4794389b04708504c8627b8fd8ffeb5b3392b9cf16c72dc4,https://codeforces.com/contest/2291/submission/402769284

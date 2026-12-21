@@ -1,0 +1,14 @@
+confirm 100 cases 25 profiles
+v38_original 899.8813 max 2.0087s errors 0
+v36d 899.8486 max 2.0034s errors 0
+release 899.7033 max 2.0180s errors 0
+v38_original:ROUTE_TL=2.0 899.9460 max 2.0229s errors 0
+v38 899.8737 max 2.0156s errors 0
+originalMean 899.9137
+release vs v38_original -0.1780 [-0.5157, +0.0571] 30/45/25
+release vs v36d -0.1453 [-0.4492, +0.1021] 43/38/19
+release vs v38_original:ROUTE_TL=2.0 -0.2427 [-0.5705, -0.0221] 30/48/22
+release vs v38 -0.1704 [-0.4021, +0.0326] 33/44/23
+release vs originalMean -0.2103 [-0.5366, +0.0022] 33/49/18
+v38_original vs v38_original:ROUTE_TL=2.0 -0.0647 [-0.1991, +0.0649] 34/47/19
+change via gain, cost, risk relative to original mean -0.5080 +0.0854 +0.2123

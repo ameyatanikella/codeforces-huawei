@@ -1,0 +1,4 @@
+short all 0.0 wins 0 time,sum 6.257 5652.0 126752.0 49.0
+long all 0.0 wins 0 time,sum 8.205 3267.0 32372.0 24.0
+exact all 0.0 wins 0 time,sum 7.229 2204.0 22578.0 0.0
+noisy all 0.0 wins 0 time,sum 6.597 8460.0 259008.0 875.0

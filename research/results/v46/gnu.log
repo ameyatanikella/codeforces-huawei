@@ -1,0 +1,38 @@
+Building release
+14.2.0
+v38_original /src/ex1.in
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+v38_original /src/ex2.in
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+v36d /src/ex1.in
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+v36d /src/ex2.in
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+release /src/ex1.in
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+release /src/ex2.in
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438

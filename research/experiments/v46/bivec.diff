@@ -1,0 +1,94 @@
+--- solver_v38_original.cpp
++++ solver_v46.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -2019,7 +2024,10 @@
+  }
+  ;
+  // Try the most recent prefix sets while the walk can still build on a gain.
+- double nextMerge=.625;
++ int parts46=24,level46=0,depth46=2;
++ int block46=net.size/parts46;
++ // Merge recent snapshots in a hierarchy of successively doubled spans.
++ double nextMerge=net.start+(.975-net.start)/parts46;
+  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
+  for(;;iters++){
+   if((iters&255)==0){
+@@ -2033,10 +2041,12 @@
+    if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
+    if(mainPass&&shortlist)net.save(s,frac);
+    if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
+-    nextMerge+=.085;
++    nextMerge+=(.975-net.start)/parts46;
++    ++level46;
++    int span46=block46*min(depth46,level46&-level46);
+     State b=BEST;
+     double f=BEST_F;
+-    net.solve(b,deadline,max(0,net.n-960));
++    net.solve(b,deadline,max(0,net.n-span46));
+     // Keep any better legal answer. Only restart from it if it
+     // also beats the current walk under the current search prices.
+     if(BEST_F>f+1e-12&&BEST_F-s.F()+pressure*win.total>(price-1)*(BEST.cost-s.cost)*INV_B){
+@@ -2821,7 +2831,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v46. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -2959,7 +2969,7 @@
+ 
+    if(N>=50&&!BEST.p.empty()){
+     double tm=elapsed();
+-    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
++    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05),max(0,net.n-net.size/2));
+     static Band w;
+     w.apply(cur,rng,TL*.98);
+    }

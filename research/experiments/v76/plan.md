@@ -1,0 +1,1 @@
+A greedy repair walk throws away the runner-up whenever the first branch fails. Try one alternate branch near the root, sharing the original acceptance draw and checking all constraints again. Stop if none of the settings clears +0.014 per case over the reference on the wide family. Monitor work per second and the rate of successful repairs.

@@ -1,0 +1,11 @@
+bondC bondL 50 local cases 12 versions pochard to robin
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     -0.465 -0.280 -0.379 -0.64 -0.35    26/66  39.4 0.1280 0.3695
+score          +0.369 +0.119 +0.238 -0.17 +0.51    35/66  53.0 0.2490 0.5945
+lower risk     +0.440 +0.357 +0.253 +0.22 +0.60    44/66  66.7 0.1565 0.4250
+quality        +0.386 +0.280 +0.370 +0.26 +0.55    41/66  62.1 0.2035 0.5585
+rank           +0.396 +0.224 +0.295 +0.09 +0.52    37/65  56.9 0.2050 0.5315
+omitting a single test lower bill range -0.563 to -0.309
+omitting a single test score range 0.244 to 0.460
+bill r minus mean r -0.834 with exploratory percentile interval -1.479, +0.435
+cost-risk r -0.702 score-controlled r -0.381

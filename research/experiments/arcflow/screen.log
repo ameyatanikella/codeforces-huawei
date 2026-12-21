@@ -1,0 +1,14 @@
+Reference v38_original
+run channel100 native-arm64-cxx23 sim rate 1.9578 workers 8 jobs 400
+work check 1 rate 1.5312 host cpu share 0.987 workers 8
+100 / 400
+200 / 400
+work check 2 rate 1.1522 host cpu share 0.783 workers 8
+300 / 400
+400 / 400
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3601.237069  900.30927  +0.06493  0.07375   46/35/19    0    7.1456    41.80
+v36d      100  3600.568753  900.14219  -0.10215  0.08941   42/36/22    0    6.9997    41.88
+solver_channel 100  3601.823427  900.45586  +0.21152  0.08034   44/35/21    0    7.0544    44.83
+v38_original 100  3600.977341  900.24434  +0.00000  0.00000    0/0/100    0    6.9795    41.47
+/Users/ameya/Downloads/files/bin/cf_local/runs/channel100/scores.csv

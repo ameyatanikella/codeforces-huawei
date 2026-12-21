@@ -1,0 +1,14 @@
+shadow 25 cases 25 profiles
+v38_original 913.4609 max 4.7348s errors 0
+v36d 913.5481 max 4.7292s errors 0
+release 913.6388 max 4.7321s errors 0
+v38_original:ROUTE_RNG=12345 913.4251 max 4.7319s errors 0
+v38 913.5388 max 4.7376s errors 0
+originalMean 913.4430
+release vs v38_original +0.1779 [-0.1993, +0.6803] 8/8/9
+release vs v36d +0.0907 [-0.1042, +0.2924] 8/9/8
+release vs v38_original:ROUTE_RNG=12345 +0.2138 [-0.0025, +0.4677] 10/6/9
+release vs v38 +0.1000 [-0.1308, +0.3480] 10/7/8
+release vs originalMean +0.1958 [-0.0927, +0.5645] 10/6/9
+v38_original vs v38_original:ROUTE_RNG=12345 +0.0358 [-0.2544, +0.2575] 11/4/10
+change via gain, cost, risk relative to original mean -0.5495 +0.1026 +0.6428

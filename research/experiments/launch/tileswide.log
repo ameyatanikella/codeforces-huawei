@@ -1,0 +1,8 @@
+micro      n 12 avg -0.03336 SE 0.01866 wins 4 overlap 0.642 avg passes 0.0
+mild       n 12 avg -0.02833 SE 0.01648 wins 3 overlap 0.639 avg passes 0.0
+new        n 12 avg -0.03444 SE 0.01177 wins 2 overlap 0.645 avg passes 0.0
+reg        n 12 avg -0.06646 SE 0.02652 wins 3 overlap 0.628 avg passes 0.0
+repeat     n 12 avg +0.00051 SE 0.01059 wins 6 overlap 0.633 avg passes 0.0
+strong     n 12 avg -0.13102 SE 0.03294 wins 3 overlap 0.612 avg passes 0.0
+v36d       n 12 avg -0.02571 SE 0.01872 wins 4 overlap 0.650 avg passes 0.0
+v38        n 12 avg -0.00051 SE 0.01059 wins 6 overlap 1.000 avg passes 0.0

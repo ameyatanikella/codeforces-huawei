@@ -1,0 +1,19 @@
+pilot plain n=12 mean=-3.86013 SE=0.16355 w/l/t=0/12/0
+priced soon n=12 mean=-3.46692 SE=0.21023 w/l/t=0/12/0
+walk weak n=12 mean=-1.17453 SE=0.10690 w/l/t=0/12/0
+exchange swap n=12 mean=-1.30263 SE=0.14475 w/l/t=0/12/0
+balance large n=12 mean=-0.22885 SE=0.05274 w/l/t=2/10/0
+trade share n=12 mean=-0.05157 SE=0.02923 w/l/t=5/7/0
+price mixed n=12 mean=-0.00881 SE=0.01745 w/l/t=6/6/0
+balance2 long n=12 mean=-0.01226 SE=0.01419 w/l/t=5/7/0
+684 valid outputs incl controls
+reservoir vs v38 mean n=100 mean=-0.33755 SE=0.10959 w/l/t=28/55/17
+v39b vs v38 mean n=100 mean=+0.22121 SE=0.08697 w/l/t=50/31/19
+v36d vs v38 mean n=100 mean=-0.02736 SE=0.09300 w/l/t=42/42/16
+reservoir vs v39b n=100 mean=-0.55876 SE=0.13067 w/l/t=27/54/19
+reservoir vs v36d n=100 mean=-0.31019 SE=0.12286 w/l/t=30/51/19
+reservoir vs v38_original n=100 mean=-0.37480 SE=0.11559 w/l/t=22/57/21
+reservoir vs repeat38 n=100 mean=-0.30029 SE=0.13781 w/l/t=29/51/20
+wide per instance n=12 mean=+0.00503 SE=0.02015 w/l/t=7/5/0
+other per instance n=88 mean=-0.01603 SE=0.00415 w/l/t=21/50/17
+profile means p06=-0.10849 p17=-0.03902 p18=-0.03044 p12=-0.02938 p14=-0.02108 p04=-0.02108 p25=-0.02101 p09=-0.01962 p05=-0.01937 p01=-0.01800 p03=-0.01586 p15=-0.01515 p08=-0.00598 p23=-0.00522 p16=-0.00413 p21=-0.00338 p02=-0.00128 p22=-0.00113 p07=-0.00024 p13=+0.00000 p20=+0.00000 p24=+0.00000 p11=+0.00032 p19=+0.00583 p10=+0.03616

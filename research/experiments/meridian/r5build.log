@@ -1,0 +1,7 @@
+research/sources/solver_apexr5_ej.cpp: In member function 'void CycleSearch::seal(State&, WindowPenalty&)':
+research/sources/solver_apexr5_ej.cpp:2212:2: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+ 2212 |  if(!running)return;running=false;
+      |  ^~
+research/sources/solver_apexr5_ej.cpp:2212:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+ 2212 |  if(!running)return;running=false;
+      |                     ^~~~~~~

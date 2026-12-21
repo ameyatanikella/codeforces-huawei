@@ -1,0 +1,3 @@
+## 23. Reproducible timed comparisons
+
+Controlled screens continue to use the frozen historical v20, v27b builds together with the candidate, with independent launches in randomized order on each common input. Use python3 paired36.py NAME TRIAL BASE to print the paired terms, profile SE, group-resampled 95% percentile interval, a two-sided exact sign test of the profile means and the minimum mean after deleting any one profile. Inputs from the model use the same group identifier across siblings even with different RNG seeds. Each off-model stress instance is a distinct unit. Sign tests count only differences exceeding 1e-8 in magnitude. Treat panel selection and experiments on the same cases as exploratory.

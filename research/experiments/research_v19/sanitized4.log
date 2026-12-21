@@ -1,0 +1,8 @@
+Running 40 jobs across 8 instances x 1 seeds x 5 arms (J=2, TL=0.20)...
+
+Baseline: exp4_san:ARM=1
+  exp4_san:ARM=1      : ALL +0.0000% [+0.0000%, +0.0000%] (0W/0L/8T) | fp:+0.0000%(0W/0L) hard:+0.0000%(0W/0L) | 0.40M it
+  exp4_san:ARM=2      : ALL +0.2865% [-0.3125%, +0.8650%] (5W/3L/0T) | fp:-0.0547%(2W/2L) hard:+0.6562%(3W/1L) | 0.38M it
+  exp4_san:ARM=4      : ALL -0.3547% [-1.3026%, +0.3568%] (3W/5L/0T) | fp:-0.0581%(3W/1L) hard:-0.6762%(0W/4L) | 0.36M it
+  exp4_san:ARM=8      : ALL -0.7246% [-1.3347%, -0.0588%] (2W/6L/0T) | fp:-0.9717%(1W/3L) hard:-0.4568%(1W/3L) | 0.38M it
+  exp4_san:ARM=15     : ALL +0.4265% [-0.3272%, +1.2577%] (5W/3L/0T) | fp:-0.3248%(1W/3L) hard:+1.2407%(4W/0L) | 0.39M it

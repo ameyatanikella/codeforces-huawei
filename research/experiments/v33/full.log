@@ -1,0 +1,41 @@
+Mon Dec 14 21:40:55 PST 2026
+LF/lines/CRLF/aliases 64830 202 65032 84
+targeted proposals 109809 returned 8085
+conflict tests 689850 feasible 36823, attempts 67319 repaired 0
+geometry 18586
+paired 73121, rejected 105140
+level 0 entries 110942 accepts 60120
+level 1 entries 29227 accepts 3672
+level 2 entries 25347 accepts 2234
+level 3 entries 22995 accepts 1835
+level 4 entries 21105 accepts 1536
+level 5 entries 19512 accepts 1353
+level 6 entries 18111 accepts 1245
+level 7 entries 16824 accepts 1126
+lifted 6685, gap checks 43097
+1200 small DP comparisons and 858 nested rearrangement checks
+type 0 checked 46195 (20238 feasible)
+type 1 checked 51844 (15594 feasible)
+type 2 checked 46276 (18877 feasible)
+type 3 checked 50753 (18384 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 21:41:37 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v33 5973b2cde91b7562e3e57947c597934dd28b2c160931b21c218285488bf8f133
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.6137561097 mean/max wall, max CPU, peak MiB 4.79938 4.911757 4.746296 15.2031
+v27b 25 valid 25 under 5s 25 total 912.8887427753 mean/max wall, max CPU, peak MiB 4.75261 4.864819 4.703776 26.875
+v33 25 valid 25 under 5s 25 total 912.8313632421 mean/max wall, max CPU, peak MiB 4.7526 4.866366 4.706228 26.1406
+All 75 outputs independently rescored.
+v20 total 911.6137561097 wall min mean max 4.756891 4.799375 4.911757 slowest shh_22_N424.in CPU max 4.746296 peak MiB 15.2031 shh_10_N497.in under 5s 25
+v27b total 912.8887427753 wall min mean max 4.706103 4.752611 4.864819 slowest shh_22_N424.in CPU max 4.703776 peak MiB 26.875 shh_03_N497.in under 5s 25
+v33 total 912.8313632421 wall min mean max 4.704629 4.7526 4.866366 slowest shh_22_N424.in CPU max 4.706228 peak MiB 26.1406 shh_03_N497.in under 5s 25
+v33 vs v20 1.2176071324 W/L/T 15 3 7
+v33 vs v27b -0.0573795332 W/L/T 7 11 7
+Mon Dec 14 21:42:42 PST 2026

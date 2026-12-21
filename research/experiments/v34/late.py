@@ -1,0 +1,5 @@
+exec(open('make.py').read())
+pre(' auto closeWindows=[&](){',load('late'))
+edit('   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));','   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));\n'+load('late2'))
+pre('   // The widening gate controls work only.', '   coin+=allowance-share*coin;')
+Path('late.cpp').write_text(s)

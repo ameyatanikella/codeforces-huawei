@@ -1,0 +1,16 @@
+from pathlib import Path
+p=Path
+s=p('pack.py').read_text().replace('Routing v28\'','Routing v28h\'').replace("put('release.cpp')","put('release_h.cpp')").replace("Path('compact.cpp')","Path('compact_h.cpp')")
+p('pack_h.py').write_text(s)
+s=p('pack.py').read_text().replace("put('release.cpp')","""cut('// A provisional missing agent moves between holes.', 'static State stash[64];')
+cut(' stepH=6;', ' distant=3;')
+cut('  if(soft&&fraction>hStart&&iters%hStep==13){','  if(shortlist&&iters%GRate==0){')
+put('release.cpp')""")
+p('pack.py').write_text(s)
+p('verify_h.cpp').write_text(p('verify.cpp').read_text().replace('instrumented.inc','instrumented_h.inc'))
+p('verify.cpp').write_text(p('../v27/verifyfast.cpp').read_text().replace('217139','280293').replace('instrumented_fast.inc','instrumented.inc'))
+p('trace_h.py').write_text(p('trace.py').read_text().replace('release.cpp','release_h.cpp').replace('instrumented.inc','instrumented_h.inc'))
+s=p('validation.sh').read_text()
+s=s.replace('python3 pack.py','python3 pack_h.py\npython3 trace_h.py\ng++ -O1 -std=c++20 -march=native -Wall -fsanitize=address,undefined -fno-sanitize-recover=all verify_h.cpp -o /tmp/ic28/verify_h\n/tmp/ic28/verify_h | tee check_h.log\ng++ -O3 -march=native -std=c++20 -Wall compact_h.cpp -o /tmp/ic28/holes\npython3 pack.py')
+p('validation.sh').write_text(s)
+p('final.sh').write_text(p('final.sh').read_text().replace('v20,v27b,v28 12345','v20,v27b,v28,holes 12345').replace('python3 stats.py confirm.csv','python3 split.py\npython3 stats.py primary.csv').replace('python3 paired.py confirm.csv','python3 paired.py primary.csv'))

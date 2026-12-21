@@ -1,0 +1,141 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/checkintervals.cpp:81:43: error: redefinition of 'net' with a different type: 'long long' vs 'Trellis'
+   81 | static long long cases=0,all=0,admitted=0,net=0,three=0,chosen=0,wide=0,real=0;
+      |                                           ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/intervals.cpp:1825:16: note: previous definition is here
+ 1825 | static Trellis net;
+      |                ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/checkintervals.cpp:144:37: error: no viable overloaded '+='
+  144 |   assert(!!trial.runs==(s.p!=p));net+=trial.runs;three+=trial.connected>=3;
+      |                                  ~~~^ ~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/checkintervals.cpp:157:194: warning: format specifies type 'long long' but the argument has type 'Trellis' [-Wformat]
+  157 |  printf("Verified %lld small decisions, %lld legal of %lld schedules, %lld large, %lld rotations, %lld solutions with adjacent triples, %lld accepted, %lld positive.\n",cases,admitted,all,wide,net,three,chosen,real);
+      |                                                                                   ~~~~                                                                                                           ^~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/checkintervals.cpp:158:24: error: invalid operands to binary expression ('Trellis' and 'int')
+  158 |  assert(chosen>500&&net>800&&real>100&&three>12);
+      |                     ~~~^~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__variant/monostate.h:32:56: note: candidate function not viable: no known conversion from 'Trellis' to 'monostate' for 1st argument
+   32 | _LIBCPP_HIDE_FROM_ABI inline constexpr strong_ordering operator<=>(monostate, monostate) noexcept {
+      |                                                        ^           ~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/error_condition.h:112:1: note: candidate function not viable: no known conversion from 'Trellis' to 'const error_condition' for 1st argument
+  112 | operator<=>(const error_condition& __x, const error_condition& __y) noexcept {
+      | ^           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__system_error/error_code.h:125:46: note: candidate function not viable: no known conversion from 'Trellis' to 'const error_code' for 1st argument
+  125 | inline _LIBCPP_HIDE_FROM_ABI strong_ordering operator<=>(const error_code& __x, const error_code& __y) noexcept {
+      |                                              ^           ~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__thread/id.h:101:46: note: candidate function not viable: no known conversion from 'Trellis' to '__thread_id' for 1st argument
+  101 | inline _LIBCPP_HIDE_FROM_ABI strong_ordering operator<=>(__thread_id __x, __thread_id __y) noexcept {
+      |                                              ^           ~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__utility/pair.h:475:1: note: candidate template ignored: could not match 'pair<_T1, _T2>' against 'Trellis'
+  475 | operator<=>(const pair<_T1, _T2>& __x, const pair<_U1, _U2>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__utility/pair.h:475:1: note: candidate template ignored: could not match 'pair<_T1, _T2>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/wrap_iter.h:197:1: note: candidate template ignored: could not match '__wrap_iter<_Iter1>' against 'Trellis'
+  197 | operator<=>(const __wrap_iter<_Iter1>& __x, const __wrap_iter<_Iter2>& __y) noexcept {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/wrap_iter.h:197:1: note: candidate template ignored: could not match '__wrap_iter<_Iter1>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/move_iterator.h:275:1: note: candidate template ignored: could not match 'move_iterator<_Iter1>' against 'Trellis'
+  275 | operator>(const move_iterator<_Iter1>& __x, const move_iterator<_Iter2>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/move_iterator.h:294:1: note: candidate template ignored: could not match 'move_iterator<_Iter1>' against 'Trellis'
+  294 | operator<=>(const move_iterator<_Iter1>& __x,
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/move_iterator.h:294:1: note: candidate template ignored: could not match 'move_iterator<_Iter1>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/reverse_iterator.h:244:1: note: candidate template ignored: could not match 'reverse_iterator<_Iter1>' against 'Trellis'
+  244 | operator>(const reverse_iterator<_Iter1>& __x, const reverse_iterator<_Iter2>& __y)
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/reverse_iterator.h:281:1: note: candidate template ignored: could not match 'reverse_iterator<_Iter1>' against 'Trellis'
+  281 | operator<=>(const reverse_iterator<_Iter1>& __x, const reverse_iterator<_Iter2>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__iterator/reverse_iterator.h:281:1: note: candidate template ignored: could not match 'reverse_iterator<_Iter1>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__vector/comparison.h:63:1: note: candidate template ignored: could not match 'vector<_Tp, _Allocator>' against 'Trellis'
+   63 | operator<=>(const vector<_Tp, _Allocator>& __x, const vector<_Tp, _Allocator>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/tuple:1184:1: note: candidate template ignored: could not match 'tuple<_Tp...>' against 'Trellis'
+ 1184 | operator<=>(const tuple<_Tp...>& __x, const tuple<_Up...>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/tuple:1184:1: note: candidate template ignored: could not match 'tuple<_Tp...>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:657:35: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'Trellis'
+  657 | inline _LIBCPP_HIDE_FROM_ABI bool operator>(const unique_ptr<_T1, _D1>& __x, const unique_ptr<_T2, _D2>& __y) {
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:676:1: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'Trellis'
+  676 | operator<=>(const unique_ptr<_T1, _D1>& __x, const unique_ptr<_T2, _D2>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:676:1: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:717:65: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'Trellis'
+  717 | inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 bool operator>(const unique_ptr<_T1, _D1>& __x, nullptr_t) {
+      |                                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:722:65: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'int'
+  722 | inline _LIBCPP_HIDE_FROM_ABI _LIBCPP_CONSTEXPR_SINCE_CXX23 bool operator>(nullptr_t, const unique_ptr<_T1, _D1>& __x) {
+      |                                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:750:1: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'Trellis'
+  750 | operator<=>(const unique_ptr<_T1, _D1>& __x, nullptr_t) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/unique_ptr.h:750:1: note: candidate template ignored: could not match 'unique_ptr<_T1, _D1>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/shared_ptr.h:1056:39: note: candidate template ignored: could not match 'shared_ptr<_Tp>' against 'Trellis'
+ 1056 | _LIBCPP_HIDE_FROM_ABI strong_ordering operator<=>(shared_ptr<_Tp> const& __x, shared_ptr<_Up> const& __y) noexcept {
+      |                                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/shared_ptr.h:1056:39: note: candidate template ignored: could not match 'shared_ptr<_Tp>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/shared_ptr.h:1127:39: note: candidate template ignored: could not match 'shared_ptr<_Tp>' against 'Trellis'
+ 1127 | _LIBCPP_HIDE_FROM_ABI strong_ordering operator<=>(shared_ptr<_Tp> const& __x, nullptr_t) noexcept {
+      |                                       ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/shared_ptr.h:1127:39: note: candidate template ignored: could not match 'shared_ptr<_Tp>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/array:484:1: note: candidate template ignored: could not match 'array<_Tp, _Size>' against 'Trellis'
+  484 | operator<=>(const array<_Tp, _Size>& __x, const array<_Tp, _Size>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/variant:1465:1: note: candidate template ignored: could not match 'variant<_Types...>' against 'Trellis'
+ 1465 | operator<=>(const variant<_Types...>& __lhs, const variant<_Types...>& __rhs) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/variant:1522:38: note: candidate template ignored: could not match 'variant<_Types...>' against 'Trellis'
+ 1522 | _LIBCPP_HIDE_FROM_ABI constexpr bool operator>(const variant<_Types...>& __lhs, const variant<_Types...>& __rhs) {
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1030:38: note: candidate template ignored: could not match 'optional<_Tp>' against 'Trellis'
+ 1030 | _LIBCPP_HIDE_FROM_ABI constexpr bool operator>(const optional<_Tp>& __x, const optional<_Up>& __y) {
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1068:1: note: candidate template ignored: could not match 'optional<_Tp>' against 'Trellis'
+ 1068 | operator<=>(const optional<_Tp>& __x, const optional<_Up>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1068:1: note: candidate template ignored: could not match 'optional<_Tp>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1143:49: note: candidate template ignored: could not match 'optional<_Tp>' against 'Trellis'
+ 1143 | _LIBCPP_HIDE_FROM_ABI constexpr strong_ordering operator<=>(const optional<_Tp>& __x, nullopt_t) noexcept {
+      |                                                 ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1143:49: note: candidate template ignored: could not match 'optional<_Tp>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1225:38: note: candidate template ignored: could not match 'optional<_Tp>' against 'Trellis'
+ 1225 | _LIBCPP_HIDE_FROM_ABI constexpr bool operator>(const optional<_Tp>& __x, const _Up& __v) {
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1233:38: note: candidate template ignored: could not match 'optional<_Up>' against 'int'
+ 1233 | _LIBCPP_HIDE_FROM_ABI constexpr bool operator>(const _Tp& __v, const optional<_Up>& __x) {
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1260:1: note: candidate template ignored: could not match 'optional<_Tp>' against 'Trellis'
+ 1260 | operator<=>(const optional<_Tp>& __x, const _Up& __v) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional:1260:1: note: candidate template ignored: could not match 'optional<_Tp>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:744:38: note: candidate template ignored: could not match 'basic_string_view<_CharT, _Traits>' against 'Trellis'
+  744 | _LIBCPP_HIDE_FROM_ABI constexpr auto operator<=>(basic_string_view<_CharT, _Traits> __lhs,
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:744:38: note: candidate template ignored: could not match 'basic_string_view<_CharT, _Traits>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3603:38: note: candidate template ignored: could not match 'basic_string<_CharT, _Traits, _Allocator>' against 'Trellis'
+ 3603 | _LIBCPP_HIDE_FROM_ABI constexpr auto operator<=>(const basic_string<_CharT, _Traits, _Allocator>& __lhs,
+      |                                      ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3610:1: note: candidate template ignored: could not match 'basic_string<_CharT, _Traits, _Allocator>' against 'Trellis'
+ 3610 | operator<=>(const basic_string<_CharT, _Traits, _Allocator>& __lhs, const _CharT* __rhs) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3610:1: note: candidate template ignored: could not match 'basic_string<_CharT, _Traits, _Allocator>' against 'int'
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/deque:2587:1: note: candidate template ignored: could not match 'deque<_Tp, _Allocator>' against 'Trellis'
+ 2587 | operator<=>(const deque<_Tp, _Allocator>& __x, const deque<_Tp, _Allocator>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/queue:485:35: note: candidate template ignored: could not match 'queue<_Tp, _Container>' against 'Trellis'
+  485 | inline _LIBCPP_HIDE_FROM_ABI bool operator>(const queue<_Tp, _Container>& __x, const queue<_Tp, _Container>& __y) {
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/queue:503:1: note: candidate template ignored: could not match 'queue<_Tp, _Container>' against 'Trellis'
+  503 | operator<=>(const queue<_Tp, _Container>& __x, const queue<_Tp, _Container>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stack:345:35: note: candidate template ignored: could not match 'stack<_Tp, _Container>' against 'Trellis'
+  345 | inline _LIBCPP_HIDE_FROM_ABI bool operator>(const stack<_Tp, _Container>& __x, const stack<_Tp, _Container>& __y) {
+      |                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stack:363:1: note: candidate template ignored: could not match 'stack<_Tp, _Container>' against 'Trellis'
+  363 | operator<=>(const stack<_Tp, _Container>& __x, const stack<_Tp, _Container>& __y) {
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/forward_list:1574:1: note: candidate template ignored: could not match 'forward_list<_Tp, _Allocator>' against 'Trellis'
+ 1574 | operator<=>(const forward_list<_Tp, _Allocator>& __x, const forward_list<_Tp, _Allocator>& __y) {
+      | ^
+1 warning and 3 errors generated.

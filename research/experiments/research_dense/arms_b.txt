@@ -1,0 +1,13 @@
+# Round B: soft-window schedule on dense instances, plus the directed-draw rate.
+ctrl      knobs
+close70   knobs DK_CLOSE=0.70
+close95   knobs DK_CLOSE=0.95
+feas10    knobs DK_FEAS=0.10
+feas30    knobs DK_FEAS=0.30
+p0lo      knobs DK_P0=0.04
+p0hi      knobs DK_P0=0.15
+pendlo    knobs DK_PEND=1.0
+pendhi    knobs DK_PEND=4.0
+soft2     knobs DK_SOFT2=1
+dir65     knobs DK_DIR=0.65
+dir50     knobs DK_DIR=0.50

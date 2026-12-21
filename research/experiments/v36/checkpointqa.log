@@ -1,0 +1,71 @@
+600 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Syntax check c++17
+Syntax check c++20
+Syntax check c++23
+In file included from /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/v36.cpp:3:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/chrono:1073:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/formatter.h:30:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__chrono/ostream.h:39:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/format_functions.h:23:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__format/format_context.h:28:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:339:36: error: use of undeclared identifier '_SPACE'
+  339 |   static const mask space        = _SPACE;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:340:36: error: use of undeclared identifier '_BLANK'
+  340 |   static const mask print        = _BLANK | _PUNCT | _ALPHA | _DIGIT;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:340:45: error: use of undeclared identifier '_PUNCT'
+  340 |   static const mask print        = _BLANK | _PUNCT | _ALPHA | _DIGIT;
+      |                                             ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:340:54: error: use of undeclared identifier '_ALPHA'
+  340 |   static const mask print        = _BLANK | _PUNCT | _ALPHA | _DIGIT;
+      |                                                      ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:340:63: error: use of undeclared identifier '_DIGIT'
+  340 |   static const mask print        = _BLANK | _PUNCT | _ALPHA | _DIGIT;
+      |                                                               ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:341:36: error: use of undeclared identifier '_CONTROL'
+  341 |   static const mask cntrl        = _CONTROL;
+      |                                    ^~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:342:36: error: use of undeclared identifier '_UPPER'
+  342 |   static const mask upper        = _UPPER;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:343:36: error: use of undeclared identifier '_LOWER'
+  343 |   static const mask lower        = _LOWER;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:344:36: error: use of undeclared identifier '_ALPHA'
+  344 |   static const mask alpha        = _ALPHA;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:345:36: error: use of undeclared identifier '_DIGIT'
+  345 |   static const mask digit        = _DIGIT;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:346:36: error: use of undeclared identifier '_PUNCT'
+  346 |   static const mask punct        = _PUNCT;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:347:36: error: use of undeclared identifier '_HEX'
+  347 |   static const mask xdigit       = _HEX;
+      |                                    ^~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:348:36: error: use of undeclared identifier '_BLANK'
+  348 |   static const mask blank        = _BLANK;
+      |                                    ^~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:442:21: error: in-class initializer for static data member is not a constant expression
+  442 |   static const mask alnum = alpha | digit;
+      |                     ^       ~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:442:29: note: initializer of 'alpha' is unknown
+  442 |   static const mask alnum = alpha | digit;
+      |                             ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:344:21: note: declared here
+  344 |   static const mask alpha        = _ALPHA;
+      |                     ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:447:17: error: static assertion expression is not an integral constant expression
+  447 |   static_assert((__regex_word & ~(std::make_unsigned<mask>::type)(space | print | cntrl | upper | lower | alpha |
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  448 |                                                                   digit | punct | xdigit | blank)) == __regex_word,
+      |                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:447:67: note: initializer of 'space' is unknown
+  447 |   static_assert((__regex_word & ~(std::make_unsigned<mask>::type)(space | print | cntrl | upper | lower | alpha |
+      |                                                                   ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:339:21: note: declared here
+  339 |   static const mask space        = _SPACE;
+      |                     ^
+15 errors generated.

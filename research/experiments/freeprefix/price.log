@@ -1,0 +1,8 @@
+direct     n 12 avg -0.02545 SE 0.02138 wins 4 overlap 0.613 avg passes 40416.1
+five       n 12 avg -0.07452 SE 0.03460 wins 3 overlap 0.632 avg passes 55442.7
+high       n 12 avg -0.01611 SE 0.02961 wins 4 overlap 0.637 avg passes 49340.8
+loose      n 12 avg -0.06723 SE 0.03051 wins 3 overlap 0.629 avg passes 60823.9
+mixed      n 12 avg -0.00881 SE 0.01745 wins 6 overlap 0.627 avg passes 41698.2
+repeat     n 12 avg +0.00390 SE 0.01019 wins 7 overlap 0.636 avg passes 0.0
+v36d       n 12 avg -0.00069 SE 0.01959 wins 7 overlap 0.643 avg passes 0.0
+v38        n 12 avg -0.00390 SE 0.01019 wins 5 overlap 1.000 avg passes 0.0

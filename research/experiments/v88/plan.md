@@ -1,0 +1,1 @@
+Repeated historical links often reproduce the current adjacency, wasting a proposal. Keep a per-agent list of distinct displaced successors, updated from recent changes. Prefer proposals from mutable agents or return to a specific previous link. Measure useful moves, link age and final points relative to matched controls. Require 0.014 wide-family improvement for promotion.

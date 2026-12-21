@@ -1,0 +1,7 @@
+exec(open('dual.py').read())
+cut(' void scan(State&s,RNG&rng',' void apply(State&s,RNG&rng',inc('jumps'))
+rep('  while(elapsed()<stop){\n   int a=min({126,N,span/2+rng.range(span)});','  group=1;\n  while(elapsed()<stop){\n   int a=min({126,N,span/2+rng.range(span)});')
+rep('envs("WIDTH","600")','envs("WIDTH","44")')
+rep('envs("TOLL",".19")','envs("TOLL",".15")')
+rep('envs("JITTER",".055")','envs("JITTER",".1")')
+rep('     int cost=0;','')

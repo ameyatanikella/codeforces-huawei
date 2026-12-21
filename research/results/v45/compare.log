@@ -1,0 +1,4 @@
+New individual highs [(13, '0.0054980258')]
+Largest losses [(23, Decimal('-0.1168143299')), (15, Decimal('-0.0793058569')), (12, Decimal('-0.0481439431')), (8, Decimal('-0.0479656238'))]
+Largest gains [(4, Decimal('0.0491287765')), (9, Decimal('0.0448947409')), (11, Decimal('0.0414306223')), (17, Decimal('0.0340289888'))]
+Total against v38 -0.2033496747

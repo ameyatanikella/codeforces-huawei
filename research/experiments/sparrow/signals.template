@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codeforces 2291 A · What predicts a higher score?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#192c35;font:15px/1.5 system-ui,sans-serif}main{max-width:1090px;margin:32px auto;padding:0 25px 44px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:18px;margin:0}a{color:#086657;text-underline-offset:3px}
+.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.12em;color:#38625e}
+small,.muted{color:#50666e}.lead{max-width:860px;font-size:16px}
+.controls,.stats,.grid{display:flex;gap:22px;flex-wrap:wrap}
+.controls{background:#fff;border:1px solid #d7dfdc;border-radius:12px 12px 0 0;padding:20px}
+.controls label{min-width:220px;flex:1;display:block;font-weight:630}
+select{width:100%;font:inherit;font-weight:450;color:inherit;border:1px solid #bbcbca;border-radius:6px;padding:9px;background:#fbfbf8;margin-top:5px}
+.stats{background:#112f36;color:#e8eeee;padding:16px 22px;border-radius:0 0 12px 12px;gap:19px}
+.stats div{flex:1;min-width:110px;font-size:13px}
+.stats strong{font-size:26px;color:#fff;display:block;font-variant-numeric:tabular-nums}
+.grid{margin:20px 0;align-items:start;gap:15px}.panel{padding:18px;border-radius:12px;background:#fff;border:1px solid #d7dfdc}
+#within,#relatives{padding:13px 16px;background:#eaf1ed;border-radius:8px;margin-top:14px;align-items:center;flex-wrap:wrap;gap:20px}
+#within label,#relatives label{display:flex;align-items:center;gap:8px;font-weight:650;cursor:pointer}
+#within label input,#relatives label input{width:16px;height:16px;accent-color:#066859}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#findings{margin-bottom:16px}#findings table{font-variant-numeric:tabular-nums}
+#plot{flex:1.65;min-width:0}#list{flex:1;min-width:302px}svg{width:100%;font-size:12px;display:block;margin:8px 0 2px}
+#hover{background:#e5efea;padding:9px 11px;color:#175e56;border-radius:6px;font-variant-numeric:tabular-nums;min-height:40px}
+.dot{cursor:pointer;stroke:#fff;stroke-width:1.2}.dot:focus,.dot.active{stroke:#0b252d;stroke-width:2.2;outline:none;fill:#f29d57}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px 3px;border-bottom:1px solid #e0e6e2}
+td:first-child,th:first-child{text-align:left}.scroll{max-height:426px;overflow:auto}
+th{position:sticky;top:0;background:white;color:#49666a;font-weight:600}tr.active,tbody tr:hover{background:#fff1dd}
+#footer{font-size:14px;color:#486066}p{margin:10px 0 16px}
+@media(max-width:790px){main{padding:0 12px 24px;margin-top:18px}.grid{display:block}.panel{margin-bottom:12px;padding:13px}.stats div{min-width:36%}}
+</style>
+<main>
+<div class="eyebrow">ICPC challenge 2 &nbsp; / &nbsp; 2291 A &nbsp; / &nbsp; GNU G++23</div>
+<h1>What predicts a higher score?</h1>
+<p class="lead">Each dot is one solver. Compare its average performance on generated routes with its published Codeforces total. The score to beat is <a id="best"></a>. The goal is <b>915</b>.</p>
+<p id="shortreading" style="max-width:930px;margin:14px 0 18px" hidden></p>
+<div class="controls"><label>Comparison group<select id="group"></select></label><label>Local measurement<select id="measure"></select></label></div>
+<div class="stats"><div>Versions<strong id="versions"></strong></div><div>Local cases<strong id="cases"></strong></div><div>Pearson r<strong id="corr"></strong></div><div>Rank correlation<strong id="rank"></strong></div><div>Correct order<strong id="rate"></strong></div></div>
+<div id="within" style="display:none"><span><i class="key" style="background:#525993"></i>First 22</span><span><i class="key" style="background:#147d73"></i>Next 29</span><label><input id="adjust" type="checkbox">Subtract each generation’s average on both axes</label></div>
+<div id="relatives" style="display:none"><label><input type="checkbox" id="adjustTrio">Compare each version with the other two in its experiment</label><small>Center both axes on each trio’s average and count only pairs from the same trio.</small></div>
+<div class="grid"><section class="panel" id="plot">
+<div class="eyebrow" id="kind"></div><h2 id="yaxis">Codeforces points</h2>
+<svg id="chart" viewBox="0 0 600 406" role="group" aria-label="Local results compared with Codeforces scores"></svg>
+<div id="hover" aria-live="polite"></div>
+<small id="detail"></small></section>
+<section class="panel" id="list"><h2 id="tableTitle">Official standings within this group</h2>
+<div class="scroll"><table><thead><tr><th>Version</th><th id="colY">Official</th><th>Local change</th></tr></thead><tbody id="rows"></tbody></table></div></section></div>
+<section class="panel" id="predictability" style="margin-bottom:16px"><h2>How well did each signal hold up?</h2>
+<p>Each entry shows the correlation with Codeforces and the percentage of pairs ranked correctly. The first three rows use the same 28 programs. In the next rows, both the programs and the local benchmark change.</p>
+<div style="overflow-x:auto"><table style="min-width:530px"><thead><tr><th>Comparison</th><th>Cases</th><th>Mean score</th><th>Lower cost</th><th>Average rank</th></tr></thead>
+<tbody id="signalrows"></tbody></table></div>
+<p style="margin:14px 0 0">Choose a comparison above to inspect individual results. Sparse inputs have at most one precedence constraint per agent on average. Dense inputs have more than one. This division is exploratory.</p>
+</section>
+<section class="panel" id="decomp" style="margin-bottom:16px"><h2>What did cheaper routes give up?</h2>
+<p id="costTitle"></p>
+<div style="overflow-x:auto"><table style="min-width:660px"><thead><tr><th>Version</th><th>Token cost</th><th>Risk</th><th>Quality</th><th>Local total</th><th>SE</th><th>Codeforces</th></tr></thead><tbody id="terms"></tbody></table></div>
+<p style="margin:14px 0 0">Each number is a change from Dunlin, in points per 25 tests. Positive values improve the score. The first three terms add up to the local change before rounding. They split each score difference in proportion to the change in the logarithm of each scoring factor. SE is the standard error of the paired local change.</p></section>
+<section class="panel" id="findings"><h2>Where the gains came from</h2>
+<p><b>What transfers.</b> Mean local score on 50 matched cases had a correlation of +0.658 with Codeforces over 51 submissions. Subtracting each generation’s mean from both sets of scores left a correlation of +0.009. Mean local score ordered 613 of the 638 pairs from different generations correctly. Those comparisons account for almost all of the useful association.</p>
+<p>Across the first 51 submissions, the 29 from Falcon onward averaged <b>0.684 points higher</b> than the preceding 22. They started long repairs earlier and changed how much temporary loss a repair could carry. Their average improved on 22 tests, declined on two and tied on one. Repeating the comparison using only Falcon, Eagle and their two immediate parents reduces the gain to <b>0.286</b>. Several changes landed together, so the overall gain cannot be assigned to one setting.</p>
+<p>The comparisons also depend on which of the 25 judge tests are included. I chose a winner on 12 tests and evaluated it on the other 13 across 400 shared random splits. The values below show the winner’s margin over its group average on the held-out tests, scaled to 25 cases. The splits reuse tests, so these numbers share much of the same uncertainty.</p>
+<div style="overflow-x:auto"><table style="min-width:800px"><thead><tr><th>Measure used to choose</th><th>First 51</th><th>Falcon to Stilt</th><th>Falcon to Razorbill</th><th>Falcon to Myna</th><th>Same 46 less Kagu</th></tr></thead><tbody>
+<tr><td>Sum of points</td><td>+0.298</td><td>+0.009</td><td>−0.005</td><td>+0.209</td><td>+0.027</td></tr>
+<tr><td>Average rank</td><td>+0.307</td><td>−0.009</td><td>−0.027</td><td>+0.019</td><td>−0.006</td></tr>
+<tr><td>Wins over the median</td><td>+0.241</td><td>−0.032</td><td>−0.040</td><td>−0.022</td><td>−0.039</td></tr>
+<tr><td>Sum of log scores</td><td>+0.297</td><td>+0.008</td><td>−0.011</td><td>+0.211</td><td>+0.021</td></tr>
+<tr><td>Standardized score, capped</td><td>+0.260</td><td>−0.004</td><td>−0.021</td><td>+0.085</td><td>+0.007</td></tr>
+</tbody></table></div>
+<p>One entry makes a large difference. Among 46 versions from Falcon through Myna, selecting by points earned 0.209 more points on the other half. Leaving out Kagu reduced the advantage to 0.027. Kagu beat Dunlin on 13 tests, lost 9 and tied 3. Its two largest wins together exceeded its 0.136 lead.</p>
+<p>Judge runtime and memory explained little variation within the 850 results from Falcon through Fulmar. After removing per-test and per-version means, correlations with score were +0.019 for reported milliseconds and +0.011 for memory. This comparison cannot measure the advantage of a faster algorithm at fixed time.</p>
+</section><section class="panel" id="footer"><h2>How to read the comparison</h2>
+<p>The local measurement is centered on this group's mean. Larger values are on the right. The dotted line shows the fitted linear trend. Correct order is the share of unequal pairs for which the higher local measurement identified the higher official score. Pairs often share a solver. Treat them as related observations.</p>
+<p><b>Replication result.</b> For the same 28 solvers, the correlation between lower cost and the official total fell from +0.525 in the initial comparison to −0.015 across the two new case sets. The share of correctly ordered pairs fell from 65% to 48%. Across all 100 follow-up cases, the lower-cost signal had a correlation of +0.210 and ordered 56.3% of pairs correctly. Mean local score ordered 50.3% correctly. The difference remains uncertain, so I would give cost little weight as a predictor.</p>
+<p>The first comparison suggested lower token cost as a possible predictor. Testing the same programs on new instances checks whether that finding depends on the generator. The forward test uses programs submitted after that hypothesis was recorded. The 24-version comparison includes the first 12. Those two estimates share observations.</p>
+<p>Across 800 random splits of the 25 preliminary tests, the average correlation between the two halves was 0.76 over the first 51 programs and near zero among the 29 from Falcon onward. A small observed difference between recent versions can change on a new set. Each submission uses the full objective, including risk and quality.</p>
+<div id="provenance"></div></section></main>
+<script>
+const data=RECEIPT_DATA;
+const el=id=>document.getElementById(id),names={'lower bill':'Lower token cost · basis points of budget',score:'Mean score · points per 25 cases','lower risk':'Lower risk · risk units',quality:'Log quality · basis points',rank:'Mean within-case rank · places',zscore:'Standardized score · standard deviations',stable:'Closer to the median · points per 25 cases'};
+const mean=v=>v.reduce((a,b)=>a+b,0)/v.length,dot=(x,y)=>x.reduce((a,t,i)=>a+(t-mean(x))*(y[i]-mean(y)),0),cor=(x,y)=>dot(x,y)/Math.sqrt(dot(x,x)*dot(y,y)),ranks=x=>x.map(z=>x.filter(t=>t<z).length+.5*x.filter(t=>t===z).length),signed=(v,k=3)=>(v>0?'+':'')+v.toFixed(k);
+const winner=Object.keys(data.runs).sort((a,b)=>data.runs[b][0]-data.runs[a][0])[0];
+const link=n=>'https://codeforces.com/contest/2291/submission/'+data.runs[n][1];
+el('best').textContent=winner+' · '+data.runs[winner][0].toFixed(3);el('best').href=link(winner);
+data.groups.forEach((g,i)=>el('group').add(new Option(g.name,i)));
+Object.entries(names).forEach(([k,s])=>el('measure').add(new Option(s,k)));
+const numberPair=(g,k)=>{
+ const u=g.x[k],v=g.keys.map(n=>data.runs[n][0]);
+ let same=0,pairs=0;
+ for(let i=0;i<u.length;i++)for(let j=0;j<i;j++){
+  const a=(u[i]-u[j])*(v[i]-v[j]);same+=a>0;pairs+=a!==0;
+ }
+ return signed(cor(u,v))+' · '+(100*same/pairs).toFixed(1)+'%';
+};
+for(const g of data.groups){
+ if(!['Initial comparison','Both new sets','100 follow-up cases'].includes(g.name)&&!['Forward test','Six panels','New comparison'].includes(g.group))continue;
+ const r=document.createElement('tr');
+ for(const a of [g.name,g.n,numberPair(g,'score'),numberPair(g,'lower bill'),numberPair(g,'rank')]){
+  const td=document.createElement('td');td.textContent=a;r.appendChild(td);
+ }
+ const a=document.createElement('a');a.href='#group';a.textContent=g.name;
+ a.onclick=()=>{el('group').value=data.groups.indexOf(g);el('adjust').checked=el('adjustTrio').checked=false;show()};
+ r.cells[0].replaceChildren(a);
+ el('signalrows').appendChild(r);
+}
+for(const [index,g] of data.groups.entries()){
+ if(g.group!=='Matched programs'||g.n!==100||!el('transfer'))continue;
+ const r=document.createElement('tr'),label=document.createElement('td'),a=document.createElement('a');
+ const pick=()=>{el('group').value=index;el('adjust').checked=el('adjustTrio').checked=false;show()};
+ a.textContent=g.name.split(' · ')[0];a.href='#group';a.onclick=pick;
+ label.appendChild(a);r.appendChild(label);r.style.cursor='pointer';
+ r.onclick=e=>{if(e.target!==a){pick();el('group').scrollIntoView({block:'start'})}};
+ const n=document.createElement('td');n.textContent=g.keys.length;r.appendChild(n);
+ for(const k of ['score','lower bill','lower risk','quality']){
+  const td=document.createElement('td'),v=cor(g.x[k],g.keys.map(n=>data.runs[n][0]));
+  td.textContent=signed(v);
+  td.style.backgroundColor=(v<0?'rgba(202,93,48,':'rgba(42,156,133,')+(.02+.28*Math.abs(v))+')';r.appendChild(td)
+ }
+ el('transfer').appendChild(r);
+}
+if(data.changes.length){
+ el('costTitle').textContent='The latest complete forward comparison covers '+data.changes.length+' entries and '+data.changes[0].count+' local cases. Rows are ordered by the contribution from lower token cost.';
+ for(const v of data.changes){
+  const r=document.createElement('tr'),n=document.createElement('td'),a=document.createElement('a');
+  a.textContent=v.name;a.href=link(v.name);n.appendChild(a);r.appendChild(n);
+  for(const k of ['bill','risk','quality','local','se','judge']){
+   const td=document.createElement('td');td.textContent=k==='se'?v[k].toFixed(3):signed(v[k]);
+   if(k!=='se'){td.style.color=v[k]<0?'#8d3b24':'#075f52';td.style.backgroundColor=(v[k]<0?'rgba(202,93,48,':'rgba(42,156,133,')+Math.min(.18,.016+.16*Math.abs(v[k]))+')';}
+   if(k==='local'||k==='judge')td.style.fontWeight='700';r.appendChild(td);
+  }
+  el('terms').appendChild(r);
+ }
+}else el('decomp').hidden=true;
+const latest=data.groups.map(x=>x.group).lastIndexOf('Forward test'),startGroup=latest>=0?latest:data.groups.findIndex(g=>g.name==='All first 51');
+el('group').selectedIndex=data.groups.at(-1).group==='Forward test'||startGroup<0?data.groups.length-1:startGroup;el('measure').value='score';
+if(latest>=0){
+ const g=data.groups[latest],s=el('shortreading');
+ const y=g.keys.map(k=>data.runs[k][0]),r=m=>signed(cor(g.x[m],y));
+ const lf=document.createElement('a');lf.textContent='Compare the first 51 versions';lf.href='#group';
+ lf.onclick=()=>{el('group').value=data.groups.findIndex(x=>x.name==='All first 51');el('adjust').checked=el('adjustTrio').checked=false;show()};
+ s.textContent='In the latest comparison of '+g.keys.length+' versions on '+g.n+' local cases, the correlation with Codeforces was '+r('score')+' for mean points, '+r('rank')+' for mean rank and '+r('lower bill')+' for lower cost. ';
+ s.appendChild(lf);s.append(' to see how much of the early correlation came from the change in search strategy.');s.hidden=false;
+}
+function show(){
+ const g=data.groups[+el('group').value],m=el('measure').value,v=g.keys.length,all=g.name==='All first 51',pool=g.trios&&el('adjustTrio').checked,center=pool||(all&&el('adjust').checked);
+ el('within').style.display=all?'flex':'none';el('relatives').style.display=g.trios?'flex':'none';
+ el('yaxis').textContent=pool?'Codeforces points vs trio mean':center?'Codeforces points vs generation mean':'Codeforces points';
+ el('colY').textContent=center?'Official Δ':'Official';
+ el('tableTitle').textContent=pool?'Change from own trio':center?'Change from own generation':'Official standings within this group';
+ const norm=q=>pool?q.map((x,i)=>x-mean(q.slice(i-i%3,i-i%3+3))):center?q.map((x,i)=>x-mean(i<22?q.slice(0,22):q.slice(22))):q;
+ const x=norm(g.x[m]),y=norm(g.keys.map(n=>data.runs[n][0])),A=[...Array(v).keys()].sort((a,b)=>y[b]-y[a]);
+ let p=0,t=0;for(let i=0;i<v;i++)for(let j=0;j<i;j++){if(pool&&Math.floor(i/3)!==Math.floor(j/3))continue;let d=(x[i]-x[j])*(y[i]-y[j]);p+=d>0;t+=d!==0}
+ el('versions').textContent=v;el('cases').textContent=g.n;el('corr').textContent=signed(cor(x,y));el('rank').textContent=signed(cor(ranks(x),ranks(y)));el('rate').textContent=(100*p/t).toFixed(1)+'%';el('kind').textContent=pool?'Within related trios':center?'Within generations':g.group;
+ el('detail').textContent=p+' of '+t+' non-tied pairs. Hover or focus a point to see its version. Select a version name to open its receipt.';
+ el('provenance').textContent='Source files include runs.tsv and '+g.tags.join('.csv, ')+'.csv. Only complete panels are shown.';
+ const pad=z=>(Math.max(...z)-Math.min(...z))*.09||1,xl=Math.min(...x)-pad(x),xh=Math.max(...x)+pad(x),yl=Math.min(...y)-pad(y),yh=Math.max(...y)+pad(y),xx=a=>74+500*(a-xl)/(xh-xl),yy=b=>341-316*(b-yl)/(yh-yl);
+ const tick=q=>(xh-xl)<.1?q.toFixed(3):(xh-xl)<6?q.toFixed(2):q.toFixed(1);
+ let s='';for(let i=0;i<=4;i++){let a=xl+(xh-xl)*i/4,b=yl+(yh-yl)*i/4;
+ s+='<path stroke="#dae5e2" d="M74 '+yy(b)+'H574"/><text x="64" y="'+(yy(b)+4)+'" text-anchor="end" fill="#425e65">'+b.toFixed(3)+'</text><text x="'+xx(a)+'" y="364" text-anchor="middle" fill="#425e65">'+tick(a)+'</text>'}
+ const fit=a=>mean(y)+dot(x,y)/dot(x,x)*(a-mean(x));
+ s+='<text x="320" y="394" text-anchor="middle" fill="#2c4952">'+names[m]+' vs mean</text><path stroke="#9caaa7" d="M'+xx(0)+' 25V341"/><path stroke="#9d5c24" stroke-width="2" stroke-dasharray="5 5" d="M'+xx(xl)+' '+yy(fit(xl))+' L'+xx(xh)+' '+yy(fit(xh))+'"/>';
+ for(let i of A)s+='<circle class="dot" tabindex="0" aria-label="'+g.keys[i]+' '+y[i].toFixed(3)+'" id="pt'+i+'" cx="'+xx(x[i])+'" cy="'+yy(y[i])+'" r="6.1" fill="'+(all&&i<22?'#525993':'#147d73')+'" />';
+ el('chart').innerHTML=s;
+ el('rows').innerHTML=A.map(i=>'<tr id="row'+i+'"><td><a href="'+link(g.keys[i])+'" target="_blank" rel="noreferrer">'+g.keys[i]+'</a></td><td>'+y[i].toFixed(3)+'</td><td>'+signed(x[i])+'</td></tr>').join('');
+ function highlight(i){document.querySelectorAll('.active').forEach(q=>q.classList.remove('active'));el('pt'+i).classList.add('active');el('row'+i).classList.add('active');el('hover').textContent=g.keys[i]+'  ·  '+y[i].toFixed(3)+(pool?' vs trio  ·  ':center?' vs generation  ·  ':' official  ·  ')+signed(x[i])+' local'}
+ A.forEach(i=>['pt','row'].forEach(k=>{for(const e of ['pointerenter','focusin','click'])el(k+i).addEventListener(e,()=>highlight(i))}));highlight(A[0]);
+}
+el('adjustTrio').onchange=show;el('adjust').onchange=show;el('group').onchange=()=>{el('adjustTrio').checked=false;el('adjust').checked=false;show()};el('measure').onchange=show;show();
+</script></html>

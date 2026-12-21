@@ -1,0 +1,31 @@
+LF/lines/CRLF 64897 112 65009
+1200 small DP comparisons, 84727 quick rotations (39315 feasible), 102922 separated exchanges (30597 feasible)
+smoke 40 40 valid
+time: sysctl kern.clockrate: Operation not permitted
+full.csv 50 invalid 0
+arm | n | 25 equiv | % ± se | wins | bench_shadow_holdout
+v21                    | 25 | +0.222 | +0.024 ±0.029 | 12 | +0.024
+v20 ../../tests/tests/cost_500.in 4.777 4.74 13975552 13.328 MiB
+v21 ../../tests/tests/cost_500.in 4.734 4.731 30212096 28.812 MiB
+v20 ../research_v20/bench_shadow/sh_12_N450.in 4.743 4.741 12763136 12.172 MiB
+v21 ../research_v20/bench_shadow/sh_12_N450.in 4.742 4.731 27361280 26.094 MiB
+blind.csv 200 invalid 0
+arm | n | 25 equiv | % ± se | wins | hold5 | hold6 | hold7 | hold8
+v21                    | 100 | +0.690 | +0.076 ±0.019 | 55 | +0.105 | +0.067 | -0.003 | +0.136
+v21 100 delta 0.7165 [0.4290, 0.9976] by seed, [0.3255, 1.1075] scenario sensitivity
+anchor 910.3655; log components Q,C,E 2.6095 -2.8331 0.9381
+w/l/t 55 23 22
+hold5 904.3023 905.2516
+hold6 912.6191 913.2314
+hold7 895.3561 895.3258
+hold8 903.751 904.9789
+stress.csv 146 invalid 0
+arm | n | 25 equiv | % ± se | wins | tests3 | tests_fp | tests_hard
+v21                    | 73 | +0.443 | +0.044 ±0.028 | 39 | -0.062 | +0.084 | +0.111
+official totals [('v15', 907.140822), ('v16', 906.805053), ('v17', 907.48611), ('v17_densegate', 908.549655), ('v20', 909.648971)]
+holdout.csv v21 100 54 21 25 0.5502 906.68081 906.1306
+full.csv v21 25 12 6 7 0.222 911.67244 911.45039
+stress.csv v21 73 39 18 16 0.4425 1012.59902 1012.15647
+blind.csv v21 100 55 23 22 0.6898 904.69693 904.00715
+r18.csv rank 147 89 33 25 0.7527 907.63222 906.87951
+r18.csv v21 147 78 45 24 0.5601 907.43959 906.87951

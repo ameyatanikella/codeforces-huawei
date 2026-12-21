@@ -1,0 +1,1 @@
+On p03/p10/p23 compare within-case SD from three forced valid constructions at fixed RNG against three seeds. Require 1.5x for multilevel, else try targeted basin escapes. Require +0.017/case to promote escapes.

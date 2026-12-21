@@ -1,0 +1,8 @@
+all 51 correlation & 25-test heldout advantage of selected solver
+points +0.766/+0.298 rank +0.734/+0.307 beats median +0.681/+0.241 log +0.762/+0.297 clipped z +0.737/+0.260
+development 22 correlation & 25-test heldout advantage of selected solver
+points +0.511/+0.325 rank +0.509/+0.293 beats median +0.459/+0.313 log +0.497/+0.327 clipped z +0.494/+0.287
+later 29 correlation & 25-test heldout advantage of selected solver
+points -0.003/+0.009 rank +0.008/-0.009 beats median +0.003/-0.032 log -0.020/+0.008 clipped z +0.007/-0.004
+later through latest 35 correlation & 25-test heldout advantage of selected solver
+points +0.034/-0.005 rank +0.045/-0.027 beats median +0.026/-0.040 log +0.022/-0.011 clipped z +0.052/-0.021

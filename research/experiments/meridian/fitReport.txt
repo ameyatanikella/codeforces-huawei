@@ -1,0 +1,16 @@
+child 1 rows 86083
+model 0 AUC 0.6368 win 0.5417 win/cost 0.2317 improved/cost 0.2022
+model 1 AUC 0.6710 win 0.5626 win/cost 0.2390 improved/cost 0.2076
+model 2 AUC 0.6791 win 0.5718 win/cost 0.2415 improved/cost 0.2110
+model 3 AUC 0.6788 win 0.5718 win/cost 0.2414 improved/cost 0.2120
+model 4 AUC 0.6674 win 0.5572 win/cost 0.2375 improved/cost 0.2052
+model 5 AUC 0.6756 win 0.5693 win/cost 0.2415 improved/cost 0.2099
+model 6 AUC 0.6752 win 0.5688 win/cost 0.2423 improved/cost 0.2118
+child 0 rows 61363
+model 0 AUC 0.7327 win 0.6317 win/cost 0.3141 improved/cost 0.1563
+model 1 AUC 0.7453 win 0.6473 win/cost 0.3234 improved/cost 0.1724
+model 2 AUC 0.7527 win 0.6566 win/cost 0.3302 improved/cost 0.1746
+model 3 AUC 0.7506 win 0.6549 win/cost 0.3283 improved/cost 0.1691
+model 4 AUC 0.7419 win 0.6438 win/cost 0.3224 improved/cost 0.1709
+model 5 AUC 0.7472 win 0.6487 win/cost 0.3299 improved/cost 0.1745
+model 6 AUC 0.7454 win 0.6490 win/cost 0.3293 improved/cost 0.1707

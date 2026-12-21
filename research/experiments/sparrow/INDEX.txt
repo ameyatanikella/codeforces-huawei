@@ -1,0 +1,25 @@
+Routing experiments from the original 913.059 Spinnaker run
+
+The local reference is base.cpp, copied from the readable Spinnaker implementation. The published files in versions/ are the upload sources. The matching readable files are in research/sources/solver_NAME.cpp. runs.tsv associates each new submission ID, solver, displayed score, maximum milliseconds, maximum MB, and SHA-256. Per-submission CSV files use the ID and include a per-test comparison with Spinnaker. The central ledger is research/results/official_results.csv. history.csv contains the two historical runs of the user's aggressive solver before this experiment. No solver uses case numbers or test fingerprints.
+
+Local testing
+Run from the workspace root. D=research/experiments/sparrow and B=bin/sparrow.
+- bash $D/compile.sh NAME ... builds generated code in $B with g++-16 -O3 -march=native -std=c++23.
+- python3 $D/bench.py TAG @$B/broad 01 2 spinnaker spinnaker:r v36d v38_original v38_original:r NAME[:MODE] ...
+- python3 $D/bench.py report TAG [REFERENCE] shows paired results for one run. The optional :r suffix repeats a control. Each tag must be unique. Read b*.sh for the exact commands.
+- python3 $D/aggregate.py TAG ... averages repeated controls on matched instances. Pool only runs of one panel with the same time limit. Use BASE=rook_min to compare to Rook. Reported deltas are 25 times the average per-instance delta. The standard error treats instances as independent. Sibling effects can be correlated.
+- GROUP=bin/sparrow/broad REF=broad1 python3 $D/probe.py TAG NAME .5 MODE ... measures the extra improvement from a separate search on saved legal Spinnaker outputs. These results spend extra time. They do not estimate the gain at a fixed budget.
+- cf-throughput.txt and mac-throughput.txt compare identical synthetic searches from throughput.py. Three Codeforces G++23 custom invocations completed 1.19 to 1.30 times as many steps as a local two-second limit. They exercise the main walk without real input parsing or endgame. Use 2.5 s for fuller comparisons and shorter budgets for screening.
+
+Panels
+- initial is based on the existing crestR3_100 models. Many instances are easier to saturate than actual preliminary tests.
+- broad1, inter1, chrB, isoB, recB, wingB share 50 varied, difficult synthetic instances from generate.py with a 2 s main limit.
+- mix1, recX, wingX use overlapping combinations of sibling seeds of a new panel from mix.py. Controls and seeds are paired.
+- atlas.py defines a separate family and seed set for validation. Keep its scores out of candidate design.
+
+Main changes
+- Sparrow adds a late walk that repeatedly repairs the weakest newly exposed join. See gap2.py, worm.inc, integrate.py, release.py.
+- Jackdaw adds historical alternatives for both sides of a weak join during annealing. See chronicle.py, ship.py.
+- Rook saves route snapshots at three time scales. Learned alternatives run only when windows and precedence allow enough movement. See rook.py.
+- Martin combines the early historical alternatives and late gap repairs. See martin.py.
+- check.py compares raw/packed code, enforces CRLF size, validates short runs with bin/scorer and tests a full run. Publication occurs only after checks pass. The custom invocation benchmark is diagnostic only.

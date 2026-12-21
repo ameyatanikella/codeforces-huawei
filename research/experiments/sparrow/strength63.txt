@@ -1,0 +1,5 @@
+23 63 all bondC bondL resinA resinH quarryW quarryA
+signal Npairs, unique, HHI effective, gain, p(raw, max3), high exposure, min gain removing two
+score   130  41  18.8 +0.1084 0.0656 0.1472 robin(-39/39) fulmar(-20/22) auk(-16/16)           -0.0010 auk robin
+rank    180  41  23.6 +0.0902 0.0746 0.1762 robin(-40/40) eider(+30/30) coot(-18/20)           0.0096 coot robin
+bill    413  41  34.8 +0.0024 0.9520 0.9998 coot(+38/38) kiwi(+38/38) auk(-36/36)              -0.0297 grebe jacana

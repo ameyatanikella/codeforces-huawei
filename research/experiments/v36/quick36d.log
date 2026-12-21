@@ -1,0 +1,15 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+v36d 64427 104 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+        4.68 real         4.58 user         0.08 sys
+            40714240  maximum resident set size
+valid: yes
+cost: 3716071688 / 5373114855
+gain: 32617.562000
+risk: 47.558000
+points: 33.0774578696

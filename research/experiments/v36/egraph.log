@@ -1,0 +1,106 @@
+88 cases 88 usable; sweeps, matched words 528 19549764
+88 cases 88 usable; sweeps, matched words 528 19549764
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64862 131 64993 19
+bytes lines CRLF definitions 64720 80 64800 34
+    2909   86823 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/oldgraph.cpp
+      80   64720 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/oldpacked.cpp
+    2989  151543 total
+oldgraph native 1558424 d0bb7b297ab4194eb1669f510e0598fb8d087bd7b86c8d5e3d3abe920ab15153
+oldpacked native 1558424 d0bb7b297ab4194eb1669f510e0598fb8d087bd7b86c8d5e3d3abe920ab15153
+oldgraph .mock 1594502 e6e444fd020a028e44bfe78db8a25d59027b21f4b0529c3c63e6ff4eafd7a4dc
+oldpacked .mock 1594502 e6e444fd020a028e44bfe78db8a25d59027b21f4b0529c3c63e6ff4eafd7a4dc
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+LF, lines, CRLF, aliases 64862 131 64993 19
+bytes lines CRLF definitions 64785 72 64857 26
+    2892   85821 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/countgraph.cpp
+      72   64785 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/countpacked.cpp
+    2964  150606 total
+countgraph native 1550180 b55494cf6115458b7400bcd0534c26767e8071346a1bfabb14a1ae6cd960fc2f
+countpacked native 1550180 b55494cf6115458b7400bcd0534c26767e8071346a1bfabb14a1ae6cd960fc2f
+countgraph .mock 1586258 b6c535e5337d0c26e3fe0f983f272c19acc1751668cf8a53240216263ffb72b9
+countpacked .mock 1586258 b6c535e5337d0c26e3fe0f983f272c19acc1751668cf8a53240216263ffb72b9
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+LF, lines, CRLF, aliases 64862 131 64993 19
+bytes lines CRLF definitions 64794 74 64868 28
+    2893   86125 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/leanmodel.cpp
+      74   64794 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/leanpacked.cpp
+    2967  150919 total
+leanmodel native 1553184 f82b10d5a8d117c4f9f53fabcb304f6571c6d37838c503b2dad5def010a0ee5a
+leanpacked native 1553184 f82b10d5a8d117c4f9f53fabcb304f6571c6d37838c503b2dad5def010a0ee5a
+leanmodel .mock 1589262 7834b0c3a91bb4d2c08d8168602ea93b078bb8d07869de7d402f9e0c81a9028e
+leanpacked .mock 1589262 7834b0c3a91bb4d2c08d8168602ea93b078bb8d07869de7d402f9e0c81a9028e
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+../research_v20/bench_shadow_holdout/shh_01_N335.in leanpacked 0 {'valid': 'yes', 'cost': '93556535764 / 142060946112', 'gain': '28409.821000', 'risk': '16.179000', 'points': '45.1598473670'} 5.0004418329990585
+../research_v20/bench_shadow_holdout/shh_01_N335.in countpacked 0 {'valid': 'yes', 'cost': '94294657806 / 142060946112', 'gain': '28634.190000', 'risk': '16.347000', 'points': '45.1321197025'} 5.209167874998457
+50 / 175
+100 / 175
+150 / 175
+graphfull.csv 25 arm score/25 delta SE gain cost risk W/L/T N>=450 delta (sum / siblings) maxT RSS invalid
+core36b +913.0483 +0.2458 +0.1405 -0.4305 +0.8671 -0.1908 16/3/6 -0.032 4.984 33.844 0
+countpacked +868.1607 -44.6418 +45.0069 -45.3525 +1.2626 -0.5519 12/7/6 +0.046 5.209 34.609 1
+leanpacked +868.3138 -44.4887 +45.0132 -45.3066 +1.0279 -0.2100 16/3/6 +0.154 5.0 34.453 1
+oldpacked +913.0040 +0.2015 +0.1846 -0.1740 +0.7391 -0.3636 10/9/6 +0.029 4.94 36.203 0
+v20 +911.7144 -1.0881 +0.2510 -0.8191 +0.8627 -1.1317 2/16/7 -0.767 4.904 15.375 0
+v27b +912.8025 +0.0000 +0.0000 +0.0000 +0.0000 +0.0000 0/0/25 +0.000 4.85 27.031 0
+v36 +913.0988 +0.2963 +0.1519 -0.1889 -0.1536 +0.6388 15/4/6 +0.049 4.806 32.906 0
+graphfull oldpacked v27b rows,groups 25 25 Δ/G/C/E/treatment/base 0.20148 -0.17404 0.73912 -0.3636 913.00399 912.8025 SE 0.18456
+rows WLT [10, 9, 6] groups WLT 10 9 6 2-sided grouped sign p 1
+panels 0.2015
+worst, best [(-0.10659449710000146, '25'), (-0.02524534040000148, '12')] [(0.08247265019999617, '10'), (0.0864951316000031, '04')] minimum w/o one 0.11978
+95% group bootstrap -0.16386 0.54747
+graphfull oldpacked v36 rows,groups 25 25 Δ/G/C/E/treatment/base -0.09484 0.0151 0.89295 -1.00288 913.00399 913.09882 SE 0.19425
+rows WLT [8, 9, 8] groups WLT 8 9 8 2-sided grouped sign p 1
+panels -0.0948
+worst, best [(-0.10321482049999986, '25'), (-0.0980501299000025, '17')] [(0.055631055500001025, '06'), (0.06575398500000063, '10')] minimum w/o one -0.16728
+95% group bootstrap -0.48683 0.26185
+graphfull oldpacked core36b rows,groups 25 25 Δ/G/C/E/treatment/base -0.0443 0.25681 -0.12849 -0.17262 913.00399 913.04828 SE 0.21717
+rows WLT [6, 11, 8] groups WLT 6 11 8 2-sided grouped sign p 0.332
+panels -0.0443
+worst, best [(-0.11586815900000147, '25'), (-0.044294552200000226, '02')] [(0.08054863330000472, '06'), (0.1259209807000019, '10')] minimum w/o one -0.17731
+95% group bootstrap -0.44382 0.3917
+graphfull countpacked v27b rows,groups 25 25 Δ/G/C/E/treatment/base -44.6418 -45.35248 1.26261 -0.55194 868.1607 912.8025 SE 45.0069
+rows WLT [12, 7, 6] groups WLT 12 7 6 2-sided grouped sign p 0.359
+panels -44.6418
+worst, best [(-44.991904182400006, '01'), (-0.040240500199999474, '25')] [(0.054462443999998555, '18'), (0.1609690858999997, '17')] minimum w/o one -46.66956
+95% group bootstrap -134.83173 0.66413
+graphfull countpacked v36 rows,groups 25 25 Δ/G/C/E/treatment/base -44.93812 -45.16395 1.41671 -1.19089 868.1607 913.09882 SE 45.05164
+rows WLT [10, 8, 7] groups WLT 10 8 7 2-sided grouped sign p 0.815
+panels -44.9381
+worst, best [(-45.04684472630001, '01'), (-0.09076315309999927, '03')] [(0.053643149300000914, '09'), (0.061924670099998025, '17')] minimum w/o one -46.87505
+95% group bootstrap -135.19588 0.33109
+graphfull countpacked core36b rows,groups 25 25 Δ/G/C/E/treatment/base -44.88759 -44.92232 0.39547 -0.36073 868.1607 913.04828 SE 45.0417
+rows WLT [6, 12, 7] groups WLT 6 12 7 2-sided grouped sign p 0.238
+panels -44.8876
+worst, best [(-45.0351651554, '01'), (-0.04951416209999948, '25')] [(0.09277433970000004, '10'), (0.13244469029999806, '17')] minimum w/o one -46.89587
+95% group bootstrap -135.14906 0.44923
+graphfull leanpacked v27b rows,groups 25 25 Δ/G/C/E/treatment/base -44.4887 -45.30659 1.02788 -0.20998 868.3138 912.8025 SE 45.01322
+rows WLT [16, 3, 6] groups WLT 16 3 6 2-sided grouped sign p 0.00443
+panels -44.4887
+worst, best [(-44.991904182400006, '01'), (-0.011380073400001578, '25')] [(0.08301644000000152, '04'), (0.15165384040000163, '17')] minimum w/o one -46.50037
+95% group bootstrap -134.68175 0.80637
+graphfull leanpacked v36 rows,groups 25 25 Δ/G/C/E/treatment/base -44.78502 -45.11871 1.1822 -0.8485 868.3138 913.09882 SE 45.05786
+rows WLT [12, 6, 7] groups WLT 12 6 7 2-sided grouped sign p 0.238
+panels -44.785
+worst, best [(-45.04684472630001, '01'), (-0.015601081299998043, '22')] [(0.052609424599999954, '17'), (0.0572453082000024, '06')] minimum w/o one -46.71069
+95% group bootstrap -134.9933 0.42074
+graphfull leanpacked core36b rows,groups 25 25 Δ/G/C/E/treatment/base -44.73448 -44.87638 0.16084 -0.01894 868.3138 913.04828 SE 45.04808
+rows WLT [8, 9, 8] groups WLT 8 9 8 2-sided grouped sign p 1
+panels -44.7345
+worst, best [(-45.0351651554, '01'), (-0.0424645850999994, '22')] [(0.0821628860000061, '06'), (0.12312944479999999, '17')] minimum w/o one -46.72668
+95% group bootstrap -135.00731 0.60366

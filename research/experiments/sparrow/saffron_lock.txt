@@ -1,0 +1,2 @@
+meridianI meridianF n 50 three minus rest +0.1439 (0.0637) vs full +0.2030 (0.0892) rest vs full +0.0591 (0.0834) 32 16
+meridianS meridianM n 50 three minus rest +0.0046 (0.0636) vs full -0.0968 (0.0900) rest vs full -0.1014 (0.0962) 21 26

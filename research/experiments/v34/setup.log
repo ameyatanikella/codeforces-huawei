@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v34/panels.py", line 26, in <module>
+    jobs=[spec(split,i,j)for i in range(1,26)for j in range(4) if split not in [0,2] or j%2==(i+int(j>=2))%2]
+          ~~~~^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/v34/panels.py", line 13, in spec
+    options=[x for x in alt[str(i)]if x!=pick[str(i)][0]]
+                        ~~~^^^^^^^^
+KeyError: '7'

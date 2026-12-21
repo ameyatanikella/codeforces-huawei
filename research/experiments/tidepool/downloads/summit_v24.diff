@@ -1,0 +1,50 @@
+; static bool CPU_BUDGET = false ;   [-extern "C" __declspec ( dllimport ) int __stdcall GetProcessTimes ( void * , void * , void * , void * , void * ) ; static double processCPU ( ) { uint64_t c = 0 , e = 0 , k = 0 , u = 0 ; if ( ! GetProcessTimes ( ( void * ) ( intptr_t ) - 1 , & c , & e , & k , & u ) ) return - 1 . 0 ; return ( double ) ( k + u ) * 1e - 7 ; } static double processCPU ( ) { rusage r ; if ( getrusage ( RUSAGE_SELF , & r ) ) return - 1 . 0 ; return r . ru_utime . tv_sec + r . ru_stime . tv_sec + 1e - 6 * ( r . ru_utime . tv_usec + r . ru_stime . tv_usec ) ; } static double elapsed ( ) { double wall = chrono : : duration < double > ( chrono : : steady_clock : : now ( ) - T_START ) . count ( ) ; if ( ! CPU_BUDGET ) return wall ; static double lastWall = - 1 . 0 , lastCPU = 0 . 0 ; if ( wall - lastWall > 0 . 005 ) { double c = processCPU ( ) ; lastCPU = c > = 0 . 0 ? c : wall ; lastWall = wall ; } double cpu = lastCPU + ( wall - lastWall ) ; return max ( cpu , wall * ( 4 . 75 / 4 . 82 ) ) ; }]   [+]   static double elapsed (
+return max ( cpu , wall *   [-( 4 . 75 / 4 . 82 )]   [+0 . 82]   ) ; } struct
+int a , int c ) {   [-]   [+ll o = PO [ a ] , q = PP [ a ] ;]   for ( int k
+c ; k + + ) {   [-pos [ p [ k ]]   [+int v = p [ k ] ; pos [ v]   ] = k ;
+PO [ k + 1 ] =   [-PO [ k ] + O [ p [ k ] ]]   [+o + = data0 [ v ] . o]   ; PP [ k
+PP [ k + 1 ] =   [-PP [ k ] + PIN [ p [ k ] ]]   [+q + = data0 [ v ] . p]   ; } } double
+row . push_back ( b ) ;   [-int count = min ( 24 , int (]   [+if ( ( int ) row . size ( ) > 24 ) { partial_sort ( row . begin ( ) , row . begin ( ) + 20 , row . end ( ) , [ & ] ( int x , int y ) { return weight [ a ] [ x ] - alpha * bid [ x ] > weight [ a ] [ y ] - alpha * bid [ y ] ; } ) ; partial_sort ( row . begin ( ) + 20 , row . begin ( ) + 24 , row . end ( ) , [ & ] ( int x , int y ) { return weight [ a ] [ x ] - 0 . 55 * tax [ a ] [ x ] - 0 . 5 * alpha * bid [ x ] > weight [ a ] [ y ] - 0 . 55 * tax [ a ] [ y ] - 0 . 5 * alpha * bid [ y ] ; } ) ; row . resize ( 24 ) ; } else { int cnt = min ( 24 , ( int )]   row . size (
+, row . begin ( ) +   [-count]   [+cnt]   , row . end
+} ) ; row . resize (   [-count]   [+cnt ) ; } int cnt = min ( 24 , ( int ) row . size ( ) ) ; partial_sort ( row . begin ( ) , row . begin ( ) + cnt , row . end ( ) , [ & ] ( int x , int y ) { return weight [ a ] [ x ] - alpha * bid [ x ] > weight [ a ] [ y ] - alpha * bid [ y ] ; } ) ; row . resize ( cnt]   ) ; } PREF
+M ] ; int n = 0   [-]   [+, maxQ]   = 0 ; int
+double stop , int offset = 0   [-]   [+, double cp = 1 .]   ) { copy_n (
+w ( prior , ref ) -   [-]   [+cp *]   s . PO [
+= i ; } val - =   [-]   [+cp *]   from . tokens *
+} + + q ; } }   [-]   [+maxQ = max ( maxQ , q ) ;]   if ( ! q
+} if ( validOrder ( ans )   [-& &]   [+) { if (]   fullCost ( ans )
+fullCost ( ans ) < = B   [-& &]   [+) { if (]   scoreF ( ans )
+, offerBest ( s ) ; }   [-]   [+else if ( cp < 3 . 5 & & scoreF ( ans ) > s . F ( ) + 1e - 12 & & elapsed ( ) < stop ) solve ( s , stop , offset , cp * 1 . 6 ) ; }]   } } ; static
+) ; flip ( BEST ) ;   [-]   [+for ( int i = 0 ; i < N ; i + + ) swap ( coalFwd [ i ] , coalBwd [ i ] ) ; { int nn [ 505 ] = { } , nl [ 505 ] ; fill_n ( nl , N , - 1 ) ; for ( int u = 0 ; u < N ; u + + ) { int v = memory0 . last [ u ] ; if ( memory0 . n [ u ] & & v > = 0 & & v < N ) nn [ v ] = memory0 . n [ u ] , nl [ v ] = u ; } copy_n ( nn , N , memory0 . n ) ; copy_n ( nl , N , memory0 . last ) ; }]   w . init (
+j ) / N ) ; }   [-]   [+for ( int pass = 0 ; pass < 2 ; + + pass ) { for ( int i = 0 ; i < N ; + + i ) { double best = - 1e6 , second = best ; for ( int j = 0 ; j < N ; + + j ) { double q = pass % 2 ? weight [ j ] [ i ] - res [ j ] : weight [ i ] [ j ] - bid [ j ] ; if ( q > best ) second = best , best = q ; else if ( q > second ) second = q ; } if ( second < - 10 ) second = best < - 10 ? 0 : best ; double & x = pass % 2 ? bid [ i ] : res [ i ] ; x = . 55 * x + . 45 * ( bPrice * second + ( 1 - bPrice ) * best ) ; }]   } makeCandidates ( )
+) ; return true ; } static   [-]   [+ll SA_ITERS = 0 ;]   static void anneal (
+( 4 * arcs < N ?   [-]   [+10 : 18 ) ; const unsigned shortlist = N < 50 ? 0u : ( 4]   * arcs < N
+; double reflect = . 45 ;   [-]   [+bool refreshed = false ; bool kicked = false ; const double kickAt = . 58]   ; static Pivot dual
+t - start ) * invDur ;   [-fraction = frac]   [+]   ; if ( soft
+frac ; if ( soft & &   [-]   [+! kicked & & frac > = kickAt & & ! BEST . p . empty ( ) ) { kicked = true ; s = BEST ; int kLen = clamp ( N / 4 , 24 , min ( N - 2 , 110 ) ) ; int kL = rng . range ( N - kLen + 1 ) , kR = kL + kLen , done = 0 ; for ( int tr = 0 ; tr < 12 * kLen & & done < kLen ; + + tr ) { Move km ; if ( rng . range ( 4 ) = = 0 ) { int p1 = kL + rng . range ( kLen - 2 ) , p2 = p1 + 1 + rng . range ( min ( 12 , kR - p1 - 1 ) ) ; km . type = 1 ; km . a = p1 ; km . b = - 1 ; km . c = p2 ; deltaSwap ( s , km ) ; if ( s . cost + km . dC < = B & & feasibleSwap ( s , km ) ) { applyMove ( s , km ) ; + + done ; } } else { int ln = 1 + rng . range ( min ( 5 , kLen - 2 ) ) , p1 = kL + rng . range ( kLen - ln ) , d = 1 + rng . range ( min ( 14 , kLen - ln ) ) ; bool fw = ( rng . next ( ) & 1ULL ) ! = 0 ; km . type = 0 ; km . a = fw ? p1 : p1 - d ; km . b = fw ? p1 + ln : p1 ; km . c = fw ? p1 + ln + d - 1 : p1 + ln - 1 ; if ( km . a < kL | | km . b < = km . a | | km . c < km . b | | km . c > = kR ) continue ; deltaBlock ( s , km ) ; if ( s . cost + km . dC < = B & & feasibleBlock ( s , km ) ) { applyMove ( s , km ) ; + + done ; } } } win . total = 0 ; win . init ( s ) ; memset ( win . prefix , 0 , sizeof ( int ) * ( N + 1 ) ) ; control = 1 . 0 ; feasibleSamples = 0 ; adj = 0 . 0 ; ema = - 1 . 0 ; high = - numeric_limits < double > : : infinity ( ) ; last = accepted ; for ( int i = 0 ; i < N ; i + + ) hist [ s . p [ i ] ] = s . at ( i + 1 ) ; } double effUv = ( soft & & mainPass & & shortlist ) ? ( kicked ? ( frac - kickAt ) / ( 1 . 0 - kickAt ) : min ( 0 . 99 , frac / kickAt ) ) : frac ; double baseT0 = ( kicked & & soft ) ? 0 . 55 * T0 : T0 ; double effUv = frac , baseT0 = T0 ; fraction = effUv ; if ( mainPass & & N > = 50 & & ! refreshed & & frac > = . 22 ) { refreshed = true ; edgePrices ( 1 . 0 / max ( 1 . 0 , Qsum + s . G ) ) ; makeCandidates ( ) ; if ( shortlist ) initQ ( shortlist ) ; if ( invK ) prepareIncoming ( ) ; }]   if ( soft &
+) flow . observe ( s ,   [-frac]   [+effUv]   ) ; if (
+) price = 1 . 0 +   [-]   [+( kicked ? 0 . 5 : 1 . 0 ) *]   initprice * extra *
+. 0 , 1 . 0 -   [-frac]   [+effUv]   / pEnd ) ;
+. 0 - 1 . 2 *   [-frac ) ; } if ( soft ) { double u = frac / stopsoft ; if ( u > = 1 . 0]   [+effUv ) ; if ( soft ) { if ( frac > = stopsoft]   ) closeWindows ( )
+. adjust ( s ) ; }   [-]   [+double uc = min ( 1 . 0 , effUv / stopsoft ) ;]   pressure = scale *
+2 . 0 / . 075 ,   [-u * u]   [+uc * uc]   ) ; } }
+003 ) * pow ( decay ,   [-frac]   [+effUv]   * ( 1 +
+1 + curve * ( 1 -   [-frac]   [+effUv]   ) ) * cooldown
+invT = 1 . 0 / (   [-T0 * pow ( Tend / T0 , frac]   [+baseT0 * pow ( Tend / baseT0 , effUv]   ) * exp (
+) offerBest ( s ) ; }   [-]   [+SA_ITERS + = iters ;]   closeWindows ( ) ;
+6 , wide = 1 . 4   [-]   [+, cp = 1 . ; int scans = 0]   ; pair < int
+] . late } ) ) )   [-]   [+- . 5 * clamp ( double ( ( pp [ j ] - pp [ k ] ) * job [ j ] . o - ( po [ j ] - po [ k ] ) * job [ j ] . p ) * INV_B , - 2 . * unit , 4 . * unit]   ) ; if (
+bool rev , double stop ) {   [-]   [++ + scans ;]   prepare ( s ,
+( ) ; double inv = INV_B   [-]   [+* cp]   / unit ; ev
+validOrder ( p ) ) return ;   [-if ( fullCost ( p ) < = B & &]   [+ll fc = fullCost ( p ) ; if ( fc < = B ) { cp = max ( 1 . , cp * . 92 ) ; if (]   scoreF ( p )
+> s . F ( ) +   [-1 . e]   [+1e]   - 12 ) s
+, offerBest ( s ) ; }   [-]   [+else if ( scoreF ( p ) > s . F ( ) + 1e - 12 ) cp = min ( 6 . , cp * 1 . 35]   ) ; } }
+- 12 ) break ; } }   [-]   [+static double pts ( const State & s ) { return s . cost < = B ? 100 . * ( U > 0 ? ( Qsum + s . G ) / U : 1 . ) * exp ( - double ( s . cost ) / B - . 002 * s . E ) : 0 . ;]   } int main (
+( "ROUTE_TL" ) = = nullptr ;   [-]   [+bool PROF = getenv ( "ROUTE_PROF" ) !]   = nullptr ; const
+; } offerBest ( cur ) ;   [-]   [+double pSeed = pts ( BEST . p . empty ( ) ? cur : BEST ) , pSA = pSeed , pT1 = pSeed , pBd = pSeed , pT2 = pSeed ; int bScans = 0]   ; bool exact =
+( ) ? cur : BEST ;   [-]   [+pSA = pts ( cur )]   ; if ( N
+* 0 . 05 ) ) ;   [-]   [+pT1 = pts ( BEST]   ) ; buildNetEdges (
+, TL * . 98 ) ;   [-]   [+bScans = w . scans ; pBd = pts ( BEST]   ) ; if (
+n - 960 ) ) ; }   [-]   [+pT2 = pts ( BEST ) ;]   } } State s
+, TL ) ; } } const   [-vector < int > & out]   [+State & fin]   = BEST . p
+p . empty ( ) ? cur   [-. p : BEST]   [+: BEST ; if ( PROF ) fprintf ( stderr , "N=%d M=%d seed=%.4f SA=%.4f T1=%.4f Band=%.4f T2=%.4f fin=%.4f it=%lld scans=%d maxQ=%d C/B=%.3f t=%.2f\n" , N , M , pSeed , pSA , pT1 , pBd , pT2 , pts ( fin ) , SA_ITERS , bScans , net . maxQ , double ( fin . cost ) / B , elapsed ( ) ) ; const vector < int > & out = fin]   . p ; string

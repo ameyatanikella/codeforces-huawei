@@ -1,0 +1,16 @@
+v27b both up [1, 2, 7, 8, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25] both down [3, 4, 10, 23]
+net 0.70192896320 SE 0.294382 median 0.03324486725 negative -0.29127861905 r 0.7816
+best/worst [(23, -0.10069), (4, -0.0769), (10, -0.04943), (3, -0.04445), (15, 0.18484), (1, 0.09858), (20, 0.08665), (11, 0.07662)]
+v36 both up [1, 4, 7, 10, 11, 15, 17, 18, 21, 25] both down [3, 8]
+net 0.50169648830 SE 0.281204 median 0.00179509535 negative -0.11137625005 r 0.5836
+best/worst [(3, -0.04411), (24, -0.01788), (8, -0.01779), (14, -0.00979), (10, 0.26104), (1, 0.07775), (15, 0.04944), (11, 0.03977)]
+v36b both up [1, 2, 4, 5, 8, 10, 14, 15, 17, 18, 21, 25] both down [3, 6, 9, 13, 19, 23]
+net 0.62544128975 SE 0.353297 median 0.00928911665 negative -0.19348800090 r 0.7793
+best/worst [(19, -0.05484), (3, -0.04651), (6, -0.04405), (23, -0.01445), (10, 0.29101), (15, 0.13193), (1, 0.11101), (17, 0.09527)]
+| Reference | Mean change | Profile interval, 95% | Improved twice | Lost twice | Case 10 | Other 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| v27b | +0.70193 | +0.14167 to +1.25809 | 18 | 4 | -0.04943 | +0.75136 |
+| v36 | +0.50170 | +0.06317 to +1.13060 | 10 | 2 | +0.26104 | +0.24066 |
+| v36b | +0.62544 | +0.03279 to +1.38387 | 12 | 6 | +0.29101 | +0.33443 |
+
+Case 10 contributed 52.0% of the observed improvement over v36. The recurring losses relative to v27b were on 3, 4, 10 and 23. Even perfect selection between v27b and v36c G++23 on every case could add only 0.23816 points, for 912.77232. At least 1.22768 would still have to come from better routes.

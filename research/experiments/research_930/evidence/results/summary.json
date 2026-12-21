@@ -1,0 +1,66 @@
+{
+  "pilot.csv": {
+    "1": {
+      "n": 20,
+      "baseline": 681.0248418799,
+      "variant": 682.2072108848,
+      "delta": 1.1823690048999858,
+      "relative_pct": 0.1736161344182653,
+      "mean": 0.05911845024499929,
+      "se_cross_instance": 0.053521877449642145,
+      "wins": 13,
+      "losses": 7,
+      "valid": true,
+      "max_wall": 1.4202224999899045
+    },
+    "10": {
+      "n": 20,
+      "baseline": 681.0248418799,
+      "variant": 679.9427298346,
+      "delta": -1.0821120453000148,
+      "relative_pct": -0.15889465093710153,
+      "mean": -0.05410560226500074,
+      "se_cross_instance": 0.0654836175912767,
+      "wins": 10,
+      "losses": 10,
+      "valid": true,
+      "max_wall": 1.4202224999899045
+    }
+  },
+  "subset_pilot.csv": {
+    "1": {
+      "n": 20,
+      "baseline": 681.0701469309,
+      "variant": 680.6992170339,
+      "delta": -0.37092989700001056,
+      "relative_pct": -0.05446280367323813,
+      "mean": -0.01854649485000053,
+      "se_cross_instance": 0.05568128120188216,
+      "wins": 6,
+      "losses": 14,
+      "valid": true,
+      "max_wall": 1.3879755420493893,
+      "calls": 77341,
+      "accepted": 8,
+      "sum_operator_log_gain": 0.002453603
+    }
+  },
+  "targeted_pilot.csv": {
+    "1": {
+      "n": 20,
+      "baseline": 681.8044176385,
+      "variant": 682.7313096116,
+      "delta": 0.9268919730999876,
+      "relative_pct": 0.1359469004777607,
+      "mean": 0.04634459865499938,
+      "se_cross_instance": 0.04727654102646394,
+      "wins": 10,
+      "losses": 10,
+      "valid": true,
+      "max_wall": 1.4086786669795401,
+      "calls": 12832,
+      "accepted": 44,
+      "sum_operator_log_gain": 0.01669131
+    }
+  }
+}

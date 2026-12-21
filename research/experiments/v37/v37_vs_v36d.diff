@@ -1,0 +1,215 @@
+--- solver_v36d.cpp
++++ solver_v37.cpp
+@@ -44,14 +44,14 @@
+   lastWall=wall;
+  }
+  double cpu=lastCPU+(wall-lastWall);
+- return max(cpu,wall*(4.75/4.92));
++ return max(cpu,wall*(4.75/4.80));
+ }
+ #else
+ static double elapsed(){
+  double wall=chrono::duration<double>(chrono::steady_clock::now()-T_START).count();
+  if(!CPU_BUDGET)return wall;
+  double cpu=double(clock()-CPU_START)/CLOCKS_PER_SEC;
+- return max(cpu,wall*(4.75/4.92));
++ return max(cpu,wall*(4.75/4.80));
+ }
+ #endif
+ struct RNG{
+@@ -843,20 +843,100 @@
+  }
+ }
+ 
++// Minimum sum of the token interactions incident to the participating
++// jobs. In a real order every outsider must use the same side of a join.
++struct JointBill{
++ static constexpr ll huge=1LL<<61;
++ unsigned char side[505][505];
++ ll minimum[505];
++ struct Bound{ll cost;int start;};
++ Bound combine(int a,int b)const{
++  int early=lo[a],late=hi[a],count=0,fixed=0,negative=0;
++  ll out=O[a],rate=PIN[a],value=0,list[505];
++  if(b>=0){
++   if(side[a][b]&1)return {huge,-1};
++   early=max(early,lo[b]-1);late=min(late,hi[b]-1);
++   rate+=PIN[b];out+=O[b];value=2*O[a]*PIN[b];
++  }
++  int v=b<0?a:b;
++  for(int i=0;i<N;i++)if(i!=a&&i!=b){
++   int f=side[a][i]|side[v][i];
++   if(f==3)return {huge,-1};
++   ll x=O[i]*rate,y=out*PIN[i];
++   if(f==1){value+=x;++fixed;}
++   else if(f==2)value+=y;
++   else{list[count++]=x-y;negative+=x<y;value+=min(x,y);}
++  }
++  int l=max(0,early-fixed),r=min(count,late-fixed);
++  if(l>r)return {huge,-1};
++  int t=clamp(negative,l,r);
++  if(t!=negative){
++   if(t&&t<count)nth_element(list,list+t,list+count);
++   if(t<negative)for(int i=t;i<count;i++)value-=min(0LL,list[i]);
++   else for(int i=0;i<t;i++)value+=max(0LL,list[i]);
++  }
++  return {value,fixed+t};
++ }
++ void init(){
++  for(int a=0;a<N;a++){
++   for(int i=0;i<N;i++){
++    side[a][i]=(isAnc(a,i)||hi[i]<=lo[a])?1:(isAnc(i,a)||hi[a]<=lo[i])?2:0;
++   }
++   minimum[a]=combine(a,-1).cost;
++  }
++ }
++ double taxAt(int a,int b)const{
++  auto c=combine(a,b);
++  return c.cost==huge?1.e5:INV_B*(c.cost-minimum[a]-minimum[b]);
++ }
++} combineFee;
++
++// Rank both sets of neighbors under a single shared predecessor set.
++// Only candidates inside a certified upper bound pay the O(N) charge.
++struct ContactList{
++ double extra[505][505]={};
++ double increment(int u,int v){
++  double &z=extra[u][v];
++  if(!z)z=1.e-18+max(0.,combineFee.taxAt(u,v)-tax[u][v]);
++  return z;
++ }
++ vector<int> best(int a,bool reverse,int count,double beta){
++  vector<int> ids;
++  double key[505];
++  for(int b=0;b<N;b++){
++   double v=reverse?weight[b][a]:weight[a][b];
++   if(v<-1.e6)continue;
++   key[b]=v-alpha*(reverse?res[b]:bid[b]);
++   ids.push_back(b);
++  }
++  auto cmp=[&](int x,int y){return key[x]>key[y]||(key[x]==key[y]&&x<y);};
++  int n=ids.size(),k=min(count,n);
++  if(!k)return ids;
++  partial_sort(ids.begin(),ids.begin()+k,ids.end(),cmp);
++  if(beta>0){
++   // The weakest of the first k after exact repricing is a lower
++   // bound on the eventual cutoff. All unseen corrections are losses.
++   auto charge=[&](int b){
++    key[b]-=beta*(reverse?increment(b,a):increment(a,b));
++   };
++   double low=1.e60;
++   for(int i=0;i<k;i++){int b=ids[i];charge(b);low=min(low,key[b]);}
++   for(int i=k;i<n;i++){
++    int b=ids[i];
++    if(key[b]>=low)charge(b);
++   }
++   partial_sort(ids.begin(),ids.begin()+k,ids.end(),cmp);
++  }
++  ids.resize(k);return ids;
++ }
++} contacts;
++
+ static void makeCandidates(){
+  preferred.assign(N,{
+  }
+  );
+- for(int a=0;a<N;++a){
+-  auto&row=preferred[a];
+-  for(int b=0;b<N;++b)if(canBeAdj(a,b))row.push_back(b);
+-  int count=min(24,int(row.size()));
+-  partial_sort(row.begin(),row.begin()+count,row.end(),[&](int x,int y){
+-   return weight[a][x]-alpha*bid[x]>weight[a][y]-alpha*bid[y];
+-  }
+-  );
+-  row.resize(count);
+- }
++ combineFee.init();
++ for(int a=0;a<N;++a)preferred[a]=contacts.best(a,false,24,N>=50?0.4:0.);
+  PREF.assign((size_t)N*24,0);
+  PREFN.assign(N,0);
+  for(int a=0;a<N;++a){
+@@ -1518,14 +1598,8 @@
+ static int invK,invQ[505][12],nr[505];
+ static void prepareIncoming(){
+  for(int v=0;v<N;v++){
+-  int n=0;double rank[12];
+-  for(int u=0;u<N;u++){
+-   if(weight[u][v]<-1e6)continue;
+-   double x=weight[u][v]-alpha*res[u];int t=min(11,n);
+-   if(n==12&&x<=rank[11])continue;
+-   while(t&&x>rank[t-1])rank[t]=rank[t-1],invQ[v][t]=invQ[v][t-1],t--;
+-   rank[t]=x;invQ[v][t]=u;n=min(12,n+1);
+-  }
++  auto best=contacts.best(v,true,12,0.4);
++  int n=best.size();copy(best.begin(),best.end(),invQ[v]);
+   nr[v]=n;
+  }
+ }
+@@ -1858,7 +1932,7 @@
+  static double jitter(double amp,unsigned seed,int u,int v){
+   return amp*shock[((seed^unsigned(u*509+v))*0x9e3779b9u)>>16];
+  }
+- bool choose(const State&s,const WindowPenalty&w,int h,double price,double pressure,double coin,double scatter,unsigned seed,Pick&ans){
++ bool choose(const State&s,const WindowPenalty&w,int h,double price,double pressure,double coin,double scatter,unsigned seed,Pick&ans,int x=-1,int y=-1){
+   List left[41],right[41];int sizes[2]={};
+   const double slope=s.invQG*.001;
+   const bool clean=Qsum+s.G>=1.;
+@@ -1867,7 +1941,9 @@
+   for(int side=0;side<2;side++){
+    int n=side?N-h:h;
+    auto groups=side?right:left;
+-   for(int shift=0;shift<=min(n-1,extent);shift++){
++   int a=x<0?0:side?y-h:h-1-x;
++   int b=x<0?min(n-1,extent):a;
++   for(int shift=a;shift<=b;shift++){
+     int i=side?h+shift:h-shift;
+     int u=side?s.p[i]:s.p[i-1];
+     if(WindowPenalty::distance(u,h-1+side)>8||(!shift&&mode==2))continue;
+@@ -1922,12 +1998,37 @@
+   s.rebuild(m.a,m.c);s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
+   w.update(s,m,ans.diff);
+  }
++ // For a fixed u -> v search all possible meeting slots at once.
++ // The same draw and endpoint pair price every candidate. Any direct
++ // successor of u crossed to the left would be stranded before u, and
++ // any crossed predecessor of v would land after v.
++ bool meet(const State&s,const WindowPenalty&w,int u,int v, double price,double pressure,
++           double coin,double noise,unsigned seed,Pick&ans){
++  int x=s.pos[u],y=s.pos[v];
++  int first=max({x+1,lo[u]-7,lo[v]-8}),last=min({y,hi[u]+9,hi[v]+8});
++  if(x+1>=y||first>last)return false;
++  for(int z:succ[u])last=min(last,s.pos[z]);
++  for(int z:pred[v])first=max(first,s.pos[z]+1);
++  
++  for(int h=first;h<=last;h++)choose(s,w,h,price,pressure,coin,noise,seed,ans,x,y);
++  return ans.mid!=0;
++ }
+  bool drive(State&s,WindowPenalty&w,RNG&r,double invT,double price,double pressure){
+   int h=1+r.range(N-1);
+   if(BADN&&r.range(8)<bias)h=min(N-1,s.pos[BADA[r.range(BADN)]]+1);
+   Pick a;
+   unsigned seed=r.next();
+-  if(!choose(s,w,h,price,pressure,coins[seed&4095]/invT,heat/invT,seed,a))return false;
++  double coin=coins[seed&4095]/invT;
++  if(r.range(16)<2){
++   for(int q=0;q<4;q++){
++    int u=q?r.range(N):s.p[h-1],k=min(PREFN[u],12);
++    if(!k)continue;
++    int v=PREF[24*u+r.range(k)]&65535;
++    if(s.pos[u]+1>=s.pos[v])continue;
++    meet(s,w,u,v,price,pressure,coin,heat/invT,seed,a);break;
++   }
++  }
++  if(!a.mid&&!choose(s,w,h,price,pressure,coin,heat/invT,seed,a))return false;
+   apply(s,w,a);if(!w.total)offerBest(s);
+   return true;
+  }
+@@ -2803,7 +2904,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v36d. One instance per process.
++// Multi-Agent Collaboration Routing v37. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

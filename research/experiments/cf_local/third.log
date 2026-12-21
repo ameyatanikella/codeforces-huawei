@@ -1,0 +1,47 @@
+Input seed 839450715
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/finalist
+Validated 100 feasible witnesses with the official scorer
+run tune04 native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 1000
+work check 1 rate 2.1808 host cpu share 0.992 workers 4
+100 / 1000
+work check 2 rate 2.2116 host cpu share 0.993 workers 4
+200 / 1000
+work check 3 rate 2.2119 host cpu share 0.992 workers 4
+300 / 1000
+work check 4 rate 2.2064 host cpu share 0.992 workers 4
+400 / 1000
+work check 5 rate 2.2005 host cpu share 0.992 workers 4
+500 / 1000
+work check 6 rate 2.199 host cpu share 0.992 workers 4
+600 / 1000
+work check 7 rate 2.2093 host cpu share 0.992 workers 4
+700 / 1000
+work check 8 rate 2.1959 host cpu share 0.993 workers 4
+800 / 1000
+work check 9 rate 2.1998 host cpu share 0.991 workers 4
+900 / 1000
+work check 10 rate 1.5868 host cpu share 0.849 workers 4
+1000 / 1000
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3593.651936  898.41298  -4.12755  0.54431    2/84/14    0    5.2106    14.50
+v17d      100  3603.710031  900.92751  -1.61303  0.36663   14/70/16    0    5.2026    15.50
+v6        100  3549.341607  887.33540 -15.20514  3.43863    0/86/14    0    2.8876    14.89
+v4        100  3531.605591  882.90140 -19.63914  3.90175    0/87/13    0    2.8805    15.67
+v17       100  3601.483472  900.37087  -2.16967  0.46007   10/75/15    0    5.1965    16.19
+v20       100  3602.740966  900.68524  -1.85530  0.38614   13/71/16    0    3.0482    17.58
+v20cf     100  3603.298378  900.82459  -1.71594  0.30233   12/72/16    0    5.2002    15.42
+v26b      100  3610.131731  902.53293  -0.00761  0.13337   42/42/16    0    2.9797    24.97
+v27b      100  3610.162152  902.54054  +0.00000  0.00000    0/0/100    0    3.0153    26.48
+v17q      100  3589.849092  897.46227  -5.07827  1.05610    1/85/14    0    0.7279    14.70
+/Users/ameya/Downloads/files/bin/cf_local/runs/tune04/scores.csv
+tune04 v20cf as historical v20 tune04 100 matched rows
+complete families 25 kept 25 selected pre-update MAE {'dense': 0.2424, 'early': 0.5828, 'extension': 0.2005, 'later': 0.2348, 'level': 0.6767, 'middle': 0.6061, 'modern': 0.1183, 'overall': 0.4879, 'time': 0.3171}
+families [('price', 4), ('incumbent-law', 3), ('roles', 3), ('p1-228', 2), ('p2-316', 1), ('p2-35', 1)]
+wrote families_lock.json 97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64
+assign.py: OK
+decision.py: OK
+alternative.md: OK
+alternative.sh: OK
+fit.py: OK
+catalog.py: OK
+families_first.json: OK

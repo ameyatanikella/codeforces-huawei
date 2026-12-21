@@ -1,0 +1,32 @@
+versions 27 from falcon to teal 50 cases 1 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.051 +0.026  173/351  49.3  -0.093 / 47.9
+score   higher     +0.076 +0.032  178/351  50.7  -0.167 / 40.5
+score   lower      +0.025 +0.042  174/351  49.6  -0.032 / 51.9
+rank   plain      +0.007 +0.018  173/350  49.4  -0.035 / 51.3
+rank   higher     +0.074 +0.013  171/351  48.7  -0.100 / 46.2
+rank   lower      -0.056 -0.014  172/351  49.0  +0.028 / 55.8
+versions 12 from pochard to robin 50 cases 1 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.212 +0.133    36/66  54.5  +0.527 / 75.8
+score   higher     +0.074 +0.063    34/66  51.5  +0.319 / 66.7
+score   lower      +0.363 +0.210    40/66  60.6  +0.654 / 78.8
+rank   plain      +0.259 +0.217    38/66  57.6  +0.599 / 79.4
+rank   higher     +0.149 +0.196    37/66  56.1  +0.598 / 71.2
+rank   lower      +0.375 +0.210    38/66  57.6  +0.356 / 62.1
+versions 12 from redstart to munia 50 cases 1 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.067 +0.287    39/66  59.1  -0.057 / 54.5
+score   higher     +0.132 +0.266    39/66  59.1  +0.014 / 60.6
+score   lower      -0.015 +0.252    38/66  57.6  -0.160 / 45.5
+rank   plain      +0.097 +0.378    44/66  66.7  -0.408 / 35.4
+rank   higher     +0.256 +0.441    44/66  66.7  -0.415 / 42.4
+rank   lower      -0.061 +0.231    38/66  57.6  -0.389 / 40.0
+versions 24 from pochard to munia 50 cases 1 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.135 +0.215  156/275  56.7  +0.236 / 63.4
+score   higher     +0.117 +0.208  156/275  56.7  +0.185 / 64.9
+score   lower      +0.151 +0.262  165/275  60.0  +0.234 / 61.6
+rank   plain      +0.173 +0.297  168/275  61.1  +0.090 / 57.9
+rank   higher     +0.181 +0.331  170/275  61.8  +0.141 / 60.9
+rank   lower      +0.156 +0.318  172/275  62.5  -0.014 / 54.7

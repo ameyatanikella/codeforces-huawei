@@ -1,0 +1,10 @@
+version,official_score,change_vs_spinnaker,wins,time_ms,memory_mb,bytes_crlf,compact_source,readable_source,submission
+undertow,913.157,0.098,14,4718,53,64947,versions/undertow.cpp,research/sources/solver_undertow.cpp,https://codeforces.com/contest/2291/submission/402791628
+atlasx,913.074,0.015,13,4718,53,65185,versions/atlasx.cpp,research/sources/solver_atlasx.cpp,https://codeforces.com/contest/2291/submission/402794128
+riptide,912.997,-0.062,13,4734,53,65486,versions/riptide.cpp,research/sources/solver_riptide.cpp,https://codeforces.com/contest/2291/submission/402792057
+gannetx,912.898,-0.161,12,4734,55,64943,versions/gannetx.cpp,research/sources/solver_gannetx.cpp,https://codeforces.com/contest/2291/submission/402793620
+deltax,912.875,-0.184,9,4734,54,65359,versions/deltax.cpp,research/sources/solver_deltax.cpp,https://codeforces.com/contest/2291/submission/402850879
+streamx,912.860,-0.199,10,4734,53,65130,versions/streamx.cpp,research/sources/solver_streamx.cpp,https://codeforces.com/contest/2291/submission/402794669
+riverx,912.851,-0.208,11,4703,53,65401,versions/riverx.cpp,research/sources/solver_riverx.cpp,https://codeforces.com/contest/2291/submission/402849961
+sargasso,912.812,-0.247,12,4734,55,64945,versions/sargasso.cpp,research/sources/solver_sargasso.cpp,https://codeforces.com/contest/2291/submission/402792645
+crosswind,912.792,-0.267,10,4734,53,64948,versions/crosswind.cpp,research/sources/solver_crosswind.cpp,https://codeforces.com/contest/2291/submission/402793163

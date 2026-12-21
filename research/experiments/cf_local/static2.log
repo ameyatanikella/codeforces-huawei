@@ -1,0 +1,15 @@
+test_balance (__main__.Contract.test_balance) ... ok
+test_identity (__main__.Contract.test_identity) ... ok
+test_probe_finite (__main__.Contract.test_probe_finite) ... ok
+test_scorer (__main__.Contract.test_scorer) ... ok
+test_timer (__main__.Contract.test_timer) ... ok
+test_token_rules (__main__.Contract.test_token_rules) ... ok
+test_verdict (__main__.Contract.test_verdict) ... ok
+test_control_scorer (__main__.Engine.test_control_scorer) ... skipped 'Needs local C++ build'
+test_outputs (__main__.Engine.test_outputs) ... skipped 'Needs local C++ build'
+test_witness (__main__.Engine.test_witness) ... skipped 'Needs local C++ build'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.099s
+
+OK (skipped=3)

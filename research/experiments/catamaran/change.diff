@@ -1,0 +1,159 @@
+--- research/sources/solver_spinnaker.cpp	2026-12-18 20:08:37
++++ research/sources/solver_catamaran.cpp	2026-12-19 00:44:47
+@@ -1769,7 +1769,7 @@
+ // is admitted if it grows one such ideal into another by exactly one job.
+ struct Trellis{
+  using U64=uint64_t;
+- static constexpr int M=3841,H=8192,K=12288,J=4096;
++ static constexpr int M=5121,H=8192,K=12288,J=4096;
+  struct Arc{short v,prev;};
+  struct Front{int tail,next;double score;};
+  struct Set{U64 key;int head;ll tokens;U64 sig;};
+@@ -1828,6 +1828,15 @@
+   double carry=0;
+   auto w=[&](int a,int b){uint32_t h=junction[a][b];return (h&524287)*slope-(h>>19)*.000002;};
+   int by[M];
++  // A prefix can exchange a contiguous interval for an equally long
++  // later interval if removing it leaves no successor, and all added
++  // vertices have their predecessors. Reject cross-interval dependencies.
++  int firstOut[505],lastIn[505];
++  for(int i=0;i<N;i++){
++   int u=s.p[i];firstOut[i]=N;lastIn[i]=-1;
++   for(int v:succ[u])firstOut[i]=min(firstOut[i],s.pos[v]);
++   for(int v:pred[u])lastIn[i]=max(lastIn[i],s.pos[v]);
++  }
+   for(int k=0;k<N;k++){
+    if(!(k&3)&&elapsed()>stop)break;
+    y->init();
+@@ -1836,6 +1845,25 @@
+     trace[j]^=tag[v];by[j]=y->add(bits[j],trace[j]);
+    }
+ 
++   // Include intermediate stages of block rotations and single
++   // exchanges. Shared states permit multiple interacting rotations.
++   int h0=k+1,R=offset?7:15;
++   for(int i=k;i>=max(0,h0-R);i--){
++    if(firstOut[i]<h0||hi[s.p[i]]<h0)continue;
++    for(int j=h0;j<min(N,h0+R);j++){
++     U64 x=bits[r-1],z=trace[r-1];
++     for(int l=0;l<min({5,h0-i,N-j});l++){
++      int a=s.p[i+l],b=s.p[j+l];
++      if(firstOut[i+l]<h0||hi[a]<h0||lastIn[j+l]>=h0||lo[b]>=h0)break;
++      bool ok=true;
++      for(int t=0;t<=l;t++)if(isAnc(s.p[i+t],b)||isAnc(a,s.p[j+t]))ok=false;
++      if(!ok)break;
++      x^=key[a]^key[b];z^=tag[a]^tag[b];
++      if(!l||j==h0||i+l==k)y->add(x,z);
++      if(j>h0&&i+5<h0)break;
++     }
++    }
++   }
+    int q=0;
+    int ref=s.p[k],prior=k?s.p[k-1]:N;
+    carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B*price;
+@@ -2994,86 +3022,7 @@
+   }
+   s.init(p);
+   offerBest(s);
+- }
+-}
+-static void exactBitmaskDP(State&s,double deadline){
+- if(N<2||N>15||elapsed()>=deadline)return;
+- const int size=1<<N;
+- vector<ll>ctx(size,L0);
+- for(int m=1;m<size;++m)ctx[m]=ctx[m&(m-1)]+O[__builtin_ctz(m)];
+- vector<int>need(N,0);
+- for(int v=0;v<N;++v)for(int u:pred[v])need[v]|=1<<u;
+- auto solveLinear=[&](double slope,double price)->vector<int>{
+-  const double NEG=-1e100;
+-  vector<double>dp((size_t)size*N,NEG);
+-  vector<uint8_t>par((size_t)size*N,255);
+-  double cw=price*INV_B;
+-  for(int v=0;v<N;++v)if(!need[v]&&lo[v]==0)dp[(size_t)(1<<v)*N+v]=-cw*(double)(L0*PIN[v]+O[v]*POUT[v]);
+-  for(int m=1;m<size;++m){
+-   if((m&1023)==0&&elapsed()>=deadline)return{
+-   }
+-   ;
+-   int pos=__builtin_popcount(m);
+-   if(pos>=N)continue;
+-   ll c=ctx[m];
+-   const double*row=&dp[(size_t)m*N];
+-   for(int bits=((size-1)^m);bits;bits&=bits-1){
+-    int v=__builtin_ctz(bits);
+-    if((need[v]&~m)||pos<lo[v]||pos>hi[v])continue;
+-    double costTerm=cw*(double)(c*PIN[v]+O[v]*POUT[v]),bestV=NEG;
+-    int bestU=-1;
+-    for(int ub=m;ub;ub&=ub-1){
+-     int u=__builtin_ctz(ub);
+-     double val=row[u];
+-     if(val<=-1e90)continue;
+-     double nv=val+slope*sv(u,v)-0.002*rv(u,v)-costTerm;
+-     if(nv>bestV){
+-      bestV=nv;
+-      bestU=u;
+-     }
+-    }
+-    if(bestU>=0){
+-     size_t idx=(size_t)(m|(1<<v))*N+v;
+-     if(bestV>dp[idx]){
+-      dp[idx]=bestV;
+-      par[idx]=(uint8_t)bestU;
+-     }
+-    }
+-   }
+-  }
+-  int bestLast=-1;
+-  double bestVal=NEG;
+-  for(int v=0;v<N;++v){
+-   double val=dp[(size_t)(size-1)*N+v];
+-   if(val>bestVal){
+-    bestVal=val;
+-    bestLast=v;
+-   }
+-  }
+-  if(bestLast<0)return{
+-  }
+-  ;
+-  vector<int>p(N);
+-  int m=size-1,cur=bestLast;
+-  for(int k=N-1;k>=0;--k){
+-   p[k]=cur;
+-   int prev=par[(size_t)m*N+cur];
+-   m^=(1<<cur);
+-   cur=prev;
+-  }
+-  return p;
+  }
+- ;
+- double price=1.0;
+- for(int iter=0;iter<5&&elapsed()<deadline;++iter){
+-  double slope=1.0/max(1.0,Qsum+(BEST.p.empty()?s.G:BEST.G));
+-  auto p=solveLinear(slope,price);
+-  if(p.empty())break;
+-  ll c=fullCost(p);
+-  considerRoute(s,p);
+-  if(c>B)price=min(1e6,price*2.5+0.5);
+-  else if(price>1.0)price=max(1.0,0.5*(1.0+price));
+- }
+ }
+ static bool smallSearch(State&s,double deadline){
+  vector<int>order(N),need(N);
+@@ -3106,7 +3055,7 @@
+ // Multi-Agent Collaboration Routing v38. One instance per process.
+ 
+ static void exactWindowDP(State&s,double deadline){
+- if(N<=15||elapsed()>=deadline)return;
++ if(elapsed()>=deadline)return;
+  vector<vector<int>>C(N+1);
+  vector<ll>forcedO(N+1,L0);
+  int maxC=0;
+@@ -3329,8 +3278,7 @@
+  if(N>=2&&!exact){
+ 
+   exactBudget(cur);
+-  if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));
+-  else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
++  exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
+   if(cur.cost>B){
+    frontierSearch(cur,rng,7,1,1e10,TL*0.2);
+    for(int pass=0;pass<8&&cur.cost>B&&elapsed()<TL*0.18;++pass)mergeChains(cur,rng,0,N,1e6);

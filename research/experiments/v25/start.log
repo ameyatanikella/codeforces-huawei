@@ -1,0 +1,19 @@
+/tmp/ic25/std20.s /tmp/ic25/std23.s differ: char 13850, line 446
+--- /tmp/ic25/std20.s	2026-12-14 13:09:10
++++ /tmp/ic25/std23.s	2026-12-14 13:09:13
+@@ -443,9 +443,9 @@
+ 	stur	x8, [x29, #-168]
+ 	bl	__ZNSt3__16chrono12steady_clock3nowEv
+ Lloh15:
+-	adrp	x20, __MergedGlobals.223@PAGE
++	adrp	x20, __MergedGlobals.227@PAGE
+ Lloh16:
+-	add	x20, x20, __MergedGlobals.223@PAGEOFF
++	add	x20, x20, __MergedGlobals.227@PAGEOFF
+ 	str	x0, [x20, #48]
+ 	bl	_clock
+ 	str	x0, [x20, #56]
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin

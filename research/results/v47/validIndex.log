@@ -1,0 +1,7 @@
+validIndex 50 instances, 250 outputs, 0 failures
+repeat vs v38_original 902.57086 +0.0198 [-0.2216,+0.3430] 13/23/14 q/c/r +0.2089 -0.0146 -0.1745 profiles3,6,10,13,23/rest +0.0873 -0.0675 omit-best -0.1063
+reverse vs v38_original+repeat 902.58369 +0.0227 [-0.1149,+0.1546] 20/19/11 q/c/r +0.1862 +0.4913 -0.6549 profiles3,6,10,13,23/rest -0.0016 +0.0244 omit-best -0.0060
+reverse vs v36d 902.58369 +0.1867 [+0.0131,+0.3887] 22/15/13 q/c/r +0.5735 +0.4079 -0.7946 profiles3,6,10,13,23/rest +0.0918 +0.0949 omit-best +0.1195
+revprice vs v38_original+repeat 902.72497 +0.1640 [-0.0297,+0.3702] 24/15/11 q/c/r -0.1001 +0.1172 +0.1469 profiles3,6,10,13,23/rest +0.1251 +0.0389 omit-best +0.1001
+revprice vs v36d 902.72497 +0.3280 [+0.0781,+0.6198] 26/12/12 q/c/r +0.2874 +0.0341 +0.0065 profiles3,6,10,13,23/rest +0.2185 +0.1095 omit-best +0.2373
+external CPU mean, peak (% of 1 core), min memory free (%) 319 710.5 66.0

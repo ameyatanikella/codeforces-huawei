@@ -1,0 +1,1 @@
+Use the priced decision graph to perform global descents while varying quality preference. Test a feedback version that targets the current gap in link quality vs the incumbent, plus periodic and inverted feedback controls.

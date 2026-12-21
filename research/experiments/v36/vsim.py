@@ -1,0 +1,5 @@
+exec(open("rolling.py").read())
+exec(open("seal.py").read())
+clean()
+preset("1122110011110112212201")
+tmp=measure()

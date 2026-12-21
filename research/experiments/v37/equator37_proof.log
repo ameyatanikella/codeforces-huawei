@@ -1,0 +1,24 @@
+LF, newlines, CRLF, local names, macros 64318 110 64428 69 49
+Verified equator37 64428 2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48275 17050 14935, feasible with slack 31584 9834 5018.
+Chain checks 7863, deep 6886, accepted 7662. Band orders 2697, units 137919.
+     110   64318 /Users/ameya/Downloads/files/bin/v36_study/v37/equator37.cpp
+2109e6c672577e5b7d1ac11c62bf1f0ba96a7e1ed569fbddeb392f4ef87f0d8b  /Users/ameya/Downloads/files/bin/v36_study/v37/equator37.cpp
+36be2aad51e5f725903292a691b0bc91fa401b7e07bc0b038fae8295bb8dc49c  /Users/ameya/Downloads/files/bin/v36_study/v37/readable_equator37.cpp
+Panel candidate passed

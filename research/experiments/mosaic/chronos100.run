@@ -1,0 +1,14 @@
+Reference v38_original
+run chronos100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 500
+100 / 500
+200 / 500
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3600.863787  900.21595  +0.02778  0.07561   43/33/24    0    1.9998    41.80
+v36d      100  3600.870730  900.21768  +0.02951  0.07249   37/41/22    0    1.9949    41.81
+chronos   100  3601.086168  900.27154  +0.08337  0.08727   46/34/20    0    2.2260    87.52
+v38_original 100  3600.752685  900.18817  +0.00000  0.00000    0/0/100    0    2.0078    41.81
+arcmarket 100  3600.599563  900.14989  -0.03828  0.06783   38/39/23    0    2.4701    42.36
+/Users/ameya/Downloads/files/bin/cf_local/runs/chronos100/scores.csv

@@ -1,0 +1,14 @@
+Reference v38_original
+run flux100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 500
+100 / 500
+200 / 500
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3600.664249  900.16606  +0.14515  0.12254   40/35/25    0    2.2083    41.52
+v36d      100  3599.585804  899.89645  -0.12446  0.08255   30/49/21    0    2.0019    41.92
+solver_v40_assignment 100  3585.482887  896.37072  -3.65019  0.58924    2/87/11    0    2.4009    32.94
+v38_original 100  3600.083648  900.02091  +0.00000  0.00000    0/0/100    0    2.0073    41.75
+solver_v40_population 100  3586.645090  896.66127  -3.35964  0.88905    3/86/11    0    2.6602    28.16
+/Users/ameya/Downloads/files/bin/cf_local/runs/flux100/scores.csv

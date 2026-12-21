@@ -1,0 +1,61 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2985:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2985 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:301:13: warning: unused function 'edfFrom' [-Wunused-function]
+  301 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:476:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  476 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:547:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  547 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:619:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  619 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:803:13: warning: unused function 'slotPrices' [-Wunused-function]
+  803 | static void slotPrices(){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:846:13: warning: unused function 'makeCandidates' [-Wunused-function]
+  846 | static void makeCandidates(){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:1094:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1094 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:1980:13: warning: unused function 'anneal' [-Wunused-function]
+ 1980 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2474:13: warning: unused function 'polish' [-Wunused-function]
+ 2474 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2542:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2542 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2610:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2610 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2712:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2712 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2746:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2746 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2825:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2825 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+15 warnings generated.
+Log approximation over 1e-9, max 2 1.13241466551e-09
+epoch mode cases tests single_OK% all_OK% among_positives_multi% triple% strict% max_one max_all single all actual gain cost risk relief same other
+0.21 0 168 16128 12.33879 14.329117 32.02077 5.581999 13.890091 0.978234 1.1499 0.044922 0.06126 0.061186 0.030138 3.2e-05 0.015999 0.014991 0.019779 0.022383
+0.21 1 168 16128 15.135169 17.745536 36.373166 9.119497 14.709993 1.096699 1.297926 0.060154 0.083499 0.083392 0.039139 0.000666 0.020634 0.022805 0.032056 0.026662
+0.21 2 168 16128 33.804563 36.638145 30.22508 6.583178 7.733965 1.373859 1.621608 0.157461 0.197546 0.197296 0.114031 0.000283 0.051416 0.031625 0.098772 0.100942
+0.44 0 168 16128 4.017857 4.53869 17.759563 1.36612 11.47541 0.434149 0.465501 0.010006 0.011797 0.011781 0.004074 0.000213 0.002456 0.005021 0.008247 0.009115
+0.44 1 168 16128 4.414683 5.133929 21.73913 2.898551 14.009662 0.437266 0.50193 0.010061 0.01275 0.012735 0.005487 -5.8e-05 0.002106 0.005211 0.008991 0.008061
+0.44 2 168 16128 11.805556 13.101438 18.409844 1.893043 9.89115 0.709991 0.763788 0.033751 0.038827 0.038781 0.015667 5.4e-05 0.012066 0.010979 0.032056 0.039062
+0.63 0 168 16128 1.40749 1.457093 5.106383 0.0 3.404255 0.128057 0.130626 0.001861 0.001922 0.001918 -0.000429 0.00024 0.000132 0.001964 0.004588 0.004092
+0.63 1 168 16128 1.922123 2.052331 11.178248 0.60423 6.344411 0.1651 0.187917 0.002744 0.003251 0.003244 0.000332 7.4e-05 0.00074 0.002096 0.008495 0.007626
+0.63 2 168 16128 4.296875 4.563492 8.967391 0.13587 5.842391 0.249132 0.254065 0.006753 0.007382 0.007368 0.001673 0.000537 0.001644 0.003491 0.015625 0.011595
+0.83 0 168 16128 0.868056 0.899058 4.827586 0.0 3.448276 0.072675 0.078016 0.00109 0.001151 0.001144 -0.000607 6.8e-05 0.000342 0.001341 0.005394 0.002232
+0.83 1 168 16128 0.911458 0.967262 10.897436 0.0 5.769231 0.083157 0.088686 0.001251 0.001341 0.001339 -5.2e-05 -3e-05 0.000501 0.00092 0.003286 0.004092
+0.83 2 168 16128 2.374752 2.486359 6.733167 0.0 4.488778 0.148826 0.155441 0.00325 0.003415 0.003407 -0.000904 -3.1e-05 0.001246 0.003096 0.016431 0.009611

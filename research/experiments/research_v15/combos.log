@@ -1,0 +1,24 @@
+h 144 [('masks', 166424), ('paths', 1546), ('legal', 389), ('better', 23), ('two', 4796), ('routes', 41412554), ('windows', 13746), ('valid', 12754), ('beats', 70)]
+h 144 [('masks', 1153483220), ('extra_arcs', 3217173), ('windows', 4804), ('valid', 4584), ('beats', 128)]
+h edge gain% 0.012076812782457758 wins 12 better than edge 0
+h splice gain% 0.015534351546175884 wins 17 better than edge 5
+h one_new_only gain% 0.016624008733368 wins 22 better than edge 11
+h one_or_edge gain% 0.018180773255394023 wins 23 better than edge 11
+h all gain% 0.01979141049470723 wins 25 better than edge 13
+f 144 [('masks', 11836), ('paths', 1113), ('legal', 404), ('better', 16), ('two', 1752), ('routes', 27857480), ('windows', 21982), ('valid', 21982), ('beats', 26)]
+f 144 [('masks', 23647014), ('extra_arcs', 738259), ('windows', 3317), ('valid', 3317), ('beats', 19)]
+f edge gain% 0.0033213604345494474 wins 12 better than edge 0
+f splice gain% 0.003595805412337505 wins 14 better than edge 3
+f one_new_only gain% 0.003446110920757306 wins 9 better than edge 5
+f one_or_edge gain% 0.005265279329247363 wins 16 better than edge 5
+f all gain% 0.005539724307035421 wins 18 better than edge 8
+ 288 [('masks', 178260), ('paths', 2659), ('legal', 793), ('better', 39), ('two', 6548), ('routes', 69270034), ('windows', 35728), ('valid', 34736), ('beats', 96)]
+ 288 [('masks', 1177130234), ('extra_arcs', 3955432), ('windows', 8121), ('valid', 7901), ('beats', 147)]
+ edge gain% 0.00759216169310406 wins 24 better than edge 0
+ splice gain% 0.009419280411449016 wins 31 better than edge 8
+ one_new_only gain% 0.009874126325026822 wins 31 better than edge 16
+ one_or_edge gain% 0.011565297366367133 wins 39 better than edge 16
+ all gain% 0.012491520386648247 wins 43 better than edge 21
+two half vs full h 0.01954504597083684 all vs full 0.044188437607095565
+two half vs full f -0.06592239588117943 all vs full -0.061901384900564516
+two half vs full  -0.024244528690864353 all vs full -0.01016709360897039

@@ -1,0 +1,36 @@
+LF/lines/CRLF/aliases 64806 134 64940 20
+1200 small DP comparisons, 95722 quick rotations (44729 feasible), 103039 separated exchanges (31969 feasible)
+smoke 40 40 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+final.csv 600 invalid 0
+arm | n | 25 equiv | % ± se | wins | other0 | other1 | proxy0 | proxy1 | proxy2 | proxy3 | shift0 | shift1
+v22                    | 200 | +0.755 | +0.084 ±0.014 | 124 | +0.110 | +0.023 | +0.106 | +0.070 | +0.099 | +0.079 | +0.130 | +0.067
+v21                    | 200 | +0.687 | +0.077 ±0.014 | 110 | +0.133 | -0.005 | +0.070 | +0.072 | +0.124 | +0.011 | +0.130 | +0.093
+final.csv <arm> n | q, c, r | all | min20%,min10% | se, +v21
+v22 200  |  +0.027 -0.043 +0.100 +0.084 +0.050 +0.067 +0.014 +0.008
+v21 200  |  +0.111 -0.209 +0.174 +0.076 -0.023 +0.026 +0.014 +0.000
+full.csv 75 invalid 0
+arm | n | 25 equiv | % ± se | wins | bench_shadow_holdout
+v22                    | 25 | +0.880 | +0.097 ±0.022 | 17 | +0.097
+v21                    | 25 | +0.578 | +0.063 ±0.040 | 13 | +0.063
+v20 ../../tests/tests/cost_500.in 4.811 4.746 19251200 18.359 MiB
+valid: yes
+cost: 1277038199353 / 1297106054108
+gain: 45219.820000
+risk: 36.252000
+points: 32.6122115509
+
+v21 ../../tests/tests/cost_500.in 4.758 4.732 30179328 28.781 MiB
+valid: yes
+cost: 1281513281614 / 1297106054108
+gain: 45262.965000
+risk: 34.697000
+points: 32.6208109727
+
+v22 ../../tests/tests/cost_500.in 4.751 4.741 23609344 22.516 MiB
+valid: yes
+cost: 1281800835356 / 1297106054108
+gain: 45060.568000
+risk: 34.293000
+points: 32.5475332376
+

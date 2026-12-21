@@ -1,0 +1,15 @@
+Wed Dec 16 03:49:15 UTC 2026
+mixed
+0
+mixmarket pre,trellis,beam,rest,net,nset K,edges K,time ms
+100 0.098 0.4542 0.3158 0.0008 0.8688 70.4726 127.4471 23.2389
+mixvolume pre,trellis,beam,rest,net,nset K,edges K,time ms
+100 0.0415 0.486 0.275 0.0 0.8024 72.1531 130.1172 23.0368
+Wed Dec 16 03:53:51 UTC 2026
+epochs
+0
+adjusted 84 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+stages 84 41.7 -29.33 -35.36 -63.84 -8.53 -48.83 -23.68 18.07
+thermalpath 84 -1.36 -1.47 -1.63 -1.73 -0.16 -0.26 -1.61 0.02
+thermalpath:ROUTE_RNG=93871 84 -0.97 -0.78 -0.94 -0.56 -0.15 0.22 -0.99 -0.05
+Wed Dec 16 03:57:47 UTC 2026

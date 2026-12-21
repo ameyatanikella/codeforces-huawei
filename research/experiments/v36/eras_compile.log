@@ -1,0 +1,13 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/era.cpp:2937:3: error: use of undeclared identifier 'assert'
+ 2937 |   assert(m>0&&budget<=m);
+      |   ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/era.cpp:2974:7: error: use of undeclared identifier 'assert'
+ 2974 |       assert(d>=0&&d<=N);
+      |       ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/era.cpp:2980:6: error: use of undeclared identifier 'assert'
+ 2980 |      assert(!d&&changes==hits);
+      |      ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/era.cpp:2993:3: error: use of undeclared identifier 'assert'
+ 2993 |   assert(int(ids.size())==budget&&*ids.begin()>=0&&ids.back()<m&&adjacent_find(ids.begin(),ids.end())==ids.end());
+      |   ^~~~~~
+4 errors generated.

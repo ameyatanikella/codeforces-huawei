@@ -1,0 +1,10 @@
+LF, newlines, CRLF, local names, macros 64296 117 64413 92 56
+Verified stride37 64413 9a32db5a20500e2c15f411a8083236138e5750e34d56247213ecc5bdd00a5d47
+        4.68 real         4.57 user         0.10 sys
+            42500096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+valid: yes
+points: 33.0231397041
+Release validation passed

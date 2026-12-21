@@ -1,0 +1,12 @@
+{
+  "arm": "billturn37",
+  "bytes": 64247,
+  "crlf": 64391,
+  "lines": 144,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "4c267ca1af92b5526a86dccb5972e00b75c47cfc10ff721cdc57d024e1c1a19e",
+  "sha256": "634fc5d2dc6782d90880c2bf03bbccfbe45b9700a9b91413d81a2f37f118ec2c"
+}

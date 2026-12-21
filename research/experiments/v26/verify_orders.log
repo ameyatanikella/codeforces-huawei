@@ -1,0 +1,6 @@
+All 75 outputs independently rescored.
+v20 total 911.3188868894 wall min mean max 4.74428 4.761397 4.790712 slowest shh_22_N424.in CPU max 4.743034 peak MiB 15.0938 shh_23_N497.in under 5s 25
+v25 total 912.6928693433 wall min mean max 4.694658 4.713732 4.737904 slowest shh_13_N497.in CPU max 4.700195 peak MiB 25.7969 shh_23_N497.in under 5s 25
+v26 total 912.4530166674 wall min mean max 4.694766 4.7142 4.735523 slowest shh_13_N497.in CPU max 4.70099 peak MiB 25.8438 shh_23_N497.in under 5s 25
+v26 vs v20 1.1341297780 W/L/T 17 1 7
+v26 vs v25 -0.2398526759 W/L/T 8 10 7

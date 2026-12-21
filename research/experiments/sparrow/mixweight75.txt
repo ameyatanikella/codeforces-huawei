@@ -1,0 +1,19 @@
+orchardC orchardT
+cases 50 effective 35.7 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.419 0.600 1.456 1.283] [-0.141 0.488 1.265 1.106]
+pochard robin 12 metric / corr / rank / pairs / pct
+score    uniform   +0.212 +0.133   36/  66 54.5
+score    adjusted  +0.178 +0.098   35/  66 53.0
+rank     uniform   +0.259 +0.217   38/  66 57.6
+rank     adjusted  +0.210 +0.168   36/  66 54.5
+cases 50 effective 35.7 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.419 0.600 1.456 1.283] [-0.141 0.488 1.265 1.106]
+redstart munia 12 metric / corr / rank / pairs / pct
+score    uniform   +0.067 +0.287   39/  66 59.1
+score    adjusted  +0.059 +0.203   36/  66 54.5
+rank     uniform   +0.097 +0.378   44/  66 66.7
+rank     adjusted  -0.077 +0.224   38/  66 57.6
+cases 50 effective 35.7 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.419 0.600 1.456 1.283] [-0.141 0.488 1.265 1.106]
+pochard munia 24 metric / corr / rank / pairs / pct
+score    uniform   +0.135 +0.215  156/ 275 56.7
+score    adjusted  +0.115 +0.181  154/ 275 56.0
+rank     uniform   +0.173 +0.297  168/ 275 61.1
+rank     adjusted  +0.049 +0.262  165/ 275 60.0

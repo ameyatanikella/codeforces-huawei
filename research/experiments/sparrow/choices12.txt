@@ -1,0 +1,7 @@
+52 63 bondC bondL resinA resinH quarryW quarryA n 12 m 2 excluded
+score      first egret       -0.033 top-mid -0.1419 (0.0863)  9+ mid-low +0.0687 (0.1213) 12+ within mid r -0.040
+top egret,puffin bottom fulmar,robin
+rank       first puffin      -0.182 top-mid -0.1778 (0.0806)  8+ mid-low +0.2484 (0.1116) 15+ within mid r -0.134
+top puffin,egret bottom coot,robin
+lower bill first coot        -0.128 top-mid -0.0950 (0.0690) 10+ mid-low -0.1451 (0.0886)  9+ within mid r -0.288
+top coot,kiwi bottom sanderling,pochard

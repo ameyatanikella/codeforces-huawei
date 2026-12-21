@@ -1,0 +1,1 @@
+bash run.sh 11 'lab,lab:AK=0:BK=0:KEEP=30,lab:AK=5:BK=4:KEEP=30:LEN=3,lab:AK=2:BK=5:LEN=1:KEEP=20,lab:AK=6:BK=3:KEEP=20:SP=.78:ODDS=16' 1.5 13

@@ -1,0 +1,584 @@
+2026-12-20 10:22 UTC. Discovery through 51 official G++23 entries.
+In the complete last 28 (Falcon through Teal) on rowanP and rowanT
+the negative cost/budget ratio correlates .52 with the official raw
+total. The competing mean score correlation is .05. Lower bill also
+showed positive association within four partially overlapping screens.
+The 25 public judge cases have very little split-half repeatability
+in this cohort. All of the above is exploratory.
+
+Primary test without adjusting coefficients for new official totals.
+Use mean negative token cost divided by budget, compared with the plain
+mean local score. Equal weight for cases and for independent panels.
+First repeat on combined juniperV and juniperM (Vale, Mesa). Look at
+the same versions, then the three newer ones. More important, use only
+the eventual G++23 entries after Stilt for forward evaluation. First
+snapshot after 12 versions, then again after 24. Use two-sided Pearson
+correlations and proportion of correctly ordered pairs on matched
+inputs and resample versions as units. No competition test information
+is included in solver choices. Treat size effects and neighbor models
+as exploratory. Check all 51 in a new common matrix to separate code
+generation from the signal within each generation. Test increased
+early cost pressure and a true-cost final phase. Keep a control.
+
+Decomposing 2,400 paired randomized experiments in Gradient, high
+opening cost weight .68 vs low .02 had a net +.091 points with family
+SE .031, including +1.271 (.124) from lower bill, -.458 (.064) risk
+and -.721 (.092) quality, see bill_effect.py. These are estimated
+marginal effects of an existing randomized screen on an older core.
+The next control Coot tests only .35 to .68 on the Dunlin core. It is
+not a claim that a stronger penalty would by itself improve the entry.
+Fulmar and Razorbill test reward guided and frequency guided histories.
+Use two matched panels (wakeF, wakeD) to compare all 51 versions, in
+addition to testing direction on the new solver cohort in later panels.
+
+The named panels for the first common-set test are wakeF and wakeD.
+Use all 51, first 22 and last 29. Compare first generation to second
+using both Pearson and Spearman. Secondary model, fitted to first 22
+only: take the contributions of bill, risk and log quality, each as
+25 times its difference in points from the group mean using the
+logarithmic mean, then estimate a ridge regression for the official
+total. Center coefficients at one with penalty equal to one quarter
+of average diagonal over those three columns. Check predictions on
+indices 23-51 without tuning the penalty. Include the three main cost
+contributors with fixed coefficients one and the bill alone as controls.
+This is for prediction reporting, never for scoring the actual routes.
+
+Dec 20 10:52 UTC. The primary 12-entry forward test will use the two
+Bond panels, Canyon and Lagoon. Requiring 24 new scored programs will
+push that study later. Use the first full pair covering all 24 entries
+in signal_panels.txt, with no changes to the predictor. If the complete
+pair for the first study arrives after the judge results, the selection
+of a common panel is fixed here. Later judge results will be evaluated
+against a new panel. Secondary reporting in strata.py splits the common
+51-version benchmark into within-generation and between-generation
+correlations. Compare all 51, the first 22 and the last 29. These
+analyses describe the recorded experiments. They use no per-test solver
+rules, test number, or approximation to the identity of an official input.
+
+Progress measurements, 11:11 UTC
+--------------------------------
+Use the same probes in separate local copies of the first 63 releases.
+The first 59 official totals are already known. Use a common 25 Lagoon
+and 25 Mesa panel. Fixed candidate signals to examine are log proposals,
+log accepted moves, log net changed links per agent, net changed links
+per acceptance, log intervals with a new best, temperature, early score,
+second-half gain and final polishing gain. The first three counts are
+normalized by N. Use mean over the common cases for each version. Pick
+the largest absolute correlation in the first 22, orient it there and
+evaluate it without further changes on the 29 Falcon through Stilt and
+12 following versions separately. Compare with the raw local score. For
+an unselected indicator check log net links changed every 8192 proposals.
+Negative comparisons do not identify bad algorithms in isolation. All
+estimates are retrospective and many comparisons are correlated. Check
+a new prospective group if a strong and stable signal emerges.
+
+Exploratory density split 11:28 UTC. degrees.py partitions generated
+inputs at one precedence arc per agent, with separate descriptive rows
+for zero and >=2.8. The 28 current-generation releases on the 100-case
+follow-up showed 57.7% correct ordering on dense and 48.1% on sparse
+cases. Only r=.102 and -.103 respectively. Check this choice on the
+predefined 12 and 24 additional releases above, after the main test.
+The 28 releases already examined are discovery data. Each pair shares
+versions with many other pairs. Do not treat comparisons as independent
+binomial trials. The complete cohort and both subgroups must appear
+together even if the estimates disagree with the first 28.
+
+2026-12-20 12:29 UTC, additional replication checks
+---------------------------------------------------
+On the first 12 forward releases, the lower-cost proxy failed. The raw
+score had r=.369 driven by a major regression, r=-.169 excluding Robin.
+Split the first 12 prospective entries (indices 52-63) from the next
+12 (64-75) when the complete 24-version panel is ready. A positive
+correlation only on the first 12 would give weak grounds for action.
+Risk ranked more pairs than mean score but varied widely across local
+panels. Report it in the second 12 separately. Examine the performance
+of local score, rank, lower cost, lower risk and quality for the first
+12 over the additional paired resinA, resinH, quarryW, quarryA sets
+on top of Bond. Keep all six panels with equal weights. Use a separate
+second paired panel after the first complete 24-version test to check
+whether differences persist. No selected local programs are removed.
+Only G++23 releases with complete receipts enter. Report comparisons
+with and without a single version as sensitivity checks only.
+
+2026-12-20 12:39 UTC. Match the number of attempted moves.
+---------------------------------------------------------
+Use each of the first 63 programs on the same 50 Lagoon and Mesa cases,
+with seeds as in observeL and observeM. Preserve initialization. Each case
+gets the median of the previous 63 counts of complete 8192-proposal
+intervals, plus 256 before stopping. Drive fraction of search completed
+by the number of proposals instead of elapsed time. Each invocation has
+a safety deadline and must reach exactly the target interval count. Score
+at the anneal boundary for both versions. Fixed attempts do not fix the
+effort inside a chain, the number of candidate rankings or the number of
+legal moves made. Compare the version means with the official scores
+before Falcon (22), Falcon through Stilt (29), the next 12 and both later
+groups together. Also compare each of the two panels, removal of each
+single version, and the residual after regressing on the original log
+number of attempts per agent. The 63 official totals are known in advance.
+
+Dec 20, 12:56 UTC. Weighting by older controls only.
+--------------------------------------------------
+Independently of lower cost and equal-work measurement, test how the
+reliability of a comparison changes with more or less sensitivity to
+the architecture change. On each input take mean Dunlin minus the mean
+of Spinnaker, v38 original, v36d. Use 25 times this difference as a
+measure of how much room the search had to improve. Exclude Dunlin
+from candidates in this experiment because it supplies the weight.
+Weight each case by one half plus its fractional rank divided by the
+panel size (range .5 to 1.5). For comparison, reverse the weights and
+use equal weights. Test both scores and ranks. Evaluate held-out version
+ordering and agreement between panel halves. No judge test identities
+or scores define any weight. First describe the known Falcon through
+Teal at 250 inputs. Then check the known 12 through Robin and the next
+12 as soon as matched cases are available. Analyze all on the same
+inputs in Orchard. Include the reverse direction even when it wins.
+
+Dec 20, 13:38 UTC. Direct checks on occupancy and lasting changes
+-----------------------------------------------------------------
+The legal-sample rate correlated +.205 across 41 later releases, +.021
+after adjusting for work. Intervene separately through price changes for
+individual bounds (Dovekie) and global pressure feedback (Grackle). The
+combined test (Warbler) also relaxes the multiplier floor from four to
+three. Other variations are local. Compare standalone programs to Kagu
+in Swing and Cove. Inside the instrumented build compare per-agent
+Cove 0 to placebo 8192 and global adjustment 1120 to placebo 8192. Use
+the same case mean score and the average legal fraction in each case.
+For mean legal fractions keep cases where at least one walk spent .05
+percent or more samples in violation. Include all cases in the score.
+Compare modes with inverse response as secondary controls. Use the
+same diagnostics on the maturity experiment with 3-step survival of
+newly accepted connections. Compare a positive feedback multiplier in
+the actual/target movement ratio (0) with the inverted version (64)
+and neutral, also report repair-only feedback 6720. Negative evidence,
+irrespective of speed, will be retained. These are local effects. Judge
+results give a separate noisy check on the standalone programs.
+
+Repeat the observational analysis of local rank at 76 percent vs before
+and after the final polishing pass under equal work, keeping the same
+50 cases and 63 versions. This comparison was added after inspecting the
+fixed-time runs. Split and report the first 22 vs the following 41.
+
+13:42 UTC. Structure of independent high-scoring routes
+-----------------------------------------------------
+The next measurement is how similar a returned order is to each of
+four fixed programs on the same generated input. Use the fraction of
+identical directed adjacent links and the mean absolute difference in
+an agent's place divided by N. Compare each candidate with Dunlin and
+with a group mean of Spinnaker, v38 original and v36d. Test the difference
+in similarity to the two controls, also measure similarity to links that
+all four references agree on. Exclude Dunlin because it defines a control.
+Take one copy of every release and reference, choosing the plain label
+when replicated. No reference is chosen by observed score. Primary
+contrast is preference for Dunlin links. Report correlation after local
+score adjustment, rank agreement, the 28 earlier versions, following 12,
+and a separate test for the 12 entries from Redstart through the 75th.
+The last two of those 12 are still queued and one awaits submission.
+Use the 150 Bond, Resin and Quarry cases for the first two groups,
+both 50-case and 100-case subsets. Use the next complete pair of local
+datasets for the three chronological groups together. Official totals
+for most versions are known. These are observational measurements.
+
+13:43 UTC additional check. The 150 case edge shift gave +.733 for the
+12 Pochard through Robin but only -.012 for the preceding 28. Keep both
+figures. Evaluate the same measure for the 12 and 28 on the 50 previously
+instrumented Lagoon and Mesa inputs to test replication on fresh cases.
+Do not integrate a particular reference route in a release. Test the
+next group of 12 separately as planned. Pochard through Robin judge
+totals were known in advance, so the 12 do not constitute a new forward
+version validation of this measurement.
+
+13:45 UTC. Further analysis of the randomized time-slot experiment
+------------------------------------------------------------------
+The 25-case Swing pilot has many first observations of a better legal
+route midway through annealing. Retain the original estimators. Add
+measurements of current-walk points whether legal or not after one, four
+and twelve slots. Restrict the accompanying statistic of best legal
+progress to observations where the best route at the start of a slot
+is within 2.0 points per 25 from below of the true objective of the
+walk. This uses pre-assignment measurements only. Require two or more
+eligible replicates for a comparison at one time. Average comparisons
+over time within a case, then equally over cases with any eligible slot.
+Add an indicator that a slot ever raised the best by the end of the
+next 12 slots, and a delayed negative control of the change during
+the previous 4. Report the count of cases and include a placebo.
+
+13:50 UTC. Retrieval by different witnesses
+------------------------------------------
+The first 25 Canyon cases gave +.609 (.118) average effect for allowing
+archived cuts in repair, but +.177 (.176) in the complete program.
+Confirm on the other 75 cases before drawing conclusions. Independently
+test the change from the Kagu linear archive scan to a 16-bit index per
+link with an epoch. Check index neutral against the original candidate
+sequence. Index mode 0 only accelerates the scan. Mode 1 allows simultaneous
+recovery of a left and a right partner seen in different snapshots.
+4 extends the archive to constrained cases without changing the sampling
+rate. 32 limits constrained cases to the first distinct pair. 256 requires
+the extra outer link of the cross-pair to have been observed, too. 1024
+increases the snapshot rate on constrained cases without changing replacement.
+Compare 1 vs 0, 5 vs 4, 4 vs 0, 37 vs 5, 293 vs 37 and 1029 vs 5. Check
+standalone Waxwing 5, Tinamou 293 and Auklet 1029 against Kagu.
+
+13:52 UTC. Interaction analysis
+------------------------------
+Estimate paired differences of component effects from the 32 randomized
+assignments for each case. A two-component interaction is the average
+effect of enabling the first component when the second is enabled minus
+its average effect when the second is disabled. Use case-to-case variation
+as the sampling error. Products of treatment indicators are aliased in
+each case, so an estimate can still be noisy even when its sign agrees
+in two sets. Column and sign scrambling varies between cases. Estimate
+three mechanistically motivated interactions separately on Canyon and
+Prairie, then Lagoon and Vale. Compare archive cuts with inversion, price
+relief with adaptive endpoint prices and the fast scan with the learned
+screen. Identify also the five largest standardized interaction effects
+on the first 50 and carry them forward with signs even if they fail.
+The first 25 overall effects were seen before this plan was written.
+
+14:01 UTC Dec 20. G++23 runs 52–75 are eight consecutive sets of three,
+one set per structural experiment. The planned comparisons on the next
+12 and 24 use orchardC and orchardT because they will be the first full
+matched measurements to include Munia. Separate variation within triples
+from variation between experiments by subtracting each group's mean.
+Use the ordinary correlation and the number of correct pairs between
+siblings. Also simulate choosing a version without judge information by
+taking the best of each family by local score, rank, lower bill, lower
+risk and quality. For each selection measure the difference in the 25-test
+official score from its family mean. Run all six permutations within each
+triple for the null, allowing each family a different distribution. Report
+the joint multiple-testing limit for the five criteria. Examine the
+same rule unchanged on 76–99 as a separate test. The official scores
+for 52–74 were already visible when defining this diagnostic.
+
+For Brass, quantify temporary price effects. 0 vs 8192 measures the
+quantized representation against the old float formula, 1 vs 0 and
+9 vs 8 put it into the preliminary scan, 8 vs 0 and 9 vs 1 remove the
+coarse early screen in the follow-up step. Modes 3/5 use half/1.26x
+and 17/33 charge only the positive or negative contribution. Count
+every change to the preliminary decision in addition to points and
+proposals. Compare to a second panel of 50 after the initial 50.
+
+14:05 UTC. Olive estimates endpoint prices from the currently used links.
+It carries a separate variance for each outgoing and incoming price.
+Mode 8192 uses a fixed step to match Kagu. Mode 0 gives every sample the
+same observation uncertainty. At steady state this has nearly the same
+gain as 8192. Mode 1 downweights an unchanged transition, mode 2 reduces
+the impact of large errors, 4/8/16/32 change drift or shrinkage, 64
+transfers estimates during a reversal and 128 during rebuilding. Contrast
+1 vs 0, 2 vs 0, 65 vs 1, 449 vs 257, 1030 vs 0. Measure overall points
+and error predicting the value of a fresh link before the update.
+Do not infer improved routes from a smaller forecast error alone.
+
+Before the first official trial of Manakin use coveB and coveS on
+Birch and Spruce, seed 2, as the joint local sample to compare 52–75
+and 76–99 by sibling ranking. Keep individual recipe failures in the
+record. An official compilation timeout is missing, not a zero. If it
+breaks a family of three, report only the complete triples separately
+in the sibling check and include all scored versions in the correlation.
+
+14:13 UTC. In Ginkgo the inner meeting move (arch) added -.201 (.147)
+on the first 50 inputs and -.112 (.054) on the other 50 when measured
+by removing it from the full program. On Kagu test omission (1), reduced
+frequency (256), a late start (128) and correcting the temporary discounts
+on this move (2). The usual rotation can incur a temporary loss on a poor
+link. The old implementation omits that price for exchanges, crossed
+blocks, simultaneous rotations, precedence lifts and jumping to the result
+of prefix merging. Price these consistently in 62. For the lift, use
+the log gain when accepting. In 541 omit arch and early jump to merged
+prefixes, price the other transitions as in 62. Screen on Fjord and
+Prairie and verify signs on Canyon and Tundra. These are reused local
+families and some seeds have been used for earlier experiments.
+
+14:14 UTC. Study whether the local test mix explains weak prediction.
+All judge inputs remain unknown. Reweight local unrounded score and local
+rank using only four aggregate quantities taken from the historical
+control runs, with no use of outcomes from the newer versions. Aim at
+the average and second moment of the Spinnaker score around 35 on a
+scale of 10, the mean log(1+100 times the discrepancy between paired
+Spinnaker scores) and the mean asinh of 100 times the lead of Spinnaker
+over the average of original v38 and v36d, all in G++23. Fit a single
+linear adjustment with a .25 ridge penalty on each standardized measure
+using the covariance of the local cases. Cap relative weights at .4 and
+2.5 before normalization. Report effective sample size and prediction
+on equal vs calibrated weights. Use the same procedure on earlier cases,
+the new Orchard panels for 52–75, and finally 76–99 on coveB and coveS.
+The weights only evaluate sets of synthetic cases. No solver reads any
+of this information. This diagnostic is exploratory through 75.
+
+14:18:34 UTC. Manakin and Lorikeet were running at last check. No
+official results seen from this batch. On the first 50 (Willow, Aspen)
+standalone Jacamar led locally, then Lorikeet, then Manakin. Rechecking
+on Vale and Indigo. The instrumented variants do vary from the release
+binary and 388 is on Kagu in that binary, Dunlin in Jacamar. Count the
+16 active experimental modes as distinct. Compare the frequency of new
+records per input, number of acceptances following the temporary inversion
+repair per beginning proposal, and score on the first 50 to final scores
+on the second 50. Check the repeated counter values as well.
+
+14:24 UTC. Two weak links can be repaired together by rotating three
+cuts when the third exposes a desirable partner for either endpoint.
+Basalt 1 tries these cuts alongside the ordinary options. Basalt 2 scans
+a short second list at the next weakest adjacency and merges its best
+options with those of the first scan, with a shared recursion limit.
+3 combines the two, 7 skips the second scan if a continuation is already
+available. 35 restricts the second list to memory. 299 uses this second
+list even if the second link looks good and also accounts for position
+violations. Compare to 0 on Heath and Mesa, then on Willow and Aspen.
+Verify individual gain, risk and bill changes against deltaBlock.
+
+14:29 UTC. Jacamar #402954364 reached 913.781, so the initial ranking of
+this trio was reversed for all three pairs. The first 100 cases ranked
+one of three pairs correctly. Whimbrel still pending. The 14 Broad
+inputs for the short Orchard audit ranked Whimbrel slightly ahead of
+Goldcrest but Swan clearly behind (-2.398 vs Kagu, a separate diagnostic
+build at the same setting -2.402). Treat Swan as a preidentified negative
+control on the judge. Include all three in the primary analysis and show
+how much the apparent transfer to 76–99 depends on this one, in addition
+to the predeclared eight-trio study. Keep existing coefficients. The
+negative short screen is from .68 s local, much shorter than the 1.87 s
+standard comparison.
+
+14:34 UTC. The next diagnostic asks when a local lead is actionable.
+Keep the same local cases for every pair. Split equally by generator
+panel in each named pair. Report first-half predictions with and without
+agreement in the other half, and require one paired SE in each half as a
+stronger filter. Compare rank and mean score as well as the low bill
+hypothesis. Count a tie separately and use mean official change for picking
+the predicted winner. Repeat after removing the most influential single
+solver. Use the 41 from Falcon to Robin on the six matched panels, then
+52–75 on Orchard and also on a fresh pair, then 76–99 on Cove. Distinguish
+within related trios from all pairs. Shares of all pairs are descriptive,
+as each solver is in many pairs. The same thresholds apply throughout.
+
+14:41 UTC. Equinox runs two interleaved routes using one core and one
+clock. Share the archive, incumbent and link prices. Keep separate long
+movement histories for temperature control. A hotter explorer can trade
+places with the main route depending on the difference in their values
+at the current common prices. In paired races, resample from the stronger
+one. Other options change how much time they share, heat and frequency.
+Compare 1 to control 0, no exchange 256, resampling 512, same heat 4,
+and the version with all three price terms applied (4096 vs 1). Report
+on two independently generated 50-case groups with the same settings and
+check full reconstruction under reflection, including soft window charges.
+
+Dec 20 14:43 UTC. Test where the transfer comes from using groups
+formed entirely on local scores. Split off floor(n/5) highest and lowest
+by mean score or mean rank. Compare the official gain at the upper
+end to the rest and the cost of the bottom end to the rest, using the
+middle group as common reference. Check all later 41 on 150 cases, then
+52–75 on Orchard and Cove, and 76–99 on Cove. Report the improvement
+from applying these choices within each group on the 25 judge cases.
+Repeat with and without Swan in the most recent 24. No changing the
+cutoff after reviewing the figures.
+
+Dec 20 15:05 UTC. Latch opens a single broken dependency on a rejected
+block rotation. It can survive several further rotations. Only allow
+moves that do not add any new inversion, and test that the original
+arc is repaired before accepting the compound move. Compare with 0.
+Use a dedicated closure step from the second move (mode 128), or from
+the first (mode 2, lower rate) or only organic closure through regular
+steps (64). Compare with 4096, where a move that still leaves the
+inversion gets no extra penalty, and 8192, which doubles that penalty.
+The number of completed closures is secondary to final points. Assess
+on 50 cases and on 50 further independent cases under identical settings.
+
+15:21 UTC. Using the separately instrumented fixed-proposal builds in
+b59, collect the live route value in five periods, .02 to .32, .32 to
+.55, .55 to .76, .76 to .90, .90 to .975. The x axis is proposal fraction,
+one sample per 8192. Compare unpenalized live points, points adjusted for
+the current window pressure and best legal points at the same times.
+The first of these can be unattainable. Use mean within-case rank before
+averaging over inputs. The primary comparison on entries 23 to 63 is the
+actual rank of the working order averaged over .55 to .90 against the
+same quantity using legal records. Report repeats by panel, ability to
+predict the Codeforces order, within each of the two main cohorts, and
+the later 12. The best legal result at termination is the standard
+comparison. These entries have known official scores. Do not fit any
+parameter of this measurement to those scores. Repeat the procedure
+with fresh, time-limited runs in later experiments. All additional
+observations are stored outside the submitted solvers.
+
+Dec 20 15:24 UTC. Reservoir allows the walk between complete moves to
+exceed the token limit by a small amount. Charge the difference in an
+explicit hinge penalty, change the slope to approach a target fraction
+of samples over budget, and shrink the allowed excess to zero before
+the last part of the search. A path above the hard limit can never
+be an incumbent. Compare each policy to inactive mode 0. Primary
+contrast 1 vs 0. Also compare fixed vs adaptive slope (32), three
+widths (2,1,4), two other target shares (8,16), earlier or later
+closure (64,128), lower or higher starting price (256,512), and changing
+the linear price of the entire bill instead of the excess (1024).
+Record gains on all generated inputs and separately if both fixed
+Kagu runs spend at least 99.5% of the allowed budget, a threshold
+fixed before evaluation. Replicate on two further 25-case panels.
+A different diagnostic asks whether the same rule segregating local
+cases predicts the ordering of the earlier 41 solvers on matched
+panels using Dunlin as reference, then with Kagu for recent entries.
+Separate these local subgroups without inspecting any judge input.
+
+15:28 UTC. Use only the first 22 programs to label high-variation
+Codeforces cases. Choose six of the 25 by population standard deviation
+across those programs. In later groups of versions report the variance
+share of those six as covariance(group total, overall)/variance(overall),
+the correlation between sums on the two groups, how each group predicts
+the rest if it selects a winner, and correlations of mean local score
+and rank with each. Repeat the same analysis relabeling cases from the
+next 29 submissions for entries after those. For the local partition
+use the same fraction, round(6*n/25), based on the spread among entries
+23–51 only, and evaluate #52–63 on the 150 matched cases, #52–75 on
+Orchard and again on Cove and #76–99 on Cove. Check which entries are
+available in Cove before choosing local labels. Keep the primary
+comparison on all versions and all cases. Do not identify any of these
+test indices in decision rules. Use the unrounded protocol scores to
+isolate sums of test scores. This test is exploratory.
+
+Dec 20 15:30 UTC. Confluence selects the third boundary of a three-cut
+rotation to get a second requested adjacency for free. With cuts i, j
+fixed and links u|x and y|v, we are proposing u to v. For the last cut
+o|d, also request a preferred outgoing d for y or a preferred incoming
+o for x. Only admit cuts in the interval preserving the first requested
+join. Compare two normal gaps then two targeted (1) to four normal
+gaps (0). Other arms change the number and order of these, switch to
+the opposite end for the last gaps (2), use a recent successor when
+available, or measure the exact new positions of u and v. Assess the
+benefit of skipping the test on the first side when we can move the
+other side. Verify real delta for all distinct choices by re-evaluating
+the result with the ordinary rotation routine. Use the same policy on
+two discovery and two replication panels. Report gains and throughput.
+
+15:36 UTC. Learned repairability of a temporary link. Existing relief
+depends on the quality of the link and the two assignment prices.
+Record how often an attempt at that link ends with the link removed
+and the chain accepted. Update the price in later snapshots only.
+Keep all effects scaled to the existing discount. Compare the result
+of lowering the discount for unproductive links to doing the opposite,
+and to counting attempts without looking at success. The base rate
+is that of a closed repair in the current run. Smooth observations
+toward that rate, and orient the statistics consistently when the
+solver reverses direction. Measure changed links, volume of discounts,
+repair rate, number of proposals and points. The primary test will
+be 1 vs 0, with counterfactual 2 vs 0 and 1 vs 2. Examine attenuated,
+strengthened, decayed and no reversal variants. Use 50 generated
+inputs for the screen, 50 more to check replication.
+
+15:41 UTC. Pendulum varies the prices of risk and token cost together.
+Find the deviation in log quality, negative cost fraction and negative
+risk exponent from the corresponding recent running means. Remove the
+component along (1,1,1), which is the common score direction. Use the
+unit deviation, scaled down on small moves, to follow the current trade
+between these three terms (1), or return toward recent averages (2).
+As a second control rotate in the same plane with a fixed frequency (4).
+Tilt each coefficient and divide by the quality coefficient so that the
+log-gain term keeps its usual scale. Fade to the actual score to finish.
+Neither the original score nor its hard admission checks can use these
+coordinates. Compare with no bias (0) and each other. Report amount of
+movement, price deviation, work and final paired score. Repeat the same
+50-case design on 50 other generated inputs. Use a single trial price in
+all terms of a given repair. Earlier tests of an initial fixed bill
+surcharge left risk utility and later prices unchanged.
+
+Dec 20 15:44 UTC. First 25 and first 50 comparisons. Use successive
+trios of submitted versions beginning at entry 52, earlier 11 as a
+retrospective check, then start a forward comparison with Waxwing,
+Tinamou and Auklet. Use first available full 25-case benchmark with
+all three standalone programs and duration at least 1.75 seconds, the
+second one alone and their combination. Record winner by mean points,
+mean ranks, lower cost, lower risk and log quality, splitting exact
+ties evenly. Include mean judge advantage over a uniform choice and
+the fraction of trios where it chose the best official result. Measure
+consistency of the order in the two local groups. The first set
+(censusT) chose Waxwing by score and was complete before the verdicts.
+The next forward groups will be labeled by the actual order submitted,
+not by which methods seem most promising. No score from any Codeforces
+test is used in the selection.
+
+15:45 UTC. The primary prospective local picker for the next eleven
+complete trios, starting with Waxwing through Auklet, is mean rank on
+their first 25 cases. Compare that gain vs choosing uniformly from
+the three, testing the one-sided gain with within-group shuffling.
+Report also the first fifty mean rank, and the exact same set of
+15 measures alongside it. The prospective primary is fixed after the
+older comparison. These submissions are not prefiltered by the rule.
+
+Dec 20 15:53 UTC. Hollow tests where to begin another move. Each
+successful block exchange changes the links at up to three cuts. Save
+the outgoing agents in a circular queue only after the full chain has
+succeeded. Read from these agents on a fraction of the quick and fan
+proposals (1), replace recently touched choices with a uniformly drawn
+agent (2), or read from a neighbor of a recently changed agent (3).
+Compare a uniform replacement (4) and the original selection (0).
+Primary contrast 1 vs 0. Secondary contrasts 2 vs 0 and 1 vs 4.
+Vary the length of memory and replacement probability. Count actual
+replacement, reach and accepted moves. The change can only choose an
+agent. Apply the unchanged legality and Metropolis rules. Two 25-case
+panels then two other 25-case panels.
+
+Dec 20 16:00 UTC. Grove tests a permutation of equal-length disjoint
+blocks separated by at least one untouched vertex. Other agents stand
+still. For each extension, move the new block into the open position
+and score a possible closure using the starting block. The change in
+token bill is the sum of the prefix and suffix terms plus all pairwise
+cross products of offsets at the moved positions in spatial order.
+Internal block costs and edges cancel. Accumulate each proposed
+closure incrementally. Only close legal swaps following the original
+precedences and hard budget, respecting annealing's temporary position
+and price rules. Compare a full cycle (1) with the ordinary search (0)
+and with the first pair exchange alone (2). Compare one block size vs
+several, candidate rankings, frequency and the role of the chain.
+Track all proposals, legal closures, accepted changes and better
+solutions, and verify exact deltas in short trials. Require confirmation
+on 50 new cases after two initial 25-case panels.
+
+Dec 20 16:03 UTC. Extra work diagnostic, added during the equalL
+benchmark after seeing partial timing differences. For each case
+and version in the comparison of 63 solvers on the same 50 inputs,
+use log(timed proposal count / fixed proposal count) to explain
+timed points minus fixed points. Compare at the end of annealing,
+before final optimization. Fit with case intercepts and then remove
+solver intercepts too. Give a leave-one-case-out jackknife error
+and repeat by panel, by the 41 later programs, and by the last
+12. Relate the estimated benefit of twice as many proposals to
+the gain needed to reach 915. The counts are endogenous and these
+are estimates from local machines, not causal effects in the judge.
+
+Dec 20 16:06 UTC. Summit repeats the factorial-to-full-source step
+that led to Falcon and Dunlin. Use exactly Hemlock's four leading
+effects by absolute mean / SE in the first two panels (Willow,
+Aspen). Lock the signs, leave all other controls at their ordinary
+settings. Verify the directions separately on Spruce and Birch.
+Courser takes the full step around Kagu. Sunbird uses an intermediate
+step with the same directions. Kinglet tries the full step with
+Spoonbill's consistent discount. If a discrete interval excludes its
+midpoint, round outward. Score all three on 100 other cases. Do not
+look at judge scores in selecting their settings.
+
+Dec 20 16:09 UTC. Ripple. Transfer the training method of the
+successful Spray model to the current Kagu proposal distribution.
+Before the live choice, sample independently with probability 1/128
+from ordinary repair opportunities. Run the complete chain in a copy
+of that position, then undo all cache writes, including on failed
+chains. Require the real verdict to match the preview whenever it
+also tries that repair. Measure both the raw gain per repair and its
+work. Add features for the artificial temporary discount, retained
+loss and the amount of debt that can actually be eliminated afterward.
+Use two fully separate 25-instance training sets. Evaluate in both
+directions at the live work allowance within each route and phase.
+Neither model receives any input, coefficients or labels from judge
+tests. Reserve 50 new instances for timing and 50 for replication.
+
+16:11 UTC. In each Ripple feature family take the model maximizing
+the smaller of two held-out relative rewards .70 amount + .19 success
++ .11 changed links. Relative means compared to the real gate at the
+same estimated time. Average the coefficients from the two independent
+fits. The middle time point splits the two panels only for evaluation.
+Woodlark uses the discount in the estimated cost. Reedling adds
+displacement and cost structure. Goldeneye takes the exact window
+charge into account. No per-instance decisions use judge identities.
+
+Dec 20 16:19 UTC. Fixed work and Ripple. After the completed equal63
+test, repeat on the next 27 official programs, entries 64 through 90,
+leaving the per-case work allocations and seeds unchanged. Use the
+combined score at fixed proposals, and compare with each version at
+fixed time on the same cases before and after polish. No solver is
+fitted or selected using these results. Test Ripple on the same panel
+with just the three prepared candidate sources and regular controls,
+then repeat that test on 50 independent instances.

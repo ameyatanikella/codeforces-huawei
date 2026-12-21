@@ -1,0 +1,158 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+MIRROR 4 0.00038108 89344
+LOOP 202240 11276 12709 13482 2032 0.01882
+TRIGGER 0.49000
+MIRROR 4 0.00056525 90112
+LOOP 174336 10871 24806 26569 4468 0.01958
+TRIGGER 0.49000
+MIRROR 4 0.00037933 122880
+LOOP 240384 13909 39989 42623 7249 0.01926
+TRIGGER 0.49000
+MIRROR 4 0.00056662 81920
+LOOP 183552 9568 51162 54655 9498 0.01895
+TRIGGER 0.49000
+MIRROR 4 0.00023917 98048
+LOOP 210944 10754 60662 65347 12336 0.01899
+TRIGGER 0.49000
+MIRROR 4 0.00041212 105984
+LOOP 218368 10294 67146 73684 15024 0.01897
+TRIGGER 0.49000
+MIRROR 4 0.00026408 100864
+LOOP 197888 12201 78694 86328 17899 0.01902
+TRIGGER 0.49000
+MIRROR 4 0.00051708 90112
+LOOP 196864 8843 86685 95448 20312 0.01898
+TRIGGER 0.49000
+MIRROR 4 0.00063400 98304
+LOOP 201216 10946 100330 110029 22846 0.01893
+TRIGGER 0.49000
+MIRROR 4 0.00054967 96256
+LOOP 192256 12519 113428 124235 25395 0.01897
+TRIGGER 0.49000
+MIRROR 4 0.00064438 81920
+LOOP 182016 10070 124123 135888 27873 0.01893
+TRIGGER 0.49000
+MIRROR 4 0.00032842 117504
+LOOP 230144 9993 129997 143165 30296 0.01900
+TRIGGER 0.49000
+MIRROR 4 0.00036104 90112
+LOOP 194816 12723 142426 156822 32900 0.01898
+TRIGGER 0.49000
+MIRROR 4 0.00036021 103680
+LOOP 208128 11247 153700 168867 35376 0.01902
+TRIGGER 0.49000
+MIRROR 4 0.00042758 98304
+LOOP 206336 10328 162819 179094 38041 0.01896
+TRIGGER 0.49000
+MIRROR 4 0.00054233 90112
+LOOP 181760 10372 174207 191574 40610 0.01895
+TRIGGER 0.49000
+MIRROR 4 0.00033754 102400
+LOOP 215040 10129 183222 201384 43196 0.01897
+TRIGGER 0.49000
+MIRROR 4 0.00037433 90112
+LOOP 194304 11546 196606 215551 45439 0.01898
+TRIGGER 0.49000
+MIRROR 4 0.00038508 111104
+LOOP 216576 16197 206357 227474 49367 0.01898
+TRIGGER 0.49000
+MIRROR 4 0.00027471 98304
+LOOP 211200 10958 216782 239000 52171 0.01901
+TRIGGER 0.49000
+MIRROR 4 0.00063579 100608
+LOOP 196096 11539 230918 253771 54582 0.01888
+TRIGGER 0.49000
+MIRROR 4 0.00062850 90112
+LOOP 192512 9793 243705 267517 56728 0.01895
+TRIGGER 0.49000
+MIRROR 4 0.00029058 98304
+LOOP 222464 10182 252208 277169 59552 0.01899
+TRIGGER 0.49000
+MIRROR 4 0.00063238 119040
+LOOP 231680 25056 265035 292463 64603 0.01893
+TRIGGER 0.49000
+MIRROR 4 0.00027417 90112
+LOOP 213248 11638 276620 304928 67335 0.01901
+TRIGGER 0.49000
+MIRROR 4 0.00074596 100352
+LOOP 204544 13443 285323 315272 70668 0.01893
+TRIGGER 0.49000
+MIRROR 4 0.00060987 112384
+LOOP 224000 8607 291197 322596 72769 0.01894
+TRIGGER 0.49000
+MIRROR 4 0.00042412 91136
+LOOP 186880 11081 302675 334993 75133 0.01899
+TRIGGER 0.49000
+MIRROR 4 0.00036862 98304
+LOOP 211200 9347 312046 345352 77636 0.01895
+TRIGGER 0.49000
+Verified 2016 reversals, 14237118 directed links, 24192 unrelated permutations, 82 soft states and 23178 normalized archive rows.
+MIRROR 4 0.00106200 40704
+LOOP 83456 5092 5488 5862 1023 0.01885
+TRIGGER 0.49000
+=================================================================
+==20755==ERROR: AddressSanitizer: heap-use-after-free on address 0x60300007a200 at pc 0x0001044179d8 bp 0x00016ba16f90 sp 0x00016ba16f88
+READ of size 4 at 0x60300007a200 thread T0
+==20755==WARNING: external symbolizer didn't start up correctly!
+==20755==WARNING: Can't write to symbolizer at fd 4
+==20755==WARNING: external symbolizer didn't start up correctly!
+==20755==WARNING: Can't write to symbolizer at fd 5
+==20755==WARNING: external symbolizer didn't start up correctly!
+==20755==WARNING: Can't write to symbolizer at fd 6
+==20755==WARNING: external symbolizer didn't start up correctly!
+==20755==WARNING: Can't write to symbolizer at fd 7
+==20755==WARNING: external symbolizer didn't start up correctly!
+==20755==WARNING: Failed to use and restart external symbolizer!
+    #0 0x0001044179d4 in propose(State const&, RNG&, Move&, unsigned int)+0xfac (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x1000579d4)
+    #1 0x0001043dbb2c in anneal(State&, RNG&, double, double, double)+0xcd0 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10001bb2c)
+    #2 0x0001043eedf4 in main+0x5070 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10002edf4)
+    #3 0x00018ec644e0 in start+0x1b4c (/usr/lib/dyld:arm64e+0x204e0)
+
+0x60300007a200 is located 0 bytes inside of 28-byte region [0x60300007a200,0x60300007a21c)
+freed by thread T0 here:
+    #0 0x000107b1c358 in _ZdlPv+0x74 (/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x50358)
+    #1 0x0001043ec278 in main+0x24f4 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10002c278)
+    #2 0x00018ec644e0 in start+0x1b4c (/usr/lib/dyld:arm64e+0x204e0)
+
+previously allocated by thread T0 here:
+    #0 0x000107b1bf50 in _Znwm+0x74 (/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x4ff50)
+    #1 0x0001043fca34 in std::__1::vector<int, std::__1::allocator<int>>::__vallocate[abi:nqe210106](unsigned long)+0x40 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10003ca34)
+    #2 0x0001043fc3ec in void std::__1::vector<int, std::__1::allocator<int>>::__assign_with_size[abi:nqe210106]<int*, int*>(int*, int*, long)+0xc0 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10003c3ec)
+    #3 0x0001043d7474 in State::init(std::__1::vector<int, std::__1::allocator<int>> const&)+0x68 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x100017474)
+    #4 0x0001043ec1d4 in main+0x2450 (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x10002c1d4)
+    #5 0x00018ec644e0 in start+0x1b4c (/usr/lib/dyld:arm64e+0x204e0)
+
+SUMMARY: AddressSanitizer: heap-use-after-free (/Users/ameya/Downloads/files/bin/v36_study/check_reflect_asan:arm64+0x1000579d4) in propose(State const&, RNG&, Move&, unsigned int)+0xfac
+Shadow bytes around the buggy address:
+  0x603000079f80: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x60300007a000: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+  0x60300007a080: fd fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd
+  0x60300007a100: fa fa fd fd fd fd fa fa 00 00 00 04 fa fa 00 00
+  0x60300007a180: 00 04 fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+=>0x60300007a200:[fd]fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd
+  0x60300007a280: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x60300007a300: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+  0x60300007a380: fd fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd
+  0x60300007a400: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fd fd
+  0x60300007a480: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==20755==ABORTING
+checkreflect.sh: line 20: 20755 Abort trap: 6           "$D/check_reflect_asan"

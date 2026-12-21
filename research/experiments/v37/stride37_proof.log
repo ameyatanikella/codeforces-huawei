@@ -1,0 +1,24 @@
+LF, newlines, CRLF, local names, macros 64296 117 64413 92 56
+Verified stride37 64413 9a32db5a20500e2c15f411a8083236138e5750e34d56247213ecc5bdd00a5d47
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48871 17029 14999, feasible with slack 31729 9838 5088.
+Chain checks 8007, deep 6998, accepted 7801. Band orders 2697, units 143439.
+     117   64296 /Users/ameya/Downloads/files/bin/v36_study/v37/stride37.cpp
+9a32db5a20500e2c15f411a8083236138e5750e34d56247213ecc5bdd00a5d47  /Users/ameya/Downloads/files/bin/v36_study/v37/stride37.cpp
+ed28c0cc0162248184d14d251b27f1c83468ac5f12f9314302094ee48885c34a  /Users/ameya/Downloads/files/bin/v36_study/v37/readable_stride37.cpp
+Panel candidate passed

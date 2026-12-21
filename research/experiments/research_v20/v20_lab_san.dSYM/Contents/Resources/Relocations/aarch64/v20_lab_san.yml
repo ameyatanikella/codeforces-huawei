@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/ameya/Downloads/files/routing/research_v20/v20_lab_san'
+relocations:     []
+...

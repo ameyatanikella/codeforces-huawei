@@ -1,0 +1,11 @@
+runs 25 instances, 175 outputs, 0 failures
+repeat vs v38_original 899.11877 +0.0641 [-0.3716,+0.5247] 9/9/7 q/c/r +0.1262 -0.1522 +0.0902 profiles3,6,10,13,23/rest +0.1435 -0.0793 omit-best -0.0952
+counter vs v38_original+repeat 899.03925 -0.0474 [-0.3393,+0.2099] 11/9/5 q/c/r +0.1087 -0.1700 +0.0139 profiles3,6,10,13,23/rest -0.0997 +0.0523 omit-best -0.1137
+counter vs v36d 899.03925 +0.1554 [-0.1891,+0.5375] 13/7/5 q/c/r -0.4838 -0.1542 +0.7934 profiles3,6,10,13,23/rest +0.0059 +0.1495 omit-best +0.0484
+span vs v38_original+repeat 898.81724 -0.2695 [-0.6547,+0.0234] 7/13/5 q/c/r -1.4378 +0.5910 +0.5772 profiles3,6,10,13,23/rest -0.1280 -0.1414 omit-best -0.3182
+span vs v36d 898.81724 -0.0666 [-0.4452,+0.3608] 9/11/5 q/c/r -2.0302 +0.6068 +1.3567 profiles3,6,10,13,23/rest -0.0224 -0.0442 omit-best -0.2092
+span:RUN_CAP=5,RUN_RATE=8 vs v38_original+repeat 899.03908 -0.0476 [-0.5509,+0.5487] 10/10/5 q/c/r -0.1845 -0.0515 +0.1883 profiles3,6,10,13,23/rest +0.1650 -0.2126 omit-best -0.2704
+span:RUN_CAP=5,RUN_RATE=8 vs v36d 899.03908 +0.1552 [-0.2958,+0.6427] 13/7/5 q/c/r -0.7762 -0.0367 +0.9681 profiles3,6,10,13,23/rest +0.2706 -0.1154 omit-best -0.0024
+span:RUN_MODE=1,RUN_CAP=8,RUN_RATE=4 vs v38_original+repeat 899.21812 +0.1314 [-0.3625,+0.7355] 12/8/5 q/c/r +0.3037 +0.0118 -0.1840 profiles3,6,10,13,23/rest +0.1811 -0.0496 omit-best -0.0923
+span:RUN_MODE=1,RUN_CAP=8,RUN_RATE=4 vs v36d 899.21812 +0.3343 [-0.1243,+0.8841] 11/9/5 q/c/r -0.2895 +0.0275 +0.5963 profiles3,6,10,13,23/rest +0.2867 +0.0476 omit-best +0.1757
+external CPU mean, peak (% of 1 core), min memory free (%) 342 582.2 52.0

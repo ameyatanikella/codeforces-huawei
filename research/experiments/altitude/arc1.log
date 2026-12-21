@@ -1,0 +1,8 @@
+cheap      n 12 avg -0.07165 SE 0.03350 wins 3 overlap 0.604 avg passes 0.0
+inc        n 12 avg -0.03656 SE 0.02465 wins 4 overlap 0.626 avg passes 0.0
+market     n 12 avg -0.05739 SE 0.03283 wins 3 overlap 0.613 avg passes 0.0
+ref        n 12 avg +0.01085 SE 0.02136 wins 5 overlap 0.656 avg passes 0.0
+repeat     n 12 avg -0.00898 SE 0.01595 wins 5 overlap 0.653 avg passes 0.0
+sparse     n 12 avg -0.09160 SE 0.03749 wins 5 overlap 0.638 avg passes 0.0
+v36d       n 12 avg -0.00761 SE 0.01474 wins 6 overlap 0.644 avg passes 0.0
+v38        n 12 avg +0.00898 SE 0.01595 wins 7 overlap 1.000 avg passes 0.0

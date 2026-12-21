@@ -1,0 +1,54 @@
+[(906.1706729623, 'v10'), (906.7275982146, 'v13'), (906.9214654262, 'v14'), (907.1241806318, 'v13_repeat')]
+oracle 908.4030555759
+target% 0.7579799453048652 0.007551217114573174 risk 3.7756085572865867
+half run pair h 0.019545045970859043
+half run pair f -0.06592239588119053
+half run pair  -0.02424452869089766
+edge h 144 median shared 0.5342979875660151 totals masks/paths/valid/better 166424 1546 389 23 pairs valid beyond parents and improving 37 12 gain% 0.012076812782413349
+edge f 144 median shared 0.844311377245509 totals masks/paths/valid/better 11836 1113 404 16 pairs valid beyond parents and improving 51 12 gain% 0.0033213604345494474
+edge  288 median shared 0.6633416458852868 totals masks/paths/valid/better 178260 2659 793 39 pairs valid beyond parents and improving 88 24 gain% 0.007592161693170674
+slot h 144 median shared 0.145 totals masks/paths/valid/better 27995096 27995096 22493564 38 pairs valid beyond parents and improving 144 12 gain% 0.009326386124319797
+slot f 144 median shared 0.268 totals masks/paths/valid/better 974296 974296 974296 16 pairs valid beyond parents and improving 144 13 gain% 0.0032709986667933677
+slot  288 median shared 0.18675 totals masks/paths/valid/better 28969392 28969392 23467860 54 pairs valid beyond parents and improving 288 25 gain% 0.006224741699978331
+screen rep@4 n=48 gain=-0.1169 [-0.2262, -0.0171] fp -0.0102 hard -0.2289 win=17
+screen rep@1 n=48 gain=-0.1819 [-0.2882, -0.0798] fp -0.0793 hard -0.2896 win=11
+screen rep@2 n=48 gain=-0.1867 [-0.2868, -0.0913] fp -0.1185 hard -0.2582 win=15
+screen rep@3 n=48 gain=-0.0762 [-0.1656, 0.0097] fp -0.0179 hard -0.1373 win=18
+fixes worm@2:CUT=0.65:TEMP=0.95 n=48 gain=+0.0060 [-0.0944, 0.1115] fp +0.0307 hard -0.0198 win=25
+fixes worm@1 n=48 gain=-0.0442 [-0.1521, 0.0708] fp -0.0136 hard -0.0763 win=22
+fixes worm@2 n=48 gain=+0.0902 [-0.0338, 0.2203] fp +0.1276 hard +0.0509 win=26
+fixes worm@1:CUT=0.55 n=48 gain=+0.0522 [-0.0354, 0.1428] fp +0.0197 hard +0.0863 win=21
+holdout replica@3 n=48 gain=+0.0021 [-0.0540, 0.0582] fp +0.0299 hard -0.0269 win=26
+holdout gap@2:CUT=0 n=48 gain=+0.0070 [-0.0523, 0.0645] fp +0.0180 hard -0.0045 win=28
+holdout gap@2 n=48 gain=+0.0626 [-0.0074, 0.1340] fp -0.0240 hard +0.1528 win=27
+holdout replica@3 n=48 gain=-0.0049 [-0.0612, 0.0515] fp +0.0119 hard -0.0224 win=23
+holdout vanilla n=48 gain=-0.0070 [-0.0651, 0.0523] fp -0.0180 hard +0.0045 win=20
+holdout gap@2 n=48 gain=+0.0557 [-0.0151, 0.1266] fp -0.0421 hard +0.1573 win=30
+screen rep@1 48 iterations M 10.682368 20.987904 25.387008
+screen rep@2 48 iterations M 11.042816 20.6848 24.256512
+swaps 0.35438300741739714 median passages 37.5
+screen rep@3 48 iterations M 15.515648 20.955136 24.3712
+swaps 0.28951839508593086 median passages 27.5
+screen rep@4 48 iterations M 10.575872 20.262912 24.952832
+screen v14 48 iterations M 14.131712 21.834368 26.120448
+holdout gap@2 96 iterations M 16.820736 23.06496 27.733248
+mean accepted hops per excursion 0.9379208984107607 improve fraction 0.09318489258715427
+holdout gap@2:CUT=0 96 iterations M 14.100736 24.259328 30.259712
+mean accepted hops per excursion 0.2994765276983105 improve fraction 0.09019222398879953
+holdout replica@3 96 iterations M 22.167552 30.384128 39.354368
+swaps 0.28823722149410225 median passages 42.5
+holdout vanilla 96 iterations M 18.912 29.873152 36.474624
+screen 240 all positives True max elapsed 1.35
+fixes 240 all positives True max elapsed 1.36
+jumps 240 all positives True max elapsed 1.84
+focus 288 all positives True max elapsed 2.34
+holdout 384 all positives True max elapsed 2.0
+hard 311 24 0.1587 0.139 -0.0037
+hard 379 24 0.1469 -0.1478 -0.0501
+hard ALL 48 0.1528 -0.0045 -0.0269
+fp 311 24 0.0311 0.0381 0.0776
+fp 379 24 -0.0791 -0.002 -0.0177
+fp ALL 48 -0.024 0.018 0.0299
+ALL 311 48 0.0936 0.0875 0.0377
+ALL 379 48 0.0317 -0.0735 -0.0336
+ALL ALL 96 0.0626 0.007 0.0021

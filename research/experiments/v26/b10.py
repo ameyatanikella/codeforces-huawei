@@ -1,0 +1,10 @@
+exec(open('b7.py').read().rsplit('put("lab.cpp")',1)[0])
+cut(' const double loosen=', ' const int liftR=5;')
+cut('    if(d+grant<=bump){','     prevDepth=', '    if(d+grant>bump){\n')
+pre('static int nextK,stepK;', '''static double localW;static int alternate,pruneLoop;''')
+pre(' const int liftR=5;', ''' localW=atof(envs("MERIT","0"));alternate=atoi(envs("ALT","0"));pruneLoop=atoi(envs("LOOP","1"));''')
+rep('  double z=sv(x,y)*s.invQG-.002*rv(x,y);','''  double z=sv(x,y)*s.invQG-.002*rv(x,y)-localW*(res[x]+bid[y]);''')
+rep('   int z=(t>>1)%span;', '''   int z=(t>>1)%span;
+   if(alternate&&limit==n)z=z/2+(z%2?limit:0);''')
+rep('   if(ix<=prevDepth)continue;', '   if(pruneLoop&&ix<=prevDepth)continue;')
+put("lab.cpp")

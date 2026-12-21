@@ -1,0 +1,5 @@
+## 42b. Choose the third cut when preparing the shortlist
+
+Earlier screens lost time to considering several placements or sampling more often per proposal. Instead estimate the best location of a third cut from both directions while constructing the request table that will be used for many subsequent proposals. Use actual directed links, token deltas, the displacement of the shorter run chosen by the pivot, and credit for the weakest new link other than the requested one. Rank only to choose the side and length, unconditionally discarding every old delta. A location can become stale as agents move. Run chartgap.sh with different mixtures of old and prepared requests and check both the final score and the expense per exploratory step.
+
+Chart1 with 75 modeled cases. Adjusted gained +.801 per 25 vs v27b, v36 +.591, gap table +.664. The best of five settings +.822 took +.985 quality, −.643 tokens and +.480 risk, making a worse token trade than adjusted. The gain over adjusted is too small to justify the additional ranking cost.

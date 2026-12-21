@@ -1,0 +1,15 @@
+## 116. Price groups of possible breaks using graph total variation
+
+A boundary i in the current permutation is a link from p[i−1] to p[i]. For a candidate p[i−1] → p[j] with i and j distinct, opening just one of these boundaries cannot realize the link. This observation is useful because the legal regional optimizer has at most 126 pieces. Its earlier reach audit (mentor.md) showed that even the successful target changes were usually missing a necessary boundary. Instead of drawing a historical partition, price these dependencies explicitly in the current state using the point value of a contact, the dual values of its endpoints, the minimum joint token tax, and displacement.
+
+Let a be the existing vector of break scores, low values preferred. Estimate nonnegative capacities c between endpoints of prospective contacts by exponentiating the reduced value scaled to the problem and normalizing within a row. Permit a vertex bonus b times its weighted degree, yielding a residual score u. For x_i = 1 if i is opened and zero otherwise, consider
+
+    Σ (u_i − t) x_i + Σ c_ij |x_i − x_j|.
+
+A bonus of one gives a reduction of 2 c_ij only for simultaneous selection, relative to the unadjusted scores. At zero the penalty applies to disagreement alone. The price t is unknown because the number of openings varies. Rather than running a minimum cut for every new threshold, solve a smoothed problem for ranks z by minimizing
+
+    ½ Σ (z_i − u_i)² + Σ c_ij |z_i − z_j|.
+
+Write the absolute value term using a signed multiplier f_ij in [−c_ij,c_ij] on each difference. Holding f fixed, the optimum is z = u − div(f). Dual coordinate ascent changes f_ij by (z_i−z_j)/2 before clipping to its box and incrementally updates both affected values. For any threshold t, Σ min(0,z_i−t) is a lower bound on the binary objective. Selecting every z_i below t attains it when the multipliers have the correct signs and saturate on every separated pair. In a nonzero gap the bound is still valid. Resolve ties by retaining part of the original ranking. A fixed number of sweeps and a hard count cutoff are heuristics. This changes only which interior adjacencies the beam may separate. It supplies no replacement links and makes no change to legality or scoring.
+
+Check the dual bounds against complete enumeration on 520 random small graphs. Compare all proposed settings on the same 646 archived, individually revalidated positive intervals using 420 draws per setting. The simulated probability of at least one admitted path in 100 independent trials, weighted by the original gains, is the selection criterion. Split by parent family with seed 129037 before choosing a setting. Compare against ordinary, the default setting and the paired dense settings on the held-out group. The group differences and standard errors give equal weight to each parent after weighting by gain within it. Overlap of intervals prevents interpreting a coverage increase as a score. Only a full comparison at equal time can support including the approach.

@@ -1,0 +1,13 @@
+/src/original.cpp:29:12: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+/src/original.cpp:47:13: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+/src/original.cpp:29:12: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+    inlined from 'constexpr _BI2 std::copy_backward(_BI1, _BI1, _BI2) [with _BI1 = int*; _BI2 = int*]' at /usr/local/include/c++/13.2.0/bits/stl_algobase.h:867:7,
+    inlined from 'bool lift(State&, const Move&, WindowPenalty&, double, double, double, RNG&)' at /src/original.cpp:94:3287:
+/usr/local/include/c++/13.2.0/bits/stl_algobase.h:748:30: warning: 'void* __builtin_memmove(void*, const void*, long unsigned int)' offset [-25769803756, -9] is out of the bounds [0, 2020] of object 'p' with type 'int [505]' [-Warray-bounds
+/src/reference.cpp:89:2497: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+/src/reference.cpp:90:2494: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+    inlined from 'constexpr _BI2 std::copy_backward(_BI1, _BI1, _BI2) [with _BI1 = int*; _BI2 = int*]' at /usr/local/include/c++/13.2.0/bits/stl_algobase.h:867:7,
+    inlined from 'bool lift(Zm&, const ZQ&, Zk&, double, double, double, RNG&)' at /src/reference.cpp:91:895:
+/usr/local/include/c++/13.2.0/bits/stl_algobase.h:748:30: warning: 'void* __builtin_memmove(void*, const void*, long unsigned int)' offset [-25769803756, -9] is out of the bounds [0, 2020] of object 'p' with type 'int [505]' [-Warray-bounds
+/src/submission.cpp:99:12: warning: this 'else' clause does not guard... [-Wmisleading-indentation]
+/src/submission.cpp:99:12: warning: this 'else' clause does not guard... [-Wmisleading-indentation]

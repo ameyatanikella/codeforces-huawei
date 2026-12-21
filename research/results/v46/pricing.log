@@ -1,0 +1,33 @@
+markets 25 instances, 200 outputs, 0 failures
+repeat vs v38_original 904.98031 -0.1450 [-0.4106,+0.0896] 9/11/5 q/c/r -0.7750 -0.0940 +0.7241 profiles3,6,10,13,23/rest -0.0606 -0.0843 omit-best -0.1919
+counter vs v38_original+repeat 904.89497 -0.1578 [-0.5691,+0.2859] 8/12/5 q/c/r +0.8819 -0.3341 -0.7056 profiles3,6,10,13,23/rest +0.1363 -0.2941 omit-best -0.3073
+counter vs v36d 904.89497 -0.7320 [-1.1717,-0.3307] 3/16/6 q/c/r +0.1056 -0.1142 -0.7234 profiles3,6,10,13,23/rest -0.3244 -0.4077 omit-best -0.7997
+dual vs v38_original+repeat 905.53314 +0.4803 [-0.1021,+1.2829] 13/7/5 q/c/r +0.7867 +0.0307 -0.3371 profiles3,6,10,13,23/rest +0.5047 -0.0244 omit-best +0.1504
+dual vs v36d 905.53314 -0.0939 [-0.3946,+0.1996] 9/11/5 q/c/r +0.0116 +0.2507 -0.3561 profiles3,6,10,13,23/rest +0.0441 -0.1379 omit-best -0.1716
+dual:LINK46=.9,FOCUS46=1,TOLL46=.23 vs v38_original+repeat 905.34130 +0.2885 [-0.1852,+0.8865] 11/9/5 q/c/r +0.3020 +0.0106 -0.0241 profiles3,6,10,13,23/rest +0.3309 -0.0424 omit-best +0.0483
+dual:LINK46=.9,FOCUS46=1,TOLL46=.23 vs v36d 905.34130 -0.2857 [-0.6250,+0.0308] 6/13/6 q/c/r -0.4744 +0.2307 -0.0419 profiles3,6,10,13,23/rest -0.1297 -0.1560 omit-best -0.3540
+dual:LINK46=0,FOCUS46=.72 vs v38_original+repeat 905.53506 +0.4823 [-0.1025,+1.2169] 11/9/5 q/c/r +0.0676 -0.2640 +0.6787 profiles3,6,10,13,23/rest +0.5319 -0.0496 omit-best +0.2048
+dual:LINK46=0,FOCUS46=.72 vs v36d 905.53506 -0.0919 [-0.4265,+0.2674] 7/13/5 q/c/r -0.7085 -0.0446 +0.6612 profiles3,6,10,13,23/rest +0.0712 -0.1631 omit-best -0.1814
+dual:LINK46=1,FOCUS46=0,TOLL46=.16 vs v38_original+repeat 905.33286 +0.2801 [-0.0301,+0.6178] 14/7/4 q/c/r +0.8701 -0.4329 -0.1571 profiles3,6,10,13,23/rest +0.1719 +0.1082 omit-best +0.1929
+dual:LINK46=1,FOCUS46=0,TOLL46=.16 vs v36d 905.33286 -0.2941 [-1.0244,+0.2775] 10/11/4 q/c/r +0.0952 -0.2137 -0.1757 profiles3,6,10,13,23/rest -0.2888 -0.0054 omit-best -0.4062
+external CPU mean, peak (% of 1 core), min memory free (%) 530 967.7 61.0
+dualrep 25 instances, 175 outputs, 0 failures
+repeat vs v38_original 901.18118 -0.2836 [-0.6684,+0.1184] 6/13/6 q/c/r -0.2231 +0.1100 -0.1706 profiles3,6,10,13,23/rest -0.1797 -0.1039 omit-best -0.4117
+counter vs v38_original+repeat 901.13747 -0.1855 [-0.4830,+0.0996] 10/11/4 q/c/r +0.0882 +0.1143 -0.3880 profiles3,6,10,13,23/rest -0.1795 -0.0060 omit-best -0.2670
+counter vs v36d 901.13747 -0.4688 [-0.9119,-0.0739] 8/12/5 q/c/r +0.1842 +0.2469 -0.8999 profiles3,6,10,13,23/rest -0.3067 -0.1621 omit-best -0.5557
+dual vs v38_original+repeat 901.31082 -0.0122 [-0.2294,+0.1759] 12/8/5 q/c/r -0.6643 -0.0452 +0.6974 profiles3,6,10,13,23/rest -0.1107 +0.0986 omit-best -0.0421
+dual vs v36d 901.31082 -0.2954 [-0.7590,+0.1289] 11/9/5 q/c/r -0.5685 +0.0876 +0.1855 profiles3,6,10,13,23/rest -0.2379 -0.0575 omit-best -0.3870
+dual:LINK46=.3,FOCUS46=1 vs v38_original+repeat 901.62181 +0.2988 [-0.0280,+0.6599] 13/7/5 q/c/r +0.0315 -0.2912 +0.5585 profiles3,6,10,13,23/rest +0.0750 +0.2238 omit-best +0.1908
+dual:LINK46=.3,FOCUS46=1 vs v36d 901.62181 +0.0156 [-0.2892,+0.3309] 11/8/6 q/c/r +0.1267 -0.1581 +0.0469 profiles3,6,10,13,23/rest -0.0521 +0.0677 omit-best -0.0752
+dual:LINK46=0,FOCUS46=.72 vs v38_original+repeat 901.40624 +0.0833 [-0.1847,+0.4115] 10/11/4 q/c/r -0.0182 -0.6971 +0.7986 profiles3,6,10,13,23/rest -0.0888 +0.1720 omit-best -0.0385
+dual:LINK46=0,FOCUS46=.72 vs v36d 901.40624 -0.2000 [-0.5397,+0.0883] 10/11/4 q/c/r +0.0782 -0.5649 +0.2866 profiles3,6,10,13,23/rest -0.2160 +0.0160 omit-best -0.2471
+external CPU mean, peak (% of 1 core), min memory free (%) 453 673.7 57.0
+advance 50 instances, 300 outputs, 0 failures
+repeat vs v38_original 902.38658 +0.0522 [-0.3185,+0.4194] 18/23/9 q/c/r -0.2255 +0.1397 +0.1380 profiles3,6,10,13,23/rest +0.0841 -0.0319 omit-best -0.0668
+caplight vs v38_original+repeat 902.26764 -0.0928 [-0.3350,+0.1117] 23/18/9 q/c/r +0.2485 +0.0252 -0.3665 profiles3,6,10,13,23/rest -0.1050 +0.0121 omit-best -0.1293
+caplight vs v36d 902.26764 +0.2503 [+0.0153,+0.5040] 27/12/11 q/c/r +0.2483 +0.0191 -0.0170 profiles3,6,10,13,23/rest -0.0469 +0.2973 omit-best +0.1667
+light vs v38_original+repeat 902.27930 -0.0812 [-0.3060,+0.1294] 18/23/9 q/c/r +0.4449 -0.1299 -0.3962 profiles3,6,10,13,23/rest -0.1366 +0.0554 omit-best -0.1298
+light vs v36d 902.27930 +0.2620 [-0.0270,+0.6045] 24/13/13 q/c/r +0.4450 -0.1361 -0.0469 profiles3,6,10,13,23/rest -0.0785 +0.3405 omit-best +0.1407
+priced vs v38_original+repeat 902.43386 +0.0734 [-0.2146,+0.3767] 23/19/8 q/c/r +0.2212 -0.0484 -0.0994 profiles3,6,10,13,23/rest +0.1017 -0.0283 omit-best -0.0223
+priced vs v36d 902.43386 +0.4166 [+0.1037,+0.7463] 27/11/12 q/c/r +0.2210 -0.0542 +0.2497 profiles3,6,10,13,23/rest +0.1598 +0.2568 omit-best +0.3202
+external CPU mean, peak (% of 1 core), min memory free (%) 446 686.9 61.0

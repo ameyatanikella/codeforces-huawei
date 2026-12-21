@@ -1,0 +1,5 @@
+chartFr1 STAGE=1,REPS=48,KEEP=6,SPAN=20 n 48 wins 0 vs start 0.0000 max 0.0000 mean s 0.03110 vs original finish -0.1862
+chartFr1 STAGE=1,REPS=30,KEEP=6,SPAN=22,WIDTH=5 n 48 wins 2 vs start 0.0036 max 0.0064 mean s 0.03146 vs original finish -0.1825
+chartFr1 STAGE=2,REPS=65,KEEP=8,SPAN=18 n 48 wins 1 vs start 0.0015 max 0.0030 mean s 0.04453 vs original finish 0.0015
+chartFr1 STAGE=2,REPS=20,KEEP=6,SPAN=26,WIDTH=7 n 48 wins 0 vs start 0.0000 max 0.0000 mean s 0.03208 vs original finish 0.0000
+chartFr1 STAGE=1,REPS=120,KEEP=4,SPAN=15,JITTER=.064 n 48 wins 0 vs start 0.0000 max 0.0000 mean s 0.02542 vs original finish -0.1862

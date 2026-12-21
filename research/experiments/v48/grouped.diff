@@ -1,0 +1,129 @@
+--- solver_v38_original.cpp
++++ solver_v48.cpp
+@@ -879,6 +879,52 @@
+ static int trust[505],active[505],na;
+ static int rare,activeP;
+ static double conf,prior;
++struct Parts48{
++ // A block has only one displacement. Estimate the cost of giving up
++ // independent shifts within the same neighborhood.
++ static constexpr double rate=.48,heat=.115,join=.11,win=.06;
++ static constexpr int width=10;
++ double dp[506];
++ int cut[506];
++ void solve(const State&s,const double*ev,double threshold,RNG&rng){
++  double scale=.001+40*s.invQG;
++  dp[0]=0;
++  for(int i=0;i<N;i++){
++   int x=s.p[i];
++   int a=max(0,i-width),b=min(N,i+width+1);
++   double drift=((s.PO[b]-s.PO[a])*PIN[x]-(s.PP[b]-s.PP[a])*O[x])*(double(width)*INV_B/(b-a));
++   int left=min(width,max(0,i-lo[x])),right=min(width,max(0,hi[x]-i));
++   for(int y:pred[x])left=min(left,i-s.pos[y]-1);
++   for(int y:succ[x])right=min(right,s.pos[y]-i-1);
++   force[i]=clamp(drift/scale,-2.,2.);
++   slack[i]=left+right;
++   noise[i]=heat*(rng.range(65536)*(.00006103515625)-2.);
++  }
++  for(int i=0;i<N;i++){
++   double cost=0,sum=0,absSum=0,best=-1e20;
++   int l=width,r=width,free=0;
++   for(int j=i;j>=max(0,i-15);j--){
++    if(j<i)cost+=(ev[j]-threshold)/scale+join;
++    int x=s.p[j];
++    l=min(l,max(0,j-lo[x]));
++    r=min(r,max(0,hi[x]-j));
++    sum+=force[j];absSum+=abs(force[j]);free+=slack[j];
++    double loss=.5*(absSum-abs(sum));
++    double spread=double(max(0,free-(l+r)*(i-j+1)))/width;
++    double z=dp[j]+cost-rate*loss-win*spread+noise[j];
++    if(z>best)best=z,cut[i+1]=j;
++   }
++   dp[i+1]=best;
++  }
++  for(int i=N;i>0;){
++   int j=cut[i];
++   for(int k=j;k<i;k++)coalFwd[s.p[k]]=i-k,coalBwd[s.p[k]]=k-j+1;
++   i=j;
++  }
++ }
++ double force[505],noise[505];
++ int slack[505];
++} parts48;
+ static void updateCoalitions(const State&s,RNG&rng){
+  if(N<4)return;
+  static double ev[505],tmp[505];
+@@ -896,16 +942,7 @@
+  int qidx=((N-1)*58)/100;
+  nth_element(tmp,tmp+qidx,tmp+(N-1));
+  double thr=tmp[qidx];
+- int start=0;
+- for(int i=0;i<N;++i){
+-  if(i+1==N||ev[i]<thr||i-start+1>=16||!rng.range(16)){
+-   for(int k=start;k<=i;++k){
+-    coalFwd[s.p[k]]=i-k+1;
+-    coalBwd[s.p[k]]=k-start+1;
+-   }
+-   start=i+1;
+-  }
+- }
++ parts48.solve(s,ev,thr,rng);
+ }
+ static int BADA[505],BADN=0;
+ static double BESTV[505];
+@@ -1118,7 +1155,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1185,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -2821,7 +2863,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v48. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

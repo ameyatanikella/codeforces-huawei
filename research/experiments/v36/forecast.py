@@ -1,0 +1,5 @@
+exec(open("rolling.py").read())
+add('static void rerank(const State&s,int u)',inc('forecast'))
+add('  int k=count++;\n  while(k&&key[k-1]<value){','  value+=scale*forecast.prior[u][v];')
+add('   if(mainPass&&shortlist)net.save(s,frac);','   if(mainPass&&shortlist)forecast.run(s,frac);')
+add('    double oldscore=BEST_F,tm=elapsed();','    fprintf(stderr,"PRICE %d %.9f\\n",forecast.logN,forecast.work);')

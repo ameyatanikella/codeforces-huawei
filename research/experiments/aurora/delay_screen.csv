@@ -1,0 +1,2 @@
+variant,expt,reference,delta25,delta_worst25,12345,87643,236639,731509,lo95,hi95,min_drop_one_family,max_drop_one_family,wins,losses
+tempo,corethird,cove,0.267854,0.404359,0.445451,0.372626,0.414725,-0.161385,-0.042666,0.578375,0.161044,0.30928,11,10

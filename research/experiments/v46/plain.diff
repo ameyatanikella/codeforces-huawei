@@ -1,0 +1,66 @@
+--- solver_v38_original.cpp
++++ solver_v46.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1592,6 +1597,7 @@
+   int x=s.p[k-1],y=s.p[k];
+   uint32_t e=junction[x][y];
+   double z=(e&524287)*.001*s.invQG-.002*((e>>19)*.001);
++  z-=.72*(res[x]+bid[y]);
+   if(z<low)g=k,low=z;
+  }
+ 
+@@ -2821,7 +2827,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v46. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

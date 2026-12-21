@@ -1,0 +1,15 @@
+Wed Dec 16 05:03:31 UTC 2026
+guardqa
+0
+Check c++23
+720 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+All three timing and assembly builds agree on tiny cases
+Wed Dec 16 05:04:52 UTC 2026
+coral
+0
+rows WLT [64, 4, 2] groups WLT 64 4 2 2-sided grouped sign p 5.87e-15
+panels 2.6471 2.1194 2.0835 1.7388 5.0948 5.9671 2.6741 3.3638 3.637 4.0304
+worst, best [(-0.06813967420000466, ('coraledge', 'a1_4')), (-0.027496422400002274, ('coraledge', 'a0_3'))] [(0.3612028145999986, ('coraledge', 'g0_4')), (0.4843624083000009, ('coraledge', 'a4_4'))] minimum w/o one 3.29524
+95% group bootstrap 2.87261 4.00248
+Wed Dec 16 05:11:45 UTC 2026

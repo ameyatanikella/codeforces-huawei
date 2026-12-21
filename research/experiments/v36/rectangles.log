@@ -1,0 +1,6 @@
+1200 exact packing comparisons, 1368963 total exchanges, 117406 legal, 58040 positive. Largest packing 4.
+250 450
+cases 150 matched advances over input, paired SE vs casebase, W/L/T, rate, records
+casebase 0.12729 0.0 0.0 0 0 150 1451 129
+rectdp 0.00059 -0.1267 0.03232 0 64 86 1732 2
+rectdp:REP=6 0.00059 -0.1267 0.03232 0 64 86 1735 2

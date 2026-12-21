@@ -1,0 +1,7 @@
+cycle      n 25 avg +0.00211 SE 0.00915 wins 11 overlap 0.780 avg passes 0.0
+fixed      n 25 avg -0.01486 SE 0.01126 wins 10 overlap 0.781 avg passes 0.0
+ref        n 25 avg +0.00634 SE 0.00617 wins 11 overlap 0.801 avg passes 0.0
+reloc      n 25 avg -0.03272 SE 0.01503 wins 7 overlap 0.774 avg passes 0.0
+repeat     n 25 avg -0.00057 SE 0.00352 wins 8 overlap 0.791 avg passes 0.0
+v36d       n 25 avg -0.00632 SE 0.00587 wins 7 overlap 0.788 avg passes 0.0
+v38        n 25 avg +0.00057 SE 0.00352 wins 13 overlap 1.000 avg passes 0.0

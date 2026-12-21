@@ -1,0 +1,70 @@
+/Users/ameya/Downloads/files/research/experiments/cf_local/../../../bin/cf_local/packcheck/demo.5ERN9gnu
+shh36c 125 shh
+onset01 1000 onset01
+gcc20-submit36c 6 public
+gcc23-submit36c 6 public
+check.zip 25355785 5188 files 1137 attempts verified 86324e50da77749c87b32656b1ff2fedc20fdb3a6dfe8b228d0559ae6f1a0108
+Verified 5188 files against their content digests.
+Verified 125 saved attempts including 2 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v27b       25   912.745731  912.74573  +0.00000  0.00000     0/0/25    0    4.9932    26.02
+v20        25   856.329777  856.32978 -56.41595 55.37057     2/17/6    1    5.0058    14.98
+v36c       25   913.561808  913.56181  +0.81608  0.21285     18/1/6    0    4.9398    39.84
+v36        25   857.631851  857.63185 -55.11388 55.42402     13/7/5    1    5.0062    31.58
+v36b       25   913.497835  913.49783  +0.75210  0.20964     18/1/6    0    4.8397    34.55
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/cf_local/packcheck/demo.5ERN9gnu/tree/bin/cf_local/cases/onset01
+Verified 1000 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+blue0      50  1806.969747  903.48487  +0.82641  0.22223    29/9/12    0    5.3814    34.27
+O10        50  1807.322635  903.66132  +1.00285  0.20652    34/4/12    0    5.3321    31.66
+O7         50  1807.131658  903.56583  +0.90737  0.17678    33/5/12    0    4.9233    34.20
+v20        50  1802.674234  901.33712  -1.32135  0.27947    5/33/12    0    4.9800    15.42
+O6         50  1807.112783  903.55639  +0.89793  0.16587    30/8/12    0    4.8308    34.25
+adjusted   50  1806.690737  903.34537  +0.68691  0.14483    35/4/11    0    4.2415    31.95
+O5         50  1807.220967  903.61048  +0.95202  0.15958    34/4/12    0    4.9798    36.17
+O8         50  1807.160098  903.58005  +0.92159  0.19276    32/6/12    0    4.8314    31.56
+v36b       50  1807.183765  903.59188  +0.93342  0.20377    33/5/12    0    4.7314    33.50
+O1         50  1807.235609  903.61780  +0.95934  0.17698    32/6/12    0    4.9105    34.44
+O2         50  1807.061860  903.53093  +0.87247  0.15359    33/6/11    0    4.3148    35.09
+blue2      50  1807.325062  903.66253  +1.00407  0.20513    34/4/12    0    4.9742    39.78
+v36        50  1806.941615  903.47081  +0.81235  0.13636    34/4/12    0    5.4347    30.81
+O4         50  1807.161128  903.58056  +0.92210  0.15288    32/6/12    0    4.2594    35.33
+counter    50  1807.260896  903.63045  +0.97199  0.17115    33/5/12    0    4.8077    34.08
+O9         50  1807.007752  903.50388  +0.84541  0.16091    33/5/12    0    4.5036    32.48
+O3         50  1807.337824  903.66891  +1.01045  0.18383    36/2/12    0    5.3686    34.28
+O0         50  1806.920791  903.46040  +0.80193  0.20777    31/7/12    0    4.8686    34.39
+v27b       50  1805.316925  902.65846  +0.00000  0.00000     0/0/50    0    4.8317    26.27
+blue1      50  1807.040784  903.52039  +0.86193  0.14885    34/4/12    0    4.8226    33.23
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0179    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0165    24.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0142    24.71
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0184    49.52
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0155    25.43
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0139    25.44
+Verified 1137 attempts, including any zero scores.
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64447 86 64533 23 34
+blue2 64533 d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565
+Verified launch source, extra spaces in working copy: 1
+v36c compact and readable match the recorded candidate.
+runs mean observedSD SD_independent min max best-minus-average
+8 912.760982 0.16565 0.135859 912.409768 912.949233 0.188251
+test distinct sd fraction
+17 8 0.065118 0.2297
+25 8 0.049679 0.1337
+10 8 0.042283 0.0969
+1 5 0.038518 0.0804
+9 8 0.034033 0.0628
+3 8 0.033863 0.0621
+empirical one-run paired timing effect, all observed pairs
+28 0.1406304619000025 0.4785348259000557 0.5394650245999628
+best-of-k upward shift under independent resampling of full panels
+1 0.0
+2 0.079991
+4 0.126991
+8 0.159929
+| shh | 25 | 913.5618 | v27b | +0.8161 | +0.4417 to +1.2495 | 18/1/6 | +0.0466 | +0.3125 | +0.4570 | 0 / 0 |

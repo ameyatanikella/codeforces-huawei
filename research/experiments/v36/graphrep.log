@@ -1,0 +1,99 @@
+50 / 1200
+100 / 1200
+150 / 1200
+200 / 1200
+250 / 1200
+300 / 1200
+350 / 1200
+400 / 1200
+450 / 1200
+500 / 1200
+550 / 1200
+600 / 1200
+650 / 1200
+700 / 1200
+750 / 1200
+800 / 1200
+850 / 1200
+900 / 1200
+950 / 1200
+1000 / 1200
+1050 / 1200
+1100 / 1200
+1150 / 1200
+1200 / 1200
+graphcheck2.csv 200 arm score/25 delta SE gain cost risk W/L/T N>=450 delta (sum / siblings) maxT RSS invalid
+adjusted +910.2637 +0.7407 +0.1844 +0.3158 -0.1407 +0.5656 115/32/53 +0.267 1.955 33.594 0
+posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 +910.3073 +0.7844 +0.1500 +0.0696 +0.2643 +0.4504 122/26/52 +0.362 1.98 40.469 0
+posterior:FIT=7:COMBINE=.43:PUSH=.52 +910.4196 +0.8966 +0.1829 +0.1545 +0.2061 +0.5360 123/23/54 +0.377 1.961 40.438 0
+v20 +907.7534 -1.7696 +0.3758 -1.7128 +1.0433 -1.1001 13/140/47 -0.840 1.965 18.484 0
+v27b +909.5230 +0.0000 +0.0000 +0.0000 +0.0000 +0.0000 0/0/200 +0.000 1.962 27.5 0
+v36 +910.2346 +0.7117 +0.1390 +0.4663 -0.3955 +0.6409 111/33/56 +0.292 1.964 33.047 0
+graphcheck2 arm delta vs v27b v36 (SE) adjusted (SE, WLT)
+adjusted +0.741 +0.029 (0.080) +0.000 (0.000) 0/0/200
+posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 +0.784 +0.073 (0.067) +0.044 (0.091) 76/64/60
+posterior:FIT=7:COMBINE=.43:PUSH=.52 +0.897 +0.185 (0.074) +0.156 (0.069) 87/55/58
+pct vs adjusted at N>=200 | itps roots/s entries/s closures/s calls/root hit/root total_entries walk_time
+adjusted 168 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 168 -2.55 -0.84 0.64 6.16 1.48 7.05 0.65 0.01
+posterior:FIT=7:COMBINE=.43:PUSH=.52 168 -1.81 -1.2 0.86 7.11 2.08 8.41 0.86 -0.0
+graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 v36 rows,groups 200 25 Δ/G/C/E/treatment/base 0.18496 -0.31228 0.60202 -0.10477 910.4196 910.23464 SE 0.07442
+rows WLT [83, 60, 57] groups WLT 12 7 6 2-sided grouped sign p 0.359
+panels 0.3518 0.3683 0.0547 0.1879 0.177 0.117 0.0934 0.1296
+worst, best [(-0.0182306268875001, '15'), (-0.005276728487500826, '09')] [(0.03422323982500064, '06'), (0.04571145267500043, '17')] minimum w/o one 0.14505
+95% group bootstrap 0.05025 0.33569
+graphcheck1,graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 v36 rows,groups 400 25 Δ/G/C/E/treatment/base 0.14804 -0.33236 0.69346 -0.21306 908.16175 908.0137 SE 0.06091
+rows WLT [159, 130, 111] groups WLT 14 5 6 2-sided grouped sign p 0.0636
+panels -0.1058 -0.1626 0.1096 0.3176 -0.0208 0.3631 0.2048 0.1831 0.3518 0.3683 0.0547 0.1879 0.177 0.117 0.0934 0.1296
+worst, best [(-0.014086362543749953, '23'), (-0.006925830143750034, '15')] [(0.035121315275000065, '17'), (0.03664194270000065, '06')] minimum w/o one 0.11604
+95% group bootstrap 0.03818 0.27177
+graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 adjusted rows,groups 200 25 Δ/G/C/E/treatment/base 0.15591 -0.16183 0.34693 -0.0292 910.4196 910.26369 SE 0.06871
+rows WLT [87, 55, 58] groups WLT 13 6 6 2-sided grouped sign p 0.167
+panels 0.2088 0.2969 -0.1133 0.5488 0.1013 0.0953 0.0257 0.0838
+worst, best [(-0.011817828037499645, '15'), (-0.010960435962501514, '23')] [(0.031309511487499275, '03'), (0.0364655327874992, '10')] minimum w/o one 0.12442
+95% group bootstrap 0.02921 0.29502
+graphcheck1,graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 adjusted rows,groups 400 25 Δ/G/C/E/treatment/base 0.11946 -0.27689 0.50783 -0.11149 908.16175 908.04229 SE 0.05078
+rows WLT [165, 121, 114] groups WLT 14 5 6 2-sided grouped sign p 0.0636
+panels -0.212 -0.1495 0.4984 -0.2552 -0.051 0.1127 0.4658 0.2549 0.2088 0.2969 -0.1133 0.5488 0.1013 0.0953 0.0257 0.0838
+worst, best [(-0.020199568231250797, '23'), (-0.007027439974999883, '22')] [(0.024022276674999343, '06'), (0.02835134636249892, '03')] minimum w/o one 0.0949
+95% group bootstrap 0.0233 0.21802
+graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 v27b rows,groups 200 25 Δ/G/C/E/treatment/base 0.89664 0.15451 0.20612 0.536 910.4196 909.52297 SE 0.18285
+rows WLT [123, 23, 54] groups WLT 20 0 5 2-sided grouped sign p 1.91e-06
+panels 0.9356 1.203 0.8542 1.2122 0.6627 0.8852 0.5712 0.8489
+worst, best [(0.0, '07'), (0.0, '11')] [(0.0895360953375004, '02'), (0.15877895217499916, '17')] minimum w/o one 0.7686
+95% group bootstrap 0.57632 1.27181
+graphcheck1,graphcheck2 posterior:FIT=7:COMBINE=.43:PUSH=.52 v27b rows,groups 400 25 Δ/G/C/E/treatment/base 0.97125 0.26685 0.28152 0.42288 908.16175 907.19049 SE 0.18679
+rows WLT [252, 45, 103] groups WLT 21 0 4 2-sided grouped sign p 9.54e-07
+panels 0.6254 1.2153 1.1868 0.9374 0.9804 1.0346 1.4611 0.9259 0.9356 1.203 0.8542 1.2122 0.6627 0.8852 0.5712 0.8489
+worst, best [(0.0, '07'), (0.0, '11')] [(0.09022537434999922, '02'), (0.16035382015624933, '17')] minimum w/o one 0.84469
+95% group bootstrap 0.64254 1.35174
+graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 v36 rows,groups 200 25 Δ/G/C/E/treatment/base 0.07269 -0.39713 0.66 -0.19018 910.30733 910.23464 SE 0.06723
+rows WLT [80, 64, 56] groups WLT 13 6 6 2-sided grouped sign p 0.167
+panels 0.1814 0.2306 -0.0645 -0.2692 0.0355 0.0069 0.1294 0.3315
+worst, best [(-0.026571807387500535, '14'), (-0.016623119725000635, '15')] [(0.024545666899998597, '03'), (0.03650265243750095, '06')] minimum w/o one 0.0377
+95% group bootstrap -0.05312 0.20621
+graphcheck1,graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 v36 rows,groups 400 25 Δ/G/C/E/treatment/base 0.1058 -0.31839 0.55834 -0.13415 908.1195 908.0137 SE 0.05975
+rows WLT [160, 126, 114] groups WLT 12 7 6 2-sided grouped sign p 0.359
+panels -0.2149 -0.1004 -0.1439 0.5914 0.1129 0.342 0.133 0.3913 0.1814 0.2306 -0.0645 -0.2692 0.0355 0.0069 0.1294 0.3315
+worst, best [(-0.012405095450001014, '14'), (-0.008823449574999476, '02')] [(0.020131528925000364, '17'), (0.04715419693125078, '06')] minimum w/o one 0.06109
+95% group bootstrap 0.00203 0.23215
+graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 adjusted rows,groups 200 25 Δ/G/C/E/treatment/base 0.04364 -0.24648 0.40522 -0.1151 910.30733 910.26369 SE 0.09073
+rows WLT [76, 64, 60] groups WLT 10 8 7 2-sided grouped sign p 0.815
+panels 0.0384 0.1592 -0.2325 0.0917 -0.0403 -0.0148 0.0617 0.2857
+worst, best [(-0.048899484112499, '17'), (-0.01981427158750204, '23')] [(0.040452267387498075, '03'), (0.049996476587499394, '10')] minimum w/o one -0.00662
+95% group bootstrap -0.12747 0.22467
+graphcheck1,graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 adjusted rows,groups 400 25 Δ/G/C/E/treatment/base 0.07721 -0.2628 0.37301 -0.03299 908.1195 908.04229 SE 0.05606
+rows WLT [158, 126, 116] groups WLT 10 9 6 2-sided grouped sign p 1
+panels -0.3211 -0.0872 0.2448 0.0185 0.0826 0.0916 0.3939 0.463 0.0384 0.1592 -0.2325 0.0917 -0.0403 -0.0148 0.0617 0.2857
+worst, best [(-0.015927638606247907, '02'), (-0.008726643193750938, '23')] [(0.031521020106249686, '10'), (0.03453453090624947, '06')] minimum w/o one 0.04446
+95% group bootstrap -0.02188 0.19395
+graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 v27b rows,groups 200 25 Δ/G/C/E/treatment/base 0.78437 0.06961 0.26432 0.45044 910.30733 909.52297 SE 0.15003
+rows WLT [122, 26, 52] groups WLT 20 0 5 2-sided grouped sign p 1.91e-06
+panels 0.7652 1.0653 0.7349 0.7551 0.5212 0.7752 0.6072 1.0508
+worst, best [(0.0, '07'), (0.0, '11')] [(0.07507197901249985, '02'), (0.11817341886249988, '17')] minimum w/o one 0.69395
+95% group bootstrap 0.51323 1.08652
+graphcheck1,graphcheck2 posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 v27b rows,groups 400 25 Δ/G/C/E/treatment/base 0.92901 0.28071 0.14667 0.50163 908.1195 907.19049 SE 0.16961
+rows WLT [251, 48, 101] groups WLT 21 0 4 2-sided grouped sign p 9.54e-07
+panels 0.5164 1.2775 0.9333 1.2112 1.1141 1.0135 1.3892 1.1341 0.7652 1.0653 0.7349 0.7551 0.5212 0.7752 0.6072 1.0508
+worst, best [(0.0, '07'), (0.0, '11')] [(0.07745047199999933, '23'), (0.14536403380624963, '17')] minimum w/o one 0.8163
+95% group bootstrap 0.62564 1.27118

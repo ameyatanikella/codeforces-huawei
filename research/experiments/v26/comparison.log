@@ -1,0 +1,12 @@
+modeled noRepair v25 50 delta SE W L 0.2756 0.1181 24 14
+modeled noRepair v26 50 delta SE W L 0.1346 0.1216 23 15
+modeled v26 v25 50 delta SE W L 0.141 0.0933 22 15
+modeled noRepair v20 50 delta SE W L 1.4872 0.3157 36 2
+other noRepair v25 20 delta SE W L 0.5415 0.3769 13 7
+other noRepair v26 20 delta SE W L 0.5464 0.3686 12 8
+other v26 v25 20 delta SE W L -0.0049 0.2769 13 7
+other noRepair v20 20 delta SE W L 3.0374 0.3981 20 0
+all noRepair v25 70 delta SE W L 0.3516 0.1361 37 21
+all noRepair v26 70 delta SE W L 0.2523 0.1372 35 23
+all v26 v25 70 delta SE W L 0.0993 0.1026 35 22
+all noRepair v20 70 delta SE W L 1.9301 0.2678 56 2

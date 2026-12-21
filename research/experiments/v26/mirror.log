@@ -1,0 +1,10 @@
+cross-scores verified 250
+v20 direct,reverse,averaged,hindsight gap 955.66151 955.56275 955.61213 0.63364
+delta v26 2.68105 SE 0.4488 95% 1.8478 3.5705 W/L 23 2
+v25 direct,reverse,averaged,hindsight gap 958.60344 958.11903 958.36123 0.71485
+delta v26 -0.06805 SE 0.2624 95% -0.5955 0.395 W/L 14 11
+v26 direct,reverse,averaged,hindsight gap 958.07931 958.50705 958.29318 0.57059
+noCredit direct,reverse,averaged,hindsight gap 958.38575 957.98191 958.18383 0.56566
+delta v26 0.10935 SE 0.1999 95% -0.2859 0.4832 W/L 13 12
+noRepair direct,reverse,averaged,hindsight gap 958.8906 958.54713 958.71887 0.57665
+delta v26 -0.42569 SE 0.2463 95% -0.9155 0.0382 W/L 11 14

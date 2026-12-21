@@ -1,0 +1,1 @@
+native-arm64-cxx20 work ratios {'base': 0.997, 'o3': 1.315, 'mem': 1.199} seconds at 4.75 CPU 4.763

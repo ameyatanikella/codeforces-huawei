@@ -1,0 +1,17 @@
+conflict tests 606227 feasible 29583, attempts 66772 repaired 16920
+geometry 17339
+paired 94494, rejected 89452
+level 0 entries 183946 accepts 70974
+level 1 entries 44115 accepts 8706
+level 2 entries 35056 accepts 3557
+level 3 entries 31315 accepts 2858
+level 4 entries 28348 accepts 2462
+level 5 entries 25818 accepts 2145
+level 6 entries 23617 accepts 1975
+level 7 entries 21581 accepts 1817
+lifted 7233, gap checks 45741
+1200 small DP comparisons and 879 nested rearrangement checks
+type 0 checked 49223 (22009 feasible)
+type 1 checked 51888 (16629 feasible)
+type 2 checked 49249 (20043 feasible)
+type 3 checked 50291 (20099 feasible)

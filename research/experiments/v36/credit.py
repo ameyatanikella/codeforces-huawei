@@ -1,0 +1,6 @@
+exec(open('zoom.py').read())
+add('static void rerank(const State&s,int u){',inc('credit'))
+add('  int k=count++;\n  while(k&&key[k-1]<value){','  value+=charges.val(s,u,v);')
+rep('    if((iters&8191)==0)updateCoalitions(s,rng);','    if((iters&8191)==0){updateCoalitions(s,rng);charges.update(s);}')
+add('    }\n    if(mainPass)price=1.0+initprice*extra', '     charges.issued(s,u,shortlist);charges.issued(s,(u+1)%N,shortlist);')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',''' if(mainPass&&shortlist)fprintf(stderr,"JOBS %lld %lld %lld %lld\\n",charges.moved,charges.recur,charges.reshuffle,charges.total);''')

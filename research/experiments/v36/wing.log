@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v36/casepost.py", line 38, in <module>
+    for i,q in enumerate(pool.map(one,jobs)):
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/ameya/Downloads/files/research/experiments/v36/casepost.py", line 27, in one
+    assert abs(v[-2]-z)<1e-8 and v[-1]<2.,(a,k,v,z)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('wingCheck:MODEL=4:SMOOTH=.4:CORR=.26:MINF=.00001:STAY=2:AROUND=1:MIX=0:BREAK=4:ENTRY=4:CAP=8', 'yarrow0_10_N497', [1.0, 119.0, 426.0, 8482.0, 0.0, 35.7225783049, 35.7225783049, 3.73654446], 35.7225783049)

@@ -1,0 +1,8 @@
+cool       n 12 avg -0.38028 SE 0.04039 wins 0 overlap 0.565 avg passes 11384.5
+fine       n 12 avg -0.41760 SE 0.04613 wins 0 overlap 0.565 avg passes 7885.7
+loss       n 12 avg -0.06622 SE 0.02616 wins 3 overlap 0.602 avg passes 43157.4
+rapid      n 12 avg -0.40353 SE 0.04922 wins 0 overlap 0.557 avg passes 11811.8
+repeat     n 12 avg +0.00561 SE 0.01269 wins 7 overlap 0.637 avg passes 0.0
+share      n 12 avg -0.05157 SE 0.02923 wins 5 overlap 0.603 avg passes 42928.5
+v36d       n 12 avg -0.04781 SE 0.02302 wins 3 overlap 0.626 avg passes 0.0
+v38        n 12 avg -0.00561 SE 0.01269 wins 5 overlap 1.000 avg passes 0.0

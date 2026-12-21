@@ -1,0 +1,59 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2987:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2987 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:301:13: warning: unused function 'edfFrom' [-Wunused-function]
+  301 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:476:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  476 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:547:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  547 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:619:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  619 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:803:13: warning: unused function 'slotPrices' [-Wunused-function]
+  803 | static void slotPrices(){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:846:13: warning: unused function 'makeCandidates' [-Wunused-function]
+  846 | static void makeCandidates(){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:1094:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1094 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:1998:13: warning: unused function 'anneal' [-Wunused-function]
+ 1998 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2487:13: warning: unused function 'polish' [-Wunused-function]
+ 2487 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2555:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2555 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2623:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2623 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2725:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2725 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2759:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2759 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/movement_audit.cpp:2838:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2838 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+15 warnings generated.
+epoch width n single separated pairs full adj2 adj3 accept actual gain cost risk relief Δedges same other
+0.21 8 168 1.2634 7.5289 8.4729 8.7431 0.9881 0.7738 1.0 8.6839 4.546 0.0642 2.2696 1.7903 63.3988 6.0774 6.0774
+0.21 16 168 1.48 10.0932 11.6217 12.123 1 0.9107 1.0 12.0335 6.2263 0.1276 3.0181 2.6279 70.5536 9.2976 9.3393
+0.21 28 168 1.5879 10.8505 12.4828 13.0016 1 0.9107 1.0 12.8988 6.911 0.1707 3.0205 2.752 68.9762 10.3452 10.131
+0.44 8 168 0.6376 1.9612 2.1711 2.2256 0.8333 0.244 1.0 2.2212 0.8061 -0.0026 0.5669 0.8503 27.9345 3.3869 3.4226
+0.44 16 168 0.7889 2.8821 3.2716 3.3605 0.9583 0.4821 1.0 3.3542 1.1339 0.035 0.9393 1.2402 37.5 5.9286 5.4881
+0.44 28 168 0.8476 3.2055 3.6806 3.7921 0.9583 0.5952 1.0 3.7848 1.3074 0.0439 1.0956 1.3304 39.1012 6.619 6.1607
+0.63 8 168 0.2635 0.5401 0.5927 0.6043 0.3929 0.0655 0.9762 0.5985 -0.3284 0.0114 0.1215 0.7934 12.7143 2.8929 2.0833
+0.63 16 168 0.3321 0.7837 0.901 0.9229 0.6369 0.1905 1.0 0.9163 -0.2536 0.0389 0.2151 0.9139 18.4821 3.8393 3.2262
+0.63 28 168 0.3704 0.8953 1.0422 1.067 0.75 0.2143 1.0 1.0602 -0.2772 0.0681 0.2396 1.0257 20.7679 4.244 3.4524
+0.83 8 168 0.1515 0.2339 0.2634 0.2649 0.256 0.0298 0.869 0.2633 -0.1479 -0.0055 0.1293 0.2874 7.1845 1.744 1.1488
+0.83 16 168 0.2213 0.3826 0.4496 0.4565 0.4762 0.0952 0.9702 0.4546 -0.1928 -0.0014 0.2197 0.4291 11.2857 2.75 1.8214
+0.83 28 168 0.2388 0.4288 0.517 0.5332 0.5774 0.1369 0.994 0.5312 -0.1338 0.0181 0.1923 0.4546 13.0952 3.3214 2.1131

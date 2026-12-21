@@ -1,0 +1,12 @@
+{
+  "arm": "zipwalk37",
+  "bytes": 64304,
+  "crlf": 64414,
+  "lines": 110,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "c9c4cead48de4a80b3a78df1faa4167930e8643ef7c6ff3d9b0ae433858f500f",
+  "sha256": "9f1e6ebad9c84f257124e0c2fc64b56a216c07aad9756385f89001053b20a11d"
+}

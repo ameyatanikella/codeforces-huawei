@@ -1,0 +1,52 @@
+rowanP rowanT 50 local cases 28 versions falcon to teal
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+score          +0.045 +0.021 -0.050 -0.05 +0.14  192/378  50.8 0.8207 1.0000
+log score      +0.030 +0.038 -0.070 -0.04 +0.12  195/378  51.6 0.8815 1.0000
+lower bill     +0.525 +0.460 +0.502 +0.44 +0.60  247/378  65.3 0.0060 0.0372
+lower risk     -0.514 -0.438 -0.486 -0.57 -0.40  131/378  34.7 0.0070 0.0467
+quality        -0.124 -0.111 -0.131 -0.21 -0.03  177/378  46.8 0.5220 0.9895
+bill+risk      +0.141 +0.077 +0.114 +0.03 +0.21  200/378  52.9 0.4670 0.9780
+quality+risk   -0.504 -0.388 -0.475 -0.57 -0.40  137/378  36.2 0.0075 0.0573
+efficiency     +0.504 +0.444 +0.487 +0.40 +0.59  250/378  66.1 0.0090 0.0573
+wall time      +0.172 +0.150 +0.028 +0.10 +0.24  208/378  55.0 0.3792 0.9460
+rank           -0.053 -0.060 -0.135 -0.15 +0.02  186/378  49.2 0.7805 1.0000
+zscore         -0.030 -0.009 -0.131 -0.12 +0.05  192/378  50.8 0.8778 1.0000
+above median   -0.169 -0.232 -0.228 -0.29 -0.11  150/357  42.0 0.3872 0.9515
+stable         +0.192 +0.100 +0.118 -0.00 +0.32  204/378  54.0 0.3247 0.9140
+upside         -0.064 -0.019 -0.094 -0.16 +0.09  191/378  50.5 0.7468 1.0000
+floor          +0.142 +0.090 +0.024 +0.02 +0.26  199/378  52.6 0.4672 0.9780
+rowanP rowanT 50 local cases 28 versions falcon to teal
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.525 +0.460 +0.502 +0.44 +0.60  247/378  65.3 
+score          +0.045 +0.021 -0.050 -0.05 +0.14  192/378  50.8 
+lower risk     -0.514 -0.438 -0.486 -0.57 -0.40  131/378  34.7 
+quality        -0.124 -0.111 -0.131 -0.21 -0.03  177/378  46.8 
+rank           -0.053 -0.060 -0.135 -0.15 +0.02  186/378  49.2 
+cedarP cedarT 50 local cases 23 versions falcon to chough
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.599 +0.524 +0.501 +0.52 +0.63  173/253  68.4 
+score          +0.261 +0.289 +0.193 +0.20 +0.40  147/253  58.1 
+lower risk     -0.258 -0.276 -0.261 -0.33 -0.16  104/253  41.1 
+quality        -0.470 -0.344 -0.358 -0.52 -0.34   96/253  37.9 
+rank           +0.227 +0.185 +0.101 +0.13 +0.36  138/252  54.8 
+salmonF salmonD 50 local cases 20 versions falcon to curlew
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.307 +0.235 +0.317 +0.22 +0.38  107/190  56.3 
+score          -0.300 -0.347 -0.401 -0.46 -0.18   71/190  37.4 
+lower risk     +0.017 -0.143 -0.040 -0.17 +0.14   85/190  44.7 
+quality        -0.365 -0.271 -0.354 -0.46 -0.20   78/190  41.1 
+rank           -0.485 -0.343 -0.509 -0.56 -0.38   73/190  38.4 
+salmonP salmonT 50 local cases 17 versions falcon to dunlin
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.306 +0.206 +0.294 +0.17 +0.46   76/136  55.9 
+score          +0.068 +0.074 +0.010 -0.05 +0.22   71/136  52.2 
+lower risk     -0.320 -0.272 -0.386 -0.41 -0.21   54/136  39.7 
+quality        -0.080 -0.125 -0.045 -0.36 +0.08   61/136  44.9 
+rank           +0.035 -0.005 -0.016 -0.09 +0.17   66/136  48.5 
+salmonP salmonT salmonF salmonD cedarP cedarT rowanP rowanT 200 local cases 17 versions falcon to dunlin
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.474 +0.426 +0.481 +0.38 +0.56   89/136  65.4 
+score          +0.060 +0.127 -0.036 -0.06 +0.23   75/136  55.1 
+lower risk     -0.373 -0.368 -0.412 -0.47 -0.29   50/136  36.8 
+quality        -0.338 -0.336 -0.351 -0.47 -0.23   54/136  39.7 
+rank           -0.108 +0.125 -0.205 -0.19 +0.06   76/136  55.9 

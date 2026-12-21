@@ -1,0 +1,11 @@
+orchardC orchardT 50 local cases 12 versions redstart to munia
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.305 +0.517 +0.329 +0.19 +0.68    46/66  69.7 0.3450 0.8220
+score          +0.067 +0.287 +0.061 -0.07 +0.32    39/66  59.1 0.8380 1.0000
+lower risk     -0.165 -0.203 -0.189 -0.34 +0.02    29/66  43.9 0.6070 0.9775
+quality        -0.033 -0.084 -0.038 -0.20 +0.12    31/66  47.0 0.9125 1.0000
+rank           +0.097 +0.378 +0.101 -0.01 +0.73    44/66  66.7 0.7780 0.9980
+omitting a single test lower bill range 0.241 to 0.365
+omitting a single test score range -0.037 to 0.223
+bill r minus mean r +0.238 with exploratory percentile interval -0.250, +0.800
+cost-risk r -0.382 score-controlled r 0.300

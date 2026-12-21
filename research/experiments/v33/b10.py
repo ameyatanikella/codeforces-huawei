@@ -1,0 +1,5 @@
+exec(open('b6.py').read().rsplit('put()',1)[0])
+pre('static void makeCandidates(){',Path('field.inc').read_text())
+pre(' const double lose=2.4;', ''' const double tau=atof(envs("TAU",".35")),eta=atof(envs("ETA",".4"));''')
+pre('     if(use&1){makeCandidates();for(int u=0;u<N;u++){rerank(s,u);fillQ(u,shortlist);}}','     regions(s,tau*scal,eta*scal);')
+put()

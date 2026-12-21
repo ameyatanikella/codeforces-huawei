@@ -1,0 +1,8 @@
+Windows timer syntax passed.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Checked 433782 partial rejections including 230967 charged starting orders.
+All search tokens agree after macro expansion.
+Identical outputs from previous builds: versions/v38_original.cpp versions/v38.cpp
+27 validated inputs with identical readable and compact orders and scores.

@@ -1,0 +1,846 @@
+research/experiments/calib/gen_param.py: OK
+research/experiments/research_shadow/picks1x.json: OK
+research/experiments/research_shadow/picks2.json: OK
+research/experiments/research_shadow/targets.json: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_01_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_02_N406.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_03_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_04_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_05_N434.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_06_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_07_N87.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_08_N332.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_09_N387.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_10_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_11_N240.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_12_N450.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_13_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_14_N387.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_15_N493.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_16_N181.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_17_N406.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_18_N478.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_19_N311.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_20_N30.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_21_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_22_N424.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_23_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_24_N87.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_25_N478.in: OK
+research/experiments/research_v20/improvement_holdout_inputs/dr/dr_02.in: OK
+research/experiments/v21/findings.md: OK
+research/experiments/v21/replay.csv: OK
+research/experiments/v22/final.csv: OK
+research/experiments/v22/second.csv: OK
+research/experiments/v23/confirm.csv: OK
+research/experiments/v25/confirm.csv: OK
+research/experiments/v25/release.cpp: OK
+research/experiments/v26/archive.py: OK
+research/experiments/v26/assembly.log: OK
+research/experiments/v26/audit.log: OK
+research/experiments/v26/audit.py: OK
+research/experiments/v26/axes.py: OK
+research/experiments/v26/b1.py: OK
+research/experiments/v26/b10.py: OK
+research/experiments/v26/b11.py: OK
+research/experiments/v26/b12.py: OK
+research/experiments/v26/b13.py: OK
+research/experiments/v26/b14.py: OK
+research/experiments/v26/b15.py: OK
+research/experiments/v26/b2.py: OK
+research/experiments/v26/b3.py: OK
+research/experiments/v26/b4.py: OK
+research/experiments/v26/b5.py: OK
+research/experiments/v26/b6.py: OK
+research/experiments/v26/b7.py: OK
+research/experiments/v26/b8.py: OK
+research/experiments/v26/b9.py: OK
+research/experiments/v26/b_check.sh: OK
+research/experiments/v26/b_notes.md: OK
+research/experiments/v26/base.py: OK
+research/experiments/v26/bcheck.log: OK
+research/experiments/v26/bench.py: OK
+research/experiments/v26/brun.py: OK
+research/experiments/v26/calctransfer.py: OK
+research/experiments/v26/cases.py: OK
+research/experiments/v26/census.csv: OK
+research/experiments/v26/census.log: OK
+research/experiments/v26/census.py: OK
+research/experiments/v26/census.sh: OK
+research/experiments/v26/check.log: OK
+research/experiments/v26/compact.cpp: OK
+research/experiments/v26/compact_b.cpp: OK
+research/experiments/v26/comparison.csv: OK
+research/experiments/v26/comparison.log: OK
+research/experiments/v26/condition.inc: OK
+research/experiments/v26/configure.inc: OK
+research/experiments/v26/confirm.csv: OK
+research/experiments/v26/confirm.log: OK
+research/experiments/v26/confirm_notes.md: OK
+research/experiments/v26/default_b.py: OK
+research/experiments/v26/default_time.py: OK
+research/experiments/v26/depth.inc: OK
+research/experiments/v26/development.log: OK
+research/experiments/v26/evidence.md: OK
+research/experiments/v26/final.log: OK
+research/experiments/v26/final.sh: OK
+research/experiments/v26/followup.py: OK
+research/experiments/v26/followup.sh: OK
+research/experiments/v26/fresh.py: OK
+research/experiments/v26/fresh_b.py: OK
+research/experiments/v26/instrumented.inc: OK
+research/experiments/v26/invar.inc: OK
+research/experiments/v26/join.py: OK
+research/experiments/v26/mapped/g0_0_direct_noCredit.out: OK
+research/experiments/v26/mapped/g0_0_direct_noRepair.out: OK
+research/experiments/v26/mapped/g0_0_direct_v20.out: OK
+research/experiments/v26/mapped/g0_0_direct_v25.out: OK
+research/experiments/v26/mapped/g0_0_direct_v26.out: OK
+research/experiments/v26/mapped/g0_0_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g0_0_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g0_0_mirror_v20.out: OK
+research/experiments/v26/mapped/g0_0_mirror_v25.out: OK
+research/experiments/v26/mapped/g0_0_mirror_v26.out: OK
+research/experiments/v26/mapped/g0_1_direct_noCredit.out: OK
+research/experiments/v26/mapped/g0_1_direct_noRepair.out: OK
+research/experiments/v26/mapped/g0_1_direct_v20.out: OK
+research/experiments/v26/mapped/g0_1_direct_v25.out: OK
+research/experiments/v26/mapped/g0_1_direct_v26.out: OK
+research/experiments/v26/mapped/g0_1_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g0_1_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g0_1_mirror_v20.out: OK
+research/experiments/v26/mapped/g0_1_mirror_v25.out: OK
+research/experiments/v26/mapped/g0_1_mirror_v26.out: OK
+research/experiments/v26/mapped/g0_2_direct_noCredit.out: OK
+research/experiments/v26/mapped/g0_2_direct_noRepair.out: OK
+research/experiments/v26/mapped/g0_2_direct_v20.out: OK
+research/experiments/v26/mapped/g0_2_direct_v25.out: OK
+research/experiments/v26/mapped/g0_2_direct_v26.out: OK
+research/experiments/v26/mapped/g0_2_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g0_2_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g0_2_mirror_v20.out: OK
+research/experiments/v26/mapped/g0_2_mirror_v25.out: OK
+research/experiments/v26/mapped/g0_2_mirror_v26.out: OK
+research/experiments/v26/mapped/g0_3_direct_noCredit.out: OK
+research/experiments/v26/mapped/g0_3_direct_noRepair.out: OK
+research/experiments/v26/mapped/g0_3_direct_v20.out: OK
+research/experiments/v26/mapped/g0_3_direct_v25.out: OK
+research/experiments/v26/mapped/g0_3_direct_v26.out: OK
+research/experiments/v26/mapped/g0_3_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g0_3_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g0_3_mirror_v20.out: OK
+research/experiments/v26/mapped/g0_3_mirror_v25.out: OK
+research/experiments/v26/mapped/g0_3_mirror_v26.out: OK
+research/experiments/v26/mapped/g0_4_direct_noCredit.out: OK
+research/experiments/v26/mapped/g0_4_direct_noRepair.out: OK
+research/experiments/v26/mapped/g0_4_direct_v20.out: OK
+research/experiments/v26/mapped/g0_4_direct_v25.out: OK
+research/experiments/v26/mapped/g0_4_direct_v26.out: OK
+research/experiments/v26/mapped/g0_4_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g0_4_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g0_4_mirror_v20.out: OK
+research/experiments/v26/mapped/g0_4_mirror_v25.out: OK
+research/experiments/v26/mapped/g0_4_mirror_v26.out: OK
+research/experiments/v26/mapped/g1_0_direct_noCredit.out: OK
+research/experiments/v26/mapped/g1_0_direct_noRepair.out: OK
+research/experiments/v26/mapped/g1_0_direct_v20.out: OK
+research/experiments/v26/mapped/g1_0_direct_v25.out: OK
+research/experiments/v26/mapped/g1_0_direct_v26.out: OK
+research/experiments/v26/mapped/g1_0_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g1_0_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g1_0_mirror_v20.out: OK
+research/experiments/v26/mapped/g1_0_mirror_v25.out: OK
+research/experiments/v26/mapped/g1_0_mirror_v26.out: OK
+research/experiments/v26/mapped/g1_1_direct_noCredit.out: OK
+research/experiments/v26/mapped/g1_1_direct_noRepair.out: OK
+research/experiments/v26/mapped/g1_1_direct_v20.out: OK
+research/experiments/v26/mapped/g1_1_direct_v25.out: OK
+research/experiments/v26/mapped/g1_1_direct_v26.out: OK
+research/experiments/v26/mapped/g1_1_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g1_1_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g1_1_mirror_v20.out: OK
+research/experiments/v26/mapped/g1_1_mirror_v25.out: OK
+research/experiments/v26/mapped/g1_1_mirror_v26.out: OK
+research/experiments/v26/mapped/g1_2_direct_noCredit.out: OK
+research/experiments/v26/mapped/g1_2_direct_noRepair.out: OK
+research/experiments/v26/mapped/g1_2_direct_v20.out: OK
+research/experiments/v26/mapped/g1_2_direct_v25.out: OK
+research/experiments/v26/mapped/g1_2_direct_v26.out: OK
+research/experiments/v26/mapped/g1_2_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g1_2_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g1_2_mirror_v20.out: OK
+research/experiments/v26/mapped/g1_2_mirror_v25.out: OK
+research/experiments/v26/mapped/g1_2_mirror_v26.out: OK
+research/experiments/v26/mapped/g1_3_direct_noCredit.out: OK
+research/experiments/v26/mapped/g1_3_direct_noRepair.out: OK
+research/experiments/v26/mapped/g1_3_direct_v20.out: OK
+research/experiments/v26/mapped/g1_3_direct_v25.out: OK
+research/experiments/v26/mapped/g1_3_direct_v26.out: OK
+research/experiments/v26/mapped/g1_3_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g1_3_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g1_3_mirror_v20.out: OK
+research/experiments/v26/mapped/g1_3_mirror_v25.out: OK
+research/experiments/v26/mapped/g1_3_mirror_v26.out: OK
+research/experiments/v26/mapped/g1_4_direct_noCredit.out: OK
+research/experiments/v26/mapped/g1_4_direct_noRepair.out: OK
+research/experiments/v26/mapped/g1_4_direct_v20.out: OK
+research/experiments/v26/mapped/g1_4_direct_v25.out: OK
+research/experiments/v26/mapped/g1_4_direct_v26.out: OK
+research/experiments/v26/mapped/g1_4_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g1_4_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g1_4_mirror_v20.out: OK
+research/experiments/v26/mapped/g1_4_mirror_v25.out: OK
+research/experiments/v26/mapped/g1_4_mirror_v26.out: OK
+research/experiments/v26/mapped/g2_0_direct_noCredit.out: OK
+research/experiments/v26/mapped/g2_0_direct_noRepair.out: OK
+research/experiments/v26/mapped/g2_0_direct_v20.out: OK
+research/experiments/v26/mapped/g2_0_direct_v25.out: OK
+research/experiments/v26/mapped/g2_0_direct_v26.out: OK
+research/experiments/v26/mapped/g2_0_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g2_0_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g2_0_mirror_v20.out: OK
+research/experiments/v26/mapped/g2_0_mirror_v25.out: OK
+research/experiments/v26/mapped/g2_0_mirror_v26.out: OK
+research/experiments/v26/mapped/g2_1_direct_noCredit.out: OK
+research/experiments/v26/mapped/g2_1_direct_noRepair.out: OK
+research/experiments/v26/mapped/g2_1_direct_v20.out: OK
+research/experiments/v26/mapped/g2_1_direct_v25.out: OK
+research/experiments/v26/mapped/g2_1_direct_v26.out: OK
+research/experiments/v26/mapped/g2_1_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g2_1_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g2_1_mirror_v20.out: OK
+research/experiments/v26/mapped/g2_1_mirror_v25.out: OK
+research/experiments/v26/mapped/g2_1_mirror_v26.out: OK
+research/experiments/v26/mapped/g2_2_direct_noCredit.out: OK
+research/experiments/v26/mapped/g2_2_direct_noRepair.out: OK
+research/experiments/v26/mapped/g2_2_direct_v20.out: OK
+research/experiments/v26/mapped/g2_2_direct_v25.out: OK
+research/experiments/v26/mapped/g2_2_direct_v26.out: OK
+research/experiments/v26/mapped/g2_2_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g2_2_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g2_2_mirror_v20.out: OK
+research/experiments/v26/mapped/g2_2_mirror_v25.out: OK
+research/experiments/v26/mapped/g2_2_mirror_v26.out: OK
+research/experiments/v26/mapped/g2_3_direct_noCredit.out: OK
+research/experiments/v26/mapped/g2_3_direct_noRepair.out: OK
+research/experiments/v26/mapped/g2_3_direct_v20.out: OK
+research/experiments/v26/mapped/g2_3_direct_v25.out: OK
+research/experiments/v26/mapped/g2_3_direct_v26.out: OK
+research/experiments/v26/mapped/g2_3_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g2_3_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g2_3_mirror_v20.out: OK
+research/experiments/v26/mapped/g2_3_mirror_v25.out: OK
+research/experiments/v26/mapped/g2_3_mirror_v26.out: OK
+research/experiments/v26/mapped/g2_4_direct_noCredit.out: OK
+research/experiments/v26/mapped/g2_4_direct_noRepair.out: OK
+research/experiments/v26/mapped/g2_4_direct_v20.out: OK
+research/experiments/v26/mapped/g2_4_direct_v25.out: OK
+research/experiments/v26/mapped/g2_4_direct_v26.out: OK
+research/experiments/v26/mapped/g2_4_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g2_4_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g2_4_mirror_v20.out: OK
+research/experiments/v26/mapped/g2_4_mirror_v25.out: OK
+research/experiments/v26/mapped/g2_4_mirror_v26.out: OK
+research/experiments/v26/mapped/g3_0_direct_noCredit.out: OK
+research/experiments/v26/mapped/g3_0_direct_noRepair.out: OK
+research/experiments/v26/mapped/g3_0_direct_v20.out: OK
+research/experiments/v26/mapped/g3_0_direct_v25.out: OK
+research/experiments/v26/mapped/g3_0_direct_v26.out: OK
+research/experiments/v26/mapped/g3_0_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g3_0_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g3_0_mirror_v20.out: OK
+research/experiments/v26/mapped/g3_0_mirror_v25.out: OK
+research/experiments/v26/mapped/g3_0_mirror_v26.out: OK
+research/experiments/v26/mapped/g3_1_direct_noCredit.out: OK
+research/experiments/v26/mapped/g3_1_direct_noRepair.out: OK
+research/experiments/v26/mapped/g3_1_direct_v20.out: OK
+research/experiments/v26/mapped/g3_1_direct_v25.out: OK
+research/experiments/v26/mapped/g3_1_direct_v26.out: OK
+research/experiments/v26/mapped/g3_1_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g3_1_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g3_1_mirror_v20.out: OK
+research/experiments/v26/mapped/g3_1_mirror_v25.out: OK
+research/experiments/v26/mapped/g3_1_mirror_v26.out: OK
+research/experiments/v26/mapped/g3_2_direct_noCredit.out: OK
+research/experiments/v26/mapped/g3_2_direct_noRepair.out: OK
+research/experiments/v26/mapped/g3_2_direct_v20.out: OK
+research/experiments/v26/mapped/g3_2_direct_v25.out: OK
+research/experiments/v26/mapped/g3_2_direct_v26.out: OK
+research/experiments/v26/mapped/g3_2_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g3_2_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g3_2_mirror_v20.out: OK
+research/experiments/v26/mapped/g3_2_mirror_v25.out: OK
+research/experiments/v26/mapped/g3_2_mirror_v26.out: OK
+research/experiments/v26/mapped/g3_3_direct_noCredit.out: OK
+research/experiments/v26/mapped/g3_3_direct_noRepair.out: OK
+research/experiments/v26/mapped/g3_3_direct_v20.out: OK
+research/experiments/v26/mapped/g3_3_direct_v25.out: OK
+research/experiments/v26/mapped/g3_3_direct_v26.out: OK
+research/experiments/v26/mapped/g3_3_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g3_3_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g3_3_mirror_v20.out: OK
+research/experiments/v26/mapped/g3_3_mirror_v25.out: OK
+research/experiments/v26/mapped/g3_3_mirror_v26.out: OK
+research/experiments/v26/mapped/g3_4_direct_noCredit.out: OK
+research/experiments/v26/mapped/g3_4_direct_noRepair.out: OK
+research/experiments/v26/mapped/g3_4_direct_v20.out: OK
+research/experiments/v26/mapped/g3_4_direct_v25.out: OK
+research/experiments/v26/mapped/g3_4_direct_v26.out: OK
+research/experiments/v26/mapped/g3_4_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g3_4_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g3_4_mirror_v20.out: OK
+research/experiments/v26/mapped/g3_4_mirror_v25.out: OK
+research/experiments/v26/mapped/g3_4_mirror_v26.out: OK
+research/experiments/v26/mapped/g4_0_direct_noCredit.out: OK
+research/experiments/v26/mapped/g4_0_direct_noRepair.out: OK
+research/experiments/v26/mapped/g4_0_direct_v20.out: OK
+research/experiments/v26/mapped/g4_0_direct_v25.out: OK
+research/experiments/v26/mapped/g4_0_direct_v26.out: OK
+research/experiments/v26/mapped/g4_0_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g4_0_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g4_0_mirror_v20.out: OK
+research/experiments/v26/mapped/g4_0_mirror_v25.out: OK
+research/experiments/v26/mapped/g4_0_mirror_v26.out: OK
+research/experiments/v26/mapped/g4_1_direct_noCredit.out: OK
+research/experiments/v26/mapped/g4_1_direct_noRepair.out: OK
+research/experiments/v26/mapped/g4_1_direct_v20.out: OK
+research/experiments/v26/mapped/g4_1_direct_v25.out: OK
+research/experiments/v26/mapped/g4_1_direct_v26.out: OK
+research/experiments/v26/mapped/g4_1_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g4_1_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g4_1_mirror_v20.out: OK
+research/experiments/v26/mapped/g4_1_mirror_v25.out: OK
+research/experiments/v26/mapped/g4_1_mirror_v26.out: OK
+research/experiments/v26/mapped/g4_2_direct_noCredit.out: OK
+research/experiments/v26/mapped/g4_2_direct_noRepair.out: OK
+research/experiments/v26/mapped/g4_2_direct_v20.out: OK
+research/experiments/v26/mapped/g4_2_direct_v25.out: OK
+research/experiments/v26/mapped/g4_2_direct_v26.out: OK
+research/experiments/v26/mapped/g4_2_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g4_2_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g4_2_mirror_v20.out: OK
+research/experiments/v26/mapped/g4_2_mirror_v25.out: OK
+research/experiments/v26/mapped/g4_2_mirror_v26.out: OK
+research/experiments/v26/mapped/g4_3_direct_noCredit.out: OK
+research/experiments/v26/mapped/g4_3_direct_noRepair.out: OK
+research/experiments/v26/mapped/g4_3_direct_v20.out: OK
+research/experiments/v26/mapped/g4_3_direct_v25.out: OK
+research/experiments/v26/mapped/g4_3_direct_v26.out: OK
+research/experiments/v26/mapped/g4_3_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g4_3_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g4_3_mirror_v20.out: OK
+research/experiments/v26/mapped/g4_3_mirror_v25.out: OK
+research/experiments/v26/mapped/g4_3_mirror_v26.out: OK
+research/experiments/v26/mapped/g4_4_direct_noCredit.out: OK
+research/experiments/v26/mapped/g4_4_direct_noRepair.out: OK
+research/experiments/v26/mapped/g4_4_direct_v20.out: OK
+research/experiments/v26/mapped/g4_4_direct_v25.out: OK
+research/experiments/v26/mapped/g4_4_direct_v26.out: OK
+research/experiments/v26/mapped/g4_4_mirror_noCredit.out: OK
+research/experiments/v26/mapped/g4_4_mirror_noRepair.out: OK
+research/experiments/v26/mapped/g4_4_mirror_v20.out: OK
+research/experiments/v26/mapped/g4_4_mirror_v25.out: OK
+research/experiments/v26/mapped/g4_4_mirror_v26.out: OK
+research/experiments/v26/measure.py: OK
+research/experiments/v26/mirror.csv: OK
+research/experiments/v26/mirror.log: OK
+research/experiments/v26/mirror.sh: OK
+research/experiments/v26/mirror_audit.py: OK
+research/experiments/v26/mirror_bench.py: OK
+research/experiments/v26/mirror_gen.py: OK
+research/experiments/v26/mirror_make.py: OK
+research/experiments/v26/mirrors.md: OK
+research/experiments/v26/oracle.csv: OK
+research/experiments/v26/oracle.log: OK
+research/experiments/v26/oracle.py: OK
+research/experiments/v26/oracle_b.csv: OK
+research/experiments/v26/oracle_b.py: OK
+research/experiments/v26/orders/shh_01_N335_v20.out: OK
+research/experiments/v26/orders/shh_01_N335_v25.out: OK
+research/experiments/v26/orders/shh_01_N335_v26.out: OK
+research/experiments/v26/orders/shh_02_N406_v20.out: OK
+research/experiments/v26/orders/shh_02_N406_v25.out: OK
+research/experiments/v26/orders/shh_02_N406_v26.out: OK
+research/experiments/v26/orders/shh_03_N497_v20.out: OK
+research/experiments/v26/orders/shh_03_N497_v25.out: OK
+research/experiments/v26/orders/shh_03_N497_v26.out: OK
+research/experiments/v26/orders/shh_04_N335_v20.out: OK
+research/experiments/v26/orders/shh_04_N335_v25.out: OK
+research/experiments/v26/orders/shh_04_N335_v26.out: OK
+research/experiments/v26/orders/shh_05_N434_v20.out: OK
+research/experiments/v26/orders/shh_05_N434_v25.out: OK
+research/experiments/v26/orders/shh_05_N434_v26.out: OK
+research/experiments/v26/orders/shh_06_N497_v20.out: OK
+research/experiments/v26/orders/shh_06_N497_v25.out: OK
+research/experiments/v26/orders/shh_06_N497_v26.out: OK
+research/experiments/v26/orders/shh_07_N87_v20.out: OK
+research/experiments/v26/orders/shh_07_N87_v25.out: OK
+research/experiments/v26/orders/shh_07_N87_v26.out: OK
+research/experiments/v26/orders/shh_08_N332_v20.out: OK
+research/experiments/v26/orders/shh_08_N332_v25.out: OK
+research/experiments/v26/orders/shh_08_N332_v26.out: OK
+research/experiments/v26/orders/shh_09_N387_v20.out: OK
+research/experiments/v26/orders/shh_09_N387_v25.out: OK
+research/experiments/v26/orders/shh_09_N387_v26.out: OK
+research/experiments/v26/orders/shh_10_N497_v20.out: OK
+research/experiments/v26/orders/shh_10_N497_v25.out: OK
+research/experiments/v26/orders/shh_10_N497_v26.out: OK
+research/experiments/v26/orders/shh_11_N240_v20.out: OK
+research/experiments/v26/orders/shh_11_N240_v25.out: OK
+research/experiments/v26/orders/shh_11_N240_v26.out: OK
+research/experiments/v26/orders/shh_12_N450_v20.out: OK
+research/experiments/v26/orders/shh_12_N450_v25.out: OK
+research/experiments/v26/orders/shh_12_N450_v26.out: OK
+research/experiments/v26/orders/shh_13_N497_v20.out: OK
+research/experiments/v26/orders/shh_13_N497_v25.out: OK
+research/experiments/v26/orders/shh_13_N497_v26.out: OK
+research/experiments/v26/orders/shh_14_N387_v20.out: OK
+research/experiments/v26/orders/shh_14_N387_v25.out: OK
+research/experiments/v26/orders/shh_14_N387_v26.out: OK
+research/experiments/v26/orders/shh_15_N493_v20.out: OK
+research/experiments/v26/orders/shh_15_N493_v25.out: OK
+research/experiments/v26/orders/shh_15_N493_v26.out: OK
+research/experiments/v26/orders/shh_16_N181_v20.out: OK
+research/experiments/v26/orders/shh_16_N181_v25.out: OK
+research/experiments/v26/orders/shh_16_N181_v26.out: OK
+research/experiments/v26/orders/shh_17_N406_v20.out: OK
+research/experiments/v26/orders/shh_17_N406_v25.out: OK
+research/experiments/v26/orders/shh_17_N406_v26.out: OK
+research/experiments/v26/orders/shh_18_N478_v20.out: OK
+research/experiments/v26/orders/shh_18_N478_v25.out: OK
+research/experiments/v26/orders/shh_18_N478_v26.out: OK
+research/experiments/v26/orders/shh_19_N311_v20.out: OK
+research/experiments/v26/orders/shh_19_N311_v25.out: OK
+research/experiments/v26/orders/shh_19_N311_v26.out: OK
+research/experiments/v26/orders/shh_20_N30_v20.out: OK
+research/experiments/v26/orders/shh_20_N30_v25.out: OK
+research/experiments/v26/orders/shh_20_N30_v26.out: OK
+research/experiments/v26/orders/shh_21_N335_v20.out: OK
+research/experiments/v26/orders/shh_21_N335_v25.out: OK
+research/experiments/v26/orders/shh_21_N335_v26.out: OK
+research/experiments/v26/orders/shh_22_N424_v20.out: OK
+research/experiments/v26/orders/shh_22_N424_v25.out: OK
+research/experiments/v26/orders/shh_22_N424_v26.out: OK
+research/experiments/v26/orders/shh_23_N497_v20.out: OK
+research/experiments/v26/orders/shh_23_N497_v25.out: OK
+research/experiments/v26/orders/shh_23_N497_v26.out: OK
+research/experiments/v26/orders/shh_24_N87_v20.out: OK
+research/experiments/v26/orders/shh_24_N87_v25.out: OK
+research/experiments/v26/orders/shh_24_N87_v26.out: OK
+research/experiments/v26/orders/shh_25_N478_v20.out: OK
+research/experiments/v26/orders/shh_25_N478_v25.out: OK
+research/experiments/v26/orders/shh_25_N478_v26.out: OK
+research/experiments/v26/orders_b/shh_01_N335_v20.out: OK
+research/experiments/v26/orders_b/shh_01_N335_v25.out: OK
+research/experiments/v26/orders_b/shh_01_N335_v26.out: OK
+research/experiments/v26/orders_b/shh_01_N335_v26b.out: OK
+research/experiments/v26/orders_b/shh_02_N406_v20.out: OK
+research/experiments/v26/orders_b/shh_02_N406_v25.out: OK
+research/experiments/v26/orders_b/shh_02_N406_v26.out: OK
+research/experiments/v26/orders_b/shh_02_N406_v26b.out: OK
+research/experiments/v26/orders_b/shh_03_N497_v20.out: OK
+research/experiments/v26/orders_b/shh_03_N497_v25.out: OK
+research/experiments/v26/orders_b/shh_03_N497_v26.out: OK
+research/experiments/v26/orders_b/shh_03_N497_v26b.out: OK
+research/experiments/v26/orders_b/shh_04_N335_v20.out: OK
+research/experiments/v26/orders_b/shh_04_N335_v25.out: OK
+research/experiments/v26/orders_b/shh_04_N335_v26.out: OK
+research/experiments/v26/orders_b/shh_04_N335_v26b.out: OK
+research/experiments/v26/orders_b/shh_05_N434_v20.out: OK
+research/experiments/v26/orders_b/shh_05_N434_v25.out: OK
+research/experiments/v26/orders_b/shh_05_N434_v26.out: OK
+research/experiments/v26/orders_b/shh_05_N434_v26b.out: OK
+research/experiments/v26/orders_b/shh_06_N497_v20.out: OK
+research/experiments/v26/orders_b/shh_06_N497_v25.out: OK
+research/experiments/v26/orders_b/shh_06_N497_v26.out: OK
+research/experiments/v26/orders_b/shh_06_N497_v26b.out: OK
+research/experiments/v26/orders_b/shh_07_N87_v20.out: OK
+research/experiments/v26/orders_b/shh_07_N87_v25.out: OK
+research/experiments/v26/orders_b/shh_07_N87_v26.out: OK
+research/experiments/v26/orders_b/shh_07_N87_v26b.out: OK
+research/experiments/v26/orders_b/shh_08_N332_v20.out: OK
+research/experiments/v26/orders_b/shh_08_N332_v25.out: OK
+research/experiments/v26/orders_b/shh_08_N332_v26.out: OK
+research/experiments/v26/orders_b/shh_08_N332_v26b.out: OK
+research/experiments/v26/orders_b/shh_09_N387_v20.out: OK
+research/experiments/v26/orders_b/shh_09_N387_v25.out: OK
+research/experiments/v26/orders_b/shh_09_N387_v26.out: OK
+research/experiments/v26/orders_b/shh_09_N387_v26b.out: OK
+research/experiments/v26/orders_b/shh_10_N497_v20.out: OK
+research/experiments/v26/orders_b/shh_10_N497_v25.out: OK
+research/experiments/v26/orders_b/shh_10_N497_v26.out: OK
+research/experiments/v26/orders_b/shh_10_N497_v26b.out: OK
+research/experiments/v26/orders_b/shh_11_N240_v20.out: OK
+research/experiments/v26/orders_b/shh_11_N240_v25.out: OK
+research/experiments/v26/orders_b/shh_11_N240_v26.out: OK
+research/experiments/v26/orders_b/shh_11_N240_v26b.out: OK
+research/experiments/v26/orders_b/shh_12_N450_v20.out: OK
+research/experiments/v26/orders_b/shh_12_N450_v25.out: OK
+research/experiments/v26/orders_b/shh_12_N450_v26.out: OK
+research/experiments/v26/orders_b/shh_12_N450_v26b.out: OK
+research/experiments/v26/orders_b/shh_13_N497_v20.out: OK
+research/experiments/v26/orders_b/shh_13_N497_v25.out: OK
+research/experiments/v26/orders_b/shh_13_N497_v26.out: OK
+research/experiments/v26/orders_b/shh_13_N497_v26b.out: OK
+research/experiments/v26/orders_b/shh_14_N387_v20.out: OK
+research/experiments/v26/orders_b/shh_14_N387_v25.out: OK
+research/experiments/v26/orders_b/shh_14_N387_v26.out: OK
+research/experiments/v26/orders_b/shh_14_N387_v26b.out: OK
+research/experiments/v26/orders_b/shh_15_N493_v20.out: OK
+research/experiments/v26/orders_b/shh_15_N493_v25.out: OK
+research/experiments/v26/orders_b/shh_15_N493_v26.out: OK
+research/experiments/v26/orders_b/shh_15_N493_v26b.out: OK
+research/experiments/v26/orders_b/shh_16_N181_v20.out: OK
+research/experiments/v26/orders_b/shh_16_N181_v25.out: OK
+research/experiments/v26/orders_b/shh_16_N181_v26.out: OK
+research/experiments/v26/orders_b/shh_16_N181_v26b.out: OK
+research/experiments/v26/orders_b/shh_17_N406_v20.out: OK
+research/experiments/v26/orders_b/shh_17_N406_v25.out: OK
+research/experiments/v26/orders_b/shh_17_N406_v26.out: OK
+research/experiments/v26/orders_b/shh_17_N406_v26b.out: OK
+research/experiments/v26/orders_b/shh_18_N478_v20.out: OK
+research/experiments/v26/orders_b/shh_18_N478_v25.out: OK
+research/experiments/v26/orders_b/shh_18_N478_v26.out: OK
+research/experiments/v26/orders_b/shh_18_N478_v26b.out: OK
+research/experiments/v26/orders_b/shh_19_N311_v20.out: OK
+research/experiments/v26/orders_b/shh_19_N311_v25.out: OK
+research/experiments/v26/orders_b/shh_19_N311_v26.out: OK
+research/experiments/v26/orders_b/shh_19_N311_v26b.out: OK
+research/experiments/v26/orders_b/shh_20_N30_v20.out: OK
+research/experiments/v26/orders_b/shh_20_N30_v25.out: OK
+research/experiments/v26/orders_b/shh_20_N30_v26.out: OK
+research/experiments/v26/orders_b/shh_20_N30_v26b.out: OK
+research/experiments/v26/orders_b/shh_21_N335_v20.out: OK
+research/experiments/v26/orders_b/shh_21_N335_v25.out: OK
+research/experiments/v26/orders_b/shh_21_N335_v26.out: OK
+research/experiments/v26/orders_b/shh_21_N335_v26b.out: OK
+research/experiments/v26/orders_b/shh_22_N424_v20.out: OK
+research/experiments/v26/orders_b/shh_22_N424_v25.out: OK
+research/experiments/v26/orders_b/shh_22_N424_v26.out: OK
+research/experiments/v26/orders_b/shh_22_N424_v26b.out: OK
+research/experiments/v26/orders_b/shh_23_N497_v20.out: OK
+research/experiments/v26/orders_b/shh_23_N497_v25.out: OK
+research/experiments/v26/orders_b/shh_23_N497_v26.out: OK
+research/experiments/v26/orders_b/shh_23_N497_v26b.out: OK
+research/experiments/v26/orders_b/shh_24_N87_v20.out: OK
+research/experiments/v26/orders_b/shh_24_N87_v25.out: OK
+research/experiments/v26/orders_b/shh_24_N87_v26.out: OK
+research/experiments/v26/orders_b/shh_24_N87_v26b.out: OK
+research/experiments/v26/orders_b/shh_25_N478_v20.out: OK
+research/experiments/v26/orders_b/shh_25_N478_v25.out: OK
+research/experiments/v26/orders_b/shh_25_N478_v26.out: OK
+research/experiments/v26/orders_b/shh_25_N478_v26b.out: OK
+research/experiments/v26/overview.md: OK
+research/experiments/v26/pack.py: OK
+research/experiments/v26/pack_b.py: OK
+research/experiments/v26/paired.log: OK
+research/experiments/v26/paired.py: OK
+research/experiments/v26/paired_b.py: OK
+research/experiments/v26/paired_census.csv: OK
+research/experiments/v26/paired_default.log: OK
+research/experiments/v26/posted.txt: OK
+research/experiments/v26/prior/shh_01_N335_v20.out: OK
+research/experiments/v26/prior/shh_01_N335_v25.out: OK
+research/experiments/v26/prior/shh_02_N406_v20.out: OK
+research/experiments/v26/prior/shh_02_N406_v25.out: OK
+research/experiments/v26/prior/shh_03_N497_v20.out: OK
+research/experiments/v26/prior/shh_03_N497_v25.out: OK
+research/experiments/v26/prior/shh_04_N335_v20.out: OK
+research/experiments/v26/prior/shh_04_N335_v25.out: OK
+research/experiments/v26/prior/shh_05_N434_v20.out: OK
+research/experiments/v26/prior/shh_05_N434_v25.out: OK
+research/experiments/v26/prior/shh_06_N497_v20.out: OK
+research/experiments/v26/prior/shh_06_N497_v25.out: OK
+research/experiments/v26/prior/shh_07_N87_v20.out: OK
+research/experiments/v26/prior/shh_07_N87_v25.out: OK
+research/experiments/v26/prior/shh_08_N332_v20.out: OK
+research/experiments/v26/prior/shh_08_N332_v25.out: OK
+research/experiments/v26/prior/shh_09_N387_v20.out: OK
+research/experiments/v26/prior/shh_09_N387_v25.out: OK
+research/experiments/v26/prior/shh_10_N497_v20.out: OK
+research/experiments/v26/prior/shh_10_N497_v25.out: OK
+research/experiments/v26/prior/shh_11_N240_v20.out: OK
+research/experiments/v26/prior/shh_11_N240_v25.out: OK
+research/experiments/v26/prior/shh_12_N450_v20.out: OK
+research/experiments/v26/prior/shh_12_N450_v25.out: OK
+research/experiments/v26/prior/shh_13_N497_v20.out: OK
+research/experiments/v26/prior/shh_13_N497_v25.out: OK
+research/experiments/v26/prior/shh_14_N387_v20.out: OK
+research/experiments/v26/prior/shh_14_N387_v25.out: OK
+research/experiments/v26/prior/shh_15_N493_v20.out: OK
+research/experiments/v26/prior/shh_15_N493_v25.out: OK
+research/experiments/v26/prior/shh_16_N181_v20.out: OK
+research/experiments/v26/prior/shh_16_N181_v25.out: OK
+research/experiments/v26/prior/shh_17_N406_v20.out: OK
+research/experiments/v26/prior/shh_17_N406_v25.out: OK
+research/experiments/v26/prior/shh_18_N478_v20.out: OK
+research/experiments/v26/prior/shh_18_N478_v25.out: OK
+research/experiments/v26/prior/shh_19_N311_v20.out: OK
+research/experiments/v26/prior/shh_19_N311_v25.out: OK
+research/experiments/v26/prior/shh_20_N30_v20.out: OK
+research/experiments/v26/prior/shh_20_N30_v25.out: OK
+research/experiments/v26/prior/shh_21_N335_v20.out: OK
+research/experiments/v26/prior/shh_21_N335_v25.out: OK
+research/experiments/v26/prior/shh_22_N424_v20.out: OK
+research/experiments/v26/prior/shh_22_N424_v25.out: OK
+research/experiments/v26/prior/shh_23_N497_v20.out: OK
+research/experiments/v26/prior/shh_23_N497_v25.out: OK
+research/experiments/v26/prior/shh_24_N87_v20.out: OK
+research/experiments/v26/prior/shh_24_N87_v25.out: OK
+research/experiments/v26/prior/shh_25_N478_v20.out: OK
+research/experiments/v26/prior/shh_25_N478_v25.out: OK
+research/experiments/v26/readme.md: OK
+research/experiments/v26/release.cpp: OK
+research/experiments/v26/release_b.cpp: OK
+research/experiments/v26/replay.sh: OK
+research/experiments/v26/replaycheck.sh: OK
+research/experiments/v26/run.sh: OK
+research/experiments/v26/s1.csv: OK
+research/experiments/v26/s1.sh: OK
+research/experiments/v26/s10.csv: OK
+research/experiments/v26/s10.sh: OK
+research/experiments/v26/s11.csv: OK
+research/experiments/v26/s11.sh: OK
+research/experiments/v26/s12.csv: OK
+research/experiments/v26/s12.sh: OK
+research/experiments/v26/s13.csv: OK
+research/experiments/v26/s13.sh: OK
+research/experiments/v26/s14.csv: OK
+research/experiments/v26/s14.sh: OK
+research/experiments/v26/s15.csv: OK
+research/experiments/v26/s15.sh: OK
+research/experiments/v26/s2.csv: OK
+research/experiments/v26/s2.sh: OK
+research/experiments/v26/s3.csv: OK
+research/experiments/v26/s3.sh: OK
+research/experiments/v26/s4.csv: OK
+research/experiments/v26/s4.sh: OK
+research/experiments/v26/s5.csv: OK
+research/experiments/v26/s5.sh: OK
+research/experiments/v26/s6.csv: OK
+research/experiments/v26/s6.sh: OK
+research/experiments/v26/s7.csv: OK
+research/experiments/v26/s7.sh: OK
+research/experiments/v26/s8.csv: OK
+research/experiments/v26/s8.sh: OK
+research/experiments/v26/s9.csv: OK
+research/experiments/v26/s9.sh: OK
+research/experiments/v26/screen.py: OK
+research/experiments/v26/second_time.md: OK
+research/experiments/v26/setup.sh: OK
+research/experiments/v26/shift.py: OK
+research/experiments/v26/shrink.py: OK
+research/experiments/v26/smoke.csv: OK
+research/experiments/v26/smoke_b.csv: OK
+research/experiments/v26/split.csv: OK
+research/experiments/v26/split.log: OK
+research/experiments/v26/split.py: OK
+research/experiments/v26/split.sh: OK
+research/experiments/v26/spread.py: OK
+research/experiments/v26/standard.csv: OK
+research/experiments/v26/standard.log: OK
+research/experiments/v26/standard_b.csv: OK
+research/experiments/v26/standard_restart.csv: OK
+research/experiments/v26/stats.py: OK
+research/experiments/v26/sumcuts.py: OK
+research/experiments/v26/target.md: OK
+research/experiments/v26/time.md: OK
+research/experiments/v26/trace.py: OK
+research/experiments/v26/transfer.log: OK
+research/experiments/v26/two.inc: OK
+research/experiments/v26/two.py: OK
+research/experiments/v26/two.sh: OK
+research/experiments/v26/v26.diff: OK
+research/experiments/v26/validation.sh: OK
+research/experiments/v26/verify.cpp: OK
+research/experiments/v26/verify_b.py: OK
+research/experiments/v26/verify_orders.log: OK
+research/experiments/v26/verify_orders.py: OK
+research/experiments/v26/witness.log: OK
+research/experiments/v26/witness.py: OK
+research/results/official_results.csv: OK
+research/results/v25_official.csv: OK
+research/results/v26_analysis.md: OK
+research/results/v26_default_time.csv: OK
+research/results/v26b_default_time.csv: OK
+research/sources/solver_v26.cpp: OK
+research/sources/solver_v26b.cpp: OK
+research/tests/ex/ex1.in: OK
+research/tests/ex/ex2.in: OK
+research/tests/tests/cost_010.in: OK
+research/tests/tests/cost_060.in: OK
+research/tests/tests/cost_500.in: OK
+research/tests/tests/plant_010.in: OK
+research/tests/tests/plant_060.in: OK
+research/tests/tests/plant_500.in: OK
+research/tests/tests/prec_010.in: OK
+research/tests/tests/prec_060.in: OK
+research/tests/tests/prec_500.in: OK
+research/tests/tests/rand_010.in: OK
+research/tests/tests/rand_060.in: OK
+research/tests/tests/rand_500.in: OK
+research/tests/tests/risk_010.in: OK
+research/tests/tests/risk_060.in: OK
+research/tests/tests/risk_500.in: OK
+scorer/local_scorer.cpp: OK
+versions/v20.cpp: OK
+versions/v25.cpp: OK
+versions/v26.cpp: OK
+versions/v26b.cpp: OK
+LF/lines/CRLF/aliases 64820 156 64976 39
+LF/lines/CRLF/aliases 64790 154 64944 37
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+conflict tests 606227 feasible 29583, attempts 66772 repaired 16920
+geometry 17339
+paired 94494, rejected 89452
+level 0 entries 183946 accepts 70974
+level 1 entries 44115 accepts 8706
+level 2 entries 35056 accepts 3557
+level 3 entries 31315 accepts 2858
+level 4 entries 28348 accepts 2462
+level 5 entries 25818 accepts 2145
+level 6 entries 23617 accepts 1975
+level 7 entries 21581 accepts 1817
+lifted 7233, gap checks 45741
+1200 small DP comparisons and 879 nested rearrangement checks
+type 0 checked 49223 (22009 feasible)
+type 1 checked 51888 (16629 feasible)
+type 2 checked 49249 (20043 feasible)
+type 3 checked 50291 (20099 feasible)
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+v20 25 517916 1474299 0.0 0.003126 0.003126 1
+v25 25 510253 1454960 0.0 0.0 0.0 0
+shh_10_N497 71 72 212 191 212 213
+36.3504385131 918718653 / 1243029031 37027.095000 43.700000
+36.2986663305 918514280 / 1243029031 37030.940000 44.526000
+36.3579768825 918421834 / 1243029031 37035.275000 43.782000
+v25_g20 0.10477 0.17979 0.0451 0.03946 -0.36529
+v25_g23 0.10477 0.07247 0.05476 0.04731 -0.42961
+cross-scores verified 250
+v20 direct,reverse,averaged,hindsight gap 955.66151 955.56275 955.61213 0.63364
+delta v26 2.68105 SE 0.4488 95% 1.8478 3.5705 W/L 23 2
+v25 direct,reverse,averaged,hindsight gap 958.60344 958.11903 958.36123 0.71485
+delta v26 -0.06805 SE 0.2624 95% -0.5955 0.395 W/L 14 11
+v26 direct,reverse,averaged,hindsight gap 958.07931 958.50705 958.29318 0.57059
+noCredit direct,reverse,averaged,hindsight gap 958.38575 957.98191 958.18383 0.56566
+delta v26 0.10935 SE 0.1999 95% -0.2859 0.4832 W/L 13 12
+noRepair direct,reverse,averaged,hindsight gap 958.8906 958.54713 958.71887 0.57665
+delta v26 -0.42569 SE 0.2463 95% -0.9155 0.0382 W/L 11 14
+v20 full,split,best of two full,delta,CIs,W,L 955.61213 954.61337 956.24577 -0.99876 -1.73957 -0.35052 6 19
+v25 full,split,best of two full,delta,CIs,W,L 958.36123 957.35541 959.07608 -1.00582 -1.36534 -0.66169 2 23
+v26 full,split,best of two full,delta,CIs,W,L 958.29318 957.77435 958.86377 -0.51883 -1.02879 -0.0085 10 15
+modeled noRepair v25 50 delta SE W L 0.2756 0.1181 24 14
+modeled noRepair v26 50 delta SE W L 0.1346 0.1216 23 15
+modeled v26 v25 50 delta SE W L 0.141 0.0933 22 15
+modeled noRepair v20 50 delta SE W L 1.4872 0.3157 36 2
+other noRepair v25 20 delta SE W L 0.5415 0.3769 13 7
+other noRepair v26 20 delta SE W L 0.5464 0.3686 12 8
+other v26 v25 20 delta SE W L -0.0049 0.2769 13 7
+other noRepair v20 20 delta SE W L 3.0374 0.3981 20 0
+all noRepair v25 70 delta SE W L 0.3516 0.1361 37 21
+all noRepair v26 70 delta SE W L 0.2523 0.1372 35 23
+all v26 v25 70 delta SE W L 0.0993 0.1026 35 22
+all noRepair v20 70 delta SE W L 1.9301 0.2678 56 2
+v25_g20 ms mean/max 4516.4 4750 MB 17
+v25_g23 ms mean/max 4701.4 4750 MB 17
+total gain gap W/L/T SE 911.2607294460 0.1797887844 2.7392705540 13 10 2 0.2806
+largest [(-0.1279310904, 6), (0.1229565007, 15), (0.1132121912, 5), (0.094673516, 10), (-0.0876071206, 3)]
+total gain gap W/L/T SE 911.1534065965 0.0724659349 2.8465934035 10 14 1 0.3649
+largest [(0.2262660806, 15), (-0.1590298642, 23), (0.1118996965, 10), (-0.1008491312, 14), (-0.0741081031, 6)]
+total gain gap W/L/T SE 911.2607294460 0.1073228495 2.7392705540 13 11 1 0.2452
+largest [(0.1179028009, 14), (-0.1033095799, 15), (0.0980017674, 23), (-0.0800917333, 3), (0.0562680676, 17)]
+best-by-case 912.0248159488
+confirm.csv 510 ['v20', 'v25', 'v26'] max times 2.0118 2.0131 2.0124
+profile 100 906.9071 908.4876 908.5681
+   vs v20: +1.6610 SE 0.4029 WLT 67 8 25  QG C R L 0.1971 -0.0957 0.094 0.1954
+   vs v25: +0.0805 SE 0.1778 WLT 37 38 25  QG C R L -0.0165 -0.0055 0.0342 0.0121
+unplanted 40 951.0302 953.9089 954.5934
+   vs v20: +3.5632 SE 0.3681 WLT 39 1 0  QG C R L 0.2646 -0.1345 0.2425 0.3726
+   vs v25: +0.6845 SE 0.2274 WLT 29 11 0  QG C R L -0.079 0.0299 0.1197 0.0706
+controlled 30 953.4724 955.5706 955.9776
+   vs v20: +2.5051 SE 0.4581 WLT 25 4 1  QG C R L 0.1332 -0.0102 0.1465 0.2696
+   vs v25: +0.4070 SE 0.2187 WLT 19 8 3  QG C R L 0.0555 -0.0055 -0.0093 0.0407
+profile+unplanted 140 919.5137 921.4651 921.7182
+   vs v20: +2.2045 SE 0.3188 WLT 106 9 25  QG C R L 0.2164 -0.1068 0.1364 0.246
+   vs v25: +0.2530 SE 0.1446 WLT 66 49 25  QG C R L -0.0344 0.0046 0.0586 0.0288
+all 170 925.5064 927.4837 927.7639
+   vs v20: +2.2576 SE 0.2751 WLT 131 13 26  QG C R L 0.2017 -0.0897 0.1382 0.2502
+   vs v25: +0.2802 SE 0.1253 WLT 85 57 28  QG C R L -0.0185 0.0028 0.0466 0.0309
+block 8 3.0238 0.1547
+budget 6 3.5457 0.6348
+gain 6 1.9318 0.6942
+hazard 6 1.8015 0.7585
+ind 8 5.6704 1.8412
+mix 8 3.3056 0.2916
+risk 8 2.271 0.4844
+roles 6 3.0832 0.6302
+ties 6 2.1636 -0.6828
+tight 8 3.5454 0.6506
+standard.csv 75 ['v20', 'v25', 'v26'] max times 4.790712 4.737904 4.735523
+all 25 911.3189 912.6929 912.4530
+   vs v20: +1.1341 SE 0.2762 WLT 17 1 7  QG C R L 0.2017 -0.1054 0.0332 0.1294
+   vs v25: -0.2399 SE 0.3052 WLT 8 10 7  QG C R L -0.0278 0.0038 -0.0064 -0.0303
+bench_shadow_holdout 25 1.1341 -0.2399
+All 75 outputs independently rescored.
+v20 total 911.3188868894 wall min mean max 4.74428 4.761397 4.790712 slowest shh_22_N424.in CPU max 4.743034 peak MiB 15.0938 shh_23_N497.in under 5s 25
+v25 total 912.6928693433 wall min mean max 4.694658 4.713732 4.737904 slowest shh_13_N497.in CPU max 4.700195 peak MiB 25.7969 shh_23_N497.in under 5s 25
+v26 total 912.4530166674 wall min mean max 4.694766 4.7142 4.735523 slowest shh_13_N497.in CPU max 4.70099 peak MiB 25.8438 shh_23_N497.in under 5s 25
+v26 vs v20 1.1341297780 W/L/T 17 1 7
+v26 vs v25 -0.2398526759 W/L/T 8 10 7
+All 100 outputs independently rescored.
+v20 total 911.8558270700 wall min mean max 4.747818 4.783405 4.847278 slowest shh_19_N311.in CPU max 4.74526 peak MiB 17.2031 shh_18_N478.in under 5s 25
+v25 total 912.8282130165 wall min mean max 4.698197 4.743209 4.805611 slowest shh_08_N332.in CPU max 4.706536 peak MiB 26.1094 shh_10_N497.in under 5s 25
+v26 total 912.5552243396 wall min mean max 4.697719 4.739915 4.809433 slowest shh_09_N387.in CPU max 4.703988 peak MiB 26.2969 shh_13_N497.in under 5s 25
+v26b total 912.8673747069 wall min mean max 4.698016 4.740752 4.815354 slowest shh_09_N387.in CPU max 4.703825 peak MiB 25.7812 shh_10_N497.in under 5s 25
+v26b vs v20 1.0115476369 W/L/T 16 3 6
+v26b vs v25 0.0391616904 W/L/T 9 9 7
+v26b vs v26 0.3121503673 W/L/T 13 6 6
+default v20 25 QG cost risk total 1.619 -0.8472 0.2398 1.0115 95% bootstrap 0.5301 1.5388
+default v25 25 QG cost risk total -0.0355 0.1525 -0.0779 0.0392 95% bootstrap -0.2143 0.2867
+default v26 25 QG cost risk total 0.4794 -0.3953 0.2281 0.3122 95% bootstrap -0.0572 0.8656
+profiles v20 100 QG cost risk total 1.7474 -0.8542 0.7678 1.661 95% bootstrap 0.932 2.4665
+unplanted v20 40 QG cost risk total 2.5105 -1.3149 2.3676 3.5632 95% bootstrap 2.8499 4.2858
+controlled v20 30 QG cost risk total 1.208 -0.0851 1.3823 2.5051 95% bootstrap 1.657 3.4401
+profiles v25 100 QG cost risk total -0.1146 -0.0634 0.2584 0.0805 95% bootstrap -0.3118 0.3749
+unplanted v25 40 QG cost risk total -0.6864 0.2322 1.1387 0.6845 95% bootstrap 0.2528 1.1318
+controlled v25 30 QG cost risk total 0.4991 -0.0271 -0.0651 0.407 95% bootstrap -0.0256 0.8223

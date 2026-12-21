@@ -1,0 +1,1 @@
+Measure repeated global DP relaxations within one trajectory. Test whether projecting a new optimum every 1–2% time steps beats sparse feedback. Consider exact local feasibility on soft-infeasible order ideals. Continue on positive matched aggregate, else design multilevel solver.

@@ -1,0 +1,120 @@
+--- solver_v38_original.cpp
++++ solver_v47.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1529,6 +1534,44 @@
+   nr[v]=n;
+  }
+ }
++struct Reverse47{
++ int base[505][12],nc[505];
++ static constexpr int mix=2,period=65536;
++ static constexpr double cost=.84,gap=.08;
++ void init(){
++  memcpy(base,invQ,sizeof(base));memcpy(nc,nr,sizeof(nc));
++ }
++ void refresh(const State&s,double scale,double price){
++  // Include the best static predecessors and candidates exposed by the latest
++  // outgoing orders. Each pair occurs at most once in the retained list.
++  double key[505][12];
++  int pinned[505];
++  for(int y=0;y<N;y++){
++   nr[y]=pinned[y]=min(clamp(mix,0,invK-1),nc[y]);
++   for(int t=0;t<nr[y];t++)invQ[y][t]=base[y][t];
++  }
++  auto add=[&](int x,int y){
++   int i=s.pos[x],j=s.pos[y];
++   if(i+1==j)return;
++   bool f=i<j;
++   int a=i+f,b=j-f;
++   int u=WindowPenalty::distance(x,b),v=WindowPenalty::distance(y,a);
++   if(min(u,v)>8)return;
++   ll o=s.PO[j]-s.PO[i+1],p=s.PP[j]-s.PP[i+1];
++   ll chargeX=o*PIN[x]-p*O[x],chargeY=p*O[y]-o*PIN[y];
++   double r=price*INV_B;
++   double fee=min(r*chargeX+u*(scale*gap),r*chargeY+v*(scale*gap));
++   double score=sv(x,y)*s.invQG-.002*rv(x,y)-alpha*res[x]-cost*clamp(fee,-1.8*scale,2.8*scale);
++   auto &n=nr[y];int k=min(n,invK-1);
++   if(n==invK&&score<=key[y][k])return;
++   for(int i=0;i<n;++i)if(invQ[y][i]==x)return;
++   while(k>pinned[y]&&score>key[y][k-1])key[y][k]=key[y][k-1],invQ[y][k]=invQ[y][k-1],--k;
++   key[y][k]=score;invQ[y][k]=x;n=min(invK,n+1);
++  };
++  for(int y=0;y<N;y++)for(int t=pinned[y];t<nc[y];t++)add(base[y][t],y);
++  for(int x=0;x<N;x++)for(int t=0;t<min(10,PREFN[x]);t++)add(x,PREF[24*x+t]&65535);
++ }
++} index47;
+ // Each recursion level applies one rotation and opens its weakest new
+ // link. A branch that still owes part of the original loss may continue
+ // through the best admissible extension. Only one descendant is explored
+@@ -1964,7 +2007,7 @@
+  caution=.6;timeoutR=17;
+  const double lose=2.52;
+  invK=stepK;
+- if(invK&&N>=50)prepareIncoming();
++ if(invK&&N>=50)prepareIncoming(),index47.init();
+  double fraction=0;
+  const double ramp=lose*1.875,pivot=.018;
+ 
+@@ -2053,6 +2096,7 @@
+      BESTV[a]=-1e9;
+      for(int c:preferred[a])BESTV[a]=max(BESTV[a],sv(a,c)*s.invQG-0.002*rv(a,c)-gammaX*bid[c]);
+     }
++    if(shortlist&&mainPass&&!(iters&(index47.period-1)))index47.refresh(s,scale,price);
+     refreshBad(s);
+    }
+    if(shortlist){
+@@ -2821,7 +2865,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v47. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

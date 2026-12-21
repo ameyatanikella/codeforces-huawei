@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64398,
+  "crlf": 64512,
+  "lines": 114,
+  "name": "predict",
+  "readable_sha256": "1d39bb5b1d94779ac74b8f6255dc0943673c35740774c17521ee0e079ea7e1da",
+  "sha256": "5904b5231227002cedae4477c8048b7cb79c28edccf55835d03b83d5e7eb17fe"
+}

@@ -1,0 +1,8 @@
+complete 100 n 500 {'OK': 500}
+noArchive vs v38_original,repeat38 899.5218 -0.8985 se 0.1376 quality +0.9759 cost -1.5772 risk -0.2972 13/71/16 rss 6.05 time 4.733 worst (-0.1279, 'p10')
+relay vs v38_original,repeat38 900.1314 -0.2889 se 0.1075 quality +0.8087 cost -1.1788 risk +0.0812 33/47/20 rss 57.98 time 4.734 worst (-0.127, 'p10')
+p01 +0.0161 p02 -0.0312 p03 -0.0177 p04 -0.0157 p05 -0.0015 p06 +0.0415 p07 +0.0056 p08 +0.0047 p09 -0.0091 p10 -0.1270 p11 +0.0026 p12 +0.0073 p13 +0.0000 p14 -0.0289 p15 -0.0015 p16 +0.0022 p17 -0.0286 p18 +0.0158 p19 -0.0183 p20 +0.0000 p21 -0.0065 p22 +0.0002 p23 -0.0982 p24 +0.0000 p25 -0.0005
+repeat38 vs v38_original,repeat38 900.3711 -0.0492 se 0.0411 quality -0.2316 cost +0.0945 risk +0.0878 35/39/26 rss 41.94 time 4.800 worst (-0.028, 'p23')
+v36d vs v38_original,repeat38 900.2815 -0.1388 se 0.0740 quality +0.0895 cost -0.1048 risk -0.1235 37/43/20 rss 42.14 time 4.901 worst (-0.0631, 'p03')
+v38_original vs v38_original,repeat38 900.4695 +0.0492 se 0.0411 quality +0.2316 cost -0.0945 risk -0.0878 39/35/26 rss 41.64 time 4.799 worst (-0.0089, 'p10')
+relay vs noArchive 900.1314 +0.6095 se 0.1205 quality -0.1676 cost +0.3986 risk +0.3785 67/16/17 rss 57.98 time 4.734 worst (-0.025, 'p23')

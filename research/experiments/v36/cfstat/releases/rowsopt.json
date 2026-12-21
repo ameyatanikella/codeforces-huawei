@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64403,
+  "crlf": 64506,
+  "lines": 103,
+  "name": "rowsopt",
+  "readable_sha256": "86cf181cc8a244d5d4021f475ef59683d0c55b7e586a2e75a8d0581c401f48a1",
+  "sha256": "567a7eefc94b80621a203f00178229a7fa512fb2e76b0e3bf9dcf9d347e43958"
+}

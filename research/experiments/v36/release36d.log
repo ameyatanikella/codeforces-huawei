@@ -1,0 +1,27 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+v36d 64427 104 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+Both C++ modes and original readable matched on the public examples.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Compared 5980 decisions, 436512 permutations, 123837 legal, 4019 chosen, 1772 both sides, 764 beat single, 941 lower penalties, 2893 soft outcomes.
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+All 120 tiny solution files were byte-identical in both compact modes and the readable build.
+     104   64427 ../../../versions/v36d.cpp
+34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372  ../../../versions/v36d.cpp
+0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54  ../../sources/solver_v36d.cpp

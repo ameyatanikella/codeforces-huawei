@@ -1,0 +1,6 @@
+exec(open('studyc.py').read())
+add('static void anneal(State&s,RNG&rng,double deadline',inc('foldback'))
+add(' for(;;iters++){',' static Folding fold;RNG foldRng(rng.s^0xd78ab3ef2cULL);')
+add('   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);','''   if(soft&&fold.size&&frac>=fold.after&&frac<fold.until&&!(iters&(fold.step-1))
+       &&fold.drive(s,win,foldRng,price,pressure,invT))++accepted;''')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"FOLD %lld %lld %lld %lld %lld %lld\n",fold.calls,fold.changed,fold.multi,fold.triple,fold.records,fold.total);''')

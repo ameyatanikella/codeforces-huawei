@@ -1,0 +1,146 @@
+versions/v1.cpp	symlink -> routing/solver.cpp
+routing/solver.cpp	versions/v1.cpp
+versions/v10.cpp	symlink -> routing/solver_v10_submit.cpp
+routing/solver_v10_submit.cpp	versions/v10.cpp
+versions/v11.cpp	symlink -> routing/solver_v11_submit.cpp
+routing/solver_v11_submit.cpp	versions/v11.cpp
+versions/v12.cpp	symlink -> routing/solver_v12_submit.cpp
+routing/solver_v12_submit.cpp	versions/v12.cpp
+versions/v13.cpp	symlink -> routing/solver_v13_submit.cpp
+routing/solver_v13_submit.cpp	versions/v13.cpp
+versions/v14.cpp	symlink -> routing/solver_v14_submit.cpp
+routing/solver_v14_submit.cpp	versions/v14.cpp
+versions/v15.cpp	symlink -> routing/solver_v15_submit.cpp
+routing/solver_v15_submit.cpp	versions/v15.cpp
+versions/v16.cpp	symlink -> routing/solver_v16_submit.cpp
+routing/solver_v16_submit.cpp	versions/v16.cpp
+versions/v17.cpp	symlink -> routing/solver_v17_submit.cpp
+routing/solver_v17_submit.cpp	versions/v17.cpp
+versions/v18.cpp	symlink -> routing/solver_v18_submit.cpp
+routing/solver_v18_submit.cpp	versions/v18.cpp
+versions/v2.cpp	symlink -> routing/solver_v2.cpp
+routing/solver_v2.cpp	versions/v2.cpp
+versions/v20.cpp	symlink -> solver_v20_submit.cpp
+solver_v20_submit.cpp	versions/v20.cpp
+versions/v3.cpp	symlink -> routing/solver_v3.cpp
+routing/solver_v3.cpp	versions/v3.cpp
+versions/v4.cpp	symlink -> routing/solver_v4.cpp
+routing/solver_v4.cpp	versions/v4.cpp
+versions/v5.cpp	symlink -> routing/solver_v5_submit.cpp
+routing/solver_v5_submit.cpp	versions/v5.cpp
+versions/v6.cpp	symlink -> routing/solver_v6_submit.cpp
+routing/solver_v6_submit.cpp	versions/v6.cpp
+versions/v7.cpp	symlink -> routing/solver_v7_submit.cpp
+routing/solver_v7_submit.cpp	versions/v7.cpp
+versions/v8.cpp	symlink -> routing/solver_v8_submit.cpp
+routing/solver_v8_submit.cpp	versions/v8.cpp
+versions/v9.cpp	symlink -> routing/solver_v9_submit.cpp
+routing/solver_v9_submit.cpp	versions/v9.cpp
+solver_v2.cpp	/Users/ameya/.Trash/routing_tidy_084242/solver_v2.cpp
+solver_v3.cpp	/Users/ameya/.Trash/routing_tidy_084242/solver_v3.cpp
+local_scorer.cpp	/Users/ameya/.Trash/routing_tidy_084242/local_scorer.cpp
+bin/v20.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v20.log
+bin/v1.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v1.log
+bin/v3.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v3.log
+bin/v2.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v2.log
+bin/v6.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v6.log
+bin/v7.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v7.log
+bin/v5.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v5.log
+bin/v18.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v18.log
+bin/v4.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v4.log
+bin/v9.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v9.log
+bin/v14.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v14.log
+bin/v15.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v15.log
+bin/v8.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v8.log
+bin/v17.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v17.log
+bin/v16.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v16.log
+bin/v12.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v12.log
+bin/v13.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v13.log
+bin/v11.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v11.log
+bin/v10.log	/Users/ameya/.Trash/routing_tidy_084242/bin/v10.log
+routing/solver	/Users/ameya/.Trash/routing_tidy_084242/routing/solver
+routing/bound	/Users/ameya/.Trash/routing_tidy_084242/routing/bound
+routing/local_scorer	/Users/ameya/.Trash/routing_tidy_084242/routing/local_scorer
+routing/routing_forced_join_evidence.zip	research/evidence/routing_forced_join_evidence.zip
+routing/routing_v10_evidence.zip	research/evidence/routing_v10_evidence.zip
+routing/routing_v11_evidence.zip	research/evidence/routing_v11_evidence.zip
+routing/routing_v14_evidence.zip	research/evidence/routing_v14_evidence.zip
+routing/routing_v17_evidence.zip	research/evidence/routing_v17_evidence.zip
+routing/routing_v18_evidence.zip	research/evidence/routing_v18_evidence.zip
+routing/routing_v19_evidence.zip	research/evidence/routing_v19_evidence.zip
+routing/routing_v20_improvement_evidence.zip	research/evidence/routing_v20_improvement_evidence.zip
+routing/routing_v6_audit.zip	research/evidence/routing_v6_audit.zip
+routing/routing_v6_evidence.zip	research/evidence/routing_v6_evidence.zip
+routing/routing_v7_evidence.zip	research/evidence/routing_v7_evidence.zip
+routing/routing_v8_evidence.zip	research/evidence/routing_v8_evidence.zip
+routing/solver_handoff.zip	research/evidence/solver_handoff.zip
+routing/official_results.csv	research/results/official_results.csv
+routing/v10_scorecard.csv	research/results/v10_scorecard.csv
+routing/v11_scorecard.csv	research/results/v11_scorecard.csv
+routing/v12_scorecard.csv	research/results/v12_scorecard.csv
+routing/v13_repeat_scorecard.csv	research/results/v13_repeat_scorecard.csv
+routing/v13_scorecard.csv	research/results/v13_scorecard.csv
+routing/v14_scorecard.csv	research/results/v14_scorecard.csv
+routing/v15_judge_scorecard.csv	research/results/v15_judge_scorecard.csv
+routing/v15_scorecard.csv	research/results/v15_scorecard.csv
+routing/v17_judge_scorecard.csv	research/results/v17_judge_scorecard.csv
+routing/v6_scorecard.csv	research/results/v6_scorecard.csv
+routing/v7_scorecard.csv	research/results/v7_scorecard.csv
+routing/v8_scorecard.csv	research/results/v8_scorecard.csv
+routing/v9_scorecard.csv	research/results/v9_scorecard.csv
+routing/tests	research/tests/tests
+routing/tests2	research/tests/tests2
+routing/tests3	research/tests/tests3
+routing/tests_fp	research/tests/tests_fp
+routing/tests_hard	research/tests/tests_hard
+routing/ex	research/tests/ex
+routing/bound.cpp	research/sources/bound.cpp
+routing/solver_v10.cpp	research/sources/solver_v10.cpp
+routing/solver_v11.cpp	research/sources/solver_v11.cpp
+routing/solver_v12.cpp	research/sources/solver_v12.cpp
+routing/solver_v13.cpp	research/sources/solver_v13.cpp
+routing/solver_v14.cpp	research/sources/solver_v14.cpp
+routing/solver_v15.cpp	research/sources/solver_v15.cpp
+routing/solver_v16.cpp	research/sources/solver_v16.cpp
+routing/solver_v17.cpp	research/sources/solver_v17.cpp
+routing/solver_v18.cpp	research/sources/solver_v18.cpp
+routing/solver_v20.cpp	research/sources/solver_v20.cpp
+routing/solver_v20_submit.cpp	research/sources/solver_v20_submit.cpp
+routing/solver_v3_1.cpp	research/sources/solver_v3_1.cpp
+routing/solver_v3_1_rerun.cpp	research/sources/solver_v3_1_rerun.cpp
+routing/solver_v3_1_seed2.cpp	research/sources/solver_v3_1_seed2.cpp
+routing/solver_v3_2.cpp	research/sources/solver_v3_2.cpp
+routing/solver_v3_3.cpp	research/sources/solver_v3_3.cpp
+routing/solver_v5.cpp	research/sources/solver_v5.cpp
+routing/solver_v6.cpp	research/sources/solver_v6.cpp
+routing/solver_v7.cpp	research/sources/solver_v7.cpp
+routing/solver_v8.cpp	research/sources/solver_v8.cpp
+routing/solver_v9.cpp	research/sources/solver_v9.cpp
+routing/bench.py	research/tools/bench.py
+routing/gen.py	research/tools/gen.py
+routing/HANDOFF.md	research/docs/HANDOFF.md
+routing/IDEAS_BEYOND_V11.md	research/docs/IDEAS_BEYOND_V11.md
+routing/V11_IDEAS.md	research/docs/V11_IDEAS.md
+routing/solver_research.md	research/docs/solver_research.md
+routing/solver_v3_1_notes.md	research/docs/solver_v3_1_notes.md
+routing/solver_v3_2_notes.md	research/docs/solver_v3_2_notes.md
+routing/solver_v3_notes.md	research/docs/solver_v3_notes.md
+routing/handoff	research/docs/handoff
+routing/reports	research/docs/reports
+routing/research_notes	research/docs/research_notes
+routing/research_930	research/experiments/research_930
+routing/research_940	research/experiments/research_940
+routing/research_bound	research/experiments/research_bound
+routing/research_dense	research/experiments/research_dense
+routing/research_family	research/experiments/research_family
+routing/research_shadow	research/experiments/research_shadow
+routing/research_time	research/experiments/research_time
+routing/research_v11	research/experiments/research_v11
+routing/research_v15	research/experiments/research_v15
+routing/research_v16	research/experiments/research_v16
+routing/research_v18	research/experiments/research_v18
+routing/research_v19	research/experiments/research_v19
+routing/research_v20	research/experiments/research_v20
+routing/research_v5	research/experiments/research_v5
+routing/research_v9	research/experiments/research_v9
+routing/calib	research/experiments/calib

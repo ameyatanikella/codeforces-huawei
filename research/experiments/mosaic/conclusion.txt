@@ -1,0 +1,1 @@
+[Chronos](../../versions/chronos.cpp) gained 0.0825 per 25 on average across two 100-case comparisons, with a paired standard error of 0.0633. It gained 0.1318 on a separate set of 25.

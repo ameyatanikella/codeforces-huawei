@@ -1,0 +1,5 @@
+exec(open("mixcost.py").read())
+exec(open("volume.py").read().split('\n',1)[1])
+rep('envs("BEND","3.9")','envs("BEND","4.2")')
+rep('envs("VOL",".65")','envs("VOL","1")')
+rep('envs("FAIR","1.3")','envs("FAIR",".55")')

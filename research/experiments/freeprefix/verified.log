@@ -1,0 +1,23 @@
+CRLF 64757
+p07_s00_N87 skip 0 prune 121 complete 2
+p13_s00_N497 skip 0 prune 0 complete 2
+p24_s00_N87 skip 1 prune 0 complete 0
+p07_s00_N87 skip 0 prune 105 complete 3
+p07_s01_N87 skip 0 prune 138 complete 2
+p07_s03_N87 skip 0 prune 104 complete 2
+p07_s02_N87 skip 0 prune 122 complete 2
+p13_s00_N497 skip 0 prune 0 complete 3
+p24_s01_N87 skip 0 prune 134 complete 2
+all16 skip 0 prune 16 complete 2
+p13_s01_N497 skip 0 prune 0 complete 2
+p13_s02_N497 skip 0 prune 0 complete 2
+p13_s03_N497 skip 0 prune 0 complete 2
+all20 skip 0 prune 26 complete 2
+all21 skip 0 prune 28 complete 2
+all22 skip 0 prune 30 complete 2
+all29 skip 1 prune 0 complete 0
+all25 skip 0 prune 38 complete 2
+all26 skip 0 prune 40 complete 2
+all27 skip 0 prune 42 complete 2
+all28 skip 0 prune 44 complete 2
+45 pairs identical and sanitizer outputs valid

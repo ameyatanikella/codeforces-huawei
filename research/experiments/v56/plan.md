@@ -1,0 +1,1 @@
+Replace static incoming lists with position-aware rankings, including exact single-agent inversion cost. Test whether locating promising feasible links increases final scores. Compare on matched 25-case panels plus original repeat and v36d. Expand if positive.

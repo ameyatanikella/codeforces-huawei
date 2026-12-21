@@ -1,0 +1,12 @@
+{
+  "arm": "billzip37",
+  "bytes": 64296,
+  "crlf": 64418,
+  "lines": 122,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "fc4b1de2228d56d24844a82475cb50d27cf0e9d10a69fdc79d445840b7a5a1b2",
+  "sha256": "8b54fc513b6d1f1750c0a97531619aa5a2f7915c401360e2d2de618f7c20b39a"
+}

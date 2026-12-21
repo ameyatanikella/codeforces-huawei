@@ -1,0 +1,22 @@
+mr50
+mr50 48563 preprocessed tokens matched after restoring names
+after single-letter aliases mr50 64570
+compiled mr50_min 64451
+mr50 CRLF 64570 4e87b044e64f70539ebf5428f6b10851e709b0c04f2c40cf23435b0a7b1d97f2
+mr52
+mr52 48981 preprocessed tokens matched after restoring names
+after single-letter aliases mr52 64518
+compiled mr52_min 64389
+mr52 CRLF 64518 6e4e7f554f2804759250dcd7d38e656578418292b7bd31eadf338dc45ea22f10
+mr53
+mr53 47699 preprocessed tokens matched after restoring names
+after single-letter aliases mr53 64366
+compiled mr53_min 64261
+mr53 CRLF 64366 7400de724d68df0032266ebd241766196cffafe20f0ef0a473235fe114a00b99
+compiled cpu_mr36 64242
+compiled cpu_mr37 64132
+compiled cpu_mr42 64526
+compiled cpu_mr41 64348
+compiled cpu_mr50 64523
+compiled cpu_mr52 64461
+compiled cpu_mr53 64333

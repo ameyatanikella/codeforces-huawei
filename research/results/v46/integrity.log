@@ -1,0 +1,9 @@
+charge 200 hashes verified, Counter({'OK': 200})
+waves 200 hashes verified, Counter({'OK': 200})
+queues 200 hashes verified, Counter({'OK': 200})
+sparse 175 hashes verified, Counter({'OK': 175})
+rolling 200 hashes verified, Counter({'OK': 200})
+nested 225 hashes verified, Counter({'OK': 225})
+confirm 400 hashes verified, Counter({'OK': 400})
+shadow 100 hashes verified, Counter({'OK': 100})
+Distinct inputs 225

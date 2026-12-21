@@ -1,0 +1,66 @@
+## Local recheck of the exact v36d file
+
+Each difference uses the same input, seed and time policy in both arms. Intervals resample the 25 family means. The changes in quality, token cost and risk are measured in points per 25. A failed run scores zero. Its contribution is separate from those three columns. The default-time shadow cases were used in past research. Keep them distinct from generated siblings and from the judge.
+
+| Group | Cases | Total per 25 | Control | Change | 95% family interval | Wins / losses / ties | Quality | Token | Risk | Failures (d / control) |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| coherent01 | 100 | 905.0111 | v27b | +1.0010 | +0.7158 to +1.2960 | 73 / 11 / 16 | +1.2075 | -0.4927 | +0.2861 | 0 / 0 |
+| coherent01 | 100 | 905.0111 | v36c | -0.0413 | -0.2176 to +0.1380 | 38 / 37 / 25 | +0.1740 | +0.0961 | -0.3115 | 0 / 0 |
+| shadow | 25 | 880.4102 | v27b | -32.6506 | -99.0012 to +0.7188 | 14 / 4 / 7 | -1.0393 | +0.8640 | +0.6052 | 1 / 0 |
+| shadow | 25 | 880.4102 | v36c | -33.3285 | -99.7392 to -0.0461 | 6 / 11 / 8 | -0.1480 | +0.3424 | -0.3473 | 1 / 0 |
+| compact02 | 100 | 902.5457 | v27b | +0.7864 | +0.5292 to +1.0652 | 73 / 11 / 16 | +0.6344 | -0.3342 | +0.4862 | 0 / 0 |
+| compact02 | 100 | 902.5457 | v36c | -0.1266 | -0.2881 to +0.0342 | 32 / 43 / 25 | -0.2964 | +0.0786 | +0.0912 | 0 / 0 |
+
+On shadow the 24 mutually valid pairs against v27b gave +0.4478 per 25. On shadow the 24 mutually valid pairs against v36c gave -0.1593 per 25. This sensitivity check is conditional on completion.
+
+In coherent01, v36d beat v27b on 4 of 4 panels. Omitting any one family gave +0.9330 to +1.0436 per 25. The largest gain was +0.2498 on p23_s03_N497. The largest loss was -0.0867 on p03_s01_N497.
+
+The shadow release test used compiler mode project20. The slowest measured wall time was 5.006 s. Peak memory was 40.03 MiB.
+
+In compact02, v36d beat v27b on 4 of 4 panels. Omitting any one family gave +0.7150 to +0.8203 per 25. The largest gain was +0.2443 on p23_s03_N497. The largest loss was -0.0787 on p10_s02_N497.
+
+The [full checks](v36d/local_summary.csv) include v20, v36 and v36b. The [paired data](v36d/local_comparisons.csv) retain each attempt. The [diff from v27b](../experiments/v36/release/v36d_vs_v27b.diff) and [diff from v36c](../experiments/v36/release/v36d_vs_v36c.diff) use readable sources.
+coherent01 arm delta corr slope25 jack_se upper_seven residual_corr official_slope response_r response_mae
+v20 -1.6392 -0.3693 -0.5469 0.3234 -0.7457 -0.1341 - - -
+v36 0.7307 0.4838 0.3177 0.1586 0.3076 0.3113 -1.4665 -0.0743 0.0533
+v36b 0.814 0.435 0.3177 0.1873 0.3715 0.1987 -1.5166 0.0467 0.0617
+blue2 1.0423 0.581 0.5085 0.1221 0.5167 0.3741 -0.8189 -0.3134 0.0542
+rotary 1.001 0.5944 0.4537 0.1333 0.4457 0.4005 -1.1191 -0.2347 0.0579
+mutual 0.8957 0.3502 0.2536 0.2026 0.3438 0.1095 - - -
+partway 0.8231 0.5154 0.3637 0.1283 0.3649 0.3242 - - -
+parted 0.9091 0.6846 0.5804 0.2277 0.437 0.5403 - - -
+rowsopt 0.9876 0.7764 0.6039 0.1387 0.4916 0.6626 - - -
+compact02 arm delta corr slope25 jack_se upper_seven residual_corr official_slope response_r response_mae
+v20 -1.8187 -0.8667 -1.3309 0.3136 -0.9171 -0.8235 - - -
+v36 0.6808 0.146 0.1031 0.294 0.2098 -0.105 -1.4665 0.2426 0.0522
+v36b 0.779 0.3376 0.2571 0.3774 0.2601 0.1646 -1.5166 0.0933 0.0561
+blue2 0.913 0.5456 0.4267 0.3124 0.3792 0.3279 -0.8189 -0.2813 0.0515
+rotary 0.7864 0.3011 0.2105 0.2639 0.2834 0.0308 -1.1191 0.0321 0.0605
+predict 0.8209 0.046 0.0353 0.3385 0.2126 -0.1863 - - -
+bend 0.6821 -0.3191 -0.2477 0.2845 0.0838 -0.5072 - - -
+distribute 0.8894 0.3574 0.3283 0.4505 0.3385 0.1685 - - -
+cooperate 0.7857 0.1813 0.1317 0.262 0.2171 -0.0848 - - -
+rotary vs blue2 200 -0.084 fixed families -0.1947 -0.0839 0.0271 mix -0.2179 0.0347 positive panels 2 / 8
+rotary vs v27b 200 0.8937 fixed families 0.7456 0.8941 1.0432 mix 0.6513 1.1465 positive panels 8 / 8
+rotary vs v36 200 0.188 fixed families 0.0852 0.1877 0.2938 mix 0.083 0.2974 positive panels 6 / 8
+rotary vs v36b 200 0.0972 fixed families -0.0402 0.0961 0.2364 mix -0.0243 0.2279 positive panels 6 / 8
+rotary vs v20 200 2.6226 fixed families 2.4112 2.6214 2.8466 mix 1.9657 3.3054 positive panels 8 / 8
+per 25 vs blue2 coherent01,compact02
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+rotary -0.084 -0.2179 0.0347 -0.0612 0.0873 -0.1101 70/80/50 -0.1068 0.22638 2/8
+per 25 vs v27b coherent01,compact02
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+blue2 0.9777 0.6929 1.2786 0.9821 -0.5007 0.4962 146/22/32 0.9026 2e-05 8/8
+rotary 0.8937 0.6513 1.1465 0.921 -0.4134 0.3862 146/22/32 0.8305 2e-05 8/8
+v36b 0.7965 0.5419 1.0635 0.8306 -0.1937 0.1596 136/32/32 0.7287 3e-05 8/8
+v36 0.7057 0.4801 0.9349 0.474 -0.3753 0.607 133/34/33 0.6551 3e-05 8/8
+coherent01 0 of 100 inputs in affected blocks
+compact02 0 of 100 inputs in affected blocks
+set cases solver failures simulated actual bias mae rmse corr zero_gain
+combined 200 v36c 0 903.86239 912.42957 -8.56718 0.67258 1.6653 0.97209 -
+combined 200 v36d 0 903.77843 912.39779 -8.61936 0.66471 1.65918 0.97232 -
+combined 200 v36c-v27b 0 0.97766 0.70193 0.27573 0.05202 0.07405 -0.31993 -0.00064
+combined 200 v36c-v36 0 0.27192 0.5017 -0.22978 0.0311 0.053 0.32184 -0.00212
+combined 200 v36c-v36b 0 0.18116 0.62544 -0.44428 0.04238 0.07059 0.17418 -0.00188
+combined 200 v36d-v27b 0 0.8937 0.67015 0.22355 0.05906 0.0797 -0.12073 0.00243
+combined 200 v36d-v36c 0 -0.08396 -0.03178 -0.05218 0.02972 0.04199 0.06419 -0.00236

@@ -1,0 +1,72 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2976:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2976 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:301:13: warning: unused function 'edfFrom' [-Wunused-function]
+  301 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:476:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  476 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:547:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  547 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:619:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  619 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:803:13: warning: unused function 'slotPrices' [-Wunused-function]
+  803 | static void slotPrices(){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:846:13: warning: unused function 'makeCandidates' [-Wunused-function]
+  846 | static void makeCandidates(){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:1094:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1094 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:1980:13: warning: unused function 'anneal' [-Wunused-function]
+ 1980 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2474:13: warning: unused function 'polish' [-Wunused-function]
+ 2474 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2542:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2542 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2610:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2610 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2712:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2712 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2746:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2746 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fold_study.cpp:2825:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2825 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+15 warnings generated.
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v36/fold_read.py", line 66, in <module>
+    if '--read' not in sys.argv:collect()
+                                ~~~~~~~^^
+  File "/Users/ameya/Downloads/files/research/experiments/v36/fold_read.py", line 46, in collect
+    for lines in ex.map(observe, inputs):
+                 ~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/ameya/Downloads/files/research/experiments/v36/fold_read.py", line 24, in observe
+    raise ValueError((f, p.returncode, p.stderr[-250:]))
+ValueError: (PosixPath('/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/drift1/hollow0_11_N240_thermalpath:ROUTE_RNG=93871.bin'), -6, ' 157 177 34 50 54 68 219 48 178 176 227 98 182 163 19 214 99 185 201 13 170 146 5 36 193 87 113 192 186 144 155 46 206 \nAssertion failed: (abs(pick.profit-value)<1.e-9&&value<pick.upper+1.e-9), function measureMotion, file fold_study.cpp, line 2951.\n')

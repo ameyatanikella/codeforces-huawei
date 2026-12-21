@@ -1,0 +1,16 @@
+spanConfirm 75 instances, 300 outputs, 0 failures
+repeat vs v38_original 904.03049 +0.0401 [-0.1346,+0.2295] 31/26/18 q/c/r +0.2220 +0.2146 -0.3964 profiles3,6,10,13,23/rest +0.0216 +0.0185 omit-best -0.0238
+span8 vs v38_original+repeat 903.90547 -0.1049 [-0.2688,+0.0779] 25/36/14 q/c/r +0.2363 +0.0498 -0.3910 profiles3,6,10,13,23/rest +0.0105 -0.1155 omit-best -0.1716
+span8 vs v36d 903.90547 -0.1477 [-0.4156,+0.0882] 28/33/14 q/c/r -0.0876 -0.1304 +0.0703 profiles3,6,10,13,23/rest -0.0675 -0.0802 omit-best -0.2034
+slowest 2.014094 max MiB 41.203125 mean cpu/wall 0.9770490112014462
+span8 vs v38_original 903.90547 -0.0849 [-0.2378,+0.0794] 25/36/14 q/c/r +0.3472 +0.1570 -0.5891 profiles3,6,10,13,23/rest +0.0213 -0.1062 omit-best -0.1360
+span8 vs repeat 903.90547 -0.1250 [-0.3496,+0.1082] 25/34/16 q/c/r +0.1253 -0.0575 -0.1929 profiles3,6,10,13,23/rest -0.0003 -0.1247 omit-best -0.2073
+external CPU mean, peak (% of 1 core), min memory free (%) 311 710.0 40.0
+spanShadow 25 instances, 100 outputs, 0 failures
+repeat vs v38_original 913.51029 +0.1658 [-0.0428,+0.3826] 11/6/8 q/c/r +0.4043 +0.0266 -0.2652 profiles3,6,10,13,23/rest -0.0119 +0.1777 omit-best +0.1263
+span8 vs v38_original+repeat 913.43867 +0.0113 [-0.1734,+0.1861] 10/8/7 q/c/r +0.8444 -0.1068 -0.7264 profiles3,6,10,13,23/rest +0.0947 -0.0835 omit-best -0.0284
+span8 vs v36d 913.43867 +0.0675 [-0.2327,+0.3439] 10/8/7 q/c/r +0.9368 -0.0608 -0.8085 profiles3,6,10,13,23/rest -0.0077 +0.0752 omit-best -0.0041
+slowest 4.784389 max MiB 41.59375 mean cpu/wall 0.9696069367223846
+span8 vs v38_original 913.43867 +0.0942 [-0.1256,+0.3105] 11/7/7 q/c/r +1.0467 -0.0935 -0.8590 profiles3,6,10,13,23/rest +0.0888 +0.0054 omit-best +0.0516
+span8 vs repeat 913.43867 -0.0716 [-0.2763,+0.1231] 7/10/8 q/c/r +0.6421 -0.1200 -0.5937 profiles3,6,10,13,23/rest +0.1007 -0.1723 omit-best -0.1259
+external CPU mean, peak (% of 1 core), min memory free (%) 465 767.5 37.0

@@ -1,0 +1,12 @@
+{
+  "arm": "jumpmove37",
+  "bytes": 64277,
+  "crlf": 64405,
+  "lines": 128,
+  "packer": "micro37",
+  "parent": "v36d",
+  "parent_sha256": "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372",
+  "parent_source": "0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54",
+  "readable_sha256": "02ea759eee79e2828d93f27cd3743a8893b2db44101e2fa9d451a7816e2fddac",
+  "sha256": "82b05e07068d346b7d873e16326479479b9f5cd9798934f8a660df5d8d1b6d8a"
+}

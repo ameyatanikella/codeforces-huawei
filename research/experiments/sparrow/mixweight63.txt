@@ -1,0 +1,26 @@
+rowanP rowanT juniperV juniperM wakeF wakeD bondC bondL observeL observeM
+cases 250 effective 200.1 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.456 0.904 0.894 0.719] [-0.055 0.674 1.025 0.878]
+falcon teal 28 metric / corr / rank / pairs / pct
+score    uniform   -0.038 -0.007  194/ 378 51.3
+score    adjusted  +0.044 +0.058  200/ 378 52.9
+rank     uniform   -0.113 +0.012  193/ 378 51.1
+rank     adjusted  -0.135 -0.021  187/ 378 49.5
+bondC bondL resinA resinH quarryW quarryA
+cases 150 effective 129.9 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.311 0.796 0.978 0.776] [-0.000 0.633 1.058 0.902]
+falcon stilt 29 metric / corr / rank / pairs / pct
+score    uniform   +0.151 +0.181  229/ 406 56.4
+score    adjusted  +0.164 +0.163  227/ 406 55.9
+rank     uniform   +0.080 +0.188  230/ 406 56.7
+rank     adjusted  +0.080 +0.134  223/ 406 54.9
+cases 150 effective 129.9 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.311 0.796 0.978 0.776] [-0.000 0.633 1.058 0.902]
+pochard robin 12 metric / corr / rank / pairs / pct
+score    uniform   +0.194 -0.133   28/  66 42.4
+score    adjusted  +0.217 -0.147   28/  66 42.4
+rank     uniform   +0.284 +0.077   34/  66 51.5
+rank     adjusted  +0.319 +0.119   35/  66 53.0
+cases 150 effective 129.9 CF target, original, shifted [0.152 0.505 1.068 0.949] [-0.311 0.796 0.978 0.776] [-0.000 0.633 1.058 0.902]
+falcon robin 41 metric / corr / rank / pairs / pct
+score    uniform   +0.273 +0.149  451/ 819 55.1
+score    adjusted  +0.282 +0.169  457/ 819 55.8
+rank     uniform   +0.251 +0.221  473/ 819 57.8
+rank     adjusted  +0.257 +0.192  470/ 819 57.4

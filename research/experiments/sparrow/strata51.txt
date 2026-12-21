@@ -1,0 +1,11 @@
+Data wakeF wakeD 51 versions. Between is correlation contributed by the generation means.
+Metric          all  between  within   r(pre) r(post) panel r(pre,post)  pairs(pre,post,across)
+score         +0.658 +0.655 +0.009 -0.135 +0.348 +0.036 -0.134    103/231 259/406 613/638
+rank          +0.650 +0.695 -0.151 -0.392 +0.451 +0.033 -0.180    83/231 278/406 619/638
+zscore        +0.677 +0.721 -0.162 -0.412 +0.494 -0.091 -0.209    84/231 276/406 628/638
+lower bill    -0.406 -0.528 +0.305 +0.346 +0.336 +0.561 +0.132    149/231 238/406 82/638
+lower risk    +0.397 +0.370 +0.059 +0.214 -0.086 -0.212 +0.088    132/231 181/406 472/637
+quality       +0.262 +0.390 -0.283 -0.484 -0.087 +0.098 +0.012    73/231 200/406 475/638
+stable        +0.264 +0.298 -0.071 -0.151 +0.115 -0.078 +0.031    111/231 209/406 441/638
+Within is the correlation of deviations from era means, on their own scale.
+The eras are the first 22 entries and the next 29. Coefficients do not enter a solver.

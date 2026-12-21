@@ -1,0 +1,1 @@
+bash runmix.sh 10 'lab,lab:AT=1:NEW=0:FROM=30,lab:AT=1:FROM=30:NEW=3:SPAN=1,lab:ODDS=16:ENTER=.24:REC=.07:BR=8:AT=1,lab:AT=1:NEW=0:FROM=30:ODDS=16:REC=.18' 1.62 24

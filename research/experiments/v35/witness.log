@@ -1,0 +1,6 @@
+ref 25 calls iters dp_calls records 11359037 564987904 0 0
+obs 25 calls iters dp_calls records 12743319 542688768 772 2
+dev0_12_N450 5ccb18d9761a308c34224f2f14a1a84e5cec11417225d59f20558997e52bc434
+prior valid: yes cost: 11004898036 / 12189959801 gain: 35341.534000 risk: 74.096000 points: 27.5173160234
+repaired valid: yes cost: 11004812008 / 12189959801 gain: 35304.848000 risk: 73.559000 points: 27.5184848751
+relaxed valid: no reason: position interval violated points: 0.0000000000

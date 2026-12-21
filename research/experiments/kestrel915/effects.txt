@@ -1,0 +1,10 @@
+size 439.0 low/high effects from WA and SB
+relief -0.054 -0.156 -0.005 -0.115
+cuts -0.036 -0.121 +0.083 -0.087
+density 0.727 low/high effects from WA and SB
+cuts -0.171 +0.008 -0.050 +0.067
+mobility 0.413 low/high effects from WA and SB
+fade +0.068 +0.236 +0.064 +0.143
+mobility/density 0.238 low/high effects from WA and SB
+fade +0.054 +0.274 +0.051 +0.146
+allowance -0.076 -0.252 -0.018 -0.134

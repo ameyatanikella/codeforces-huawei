@@ -1,0 +1,6 @@
+exec((D/'bridge.py').read_text())
+s=sub(s,'struct Film{','struct Film{\n'+(D/'depth.inc').read_text())
+s=sub(s,'    double a=BEST_F;','    film.before=cur;double a=BEST_F;')
+s=sub(s,'net.save(s,f);offset=1;', 'net.save(s,f);offset=1;remember(net.n-1);')
+s=sub(s,'film.print();','film.print();film.recount();')
+s=sub(s,'envs("PICK","0")','envs("PICK","2")')

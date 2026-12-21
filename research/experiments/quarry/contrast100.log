@@ -1,0 +1,21 @@
+Reference v38_original
+Input seed 488936170
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/contrast100
+run contrast100 native-arm64-cxx23 sim rate 1.9578 workers 9 jobs 600
+work check 1 rate 1.1588 host cpu share 0.753 workers 9
+100 / 600
+200 / 600
+work check 2 rate 1.2234 host cpu share 0.781 workers 9
+300 / 600
+400 / 600
+500 / 600
+work check 3 rate 1.0903 host cpu share 0.79 workers 9
+600 / 600
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+contrast36_450 100  3622.889141  905.72229  +0.04332  0.11667   43/34/23    0    5.6464    44.97
+v36c      100  3623.432909  905.85823  +0.17926  0.13593   42/35/23    0    6.0276    42.08
+repeat38  100  3623.330662  905.83267  +0.15370  0.15700   47/25/28    0    5.9773    41.98
+v36d      100  3623.206515  905.80163  +0.12267  0.10971   38/35/27    0    5.9795    42.17
+v38_original 100  3622.715850  905.67896  +0.00000  0.00000    0/0/100    0    5.9581    41.75
+strata36  100  3623.002736  905.75068  +0.07172  0.12610   38/35/27    0    6.0172    41.92
+/Users/ameya/Downloads/files/bin/cf_local/runs/contrast100/scores.csv

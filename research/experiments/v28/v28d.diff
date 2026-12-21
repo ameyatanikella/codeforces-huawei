@@ -1,0 +1,115 @@
+--- release.cpp	2026-12-14 17:36:29
++++ release_d.cpp	2026-12-14 17:56:43
+@@ -1529,15 +1529,16 @@
+ static double caution;
+ static int dead[505][505];
+ 
+-static int distant,lengths,limitF;
+ static int stepK;
+ 
+-static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
++static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth,int known=-10000000){
+  int old=w.before(m);
+  oldKey[depth]={s.cost,s.Gi,s.Ei};
+ 
+  auto no=[](int){return false;};
+- int v=w.delta(s,m,old,no);
++ // A child starts in exactly the state in which the parent
++ // priced its winning continuation. Reuse that penalty.
++ int v=known==-10000000?w.delta(s,m,old,no):known;
+  if(v==w.forbidden)return false;
+  applyMove(s,m);w.update(s,m,v);room-=v*pressure;
+  int cuts[3]={m.a,m.a+m.c+1-m.b,m.c+1};
+@@ -1560,29 +1561,12 @@
+   double best=depth?-extension:0.,remain=0;
+   double bound=depth?-extension-limitR*scal:0.;
+   double ceiling=depth?pruneR*scal:0.;
+-  Move more;int arg1=N,arg2=N;
++  Move more;int arg1=N,arg2=N,pen=0;
+   int span=limit+n;
+-  int trials=(span?limitF:0)+2*distant*lengths;
++  int trials=span?30:0;
+   for(int t=0;t<trials;t++){
+    Move h;
+-   // A weak join can also be broken by moving a block at its
+-   // boundary and choosing the new link at the opposite end.
+-   if(!span||t>=limitF){
+-    int sel=span?t-limitF:t;
+-    int j=sel/(2*distant)+1;
+-    int a=g,b=g,k,r=(sel>>1)%distant;
+-    if(sel&1){
+-     b+=j;if(b>=N)continue;
+-     int x=s.p[b-1];if(r>=PREFN[x])continue;
+-     k=s.pos[PREF[x*24+r]&65535];
+-    }else{
+-     a-=j;if(a<=0)continue;
+-     int x=s.p[a];if(r>=nr[x])continue;
+-     k=1+s.pos[invQ[x][r]];
+-    }
+-    if(a<=k&&k<=b)continue;
+-    h.a=min(a,k);h.c=max(k,b)-1;h.b=k<a?a:b;
+-   }else{
++   {
+     int z=(t>>1)%span;
+     // Interleave forward and backward requests instead of spending
+     // the final partial round only on outgoing links.
+@@ -1639,11 +1623,11 @@
+     if(gain<=best||!precedenceBlock(s,h))continue;
+     // Pass the uncredited score down. If the next step fails,
+     // the inverse rotation will undo all of these changes.
+-    best=gain;more=h;remain=val;arg1=x;arg2=y;bound=max(bound,best-ceiling);
++    best=gain;more=h;remain=val;pen=p;arg1=x;arg2=y;bound=max(bound,best-ceiling);
+    }
+   }
+   if(more.b){
+-   if(chainStep(s,w,more,remain,price,pressure,depth-1))return true;
++   if(chainStep(s,w,more,remain,price,pressure,depth-1,pen))return true;
+    dead[arg1][arg2]=tick;
+   }
+  }
+@@ -1684,8 +1668,8 @@
+  const int freq=8;
+ 
+  caution=.6;timeoutR=17;
+- distant=3;lengths=1;limitF=30;
+ 
++
+  const int odds=8;
+  const double recoverW=.35,relaxAt=.46;
+  const double lose=2.4;
+@@ -1830,7 +1814,7 @@
+    double coin=carry>=0?carry:coins[rng.next()&4095]/invT;
+    // The widening gate controls work only. Passing a pair still
+    // requires the original draw over the complete chain and penalties.
+-   auto rescue=[&](double bump){
++   auto rescue=[&](double bump,int cached=-10000000){
+     if(m.type||fraction<pivot)return;
+     double grant=coin*(lose+fraction*fraction*ramp);
+     // A single poor link can dominate the first move. Screen the
+@@ -1848,7 +1832,7 @@
+     }
+     if(d+grant>bump&&precedenceBlock(s,m)){
+      prevDepth=fraction>=origin?layers:0;
+-     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
++     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth,cached)){
+       ++accepted;if(!win.total)offerBest(s);
+      }
+     }
+@@ -1864,7 +1848,7 @@
+     // Price the entire rotation before opening a provisional chain.
+     if(!m.type&&fraction>=relaxAt&&int(rng.s>>29&15)<odds){
+      int total=diff==WindowPenalty::forbidden?win.delta(s,m,old,[](int){return false;}):diff;
+-     if(total!=WindowPenalty::forbidden)rescue(recoverW*pressure*total);
++     if(total!=WindowPenalty::forbidden)rescue(recoverW*pressure*total,total);
+     }
+     continue;
+    }
+@@ -2782,7 +2766,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v28. One instance per process.
++// Multi-Agent Collaboration Routing v28d. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

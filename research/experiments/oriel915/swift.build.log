@@ -1,0 +1,42 @@
+bin/oriel915/swift.cpp: In function 'void anneal(State&, RNG&, double, double, double)':
+bin/oriel915/swift.cpp:2190:38: error: request for member 'refresh' in 'arcs', which is of non-class type 'int'
+ 2190 |  if(shortlist){initQ(shortlist);arcs.refresh();}
+      |                                      ^~~~~~~
+bin/oriel915/swift.cpp:2245:10: error: request for member 'refresh' in 'arcs', which is of non-class type 'int'
+ 2245 |     arcs.refresh();
+      |          ^~~~~~~
+
+bin/oriel915/flex.cpp: In function 'void anneal(State&, RNG&, double, double, double)':
+bin/oriel915/flex.cpp:2193:38: error: request for member 'refresh' in 'arcs', which is of non-class type 'int'
+ 2193 |  if(shortlist){initQ(shortlist);arcs.refresh();}
+      |                                      ^~~~~~~
+bin/oriel915/flex.cpp:2248:10: error: request for member 'refresh' in 'arcs', which is of non-class type 'int'
+ 2248 |     arcs.refresh();
+      |          ^~~~~~~
+
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/oriel915/swift.py", line 61, in <module>
+    with ThreadPoolExecutor(3)as pool:list(pool.map(f,sys.argv[1:]))
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/ameya/Downloads/files/research/experiments/oriel915/swift.py", line 60, in f
+    def f(name):build(name,globals()[name]())
+                ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/oriel915/build.py", line 18, in build
+    if q.returncode: print((B/(name+'.build')).read_text()[:2100]);raise ValueError(name)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: swift

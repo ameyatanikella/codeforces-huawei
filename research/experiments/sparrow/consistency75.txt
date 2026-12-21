@@ -1,0 +1,6 @@
+all              n=75 SD=0.3548 null=0.1724 agreement=0.764 perm_p=0.0012 halves_r=+0.729 best_overlap=0.281 lead=+0.689 heldout=+0.415
+before Falcon    n=22 SD=0.2764 null=0.1746 agreement=0.601 perm_p=0.0012 halves_r=+0.500 best_overlap=0.090 lead=+0.560 heldout=+0.316
+Falcon onward    n=53 SD=0.1552 null=0.1261 agreement=0.340 perm_p=0.0087 halves_r=+0.233 best_overlap=0.286 lead=+0.504 heldout=+0.229
+recent 25        n=25 SD=0.1777 null=0.1288 agreement=0.475 perm_p=0.0037 halves_r=+0.359 best_overlap=0.685 lead=+0.516 heldout=+0.385
+Loon onward      n=39 SD=0.1722 null=0.1242 agreement=0.480 perm_p=0.0012 halves_r=+0.356 best_overlap=0.330 lead=+0.491 heldout=+0.251
+Conceptually identical baseline 913.059 / 913.222 / 912.915 sample SD 0.154

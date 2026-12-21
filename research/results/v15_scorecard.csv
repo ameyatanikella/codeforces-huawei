@@ -1,0 +1,397 @@
+experiment,suite,input,build,points,diagnostics
+saved-route pilot,hard,h09a_q2_030.in,saved,43.7977211832,
+saved-route pilot,hard,h11a_q2_053.in,saved,42.4182194728,
+saved-route pilot,hard,h09b_q2_030.in,saved,44.5388814229,
+saved-route pilot,fp,fb_2.in,saved,39.4680315035,
+saved-route pilot,hard,h03a_q2_009.in,saved,44.9679601383,
+saved-route pilot,fp,fc_1.in,diagram,46.2707772325,4876 1 0.120003
+saved-route pilot,fp,fc_2.in,diagram,51.0815196236,4912 0 0.120006
+saved-route pilot,fp,fb_4.in,connector,38.9627910505,3808 4 0.120002
+saved-route pilot,hard,h11b_q2_053.in,connector,42.4260500085,2731 1 0.120002
+saved-route pilot,hard,h05b_q2_049.in,targeted,35.9428000777,1555 0 0.120002
+saved-route pilot,hard,h07a_q2_006.in,diagram,43.7681490661,5257 7 0.120004
+saved-route pilot,fp,fd_3.in,saved,39.9670435868,
+saved-route pilot,fp,fb_3.in,connector,38.7584219509,3855 1 0.120001
+saved-route pilot,fp,fa_1.in,saved,39.8546204108,
+saved-route pilot,hard,h06b_q2_004.in,connector,35.624568027,3880 0 0.120003
+saved-route pilot,hard,h00b_q2_027.in,connector,33.9502374795,2126 1 0.120002
+saved-route pilot,fp,fb_3.in,diagram,38.7584219509,4943 1 0.120011
+saved-route pilot,hard,h08b_q2_014.in,saved,34.3840703362,
+saved-route pilot,fp,fc_3.in,connector,46.3366990845,4028 1 0.120002
+saved-route pilot,hard,h03a_q2_009.in,targeted,45.0208559939,1808 3 0.120001
+saved-route pilot,hard,h08a_q2_014.in,saved,32.9216201516,
+saved-route pilot,hard,h08b_q2_014.in,diagram,34.4213203577,5680 6 0.120009
+saved-route pilot,fp,fc_5.in,targeted,46.8435564741,3522 0 0.120001
+saved-route pilot,fp,fa_4.in,connector,39.953476396,4085 0 0.120001
+saved-route pilot,hard,h02b_q2_045.in,targeted,35.8162075971,1734 0 0.120018
+saved-route pilot,fp,fd_5.in,saved,39.8792951039,
+saved-route pilot,hard,h05a_q2_049.in,saved,36.0973837623,
+saved-route pilot,hard,h01b_q2_041.in,targeted,41.4520162828,798 0 0.120002
+saved-route pilot,hard,h11b_q2_053.in,diagram,42.4118406605,5914 1 0.120002
+saved-route pilot,fp,fc_1.in,targeted,46.2809211453,3066 1 0.120001
+saved-route pilot,fp,fa_1.in,targeted,39.8546204108,3542 0 0.120003
+saved-route pilot,hard,h09b_q2_030.in,diagram,44.5388814229,5321 0 0.120002
+saved-route pilot,hard,h03b_q2_009.in,targeted,46.5726814018,1869 0 0.120003
+saved-route pilot,hard,h01a_q2_041.in,connector,40.4464628765,2445 0 0.120001
+saved-route pilot,fp,fc_0.in,saved,46.3511560904,
+saved-route pilot,hard,h08b_q2_014.in,connector,34.3929010357,1612 3 0.120002
+saved-route pilot,fp,fb_2.in,connector,39.4680315035,3550 0 0.120001
+saved-route pilot,fp,fc_2.in,saved,51.0815196236,
+saved-route pilot,fp,fd_4.in,saved,39.3772965047,
+saved-route pilot,fp,fd_3.in,targeted,39.9730477668,4092 1 0.120003
+saved-route pilot,fp,fc_3.in,diagram,46.2925443959,4864 0 0.120002
+saved-route pilot,hard,h09b_q2_030.in,targeted,44.5388814229,1801 0 0.120005
+saved-route pilot,fp,fa_3.in,connector,39.8475669428,4132 0 0.120002
+saved-route pilot,fp,fa_4.in,targeted,39.953476396,4105 0 0.120008
+saved-route pilot,fp,fc_2.in,connector,51.0815196236,3894 0 0.120001
+saved-route pilot,fp,fd_3.in,connector,39.9670435868,4114 0 0.120002
+saved-route pilot,hard,h02b_q2_045.in,diagram,35.8162075971,5217 0 0.120007
+saved-route pilot,fp,fa_2.in,connector,40.2877406088,4096 0 0.120003
+saved-route pilot,fp,fc_4.in,targeted,46.2257643605,3498 0 0.120001
+saved-route pilot,hard,h02b_q2_045.in,connector,35.8162075971,3165 0 0.120014
+saved-route pilot,fp,fd_2.in,saved,39.9592176973,
+saved-route pilot,fp,fd_0.in,connector,39.5249945176,3777 1 0.120002
+saved-route pilot,fp,fb_2.in,diagram,39.4680315035,4838 0 0.120011
+saved-route pilot,hard,h08a_q2_014.in,connector,32.9218155659,2192 1 0.120001
+saved-route pilot,fp,fd_2.in,targeted,39.9592176973,4676 0 0.120001
+saved-route pilot,fp,fd_0.in,saved,39.5245833948,
+saved-route pilot,fp,fb_0.in,saved,40.0421521711,
+saved-route pilot,hard,h08b_q2_014.in,targeted,34.4447290496,741 13 0.120003
+saved-route pilot,hard,h11a_q2_053.in,connector,42.4199284491,3049 1 0.120010
+saved-route pilot,hard,h04b_q2_001.in,connector,45.8671838535,2704 1 0.120001
+saved-route pilot,hard,h03b_q2_009.in,diagram,46.5726814018,6200 0 0.120005
+saved-route pilot,hard,h04a_q2_001.in,diagram,45.6782577436,5333 5 0.120001
+saved-route pilot,fp,fb_0.in,targeted,40.0504504747,6390 1 0.120002
+saved-route pilot,hard,h06a_q2_004.in,diagram,35.1512646575,4896 0 0.120001
+saved-route pilot,hard,h04a_q2_001.in,saved,45.6052795357,
+saved-route pilot,fp,fd_5.in,connector,39.8792951039,4106 0 0.120001
+saved-route pilot,hard,h01a_q2_041.in,saved,40.4464628765,
+saved-route pilot,fp,fd_3.in,diagram,39.9670435868,4938 0 0.120005
+saved-route pilot,fp,fa_5.in,targeted,39.7313167799,3153 3 0.120002
+saved-route pilot,hard,h05a_q2_049.in,connector,36.1126048376,3121 1 0.120002
+saved-route pilot,fp,fa_5.in,diagram,39.7313167799,4948 1 0.120007
+saved-route pilot,hard,h09a_q2_030.in,diagram,43.8014072337,4988 1 0.120014
+saved-route pilot,fp,fa_4.in,saved,39.953476396,
+saved-route pilot,hard,h09b_q2_030.in,connector,44.5388814229,3132 0 0.120002
+saved-route pilot,fp,fb_5.in,targeted,39.8590881666,5265 0 0.120001
+saved-route pilot,fp,fa_3.in,diagram,39.8475669428,4932 0 0.120009
+saved-route pilot,fp,fb_2.in,targeted,39.4680315035,3229 0 0.120002
+saved-route pilot,fp,fa_2.in,diagram,40.2877406088,4884 0 0.120015
+saved-route pilot,hard,h04b_q2_001.in,diagram,45.8671838535,5568 1 0.120016
+saved-route pilot,hard,h02a_q2_045.in,saved,37.2162747241,
+saved-route pilot,fp,fb_0.in,connector,40.0504504747,4078 1 0.120002
+saved-route pilot,hard,h07b_q2_006.in,saved,44.1732486953,
+saved-route pilot,fp,fb_3.in,saved,38.7578585767,
+saved-route pilot,hard,h00b_q2_027.in,saved,33.949209626,
+saved-route pilot,hard,h02a_q2_045.in,connector,37.224443126,3345 1 0.120000
+saved-route pilot,fp,fb_5.in,connector,39.8590881666,3942 0 0.120003
+saved-route pilot,hard,h07b_q2_006.in,diagram,44.1732486953,5836 0 0.120007
+saved-route pilot,hard,h06a_q2_004.in,targeted,35.1525483347,2398 1 0.120003
+saved-route pilot,fp,fd_2.in,diagram,39.9592176973,4947 0 0.120009
+saved-route pilot,hard,h00a_q2_027.in,saved,33.335757121,
+saved-route pilot,fp,fd_0.in,diagram,39.5245833948,4892 0 0.120003
+saved-route pilot,fp,fd_4.in,diagram,39.3779188526,4988 1 0.120003
+saved-route pilot,fp,fc_0.in,targeted,46.3511560904,2818 0 0.120001
+saved-route pilot,hard,h06b_q2_004.in,diagram,35.624568027,5214 0 0.120008
+saved-route pilot,fp,fa_2.in,targeted,40.2877406088,3937 0 0.120001
+saved-route pilot,fp,fd_4.in,targeted,39.3779188526,2474 1 0.120002
+saved-route pilot,hard,h04b_q2_001.in,targeted,45.9478528614,1405 6 0.120004
+saved-route pilot,fp,fd_1.in,targeted,40.3214786883,4314 0 0.120005
+saved-route pilot,hard,h10a_q2_007.in,connector,36.3106526275,2430 4 0.120001
+saved-route pilot,hard,h01b_q2_041.in,saved,41.4520162828,
+saved-route pilot,fp,fc_1.in,connector,46.2660220087,3893 0 0.120002
+saved-route pilot,hard,h05b_q2_049.in,connector,35.9428000777,2717 0 0.120002
+saved-route pilot,fp,fb_5.in,saved,39.8590881666,
+saved-route pilot,hard,h09a_q2_030.in,connector,43.8014072337,2925 1 0.120001
+saved-route pilot,fp,fa_5.in,connector,39.7006701886,3919 1 0.120001
+saved-route pilot,fp,fd_4.in,connector,39.3779188526,3563 1 0.120002
+saved-route pilot,hard,h08a_q2_014.in,targeted,32.9398946921,1104 3 0.120007
+saved-route pilot,fp,fb_4.in,targeted,38.9922813573,3264 5 0.120002
+saved-route pilot,fp,fb_4.in,saved,38.8987868049,
+saved-route pilot,hard,h10a_q2_007.in,saved,36.265224872,
+saved-route pilot,fp,fc_1.in,saved,46.2660220087,
+saved-route pilot,hard,h01a_q2_041.in,targeted,40.4518373281,1230 1 0.120005
+saved-route pilot,hard,h00b_q2_027.in,targeted,33.9502374795,949 1 0.120001
+saved-route pilot,fp,fd_5.in,diagram,39.8792951039,4861 0 0.120001
+saved-route pilot,fp,fa_0.in,saved,39.7705210544,
+saved-route pilot,hard,h02a_q2_045.in,diagram,37.224443126,4903 1 0.120007
+saved-route pilot,hard,h00b_q2_027.in,diagram,33.9502374795,5348 1 0.120005
+saved-route pilot,hard,h06a_q2_004.in,connector,35.1512646575,3921 0 0.120001
+saved-route pilot,fp,fc_0.in,diagram,46.3511560904,4984 0 0.120010
+saved-route pilot,fp,fc_5.in,connector,46.8435564741,4174 0 0.120001
+saved-route pilot,hard,h07a_q2_006.in,saved,43.7090928646,
+saved-route pilot,fp,fd_1.in,saved,40.3214786883,
+saved-route pilot,hard,h03a_q2_009.in,connector,45.0599799535,3192 7 0.120002
+saved-route pilot,fp,fc_3.in,targeted,46.3366990845,3221 1 0.120004
+saved-route pilot,fp,fd_0.in,targeted,39.5249945176,3230 1 0.120001
+saved-route pilot,fp,fb_4.in,diagram,38.969007073,5059 4 0.120003
+saved-route pilot,fp,fc_3.in,saved,46.2925443959,
+saved-route pilot,hard,h07b_q2_006.in,targeted,44.2002168855,1195 3 0.120002
+saved-route pilot,hard,h01b_q2_041.in,diagram,41.4520162828,5181 0 0.120005
+saved-route pilot,hard,h01a_q2_041.in,diagram,40.4518373281,5181 1 0.120001
+saved-route pilot,hard,h10b_q2_007.in,saved,37.0529010456,
+saved-route pilot,hard,h11a_q2_053.in,diagram,42.4249150356,5346 2 0.120002
+saved-route pilot,hard,h05b_q2_049.in,diagram,35.9428000777,5880 0 0.120002
+saved-route pilot,hard,h00a_q2_027.in,diagram,33.3368826036,5311 1 0.120008
+saved-route pilot,fp,fc_0.in,connector,46.3511560904,4048 0 0.120000
+saved-route pilot,fp,fb_1.in,targeted,39.3094536691,4508 1 0.120000
+saved-route pilot,fp,fb_1.in,connector,39.3094536691,4012 1 0.120001
+saved-route pilot,hard,h10b_q2_007.in,connector,37.0693898598,2253 2 0.120001
+saved-route pilot,fp,fa_0.in,diagram,39.7751483969,4943 1 0.120009
+saved-route pilot,fp,fc_4.in,connector,46.2257643605,4099 0 0.120001
+saved-route pilot,hard,h03b_q2_009.in,saved,46.5726814018,
+saved-route pilot,hard,h07b_q2_006.in,connector,44.1732486953,2167 0 0.120005
+saved-route pilot,hard,h06a_q2_004.in,saved,35.1512646575,
+saved-route pilot,fp,fb_3.in,targeted,38.7584219509,2786 1 0.120004
+saved-route pilot,hard,h11b_q2_053.in,saved,42.4094821574,
+saved-route pilot,hard,h03a_q2_009.in,diagram,45.0257902013,5488 4 0.120009
+saved-route pilot,hard,h00a_q2_027.in,targeted,33.3368826036,1448 1 0.120002
+saved-route pilot,hard,h10a_q2_007.in,targeted,36.3422304112,1313 7 0.120002
+saved-route pilot,fp,fb_0.in,diagram,40.0421521711,4968 0 0.120003
+saved-route pilot,fp,fa_1.in,connector,39.8546204108,3974 0 0.120002
+saved-route pilot,fp,fb_1.in,diagram,39.3094536691,4986 1 0.120004
+saved-route pilot,hard,h01b_q2_041.in,connector,41.4709990638,2072 2 0.120003
+saved-route pilot,hard,h05a_q2_049.in,targeted,36.1392343907,1754 2 0.120005
+saved-route pilot,hard,h03b_q2_009.in,connector,46.5726814018,3201 0 0.120003
+saved-route pilot,fp,fb_1.in,saved,39.3073446513,
+saved-route pilot,fp,fd_5.in,targeted,39.8792951039,4521 0 0.120006
+saved-route pilot,hard,h04a_q2_001.in,targeted,45.669021736,1631 5 0.120001
+saved-route pilot,fp,fa_3.in,targeted,39.8475669428,3730 0 0.120001
+saved-route pilot,hard,h08a_q2_014.in,diagram,32.9383088594,5527 4 0.120004
+saved-route pilot,hard,h04b_q2_001.in,saved,45.867106137,
+saved-route pilot,hard,h00a_q2_027.in,connector,33.335757121,2858 0 0.120002
+saved-route pilot,fp,fc_2.in,targeted,51.1461231369,2943 2 0.120002
+saved-route pilot,fp,fa_4.in,diagram,39.953476396,4935 0 0.120003
+saved-route pilot,hard,h10b_q2_007.in,diagram,37.055467741,5813 1 0.120003
+saved-route pilot,hard,h07a_q2_006.in,connector,43.7527529508,2250 3 0.120002
+saved-route pilot,hard,h09a_q2_030.in,targeted,43.8017898055,1665 3 0.120001
+saved-route pilot,hard,h02a_q2_045.in,targeted,37.224443126,1699 1 0.120003
+saved-route pilot,fp,fc_4.in,saved,46.2257643605,
+saved-route pilot,hard,h06b_q2_004.in,saved,35.624568027,
+saved-route pilot,hard,h10b_q2_007.in,targeted,37.055467741,1218 1 0.120002
+saved-route pilot,hard,h11b_q2_053.in,targeted,42.4470386856,1609 3 0.120001
+saved-route pilot,fp,fc_5.in,diagram,46.8435564741,4918 0 0.120012
+saved-route pilot,hard,h10a_q2_007.in,diagram,36.3106526275,5554 5 0.120005
+saved-route pilot,hard,h11a_q2_053.in,targeted,42.4350483937,1672 4 0.120003
+saved-route pilot,hard,h04a_q2_001.in,connector,45.6654121198,3003 4 0.120001
+saved-route pilot,hard,h05a_q2_049.in,diagram,36.165430662,5753 6 0.120004
+saved-route pilot,fp,fa_2.in,saved,40.2877406088,
+saved-route pilot,fp,fd_1.in,connector,40.3214786883,4006 0 0.120003
+saved-route pilot,hard,h05b_q2_049.in,saved,35.9428000777,
+saved-route pilot,fp,fa_1.in,diagram,39.8546204108,4914 0 0.120003
+saved-route pilot,fp,fa_3.in,saved,39.8475669428,
+saved-route pilot,hard,h06b_q2_004.in,targeted,35.624568027,2480 0 0.120003
+saved-route pilot,fp,fa_0.in,targeted,39.796937906,3708 2 0.120002
+saved-route pilot,fp,fc_5.in,saved,46.8435564741,
+saved-route pilot,hard,h07a_q2_006.in,targeted,43.7216291465,1172 3 0.120006
+saved-route pilot,fp,fa_5.in,saved,39.698342079,
+saved-route pilot,fp,fc_4.in,diagram,46.2257643605,4836 0 0.120001
+saved-route pilot,fp,fb_5.in,diagram,39.8590881666,4948 0 0.120012
+saved-route pilot,fp,fa_0.in,connector,39.7705210544,4110 0 0.120001
+saved-route pilot,fp,fd_1.in,diagram,40.3214786883,4869 0 0.120000
+saved-route pilot,fp,fd_2.in,connector,39.9592176973,4000 0 0.120001
+saved-route pilot,hard,h02b_q2_045.in,saved,35.8162075971,
+"short run, early prototype",legacy,cost_060.in,V14,33.0917545838,final F=7.999703 cost/B=0.99997 points~33.091755 time=1.25
+"short run, early prototype",hard,h00a_q2_027.in,untargeted prototype,33.2628556501,final F=10.129551 cost/B=0.81795 points~33.262856 time=1.25
+"short run, early prototype",fp,fd_0.in,untargeted prototype,39.559845954,final F=10.294023 cost/B=0.82496 points~39.559846 time=1.25
+"short run, early prototype",legacy,rand_060.in,untargeted prototype,54.2142410451,final F=8.492157 cost/B=0.49771 points~54.214241 time=1.25
+"short run, early prototype",legacy,plant_150.in,V14,58.8506875619,final F=9.459695 cost/B=0.50026 points~58.850688 time=1.25
+"short run, early prototype",hard,h09a_q2_030.in,untargeted prototype,44.3721498211,final F=10.429539 cost/B=0.60982 points~44.372150 time=1.25
+"short run, early prototype",legacy,risk_150.in,V14,27.2251387921,final F=8.707386 cost/B=0.41016 points~27.225139 time=1.25
+"short run, early prototype",fp,fb_4.in,untargeted prototype,38.6734591764,final F=10.277033 cost/B=0.82561 points~38.673459 time=1.25
+"short run, early prototype",fp,fc_0.in,untargeted prototype,46.2395272541,final F=10.453591 cost/B=0.68291 points~46.239527 time=1.25
+"short run, early prototype",legacy,prec_500.in,untargeted prototype,21.2764662814,final F=9.675641 cost/B=0.83333 points~21.276466 time=1.25
+"short run, early prototype",fp,fc_0.in,V14,46.4367576127,final F=10.457848 cost/B=0.68322 points~46.436758 time=1.25
+"short run, early prototype",hard,h05a_q2_049.in,untargeted prototype,36.2374969175,final F=10.216734 cost/B=0.66380 points~36.237497 time=1.25
+"short run, early prototype",fp,fd_0.in,V14,39.449241481,final F=10.291224 cost/B=0.82540 points~39.449241 time=1.25
+"short run, early prototype",hard,h01a_q2_041.in,V14,42.545458167,final F=10.361946 cost/B=0.62642 points~42.545458 time=1.25
+"short run, early prototype",fp,fd_4.in,V14,40.386487341,final F=10.331850 cost/B=0.82583 points~40.386487 time=1.25
+"short run, early prototype",legacy,risk_060.in,untargeted prototype,27.6882572177,final F=7.821817 cost/B=0.41312 points~27.688257 time=1.25
+"short run, early prototype",fp,fb_2.in,untargeted prototype,39.6383203095,final F=10.302612 cost/B=0.82581 points~39.638320 time=1.25
+"short run, early prototype",legacy,plant_060.in,untargeted prototype,58.3604794803,final F=8.508452 cost/B=0.49212 points~58.360479 time=1.25
+"short run, early prototype",hard,h07a_q2_006.in,untargeted prototype,44.3503936027,final F=10.410064 cost/B=0.53806 points~44.350394 time=1.25
+"short run, early prototype",fp,fc_2.in,untargeted prototype,46.8943875177,final F=10.464477 cost/B=0.67400 points~46.894388 time=1.25
+"short run, early prototype",hard,h06a_q2_004.in,V14,35.4056300513,final F=10.185226 cost/B=0.87326 points~35.405630 time=1.25
+"short run, early prototype",legacy,rand_150.in,V14,62.2763000124,final F=9.548474 cost/B=0.36830 points~62.276300 time=1.25
+"short run, early prototype",fp,fb_4.in,V14,38.8143916798,final F=10.280670 cost/B=0.82536 points~38.814392 time=1.25
+"short run, early prototype",legacy,risk_150.in,untargeted prototype,27.2079403508,final F=8.706754 cost/B=0.41357 points~27.207940 time=1.25
+"short run, early prototype",legacy,risk_060.in,V14,27.6733963299,final F=7.821281 cost/B=0.40901 points~27.673396 time=1.25
+"short run, early prototype",legacy,cost_150.in,untargeted prototype,33.2995866827,final F=8.894469 cost/B=0.98465 points~33.299587 time=1.25
+"short run, early prototype",legacy,prec_150.in,V14,27.7187534442,final F=8.713856 cost/B=0.83344 points~27.718753 time=1.25
+"short run, early prototype",fp,fa_2.in,V14,39.8966234861,final F=10.328806 cost/B=0.82652 points~39.896623 time=1.25
+"short run, early prototype",fp,fb_2.in,V14,39.7107311845,final F=10.304438 cost/B=0.82610 points~39.710731 time=1.25
+"short run, early prototype",legacy,prec_500.in,V14,21.2764662814,final F=9.675641 cost/B=0.83333 points~21.276466 time=1.25
+"short run, early prototype",fp,fa_0.in,V14,39.6633506259,final F=10.299926 cost/B=0.82594 points~39.663351 time=1.25
+"short run, early prototype",legacy,prec_060.in,V14,30.4970454171,final F=7.877573 cost/B=0.83315 points~30.497045 time=1.25
+"short run, early prototype",hard,h03a_q2_009.in,V14,44.7722918248,final F=10.420038 cost/B=0.48295 points~44.772292 time=1.25
+"short run, early prototype",fp,fd_4.in,untargeted prototype,40.4468066725,final F=10.333343 cost/B=0.82605 points~40.446807 time=1.25
+"short run, early prototype",legacy,rand_060.in,V14,54.0849471308,final F=8.489770 cost/B=0.49964 points~54.084947 time=1.25
+"short run, early prototype",fp,fb_0.in,V14,39.7292501483,final F=10.308723 cost/B=0.82508 points~39.729250 time=1.25
+"short run, early prototype",fp,fa_0.in,untargeted prototype,39.7152044897,final F=10.301232 cost/B=0.82647 points~39.715204 time=1.25
+"short run, early prototype",legacy,prec_060.in,untargeted prototype,30.4970454171,final F=7.877573 cost/B=0.83315 points~30.497045 time=1.25
+"short run, early prototype",hard,h01a_q2_041.in,untargeted prototype,42.6439348093,final F=10.364258 cost/B=0.61776 points~42.643935 time=1.25
+"short run, early prototype",legacy,risk_500.in,untargeted prototype,27.7520715269,final F=9.937007 cost/B=0.39586 points~27.752072 time=1.25
+"short run, early prototype",hard,h03a_q2_009.in,untargeted prototype,44.6664994417,final F=10.417672 cost/B=0.48181 points~44.666499 time=1.25
+"short run, early prototype",fp,fb_0.in,untargeted prototype,39.720260379,final F=10.308497 cost/B=0.82483 points~39.720260 time=1.25
+"short run, early prototype",hard,h02a_q2_045.in,untargeted prototype,38.7270930103,final F=10.276456 cost/B=0.71805 points~38.727093 time=1.25
+"short run, early prototype",hard,h04a_q2_001.in,V14,45.7946600625,final F=10.432748 cost/B=0.50945 points~45.794660 time=1.25
+"short run, early prototype",legacy,rand_500.in,untargeted prototype,61.8994196272,final F=10.751536 cost/B=0.35313 points~61.899420 time=1.25
+"short run, early prototype",hard,h08a_q2_014.in,V14,32.9739911669,final F=10.128539 cost/B=0.74012 points~32.973991 time=1.25
+"short run, early prototype",hard,h04a_q2_001.in,untargeted prototype,45.7580870659,final F=10.431949 cost/B=0.50846 points~45.758087 time=1.25
+"short run, early prototype",hard,h00a_q2_027.in,V14,33.3323597224,final F=10.131638 cost/B=0.82195 points~33.332360 time=1.25
+"short run, early prototype",legacy,cost_500.in,untargeted prototype,32.2115616029,final F=10.107298 cost/B=0.99493 points~32.211562 time=1.25
+"short run, early prototype",fp,fc_2.in,V14,46.9475005068,final F=10.465609 cost/B=0.67604 points~46.947501 time=1.25
+"short run, early prototype",fp,fa_4.in,V14,39.8248191254,final F=10.300121 cost/B=0.82638 points~39.824819 time=1.25
+"short run, early prototype",legacy,plant_500.in,untargeted prototype,58.7941648736,final F=10.716507 cost/B=0.49959 points~58.794165 time=1.25
+"short run, early prototype",legacy,rand_150.in,untargeted prototype,62.21160158,final F=9.547434 cost/B=0.37366 points~62.211602 time=1.25
+"short run, early prototype",fp,fd_2.in,V14,39.3492727295,final F=10.298940 cost/B=0.82530 points~39.349273 time=1.25
+"short run, early prototype",hard,h07a_q2_006.in,V14,44.3914158861,final F=10.410989 cost/B=0.53680 points~44.391416 time=1.25
+"short run, early prototype",hard,h09a_q2_030.in,V14,44.2686609164,final F=10.427204 cost/B=0.61038 points~44.268661 time=1.25
+"short run, early prototype",hard,h02a_q2_045.in,V14,39.0088657838,final F=10.283706 cost/B=0.71251 points~39.008866 time=1.25
+"short run, early prototype",legacy,prec_150.in,untargeted prototype,27.7187534442,final F=8.713856 cost/B=0.83344 points~27.718753 time=1.25
+"short run, early prototype",hard,h06a_q2_004.in,untargeted prototype,35.4116171884,final F=10.185395 cost/B=0.87143 points~35.411617 time=1.25
+"short run, early prototype",hard,h10a_q2_007.in,untargeted prototype,37.6475500482,final F=10.246045 cost/B=0.71076 points~37.647550 time=1.25
+"short run, early prototype",hard,h11a_q2_053.in,untargeted prototype,42.7239188064,final F=10.368616 cost/B=0.51491 points~42.723919 time=1.25
+"short run, early prototype",fp,fc_4.in,untargeted prototype,46.9409103167,final F=10.457647 cost/B=0.66793 points~46.940910 time=1.25
+"short run, early prototype",legacy,plant_150.in,untargeted prototype,58.8506875619,final F=9.459695 cost/B=0.50026 points~58.850688 time=1.25
+"short run, early prototype",fp,fc_4.in,V14,46.9283789872,final F=10.457380 cost/B=0.66767 points~46.928379 time=1.25
+"short run, early prototype",fp,fd_2.in,untargeted prototype,39.2500954158,final F=10.296416 cost/B=0.82527 points~39.250095 time=1.25
+"short run, early prototype",hard,h08a_q2_014.in,untargeted prototype,32.9588196297,final F=10.128079 cost/B=0.74191 points~32.958820 time=1.25
+"short run, early prototype",hard,h10a_q2_007.in,V14,37.712074393,final F=10.247757 cost/B=0.71518 points~37.712074 time=1.25
+"short run, early prototype",legacy,cost_500.in,V14,32.2763832453,final F=10.109308 cost/B=0.99167 points~32.276383 time=1.25
+"short run, early prototype",hard,h11a_q2_053.in,V14,42.9726809963,final F=10.374422 cost/B=0.51685 points~42.972681 time=1.25
+"short run, early prototype",legacy,cost_150.in,V14,33.2983099765,final F=8.894431 cost/B=0.98387 points~33.298310 time=1.25
+"short run, early prototype",legacy,plant_060.in,V14,58.3604794803,final F=8.508452 cost/B=0.49212 points~58.360479 time=1.25
+"short run, early prototype",fp,fa_2.in,untargeted prototype,40.067138595,final F=10.333071 cost/B=0.82571 points~40.067139 time=1.25
+"short run, early prototype",legacy,risk_500.in,V14,27.7233610661,final F=9.935972 cost/B=0.39735 points~27.723361 time=1.25
+"short run, early prototype",fp,fa_4.in,untargeted prototype,39.8682835523,final F=10.301212 cost/B=0.82630 points~39.868284 time=1.25
+"short run, early prototype",legacy,plant_500.in,V14,58.7941648736,final F=10.716507 cost/B=0.49959 points~58.794165 time=1.25
+"short run, early prototype",legacy,rand_500.in,V14,62.0024536902,final F=10.753199 cost/B=0.35102 points~62.002454 time=1.25
+"short run, early prototype",legacy,cost_060.in,untargeted prototype,33.1630560075,final F=8.001856 cost/B=0.99993 points~33.163056 time=1.25
+"short run, early prototype",hard,h05a_q2_049.in,V14,36.1881263535,final F=10.215370 cost/B=0.66526 points~36.188126 time=1.25
+"default time, final build",hard,h01a_q2_041.in,V14,42.1946268254,final F=10.355404 cost/B=0.63354 points~42.194627 time=4.54
+"default time, final build",hard,h08b_q2_014.in,V14,34.6850437829,final F=9.945097 cost/B=0.73739 points~34.685044 time=4.54
+"default time, final build",fp,fb_4.in,V14,39.6144533495,final F=10.303737 cost/B=0.82582 points~39.614453 time=4.54
+"default time, final build",hard,h05b_q2_049.in,V15,36.1953104987,rejoin attempts=477 F_gain=0 | final F=10.002428 cost/B=0.67109 points~36.195310 time=4.54
+"default time, final build",legacy,risk_500.in,V14,27.8005148932,final F=9.938751 cost/B=0.39656 points~27.800515 time=4.54
+"default time, final build",hard,h04b_q2_001.in,V15,45.3346259461,rejoin attempts=368 F_gain=0 | final F=10.196310 cost/B=0.50541 points~45.334626 time=4.54
+"default time, final build",legacy,prec_060.in,V14,30.4970454171,final F=7.877573 cost/B=0.83315 points~30.497045 time=4.54
+"default time, final build",fp,fb_3.in,V14,39.1224029786,final F=10.292734 cost/B=0.82551 points~39.122403 time=4.54
+"default time, final build",legacy,prec_150.in,V14,27.7187534442,final F=8.713856 cost/B=0.83344 points~27.718753 time=4.54
+"default time, final build",fp,fd_3.in,V15,39.9292244206,rejoin attempts=1005 F_gain=0 | final F=10.320471 cost/B=0.82602 points~39.929224 time=4.54
+"default time, final build",hard,h08b_q2_014.in,V15,34.7115648054,rejoin attempts=233 F_gain=0.000913675989 | final F=9.945861 cost/B=0.73617 points~34.711565 time=4.54
+"default time, final build",hard,h07b_q2_006.in,V14,45.5729157859,final F=10.214749 cost/B=0.51579 points~45.572916 time=4.54
+"default time, final build",hard,h09b_q2_030.in,V14,44.1562517627,final F=10.176540 cost/B=0.62631 points~44.156252 time=4.54
+"default time, final build",hard,h01b_q2_041.in,V14,43.4410057911,final F=10.163176 cost/B=0.59240 points~43.441006 time=4.54
+"default time, final build",hard,h04a_q2_001.in,V14,45.1895414829,final F=10.435738 cost/B=0.51042 points~45.189541 time=4.54
+"default time, final build",fp,fd_5.in,V15,39.669627814,rejoin attempts=770 F_gain=0 | final F=10.317812 cost/B=0.82636 points~39.669628 time=4.54
+"default time, final build",fp,fb_0.in,V15,39.7562282578,rejoin attempts=1272 F_gain=0 | final F=10.295080 cost/B=0.82544 points~39.756228 time=4.54
+"default time, final build",fp,fa_5.in,V15,40.177983581,rejoin attempts=827 F_gain=0 | final F=10.307823 cost/B=0.82535 points~40.177984 time=4.54
+"default time, final build",fp,fa_4.in,V15,39.9831698365,rejoin attempts=941 F_gain=0 | final F=10.299773 cost/B=0.82655 points~39.983170 time=4.54
+"default time, final build",fp,fc_0.in,V14,46.5243046128,final F=10.467223 cost/B=0.68150 points~46.524305 time=4.54
+"default time, final build",hard,h11a_q2_053.in,V14,43.1107796835,final F=10.384439 cost/B=0.51528 points~43.110780 time=4.54
+"default time, final build",legacy,prec_150.in,V15,27.7187534442,rejoin attempts=1624 F_gain=0 | final F=8.713856 cost/B=0.83344 points~27.718753 time=4.54
+"default time, final build",fp,fc_0.in,V15,46.5097135231,rejoin attempts=975 F_gain=0 | final F=10.466910 cost/B=0.68210 points~46.509714 time=4.54
+"default time, final build",fp,fd_0.in,V14,39.756061099,final F=10.309349 cost/B=0.82646 points~39.756061 time=4.54
+"default time, final build",legacy,rand_060.in,V15,54.2142410451,rejoin attempts=272 F_gain=0 | final F=8.492157 cost/B=0.49771 points~54.214241 time=4.54
+"default time, final build",fp,fb_2.in,V15,39.3626912918,rejoin attempts=500 F_gain=4.33222995e-05 | final F=10.293816 cost/B=0.82598 points~39.362691 time=4.54
+"default time, final build",legacy,plant_060.in,V15,58.3604794803,rejoin attempts=168 F_gain=0 | final F=8.508452 cost/B=0.49212 points~58.360479 time=4.54
+"default time, final build",hard,h09b_q2_030.in,V15,44.1335275391,rejoin attempts=342 F_gain=0 | final F=10.176026 cost/B=0.62882 points~44.133528 time=4.54
+"default time, final build",fp,fc_5.in,V15,46.8006395781,rejoin attempts=555 F_gain=0 | final F=10.464911 cost/B=0.67570 points~46.800640 time=4.54
+"default time, final build",legacy,plant_150.in,V14,58.8506875619,final F=9.459695 cost/B=0.50026 points~58.850688 time=4.54
+"default time, final build",legacy,cost_500.in,V14,32.4663657964,final F=10.115177 cost/B=0.99356 points~32.466366 time=4.54
+"default time, final build",fp,fa_2.in,V15,40.0811465974,rejoin attempts=498 F_gain=0 | final F=10.303814 cost/B=0.82526 points~40.081147 time=4.54
+"default time, final build",fp,fc_4.in,V15,46.8198589422,rejoin attempts=532 F_gain=0 | final F=10.469371 cost/B=0.68451 points~46.819859 time=4.54
+"default time, final build",hard,h08a_q2_014.in,V15,33.3543079709,rejoin attempts=182 F_gain=0 | final F=10.134769 cost/B=0.74263 points~33.354308 time=4.54
+"default time, final build",fp,fb_2.in,V14,39.3907291512,final F=10.294528 cost/B=0.82622 points~39.390729 time=4.54
+"default time, final build",hard,h01a_q2_041.in,V15,41.8394438698,rejoin attempts=230 F_gain=0 | final F=10.346950 cost/B=0.63907 points~41.839444 time=4.54
+"default time, final build",legacy,plant_500.in,V14,58.7941648736,final F=10.716507 cost/B=0.49959 points~58.794165 time=4.54
+"default time, final build",hard,h02a_q2_045.in,V14,37.3354232562,final F=10.237374 cost/B=0.75716 points~37.335423 time=4.54
+"default time, final build",fp,fc_1.in,V15,47.0339531868,rejoin attempts=396 F_gain=0 | final F=10.467860 cost/B=0.67634 points~47.033953 time=4.54
+"default time, final build",hard,h06a_q2_004.in,V15,35.9294120464,rejoin attempts=363 F_gain=0 | final F=10.201044 cost/B=0.86567 points~35.929412 time=4.54
+"default time, final build",fp,fb_5.in,V15,39.5992073154,rejoin attempts=426 F_gain=0.00080966779 | final F=10.296101 cost/B=0.82574 points~39.599207 time=4.54
+"default time, final build",fp,fd_4.in,V15,39.1850200063,rejoin attempts=477 F_gain=0 | final F=10.290212 cost/B=0.82702 points~39.185020 time=4.54
+"default time, final build",hard,h07a_q2_006.in,V14,44.4010054734,final F=10.418980 cost/B=0.53818 points~44.401005 time=4.54
+"default time, final build",legacy,cost_150.in,V15,33.3137525276,rejoin attempts=402 F_gain=0 | final F=8.894895 cost/B=0.98173 points~33.313753 time=4.54
+"default time, final build",hard,h03a_q2_009.in,V15,45.5967588318,rejoin attempts=204 F_gain=0.00179128443 | final F=10.445052 cost/B=0.48138 points~45.596759 time=4.54
+"default time, final build",fp,fd_0.in,V15,39.7435110094,rejoin attempts=410 F_gain=0 | final F=10.309033 cost/B=0.82558 points~39.743511 time=4.54
+"default time, final build",legacy,rand_150.in,V14,62.3132598206,final F=9.549067 cost/B=0.36956 points~62.313260 time=4.54
+"default time, final build",fp,fb_1.in,V15,39.259090485,rejoin attempts=315 F_gain=0.00133429893 | final F=10.291211 cost/B=0.82627 points~39.259090 time=4.54
+"default time, final build",legacy,risk_150.in,V14,27.1910108172,final F=8.706132 cost/B=0.41066 points~27.191011 time=4.54
+"default time, final build",fp,fc_3.in,V15,47.888564224,rejoin attempts=428 F_gain=0 | final F=10.486277 cost/B=0.65003 points~47.888564 time=4.54
+"default time, final build",hard,h00b_q2_027.in,V15,33.5845721492,rejoin attempts=241 F_gain=0 | final F=9.919336 cost/B=0.81078 points~33.584572 time=4.54
+"default time, final build",hard,h00b_q2_027.in,V14,33.6234191711,final F=9.920492 cost/B=0.81324 points~33.623419 time=4.54
+"default time, final build",fp,fc_3.in,V14,48.0446337466,final F=10.489531 cost/B=0.65010 points~48.044634 time=4.54
+"default time, final build",legacy,prec_060.in,V15,30.4970454171,rejoin attempts=585 F_gain=0 | final F=7.877573 cost/B=0.83315 points~30.497045 time=4.54
+"default time, final build",legacy,plant_150.in,V15,58.8506875619,rejoin attempts=1662 F_gain=0 | final F=9.459695 cost/B=0.50026 points~58.850688 time=4.54
+"default time, final build",hard,h02b_q2_045.in,V15,36.3123354444,rejoin attempts=179 F_gain=0.000626198812 | final F=10.002047 cost/B=0.78970 points~36.312335 time=4.54
+"default time, final build",hard,h09a_q2_030.in,V14,43.7294979681,final F=10.401690 cost/B=0.62741 points~43.729498 time=4.54
+"default time, final build",fp,fc_1.in,V14,47.0807551717,final F=10.468854 cost/B=0.67549 points~47.080755 time=4.54
+"default time, final build",legacy,prec_500.in,V15,21.2764662814,rejoin attempts=1015 F_gain=0 | final F=9.675641 cost/B=0.83333 points~21.276466 time=4.54
+"default time, final build",legacy,risk_150.in,V15,27.1781134988,rejoin attempts=405 F_gain=0 | final F=8.705658 cost/B=0.41108 points~27.178113 time=4.54
+"default time, final build",hard,h00a_q2_027.in,V14,33.9429459569,final F=10.141086 cost/B=0.79301 points~33.942946 time=4.54
+"default time, final build",fp,fc_2.in,V14,47.64728337,final F=10.486037 cost/B=0.65502 points~47.647283 time=4.54
+"default time, final build",fp,fb_4.in,V15,39.5638936238,rejoin attempts=429 F_gain=0 | final F=10.302460 cost/B=0.82584 points~39.563894 time=4.54
+"default time, final build",legacy,cost_060.in,V14,33.1129963086,final F=8.000345 cost/B=0.99985 points~33.112996 time=4.54
+"default time, final build",fp,fa_0.in,V14,40.003776682,final F=10.309750 cost/B=0.82681 points~40.003777 time=4.54
+"default time, final build",fp,fd_3.in,V14,39.7998106229,final F=10.317225 cost/B=0.82517 points~39.799811 time=4.54
+"default time, final build",hard,h03b_q2_009.in,V14,45.8139132981,final F=10.215253 cost/B=0.48095 points~45.813913 time=4.54
+"default time, final build",hard,h07b_q2_006.in,V15,45.4452096477,rejoin attempts=230 F_gain=0 | final F=10.211943 cost/B=0.51905 points~45.445210 time=4.54
+"default time, final build",hard,h06a_q2_004.in,V14,36.1216216036,final F=10.206379 cost/B=0.86573 points~36.121622 time=4.54
+"default time, final build",fp,fb_3.in,V15,39.2119007312,rejoin attempts=670 F_gain=7.83539129e-06 | final F=10.295019 cost/B=0.82609 points~39.211901 time=4.54
+"default time, final build",hard,h11b_q2_053.in,V14,43.0463619808,final F=10.172946 cost/B=0.51461 points~43.046362 time=4.54
+"default time, final build",hard,h03a_q2_009.in,V14,45.63621063,final F=10.445917 cost/B=0.48182 points~45.636211 time=4.54
+"default time, final build",legacy,risk_060.in,V15,27.6826516456,rejoin attempts=102 F_gain=0 | final F=7.821615 cost/B=0.41266 points~27.682652 time=4.54
+"default time, final build",hard,h10a_q2_007.in,V15,37.3082443953,rejoin attempts=221 F_gain=0 | final F=10.233602 cost/B=0.72650 points~37.308244 time=4.54
+"default time, final build",fp,fb_0.in,V14,39.7562282578,final F=10.295080 cost/B=0.82544 points~39.756228 time=4.54
+"default time, final build",fp,fa_1.in,V15,39.9759373644,rejoin attempts=814 F_gain=0 | final F=10.302712 cost/B=0.82555 points~39.975937 time=4.54
+"default time, final build",fp,fd_5.in,V14,39.7784511432,final F=10.320551 cost/B=0.82590 points~39.778451 time=4.54
+"default time, final build",hard,h01b_q2_041.in,V15,43.6913378367,rejoin attempts=275 F_gain=0 | final F=10.168922 cost/B=0.60075 points~43.691338 time=4.54
+"default time, final build",hard,h05a_q2_049.in,V15,35.9514852731,rejoin attempts=463 F_gain=0 | final F=10.216956 cost/B=0.66032 points~35.951485 time=4.54
+"default time, final build",hard,h03b_q2_009.in,V15,45.5778483383,rejoin attempts=357 F_gain=0 | final F=10.210087 cost/B=0.48092 points~45.577848 time=4.54
+"default time, final build",fp,fb_1.in,V14,39.2956053976,final F=10.292141 cost/B=0.82617 points~39.295605 time=4.54
+"default time, final build",legacy,risk_500.in,V15,27.7077047036,rejoin attempts=454 F_gain=2.12316231e-05 | final F=9.935407 cost/B=0.39478 points~27.707705 time=4.54
+"default time, final build",legacy,rand_500.in,V15,62.2020417009,rejoin attempts=610 F_gain=0 | final F=10.756413 cost/B=0.35326 points~62.202042 time=4.54
+"default time, final build",fp,fa_3.in,V15,39.9968010843,rejoin attempts=826 F_gain=0 | final F=10.312213 cost/B=0.82558 points~39.996801 time=4.54
+"default time, final build",hard,h08a_q2_014.in,V14,33.3628960074,final F=10.135026 cost/B=0.74090 points~33.362896 time=4.54
+"default time, final build",hard,h04b_q2_001.in,V14,45.2681358616,final F=10.194843 cost/B=0.50443 points~45.268136 time=4.54
+"default time, final build",hard,h00a_q2_027.in,V15,33.9937201671,rejoin attempts=247 F_gain=0 | final F=10.142580 cost/B=0.80037 points~33.993720 time=4.54
+"default time, final build",fp,fc_2.in,V15,47.6194759024,rejoin attempts=479 F_gain=0 | final F=10.485453 cost/B=0.65640 points~47.619476 time=4.54
+"default time, final build",fp,fa_4.in,V14,39.9745010509,final F=10.299556 cost/B=0.82630 points~39.974501 time=4.54
+"default time, final build",hard,h10b_q2_007.in,V14,38.0586005631,final F=10.027814 cost/B=0.71273 points~38.058601 time=4.54
+"default time, final build",fp,fd_2.in,V14,39.4033800691,final F=10.287816 cost/B=0.82566 points~39.403380 time=4.54
+"default time, final build",legacy,rand_060.in,V14,54.0827056455,final F=8.489728 cost/B=0.50249 points~54.082706 time=4.54
+"default time, final build",hard,h09a_q2_030.in,V15,43.8744158166,rejoin attempts=362 F_gain=0 | final F=10.404999 cost/B=0.62628 points~43.874416 time=4.54
+"default time, final build",hard,h02a_q2_045.in,V15,37.3408883984,rejoin attempts=336 F_gain=4.86131362e-05 | final F=10.237521 cost/B=0.75734 points~37.340888 time=4.54
+"default time, final build",legacy,rand_150.in,V15,62.4520961971,rejoin attempts=344 F_gain=0 | final F=9.551292 cost/B=0.37212 points~62.452096 time=4.54
+"default time, final build",hard,h06b_q2_004.in,V14,36.2010409354,final F=9.978409 cost/B=0.86334 points~36.201041 time=4.54
+"default time, final build",hard,h10b_q2_007.in,V15,38.28536104,rejoin attempts=235 F_gain=0 | final F=10.033755 cost/B=0.71342 points~38.285361 time=4.54
+"default time, final build",hard,h11b_q2_053.in,V15,43.0302504526,rejoin attempts=310 F_gain=0.000177504784 | final F=10.172572 cost/B=0.51481 points~43.030250 time=4.54
+"default time, final build",legacy,prec_500.in,V14,21.2764662814,final F=9.675641 cost/B=0.83333 points~21.276466 time=4.54
+"default time, final build",hard,h10a_q2_007.in,V14,37.4734319691,final F=10.238020 cost/B=0.73123 points~37.473432 time=4.54
+"default time, final build",hard,h11a_q2_053.in,V15,43.1103190817,rejoin attempts=346 F_gain=0 | final F=10.384428 cost/B=0.51564 points~43.110319 time=4.54
+"default time, final build",hard,h04a_q2_001.in,V15,45.0266786299,rejoin attempts=269 F_gain=1.3301734e-05 | final F=10.432128 cost/B=0.51033 points~45.026679 time=4.54
+"default time, final build",hard,h05a_q2_049.in,V14,35.9238940878,final F=10.216188 cost/B=0.66216 points~35.923894 time=4.54
+"default time, final build",fp,fa_2.in,V14,40.0926163543,final F=10.304100 cost/B=0.82628 points~40.092616 time=4.54
+"default time, final build",fp,fd_1.in,V15,39.7978916522,rejoin attempts=180 F_gain=0.000188042605 | final F=10.313861 cost/B=0.82525 points~39.797892 time=4.54
+"default time, final build",hard,h05b_q2_049.in,V14,36.0424915225,final F=9.998197 cost/B=0.67447 points~36.042492 time=4.54
+"default time, final build",fp,fa_1.in,V14,40.0309246829,final F=10.304087 cost/B=0.82535 points~40.030925 time=4.54
+"default time, final build",legacy,cost_500.in,V15,32.4665388923,rejoin attempts=294 F_gain=3.0478073e-06 | final F=10.115182 cost/B=0.99140 points~32.466539 time=4.54
+"default time, final build",fp,fa_3.in,V14,39.9772875316,final F=10.311725 cost/B=0.82627 points~39.977288 time=4.54
+"default time, final build",legacy,cost_060.in,V15,33.0988344386,rejoin attempts=576 F_gain=0 | final F=7.999917 cost/B=0.99960 points~33.098834 time=4.54
+"default time, final build",hard,h06b_q2_004.in,V15,36.2753157363,rejoin attempts=659 F_gain=0 | final F=9.980458 cost/B=0.86197 points~36.275316 time=4.54
+"default time, final build",legacy,risk_060.in,V14,27.6949276609,final F=7.822058 cost/B=0.41021 points~27.694928 time=4.54
+"default time, final build",fp,fc_5.in,V14,46.7589981427,final F=10.464021 cost/B=0.67558 points~46.758998 time=4.54
+"default time, final build",fp,fd_4.in,V14,39.0864468826,final F=10.287693 cost/B=0.82866 points~39.086447 time=4.54
+"default time, final build",hard,h07a_q2_006.in,V15,44.5974667994,rejoin attempts=401 F_gain=0 | final F=10.423395 cost/B=0.53487 points~44.597467 time=4.54
+"default time, final build",legacy,plant_060.in,V14,58.3604794803,final F=8.508452 cost/B=0.49212 points~58.360479 time=4.54
+"default time, final build",fp,fa_5.in,V14,40.1447485303,final F=10.306995 cost/B=0.82557 points~40.144749 time=4.54
+"default time, final build",fp,fc_4.in,V14,46.8712594656,final F=10.470468 cost/B=0.68453 points~46.871259 time=4.54
+"default time, final build",fp,fb_5.in,V14,39.6295266484,final F=10.296866 cost/B=0.82574 points~39.629527 time=4.54
+"default time, final build",legacy,plant_500.in,V15,58.7941648736,rejoin attempts=2460 F_gain=0 | final F=10.716507 cost/B=0.49959 points~58.794165 time=4.54
+"default time, final build",fp,fa_0.in,V15,39.9574909383,rejoin attempts=673 F_gain=0 | final F=10.308592 cost/B=0.82706 points~39.957491 time=4.54
+"default time, final build",fp,fd_1.in,V14,39.7846400071,final F=10.313528 cost/B=0.82660 points~39.784640 time=4.54
+"default time, final build",legacy,cost_150.in,V14,33.3242657263,final F=8.895210 cost/B=0.97935 points~33.324266 time=4.54
+"default time, final build",legacy,rand_500.in,V14,62.4219560466,final F=10.759942 cost/B=0.35126 points~62.421956 time=4.54
+"default time, final build",fp,fd_2.in,V15,39.4035507721,rejoin attempts=833 F_gain=0 | final F=10.287821 cost/B=0.82585 points~39.403551 time=4.54
+"default time, final build",hard,h02b_q2_045.in,V14,36.5057903753,final F=10.007360 cost/B=0.79353 points~36.505790 time=4.54

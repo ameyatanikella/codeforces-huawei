@@ -1,0 +1,7 @@
+Meridian first 50 before Islet and Meadow. Select the three changes
+where removing the change gave the largest extra scores in mean and
+all three signs were favorable across both first sets. These are rescue,
+credit and relief. Compare a mean single omission vs the other five
+single omissions on new profiles to remove the shared reference noise.
+Also compare their mean vs the combined treatment. Test removing all
+three together on a separate generated set.

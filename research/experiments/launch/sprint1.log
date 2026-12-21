@@ -1,0 +1,9 @@
+deep       n 12 avg -0.38272 SE 0.06326 wins 0 overlap 0.571 avg passes 0.0
+fast       n 12 avg -0.58919 SE 0.07957 wins 0 overlap 0.545 avg passes 0.0
+late       n 12 avg -0.37793 SE 0.05791 wins 0 overlap 0.588 avg passes 0.0
+normal     n 12 avg -0.30253 SE 0.05210 wins 0 overlap 0.594 avg passes 0.0
+repeat     n 12 avg -0.00887 SE 0.01078 wins 2 overlap 0.646 avg passes 0.0
+small      n 12 avg -0.55026 SE 0.04060 wins 0 overlap 0.572 avg passes 0.0
+strong     n 12 avg -0.28215 SE 0.04526 wins 0 overlap 0.591 avg passes 0.0
+v36d       n 12 avg -0.00150 SE 0.01856 wins 7 overlap 0.656 avg passes 0.0
+v38        n 12 avg +0.00887 SE 0.01078 wins 10 overlap 1.000 avg passes 0.0

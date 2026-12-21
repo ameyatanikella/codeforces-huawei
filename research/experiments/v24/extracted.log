@@ -1,0 +1,333 @@
+research/experiments/calib/gen_param.py: OK
+research/experiments/research_shadow/picks1x.json: OK
+research/experiments/research_shadow/picks2.json: OK
+research/experiments/research_shadow/targets.json: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_01_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_02_N406.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_03_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_04_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_05_N434.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_06_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_07_N87.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_08_N332.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_09_N387.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_10_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_11_N240.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_12_N450.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_13_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_14_N387.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_15_N493.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_16_N181.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_17_N406.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_18_N478.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_19_N311.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_20_N30.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_21_N335.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_22_N424.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_23_N497.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_24_N87.in: OK
+research/experiments/research_v20/bench_shadow_holdout/shh_25_N478.in: OK
+research/experiments/research_v20/improvement_holdout_inputs/dr/dr_02.in: OK
+research/experiments/v21/findings.md: OK
+research/experiments/v21/replay.csv: OK
+research/experiments/v22/final.csv: OK
+research/experiments/v22/second.csv: OK
+research/experiments/v23/confirm.csv: OK
+research/experiments/v23/release.cpp: OK
+research/experiments/v24/archive.py: OK
+research/experiments/v24/assembly.log: OK
+research/experiments/v24/audit.log: OK
+research/experiments/v24/audit.py: OK
+research/experiments/v24/axes.py: OK
+research/experiments/v24/base.py: OK
+research/experiments/v24/bench.py: OK
+research/experiments/v24/bridge.py: OK
+research/experiments/v24/build1.py: OK
+research/experiments/v24/build2.py: OK
+research/experiments/v24/build3.py: OK
+research/experiments/v24/build4.py: OK
+research/experiments/v24/build5.py: OK
+research/experiments/v24/build6.py: OK
+research/experiments/v24/build7.py: OK
+research/experiments/v24/build8.py: OK
+research/experiments/v24/build9.py: OK
+research/experiments/v24/cases.py: OK
+research/experiments/v24/check.log: OK
+research/experiments/v24/compact.cpp: OK
+research/experiments/v24/component.log: OK
+research/experiments/v24/component.py: OK
+research/experiments/v24/configure.inc: OK
+research/experiments/v24/confirm.csv: OK
+research/experiments/v24/confirm.log: OK
+research/experiments/v24/default_time.py: OK
+research/experiments/v24/doublelink.inc: OK
+research/experiments/v24/extra.py: OK
+research/experiments/v24/final.log: OK
+research/experiments/v24/final.sh: OK
+research/experiments/v24/follow.py: OK
+research/experiments/v24/forecast.csv: OK
+research/experiments/v24/fresh.py: OK
+research/experiments/v24/isolate.csv: OK
+research/experiments/v24/isolate.log: OK
+research/experiments/v24/isolate.sh: OK
+research/experiments/v24/isolation.log: OK
+research/experiments/v24/isolation.py: OK
+research/experiments/v24/measure.py: OK
+research/experiments/v24/oracle.csv: OK
+research/experiments/v24/oracle.log: OK
+research/experiments/v24/oracle.py: OK
+research/experiments/v24/orders/shh_01_N335_v20.out: OK
+research/experiments/v24/orders/shh_01_N335_v23.out: OK
+research/experiments/v24/orders/shh_01_N335_v24.out: OK
+research/experiments/v24/orders/shh_02_N406_v20.out: OK
+research/experiments/v24/orders/shh_02_N406_v23.out: OK
+research/experiments/v24/orders/shh_02_N406_v24.out: OK
+research/experiments/v24/orders/shh_03_N497_v20.out: OK
+research/experiments/v24/orders/shh_03_N497_v23.out: OK
+research/experiments/v24/orders/shh_03_N497_v24.out: OK
+research/experiments/v24/orders/shh_04_N335_v20.out: OK
+research/experiments/v24/orders/shh_04_N335_v23.out: OK
+research/experiments/v24/orders/shh_04_N335_v24.out: OK
+research/experiments/v24/orders/shh_05_N434_v20.out: OK
+research/experiments/v24/orders/shh_05_N434_v23.out: OK
+research/experiments/v24/orders/shh_05_N434_v24.out: OK
+research/experiments/v24/orders/shh_06_N497_v20.out: OK
+research/experiments/v24/orders/shh_06_N497_v23.out: OK
+research/experiments/v24/orders/shh_06_N497_v24.out: OK
+research/experiments/v24/orders/shh_07_N87_v20.out: OK
+research/experiments/v24/orders/shh_07_N87_v23.out: OK
+research/experiments/v24/orders/shh_07_N87_v24.out: OK
+research/experiments/v24/orders/shh_08_N332_v20.out: OK
+research/experiments/v24/orders/shh_08_N332_v23.out: OK
+research/experiments/v24/orders/shh_08_N332_v24.out: OK
+research/experiments/v24/orders/shh_09_N387_v20.out: OK
+research/experiments/v24/orders/shh_09_N387_v23.out: OK
+research/experiments/v24/orders/shh_09_N387_v24.out: OK
+research/experiments/v24/orders/shh_10_N497_v20.out: OK
+research/experiments/v24/orders/shh_10_N497_v23.out: OK
+research/experiments/v24/orders/shh_10_N497_v24.out: OK
+research/experiments/v24/orders/shh_11_N240_v20.out: OK
+research/experiments/v24/orders/shh_11_N240_v23.out: OK
+research/experiments/v24/orders/shh_11_N240_v24.out: OK
+research/experiments/v24/orders/shh_12_N450_v20.out: OK
+research/experiments/v24/orders/shh_12_N450_v23.out: OK
+research/experiments/v24/orders/shh_12_N450_v24.out: OK
+research/experiments/v24/orders/shh_13_N497_v20.out: OK
+research/experiments/v24/orders/shh_13_N497_v23.out: OK
+research/experiments/v24/orders/shh_13_N497_v24.out: OK
+research/experiments/v24/orders/shh_14_N387_v20.out: OK
+research/experiments/v24/orders/shh_14_N387_v23.out: OK
+research/experiments/v24/orders/shh_14_N387_v24.out: OK
+research/experiments/v24/orders/shh_15_N493_v20.out: OK
+research/experiments/v24/orders/shh_15_N493_v23.out: OK
+research/experiments/v24/orders/shh_15_N493_v24.out: OK
+research/experiments/v24/orders/shh_16_N181_v20.out: OK
+research/experiments/v24/orders/shh_16_N181_v23.out: OK
+research/experiments/v24/orders/shh_16_N181_v24.out: OK
+research/experiments/v24/orders/shh_17_N406_v20.out: OK
+research/experiments/v24/orders/shh_17_N406_v23.out: OK
+research/experiments/v24/orders/shh_17_N406_v24.out: OK
+research/experiments/v24/orders/shh_18_N478_v20.out: OK
+research/experiments/v24/orders/shh_18_N478_v23.out: OK
+research/experiments/v24/orders/shh_18_N478_v24.out: OK
+research/experiments/v24/orders/shh_19_N311_v20.out: OK
+research/experiments/v24/orders/shh_19_N311_v23.out: OK
+research/experiments/v24/orders/shh_19_N311_v24.out: OK
+research/experiments/v24/orders/shh_20_N30_v20.out: OK
+research/experiments/v24/orders/shh_20_N30_v23.out: OK
+research/experiments/v24/orders/shh_20_N30_v24.out: OK
+research/experiments/v24/orders/shh_21_N335_v20.out: OK
+research/experiments/v24/orders/shh_21_N335_v23.out: OK
+research/experiments/v24/orders/shh_21_N335_v24.out: OK
+research/experiments/v24/orders/shh_22_N424_v20.out: OK
+research/experiments/v24/orders/shh_22_N424_v23.out: OK
+research/experiments/v24/orders/shh_22_N424_v24.out: OK
+research/experiments/v24/orders/shh_23_N497_v20.out: OK
+research/experiments/v24/orders/shh_23_N497_v23.out: OK
+research/experiments/v24/orders/shh_23_N497_v24.out: OK
+research/experiments/v24/orders/shh_24_N87_v20.out: OK
+research/experiments/v24/orders/shh_24_N87_v23.out: OK
+research/experiments/v24/orders/shh_24_N87_v24.out: OK
+research/experiments/v24/orders/shh_25_N478_v20.out: OK
+research/experiments/v24/orders/shh_25_N478_v23.out: OK
+research/experiments/v24/orders/shh_25_N478_v24.out: OK
+research/experiments/v24/pack.py: OK
+research/experiments/v24/paired.log: OK
+research/experiments/v24/paired.py: OK
+research/experiments/v24/release.cpp: OK
+research/experiments/v24/replay.sh: OK
+research/experiments/v24/replaycheck.sh: OK
+research/experiments/v24/report.py: OK
+research/experiments/v24/retry.inc: OK
+research/experiments/v24/run.sh: OK
+research/experiments/v24/s1.csv: OK
+research/experiments/v24/s2.csv: OK
+research/experiments/v24/s3.csv: OK
+research/experiments/v24/s3.sh: OK
+research/experiments/v24/s4.csv: OK
+research/experiments/v24/s4.sh: OK
+research/experiments/v24/s5.csv: OK
+research/experiments/v24/s5.sh: OK
+research/experiments/v24/s6.csv: OK
+research/experiments/v24/s6.sh: OK
+research/experiments/v24/s7.csv: OK
+research/experiments/v24/s7.sh: OK
+research/experiments/v24/s8.csv: OK
+research/experiments/v24/s8.sh: OK
+research/experiments/v24/s9.csv: OK
+research/experiments/v24/s9.sh: OK
+research/experiments/v24/screen.py: OK
+research/experiments/v24/setup.sh: OK
+research/experiments/v24/shift.py: OK
+research/experiments/v24/shrink.py: OK
+research/experiments/v24/smoke.csv: OK
+research/experiments/v24/standard.csv: OK
+research/experiments/v24/standard.log: OK
+research/experiments/v24/standard_restart.csv: OK
+research/experiments/v24/stats.py: OK
+research/experiments/v24/status.py: OK
+research/experiments/v24/transfer.log: OK
+research/experiments/v24/transfer.py: OK
+research/experiments/v24/trial.csv: OK
+research/experiments/v24/trial.sh: OK
+research/experiments/v24/trim.py: OK
+research/experiments/v24/v23_judge.csv: OK
+research/experiments/v24/v24.diff: OK
+research/experiments/v24/validation.sh: OK
+research/experiments/v24/verify.cpp: OK
+research/experiments/v24/verify_orders.log: OK
+research/experiments/v24/verify_orders.py: OK
+research/experiments/v24/wide.csv: OK
+research/experiments/v24/wide.log: OK
+research/experiments/v24/wide.sh: OK
+research/results/official_results.csv: OK
+research/results/v23_official.csv: OK
+research/results/v24_analysis.md: OK
+research/results/v24_default_time.csv: OK
+research/sources/solver_v24.cpp: OK
+research/tests/ex/ex1.in: OK
+research/tests/ex/ex2.in: OK
+research/tests/tests/cost_010.in: OK
+research/tests/tests/cost_060.in: OK
+research/tests/tests/cost_500.in: OK
+research/tests/tests/plant_010.in: OK
+research/tests/tests/plant_060.in: OK
+research/tests/tests/plant_500.in: OK
+research/tests/tests/prec_010.in: OK
+research/tests/tests/prec_060.in: OK
+research/tests/tests/prec_500.in: OK
+research/tests/tests/rand_010.in: OK
+research/tests/tests/rand_060.in: OK
+research/tests/tests/rand_500.in: OK
+research/tests/tests/risk_010.in: OK
+research/tests/tests/risk_060.in: OK
+research/tests/tests/risk_500.in: OK
+scorer/local_scorer.cpp: OK
+versions/v20.cpp: OK
+versions/v23.cpp: OK
+versions/v24.cpp: OK
+LF/lines/CRLF/aliases 64791 133 64924 16
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+paired 92406, rejected 92339
+lifted 7164, gap checks 44443
+1200 small DP comparisons and 852 nested rearrangement checks
+type 0 checked 48400 (21461 feasible)
+type 1 checked 51725 (16258 feasible)
+type 2 checked 48388 (19549 feasible)
+type 3 checked 50100 (19471 feasible)
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+total gap mean_ms peak_ms peak_mb 909.9866355449 4.0133644551 4480.88 4703 20
+oracle 910.8892771801
+v20 0.3376641823 [16, 8] raw corr mae flat 1.6802 0.2256 0.0702 0.0455
+loss win [(-0.1184, 1), (-0.0781, 12), (-0.0509, 4), (-0.0467, 15)] [(0.0663, 19), (0.072, 14), (0.0892, 9), (0.0892, 11)]
+v22 0.6631740078 [13, 10] raw corr mae flat 0.9527 0.2014 0.0775 0.0584
+loss win [(-0.122, 15), (-0.076, 12), (-0.0586, 6), (-0.0373, 2)] [(0.107, 10), (0.1165, 17), (0.1436, 11), (0.3128, 23)]
+v15 v16 0.441 -0.336 0.0 0.0 2.67 2.37 2.37
+v16 v17 0.869 0.681 0.0 0.0 2.048 1.912 1.912
+v17 v17_densegate 0.845 1.064 0.166 0.14 2.037 2.359 2.462
+v17_densegate v20 0.396 1.099 0.459 0.181 1.874 1.755 1.771
+v20 v21 0.804 -0.687 0.447 0.359 2.293 1.825 1.501
+v21 v22 0.156 0.362 0.298 0.047 1.648 1.625 1.655
+v22 v23 0.953 0.663 0.298 0.284 1.936 1.425 1.46
+Current shrinkage 0.2789005503216092
+v15 v16 observed, raw, component fit -0.3358 0.4406 0.0 QG/C/E -0.184 0.0863 0.5382
+v16 v17 observed, raw, component fit 0.6811 0.8694 0.0101 QG/C/E 1.192 -0.8133 0.4907
+v17 dg observed, raw, component fit 1.0635 0.8449 0.2207 QG/C/E 1.4295 0.0556 -0.6402
+dg v20 observed, raw, component fit 1.0993 0.3956 -0.4881 QG/C/E -2.2118 2.5667 0.0408
+v20 v21 observed, raw, component fit -0.6874 0.8036 -0.2177 QG/C/E 1.4812 -2.085 1.4075
+v21 v22 observed, raw, component fit 0.3619 0.1564 0.3152 QG/C/E -0.8001 1.6979 -0.7414
+v22 v23 observed, raw, component fit 0.6632 0.9527 0.051 QG/C/E 1.4278 -0.6413 0.1662
+MAE flat, raw, component fit 0.07503 0.08289 0.07461
+Final slopes 0.1975 0.2718 0.0078
+confirm.csv 510 ['v20', 'v23', 'v24'] max times 2.044 2.0249 2.016
+profile 100 902.8057 903.7382 904.1684
+   vs v20: +1.3627 SE 0.2775 WLT 61 15 24  QG C R L 0.1756 -0.1191 0.0991 0.1557
+   vs v23: +0.4302 SE 0.1382 WLT 49 23 28  QG C R L 0.0589 0.0138 -0.0238 0.0489
+unplanted 40 950.1517 951.0845 952.7786
+   vs v20: +2.6269 SE 0.3138 WLT 39 1 0  QG C R L 0.3368 -0.1946 0.1432 0.2854
+   vs v23: +1.6941 SE 0.2986 WLT 34 6 0  QG C R L 0.2453 -0.0598 -0.0028 0.1827
+controlled 30 956.5378 957.0631 957.8602
+   vs v20: +1.3224 SE 0.3484 WLT 21 8 1  QG C R L 0.0947 -0.0184 0.0655 0.1419
+   vs v23: +0.7970 SE 0.1926 WLT 24 3 3  QG C R L 0.04 -0.0153 0.0617 0.0865
+profile+unplanted 140 916.3331 917.2657 918.0570
+   vs v20: +1.7239 SE 0.2251 WLT 100 16 24  QG C R L 0.2217 -0.1407 0.1117 0.1927
+   vs v23: +0.7913 SE 0.1452 WLT 83 29 28  QG C R L 0.1122 -0.0073 -0.0178 0.0871
+all 170 923.4281 924.2888 925.0811
+   vs v20: +1.6531 SE 0.1938 WLT 121 24 25  QG C R L 0.1993 -0.1191 0.1035 0.1837
+   vs v23: +0.7923 SE 0.1240 WLT 107 32 31  QG C R L 0.0994 -0.0087 -0.0038 0.087
+block 8 2.898 2.0528
+budget 6 1.4046 1.376
+gain 6 0.63 1.2072
+hazard 6 0.6609 0.5518
+ind 8 2.5499 2.2308
+mix 8 3.3385 1.5924
+risk 8 2.026 1.2278
+roles 6 2.9067 0.4312
+ties 6 1.0096 0.419
+tight 8 2.3219 1.3666
+standard.csv 75 ['v20', 'v23', 'v24'] max times 4.924641 4.889554 4.915485
+all 25 911.0585 912.0380 912.6572
+   vs v20: +1.5987 SE 0.4471 WLT 16 3 6  QG C R L 0.1669 -0.042 0.0615 0.1863
+   vs v23: +0.6191 SE 0.1574 WLT 15 4 6  QG C R L 0.1459 -0.1012 0.031 0.0757
+bench_shadow_holdout 25 1.5987 0.6191
+All 75 outputs independently rescored.
+v20 total 911.0584894767 wall min mean max 4.760265 4.823785 4.924641 slowest shh_13_N497.in CPU max 4.751 peak MiB 17.0469 shh_03_N497.in under 5s 25
+v23 total 912.0380216113 wall min mean max 4.713089 4.778744 4.889554 slowest shh_13_N497.in CPU max 4.714838 peak MiB 28.2188 shh_23_N497.in under 5s 25
+v24 total 912.6571516280 wall min mean max 4.713072 4.78263 4.915485 slowest shh_14_N387.in CPU max 4.717046 peak MiB 26.9219 shh_23_N497.in under 5s 25
+v24 vs v20 1.5986621513 W/L/T 16 3 6
+v24 vs v23 0.6191300167 W/L/T 15 4 6
+profiles v20 100 QG cost risk total 1.5897 -1.0396 0.8127 1.3627 95% bootstrap 0.8503 1.9083
+unplanted v20 40 QG cost risk total 3.0455 -1.9363 1.5177 2.6269 95% bootstrap 2.037 3.2456
+controlled v20 30 QG cost risk total 0.8472 -0.2046 0.6798 1.3224 95% bootstrap 0.6764 2.0152
+profiles v23 100 QG cost risk total 0.5315 0.1307 -0.232 0.4302 95% bootstrap 0.1825 0.7217
+unplanted v23 40 QG cost risk total 2.0911 -0.6569 0.2599 1.6941 95% bootstrap 1.1315 2.2865
+controlled v23 30 QG cost risk total 0.4287 -0.17 0.5384 0.797 95% bootstrap 0.4381 1.18

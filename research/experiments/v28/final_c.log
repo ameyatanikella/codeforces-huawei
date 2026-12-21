@@ -1,0 +1,45 @@
+Mon Dec 14 17:50:59 PST 2026
+CRLF after 62 66741
+after all 64998
+LF/lines/CRLF/aliases 64711 287 64998 169
+conflict tests 778470 feasible 37879, attempts 67166 repaired 0
+hole accept 59438 reject 6562 long 17664
+geometry 19598
+paired 79826, rejected 104227
+level 0 entries 116887 accepts 63841
+level 1 entries 29326 accepts 4017
+level 2 entries 25266 accepts 2629
+level 3 entries 22603 accepts 2276
+level 4 entries 20301 accepts 2081
+level 5 entries 18205 accepts 1799
+level 6 entries 16397 accepts 1730
+level 7 entries 14650 accepts 1453
+lifted 7689, gap checks 45635
+1200 small DP comparisons and 843 nested rearrangement checks
+type 0 checked 50204 (22587 feasible)
+type 1 checked 50915 (16414 feasible)
+type 2 checked 50251 (20433 feasible)
+type 3 checked 48995 (20452 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 17:51:40 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v28c 07b4e2bef45180fb99ecbade4a1217dbba6cc19a56166374ba1fbf1d16fe1498
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.4589265224 mean/max wall, max CPU, peak MiB 4.7592 4.82891 4.74529 17.0938
+v27b 25 valid 25 under 5s 25 total 912.6570226521 mean/max wall, max CPU, peak MiB 4.71294 4.781427 4.703745 27.0312
+v28c 25 valid 25 under 5s 25 total 912.8527170935 mean/max wall, max CPU, peak MiB 4.71327 4.788261 4.703912 27.2969
+All 75 outputs independently rescored.
+v20 total 911.4589265224 wall min mean max 4.739447 4.759197 4.82891 slowest shh_12_N450.in CPU max 4.74529 peak MiB 17.0938 shh_10_N497.in under 5s 25
+v27b total 912.6570226521 wall min mean max 4.687882 4.712943 4.781427 slowest shh_12_N450.in CPU max 4.703745 peak MiB 27.0312 shh_10_N497.in under 5s 25
+v28c total 912.8527170935 wall min mean max 4.68801 4.713273 4.788261 slowest shh_12_N450.in CPU max 4.703912 peak MiB 27.2969 shh_10_N497.in under 5s 25
+v28c vs v20 1.3937905711 W/L/T 17 1 7
+v28c vs v27b 0.1956944414 W/L/T 12 7 6
+default v20 25 QG cost risk total 1.3669 -0.8472 0.8742 1.3938 95% bootstrap 0.8184 2.022
+default v27b 25 QG cost risk total -0.7852 0.8413 0.1396 0.1957 95% bootstrap -0.2041 0.5941
+Mon Dec 14 17:52:45 PST 2026

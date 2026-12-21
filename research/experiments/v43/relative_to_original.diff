@@ -1,0 +1,121 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v43.cpp	2026-12-16 21:30:37
+@@ -823,11 +823,50 @@
+  }
+ }
+ 
++// For placing u at cut k, the part of its interaction bill that varies
++// with k is PO[k]*PIN[u] - PP[k]*O[u]. Its own pair cancels when crossed.
++// Summarize the cheapest position in each band for either role in a link.
++// Distance to a live legal slot and displacement are proposal costs only.
++struct LivePrice{
++ alignas(32) short left[505][16],right[505][16];
++ double factor=0;
++ void reset(const State&s,double strength,double anchor){
++  double unit=.001+38*min(.01,s.invQG);
++  factor=unit*strength/1024;
++  for(int u=0;u<N;u++){
++   int x=s.pos[u],l=lo[u],h=hi[u];
++   for(int v:pred[u])l=max(l,s.pos[v]+1);
++   for(int v:succ[u])h=min(h,s.pos[v]-1);
++   if(l>h)l=h=x;
++   double t[505],best=1.e30;
++   for(int k=0;k<N;k++){
++    int j=clamp(k,l,h);
++    t[k]=(s.PO[j]*PIN[u]-s.PP[j]*O[u])*INV_B+
++         unit*(anchor*abs(k-x)/N+.13*abs(j-k));
++    best=min(best,t[k]);
++   }
++   auto a=left[u],b=right[u];
++   fill_n(a,16,short(16000));fill_n(b,16,short(16000));
++   for(int k=0;k<N;k++){
++    short z=short(min(16000.,(t[k]-best)*(1024/unit)));
++    int i=k*16/N,j=max(0,k-1)*16/N;
++    a[i]=min(a[i],z);b[j]=min(b[j],z);
++   }
++  }
++ }
++ double charge(int u,int v)const{
++  if(!factor)return 0.;
++  int z=3072;
++  for(int k=0;k<16;k++)z=min(z,left[u][k]+right[v][k]);
++  return z*factor;
++ }
++} bandPrice;
++
+ static void edgePrices(double t){
+  alpha=.72;bPrice=.55;gammaX=.48;
+  depth=4;
+  for(int u=0;u<N;++u)for(int v=0;v<N;++v)
+-  weight[u][v]=canBeAdj(u,v)?sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]:-1e9;
++  weight[u][v]=canBeAdj(u,v)?sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]-bandPrice.charge(u,v):-1e9;
+  for(int pass=0;pass<depth;++pass){
+   for(int i=0;i<N;++i){
+    double best=-1e6,second=best;
+@@ -2019,6 +2058,8 @@
+  }
+  ;
+  // Try the most recent prefix sets while the walk can still build on a gain.
++ double repricing=.12;
++ const double liveStrength=0.22,stayPrice=0.2,refreshRate=0.25;
+  double nextMerge=.625;
+  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
+  for(;;iters++){
+@@ -2027,6 +2068,48 @@
+    tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+    double frac=(t-start)*invDur;fraction=frac;
++   if(soft&&liveStrength&&frac>=repricing&&frac<.92){
++    repricing=frac+max(.035,refreshRate);
++    bandPrice.reset(s,liveStrength,stayPrice);
++    edgePrices(1./max(1.,Qsum+s.G));
++  static constexpr double h_temp=0.045;
++  static constexpr double h_amount=0.8;
++  static constexpr double h_lock=0.05;
++  static constexpr double h_alive=0.08;
++  static constexpr int h_cycles=6;
++  static constexpr double h_rent=0.0;
++    // A soft one-to-one assignment accounts for competition at both
++    // endpoints. The ridge leaves capacity for the two ends of a path.
++    const double unit=.001+38*min(.01,s.invQG),eps=unit*h_temp;
++    static double z[505][505];
++    double a[505],b[505];
++    fill_n(b,N,1.);
++    for(int i=0;i<N;i++)for(int j=0;j<N;j++){
++     bool keep=s.at(s.pos[i]+1)==j;
++     if(keep)weight[i][j]-=h_alive*unit;
++     double v=(weight[i][j]-res[i]-bid[j])/eps;
++     z[i][j]=v< -14?0:exp(min(10.,v));
++    }
++    for(int r=0;r<h_cycles;r++){
++     double c[505];
++     fill_n(c,N,h_lock);
++     for(int i=0;i<N;i++){
++      double d=h_lock;
++      for(int j=0;j<N;j++)d+=z[i][j]*b[j];
++      a[i]=1/d;
++      for(int j=0;j<N;j++)c[j]+=z[i][j]*a[i];
++     }
++     for(int j=0;j<N;j++)b[j]=1/c[j];
++    }
++    for(int i=0;i<N;i++){
++     res[i]-=h_amount*eps*log(a[i]);
++     bid[i]-=h_amount*eps*log(b[i]);
++    }
++    rent=h_rent+.05;
++    makeCandidates();
++    prepareIncoming();
++    for(int a=0;a<N;a++){rerank(s,a);fillQ(a,shortlist);}
++   }
+    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+        &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
+    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
+@@ -2821,7 +2904,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v43. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

@@ -1,0 +1,16 @@
+runs mean observedSD SD_independent min max best-minus-average
+8 912.760982 0.16565 0.135859 912.409768 912.949233 0.188251
+test distinct sd fraction
+17 8 0.065118 0.2297
+25 8 0.049679 0.1337
+10 8 0.042283 0.0969
+1 5 0.038518 0.0804
+9 8 0.034033 0.0628
+3 8 0.033863 0.0621
+empirical one-run paired timing effect, all observed pairs
+28 0.1406304619000025 0.4785348259000557 0.5394650245999628
+best-of-k upward shift under independent resampling of full panels
+1 0.0
+2 0.079991
+4 0.126991
+8 0.159929

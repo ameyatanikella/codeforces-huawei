@@ -1,0 +1,33 @@
+23 50 entries 28 inputs 250 groups 8
+split pairs 26
+measure        across halves   pair agree    local to CF  CF pairs  omit local panel   omit solver
+score          +0.074       53.3%       -0.038           51.3%  -0.169 +0.187    -0.144 +0.057
+rank           +0.225       58.4%       -0.113           51.1%  -0.225 +0.071    -0.197 +0.018
+zscore         +0.182       57.1%       -0.088           50.8%  -0.214 +0.129    -0.167 +0.028
+log score      +0.116       52.2%       -0.057           50.5%  -0.194 +0.149    -0.162 +0.033
+lower bill     +0.876       84.5%       +0.460           64.3%  +0.432 +0.506    +0.356 +0.520
+lower risk     +0.447       65.7%       -0.471           35.2%  -0.509 -0.414    -0.540 -0.391
+quality        +0.526       67.9%       -0.231           42.3%  -0.247 -0.186    -0.327 -0.116
+CF score with each group rowanP -0.06 rowanT +0.10 juniperV -0.13 juniperM -0.53 wakeD +0.42 wakeF -0.23 bondC +0.03 bondL +0.14
+23 63 entries 41 inputs 100 groups 3
+split pairs 1
+measure        across halves   pair agree    local to CF  CF pairs  omit local panel   omit solver
+score          +0.078       54.3%       +0.186           54.1%  -0.006 +0.256    +0.036 +0.253
+rank           +0.291       58.1%       +0.175           51.7%  +0.064 +0.204    +0.016 +0.237
+zscore         +0.311       57.0%       +0.178           51.9%  +0.050 +0.238    -0.000 +0.232
+log score      +0.139       54.3%       +0.170           52.7%  -0.051 +0.243    -0.002 +0.233
+lower bill     +0.818       77.9%       -0.041           53.2%  -0.070 -0.013    -0.131 +0.079
+lower risk     +0.234       57.7%       +0.032           48.5%  -0.010 +0.104    -0.154 +0.094
+quality        +0.538       68.0%       +0.071           49.9%  -0.006 +0.124    -0.014 +0.156
+CF score with each group bondC +0.08 bondL +0.29 juniperM -0.12
+52 63 entries 12 inputs 100 groups 3
+split pairs 1
+measure        across halves   pair agree    local to CF  CF pairs  omit local panel   omit solver
+score          +0.676       77.3%       +0.533           65.2%  +0.412 +0.581    +0.335 +0.656
+rank           +0.687       74.2%       +0.413           56.1%  +0.326 +0.495    +0.163 +0.564
+zscore         +0.706       74.2%       +0.464           60.6%  +0.392 +0.514    +0.199 +0.596
+log score      +0.643       71.2%       +0.481           62.1%  +0.360 +0.571    +0.239 +0.605
+lower bill     +0.860       72.7%       -0.406           51.5%  -0.489 -0.315    -0.587 -0.265
+lower risk     +0.390       60.6%       +0.433           62.1%  +0.209 +0.545    +0.162 +0.554
+quality        +0.586       74.2%       +0.308           54.5%  +0.209 +0.389    +0.211 +0.451
+CF score with each group bondC +0.21 bondL +0.51 juniperM +0.38

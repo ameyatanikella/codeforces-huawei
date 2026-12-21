@@ -1,0 +1,26 @@
+# tf: 'time-sensitive, algorithm-flat' family matching official tests 5/12/18/25 (research_family/README.md)
+# regenerate: python3 -I calib/gen_param.py research_family/bench/tf/NAME.in N SEED KNOBS...
+tf3_00 430 7300 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_01 445 7301 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_02 460 7302 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_03 475 7303 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_04 430 7304 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_05 445 7305 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_06 460 7306 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_07 475 7307 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_08 430 7308 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_09 445 7309 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_10 460 7310 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf3_11 475 7311 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=3
+tf1_00 430 7100 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_01 445 7101 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_02 460 7102 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_03 475 7103 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_04 430 7104 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_05 445 7105 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_06 460 7106 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_07 475 7107 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_08 430 7108 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_09 445 7109 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_10 460 7110 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1
+tf1_11 475 7111 edges=4 span=100 win=0.2 hnoise=2 rcorr=0 rmax=1 gscale=0.3 clus=0.5 ncl=8 smooth=0 plant=0.5 chain=0 anti=1 slack=1.35 bmode=1 otail=1.2 pinlog=0 omu=6.5 omax=50000 pin=200 L0=2000 qmax=100 gexp=1

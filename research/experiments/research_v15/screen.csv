@@ -1,0 +1,241 @@
+suite,file,seed,solver,limit,points,detail
+fp,fc_2.in,101,rep@4,1.35,51.1034911536,rep 4 21159936 0 0 0.12000 0 13 | anneal: iters=741120 accepted=406 T0=0.000207 | final F=10.554715 cost/B=0.58559 points~51.103491 time=1.35
+fp,fc_1.in,101,rep@1,1.35,46.1275496498,rep 1 21078016 0 0 0.12000 0 0 | anneal: iters=710144 accepted=385 T0=0.000205 | final F=10.477198 cost/B=0.67911 points~46.127550 time=1.35
+hard,h04a_q2_001.in,101,rep@1,1.35,45.7474794551,rep 1 18587648 0 0 0.12000 0 0 | anneal: iters=714752 accepted=502 T0=0.000217 | final F=10.440251 cost/B=0.51071 points~45.747479 time=1.35
+hard,h02a_q2_045.in,101,rep@2,1.35,37.1592648246,rep 2 21798912 235 640 0.19206 34 0 | anneal: iters=654592 accepted=571 T0=0.000214 | final F=10.244356 cost/B=0.76492 points~37.159265 time=1.35
+hard,h01a_q2_041.in,101,rep@3,1.35,40.5484566293,rep 3 16490496 80 481 0.07449 5 0 | anneal: iters=678144 accepted=577 T0=0.000216 | final F=10.310958 cost/B=0.65085 points~40.548457 time=1.35
+fp,fd_3.in,101,rep@1,1.35,39.9144654514,rep 1 24272896 0 0 0.12000 0 0 | anneal: iters=716288 accepted=382 T0=0.000208 | final F=10.305552 cost/B=0.82533 points~39.914465 time=1.35
+hard,h04a_q2_001.in,101,rep@2,1.35,45.5581459530,rep 2 18538496 241 576 0.25301 53 0 | anneal: iters=840192 accepted=758 T0=0.000217 | final F=10.436104 cost/B=0.51181 points~45.558146 time=1.35
+fp,fa_2.in,101,rep@2,1.35,40.3484681141,rep 2 24174592 267 756 0.18025 43 0 | anneal: iters=891136 accepted=554 T0=0.000208 | final F=10.306546 cost/B=0.82454 points~40.348468 time=1.35
+hard,h08b_q2_014.in,101,rep@3,1.35,34.4734471761,rep 3 21102592 119 650 0.06604 6 0 | anneal: iters=849408 accepted=897 T0=0.000236 | final F=9.935351 cost/B=0.74148 points~34.473447 time=1.35
+hard,h00b_q2_027.in,101,rep@2,1.35,34.1330861968,rep 2 20570112 235 649 0.18384 34 0 | anneal: iters=852992 accepted=712 T0=0.000239 | final F=9.929311 cost/B=0.78965 points~34.133086 time=1.35
+hard,h11a_q2_053.in,101,v14,1.35,42.4153528314,anneal: iters=21893376 accepted=108695 T0=0.000659 | anneal: iters=829952 accepted=680 T0=0.000224 | final F=10.370748 cost/B=0.51619 points~42.415353 time=1.35
+hard,h06b_q2_004.in,101,rep@4,1.35,35.5182089556,rep 4 23052288 0 0 0.12000 0 15 | anneal: iters=887296 accepted=645 T0=0.000229 | final F=9.967726 cost/B=0.86843 points~35.518209 time=1.35
+hard,h07a_q2_006.in,101,rep@2,1.35,43.4912463092,rep 2 20463616 203 650 0.13534 35 0 | anneal: iters=709120 accepted=774 T0=0.000217 | final F=10.398093 cost/B=0.56955 points~43.491246 time=1.35
+hard,h11b_q2_053.in,101,rep@1,1.35,42.3978129710,rep 1 21626880 0 0 0.12000 0 0 | anneal: iters=737792 accepted=753 T0=0.000247 | final F=10.154665 cost/B=0.50727 points~42.397813 time=1.35
+hard,h00a_q2_027.in,101,rep@3,1.35,33.2915021992,rep 3 20504576 140 658 0.08130 11 0 | anneal: iters=691712 accepted=476 T0=0.000219 | final F=10.129323 cost/B=0.81094 points~33.291502 time=1.35
+fp,fb_5.in,101,rep@1,1.35,39.8156139130,rep 1 25387008 0 0 0.12000 0 0 | anneal: iters=781568 accepted=465 T0=0.000209 | final F=10.291320 cost/B=0.82528 points~39.815614 time=1.35
+fp,fa_0.in,101,rep@4,1.35,39.7337456451,rep 4 24109056 0 0 0.12000 0 16 | anneal: iters=785920 accepted=463 T0=0.000209 | final F=10.290013 cost/B=0.82616 points~39.733746 time=1.35
+hard,h10a_q2_007.in,101,rep@4,1.35,35.8845662292,rep 4 16416768 0 0 0.12000 0 11 | anneal: iters=754176 accepted=682 T0=0.000218 | final F=10.183083 cost/B=0.74266 points~35.884566 time=1.35
+fp,fd_0.in,101,rep@1,1.35,39.5561184078,rep 1 23027712 0 0 0.12000 0 0 | anneal: iters=756992 accepted=503 T0=0.000209 | final F=10.285947 cost/B=0.82663 points~39.556118 time=1.35
+fp,fb_3.in,101,rep@1,1.35,38.6598573230,rep 1 21045248 0 0 0.12000 0 0 | anneal: iters=796672 accepted=444 T0=0.00021 | final F=10.268724 cost/B=0.82522 points~38.659857 time=1.35
+hard,h06a_q2_004.in,101,rep@2,1.35,34.9698572512,rep 2 21135360 189 671 0.10184 12 0 | anneal: iters=801280 accepted=545 T0=0.000211 | final F=10.166316 cost/B=0.87483 points~34.969857 time=1.35
+fp,fd_1.in,101,rep@4,1.35,40.3033389017,rep 4 23683072 0 0 0.12000 0 15 | anneal: iters=847872 accepted=479 T0=0.000208 | final F=10.313171 cost/B=0.82471 points~40.303339 time=1.35
+hard,h06a_q2_004.in,101,rep@4,1.35,35.0318672004,rep 4 21610496 0 0 0.12000 0 14 | anneal: iters=847872 accepted=517 T0=0.000211 | final F=10.168088 cost/B=0.87898 points~35.031867 time=1.35
+fp,fb_4.in,101,v14,1.35,38.9135420281,anneal: iters=23931648 accepted=132844 T0=0.00063 | anneal: iters=877824 accepted=1074 T0=0.000209 | final F=10.278404 cost/B=0.82597 points~38.913542 time=1.35
+fp,fd_1.in,101,v14,1.35,40.2361092927,anneal: iters=14131712 accepted=94235 T0=0.000633 | anneal: iters=472832 accepted=289 T0=0.000208 | final F=10.311502 cost/B=0.82486 points~40.236109 time=1.35
+fp,fa_1.in,101,rep@2,1.35,39.5724795091,rep 2 12140544 125 310 0.16588 30 0 | anneal: iters=552960 accepted=352 T0=0.000208 | final F=10.293445 cost/B=0.82551 points~39.572480 time=1.35
+hard,h03a_q2_009.in,101,rep@1,1.35,44.6902882926,rep 1 10682368 0 0 0.12000 0 0 | anneal: iters=496384 accepted=330 T0=0.000218 | final F=10.419490 cost/B=0.48124 points~44.690288 time=1.35
+fp,fc_2.in,101,rep@2,1.35,50.9000374924,rep 2 11403264 83 304 0.10828 5 0 | anneal: iters=588288 accepted=503 T0=0.000207 | final F=10.550726 cost/B=0.58570 points~50.900037 time=1.35
+fp,fc_5.in,101,rep@2,1.35,46.4072909229,rep 2 11042816 105 299 0.14233 19 0 | anneal: iters=575744 accepted=322 T0=0.000207 | final F=10.460468 cost/B=0.67653 points~46.407291 time=1.35
+hard,h08a_q2_014.in,101,rep@4,1.35,32.7803002661,rep 4 10575872 0 0 0.12000 0 6 | anneal: iters=553984 accepted=573 T0=0.000216 | final F=10.109602 cost/B=0.73859 points~32.780300 time=1.35
+fp,fc_0.in,101,rep@2,1.35,46.0167193830,rep 2 13778944 116 440 0.10319 14 0 | anneal: iters=672768 accepted=529 T0=0.000208 | final F=10.448182 cost/B=0.67238 points~46.016719 time=1.35
+hard,h08b_q2_014.in,101,rep@1,1.35,34.4698223189,rep 1 16744448 0 0 0.12000 0 0 | anneal: iters=621312 accepted=596 T0=0.000235 | final F=9.935246 cost/B=0.73838 points~34.469822 time=1.35
+hard,h04b_q2_001.in,101,rep@3,1.35,46.0338211619,rep 3 15515648 78 478 0.07580 8 0 | anneal: iters=599296 accepted=721 T0=0.000238 | final F=10.218479 cost/B=0.50549 points~46.033821 time=1.35
+hard,h00b_q2_027.in,101,rep@3,1.35,33.9177724640,rep 3 15925248 130 503 0.12053 11 0 | anneal: iters=667904 accepted=690 T0=0.000239 | final F=9.922983 cost/B=0.79380 points~33.917772 time=1.35
+fp,fc_3.in,101,v14,1.35,46.3497794499,anneal: iters=17345024 accepted=84835 T0=0.000613 | anneal: iters=666880 accepted=416 T0=0.000206 | final F=10.463890 cost/B=0.68379 points~46.349779 time=1.35
+hard,h08b_q2_014.in,101,rep@2,1.35,34.4841978218,rep 2 16400384 172 512 0.14675 29 0 | anneal: iters=629504 accepted=671 T0=0.000235 | final F=9.935663 cost/B=0.73830 points~34.484198 time=1.35
+fp,fb_1.in,101,v14,1.35,39.2991850694,anneal: iters=19279104 accepted=102666 T0=0.00063 | anneal: iters=665088 accepted=374 T0=0.000209 | final F=10.288532 cost/B=0.82582 points~39.299185 time=1.35
+hard,h09a_q2_030.in,101,rep@4,1.35,43.8410453633,rep 4 16850944 0 0 0.12000 0 11 | anneal: iters=656640 accepted=561 T0=0.000215 | final F=10.392102 cost/B=0.61653 points~43.841045 time=1.35
+fp,fd_3.in,101,rep@4,1.35,39.9423815276,rep 4 18628608 0 0 0.12000 0 13 | anneal: iters=720128 accepted=392 T0=0.000208 | final F=10.306251 cost/B=0.82534 points~39.942382 time=1.35
+hard,h02a_q2_045.in,101,rep@4,1.35,37.2860307139,rep 4 17342464 0 0 0.12000 0 11 | anneal: iters=661760 accepted=488 T0=0.000213 | final F=10.247761 cost/B=0.76863 points~37.286031 time=1.35
+hard,h07b_q2_006.in,101,rep@4,1.35,44.1845255066,rep 4 16695296 0 0 0.12000 0 11 | anneal: iters=633344 accepted=611 T0=0.000239 | final F=10.192704 cost/B=0.54713 points~44.184526 time=1.35
+hard,h08a_q2_014.in,101,rep@2,1.35,32.7059204285,rep 2 15376384 176 486 0.16660 25 0 | anneal: iters=639744 accepted=753 T0=0.000216 | final F=10.107330 cost/B=0.73732 points~32.705920 time=1.35
+fp,fd_4.in,101,rep@1,1.35,39.4397853327,rep 1 19357696 0 0 0.12000 0 0 | anneal: iters=678400 accepted=336 T0=0.00021 | final F=10.281457 cost/B=0.82482 points~39.439785 time=1.35
+fp,fa_1.in,101,rep@4,1.35,39.5907890212,rep 4 18423808 0 0 0.12000 0 13 | anneal: iters=621312 accepted=392 T0=0.000208 | final F=10.293908 cost/B=0.82601 points~39.590789 time=1.35
+fp,fb_2.in,101,rep@4,1.35,39.5324100012,rep 4 19734528 0 0 0.12000 0 12 | anneal: iters=665600 accepted=714 T0=0.00021 | final F=10.276057 cost/B=0.82803 points~39.532410 time=1.35
+fp,fc_0.in,101,rep@4,1.35,46.2035387815,rep 4 15392768 0 0 0.12000 0 10 | anneal: iters=598272 accepted=348 T0=0.000208 | final F=10.452234 cost/B=0.67276 points~46.203539 time=1.35
+fp,fd_5.in,101,rep@1,1.35,39.7902630321,rep 1 19775488 0 0 0.12000 0 0 | anneal: iters=531712 accepted=347 T0=0.000209 | final F=10.298059 cost/B=0.82479 points~39.790263 time=1.35
+hard,h09a_q2_030.in,101,rep@1,1.35,43.7741912484,rep 1 17604608 0 0 0.12000 0 0 | anneal: iters=630528 accepted=461 T0=0.000215 | final F=10.390575 cost/B=0.61738 points~43.774191 time=1.35
+hard,h06a_q2_004.in,101,v14,1.35,34.9408768245,anneal: iters=20701952 accepted=106851 T0=0.000621 | anneal: iters=695552 accepted=411 T0=0.000211 | final F=10.165487 cost/B=0.87597 points~34.940877 time=1.35
+hard,h02b_q2_045.in,101,rep@3,1.35,35.7531701839,rep 3 20865024 151 649 0.09579 12 0 | anneal: iters=711168 accepted=725 T0=0.000235 | final F=9.960888 cost/B=0.80156 points~35.753170 time=1.35
+hard,h08b_q2_014.in,101,v14,1.35,34.5039290361,anneal: iters=21216512 accepted=115990 T0=0.000693 | anneal: iters=728320 accepted=685 T0=0.000235 | final F=9.936235 cost/B=0.73994 points~34.503929 time=1.35
+fp,fb_5.in,101,rep@4,1.35,39.8308349791,rep 4 22642688 0 0 0.12000 0 14 | anneal: iters=696064 accepted=413 T0=0.000209 | final F=10.291702 cost/B=0.82483 points~39.830835 time=1.35
+fp,fb_2.in,101,rep@1,1.35,39.4120564887,rep 1 21422080 0 0 0.12000 0 0 | anneal: iters=736256 accepted=507 T0=0.00021 | final F=10.273008 cost/B=0.82544 points~39.412056 time=1.35
+fp,fd_3.in,101,v14,1.35,39.9596325989,anneal: iters=23167232 accepted=125511 T0=0.000632 | anneal: iters=734464 accepted=401 T0=0.000208 | final F=10.306683 cost/B=0.82530 points~39.959633 time=1.35
+hard,h01b_q2_041.in,101,rep@3,1.35,41.5445748406,rep 3 16637952 122 525 0.10617 17 0 | anneal: iters=655616 accepted=599 T0=0.000236 | final F=10.111304 cost/B=0.64366 points~41.544575 time=1.35
+fp,fa_5.in,101,rep@2,1.35,39.5493016367,rep 2 21004288 257 665 0.21661 44 0 | anneal: iters=627200 accepted=342 T0=0.000208 | final F=10.299252 cost/B=0.82630 points~39.549302 time=1.35
+hard,h05a_q2_049.in,101,rep@2,1.35,35.9888805395,rep 2 17031168 144 554 0.09517 13 0 | anneal: iters=685568 accepted=583 T0=0.000223 | final F=10.223492 cost/B=0.65251 points~35.988881 time=1.35
+fp,fa_2.in,101,rep@3,1.35,40.3108978144,rep 3 22716416 295 720 0.35514 73 0 | anneal: iters=726272 accepted=505 T0=0.000208 | final F=10.305615 cost/B=0.82455 points~40.310898 time=1.35
+fp,fb_1.in,101,rep@1,1.35,39.3128408679,rep 1 22659072 0 0 0.12000 0 0 | anneal: iters=749056 accepted=467 T0=0.000209 | final F=10.288879 cost/B=0.82598 points~39.312841 time=1.35
+fp,fc_0.in,101,rep@3,1.35,46.4515637230,rep 3 18513920 183 603 0.15878 29 0 | anneal: iters=786432 accepted=388 T0=0.000207 | final F=10.457588 cost/B=0.67216 points~46.451564 time=1.35
+fp,fc_4.in,101,rep@1,1.35,46.2523273197,rep 1 21200896 0 0 0.12000 0 0 | anneal: iters=749056 accepted=533 T0=0.000207 | final F=10.449967 cost/B=0.67518 points~46.252327 time=1.35
+fp,fd_2.in,101,v14,1.35,40.0456649098,anneal: iters=25625856 accepted=137754 T0=0.000629 | anneal: iters=821248 accepted=505 T0=0.000208 | final F=10.300038 cost/B=0.82521 points~40.045665 time=1.35
+fp,fc_3.in,101,rep@4,1.35,46.5486234603,rep 4 22020096 0 0 0.12000 0 15 | anneal: iters=866816 accepted=586 T0=0.000206 | final F=10.468171 cost/B=0.68284 points~46.548623 time=1.35
+fp,fb_5.in,101,v14,1.35,39.8172811576,anneal: iters=26120448 accepted=140756 T0=0.000631 | anneal: iters=821760 accepted=588 T0=0.000209 | final F=10.291362 cost/B=0.82496 points~39.817281 time=1.35
+hard,h04b_q2_001.in,101,rep@1,1.35,45.9616113291,rep 1 20578304 0 0 0.12000 0 0 | anneal: iters=804096 accepted=765 T0=0.000239 | final F=10.216910 cost/B=0.50485 points~45.961611 time=1.35
+fp,fc_5.in,101,rep@1,1.35,46.7110451639,rep 1 20930560 0 0 0.12000 0 0 | anneal: iters=842496 accepted=528 T0=0.000206 | final F=10.466992 cost/B=0.67668 points~46.711045 time=1.35
+fp,fa_3.in,101,rep@4,1.35,39.8679170520,rep 4 23068672 0 0 0.12000 0 15 | anneal: iters=815872 accepted=477 T0=0.000207 | final F=10.309030 cost/B=0.82678 points~39.867917 time=1.35
+hard,h01b_q2_041.in,101,v14,1.35,42.0012415492,anneal: iters=19212544 accepted=99215 T0=0.000715 | anneal: iters=710912 accepted=801 T0=0.000236 | final F=10.122236 cost/B=0.63327 points~42.001242 time=1.35
+fp,fd_5.in,101,rep@2,1.35,39.8636135758,rep 2 24018944 277 768 0.19977 52 0 | anneal: iters=784896 accepted=523 T0=0.000208 | final F=10.299900 cost/B=0.82508 points~39.863614 time=1.35
+hard,h02b_q2_045.in,101,rep@4,1.35,35.7844124285,rep 4 23535616 0 0 0.12000 0 16 | anneal: iters=778752 accepted=656 T0=0.000236 | final F=9.961761 cost/B=0.79943 points~35.784412 time=1.35
+fp,fb_3.in,101,v14,1.35,38.7698854244,anneal: iters=23006464 accepted=118578 T0=0.000633 | anneal: iters=805376 accepted=408 T0=0.00021 | final F=10.271566 cost/B=0.82499 points~38.769885 time=1.35
+hard,h10b_q2_007.in,101,v14,1.35,37.0546046652,anneal: iters=20164352 accepted=103939 T0=0.000698 | anneal: iters=721664 accepted=790 T0=0.000236 | final F=9.997273 cost/B=0.74324 points~37.054605 time=1.35
+hard,h04b_q2_001.in,101,rep@2,1.35,45.9865244152,rep 2 20815872 241 644 0.20509 38 0 | anneal: iters=790272 accepted=829 T0=0.000238 | final F=10.217451 cost/B=0.50443 points~45.986524 time=1.35
+fp,fb_3.in,101,rep@3,1.35,38.7558333237,rep 3 21626880 249 656 0.26491 62 0 | anneal: iters=848640 accepted=597 T0=0.00021 | final F=10.271203 cost/B=0.82522 points~38.755833 time=1.35
+fp,fd_1.in,101,rep@1,1.35,40.2278891151,rep 1 24084480 0 0 0.12000 0 0 | anneal: iters=771840 accepted=530 T0=0.000208 | final F=10.311297 cost/B=0.82492 points~40.227889 time=1.35
+fp,fb_1.in,101,rep@3,1.35,39.2554355253,rep 3 23789568 247 724 0.21240 56 0 | anneal: iters=851200 accepted=482 T0=0.000209 | final F=10.287418 cost/B=0.82644 points~39.255436 time=1.35
+fp,fc_3.in,101,rep@3,1.35,46.2616501588,rep 3 21487616 262 680 0.28103 60 0 | anneal: iters=848128 accepted=580 T0=0.000206 | final F=10.461987 cost/B=0.68303 points~46.261650 time=1.35
+hard,h04a_q2_001.in,101,rep@4,1.35,45.6538984152,rep 4 19185664 0 0 0.12000 0 12 | anneal: iters=816384 accepted=773 T0=0.000216 | final F=10.438203 cost/B=0.51226 points~45.653898 time=1.35
+hard,h10a_q2_007.in,101,rep@3,1.35,36.4828823311,rep 3 17088512 105 539 0.08815 7 0 | anneal: iters=805120 accepted=742 T0=0.000216 | final F=10.199619 cost/B=0.74570 points~36.482882 time=1.35
+fp,fd_4.in,101,rep@4,1.35,39.3752416411,rep 4 21970944 0 0 0.12000 0 14 | anneal: iters=808704 accepted=527 T0=0.00021 | final F=10.279819 cost/B=0.82492 points~39.375242 time=1.35
+fp,fb_5.in,101,rep@3,1.35,39.8253633966,rep 3 24371200 277 768 0.24972 69 0 | anneal: iters=812800 accepted=560 T0=0.000209 | final F=10.291565 cost/B=0.82515 points~39.825363 time=1.35
+fp,fc_1.in,101,v14,1.35,46.2674954570,anneal: iters=22379776 accepted=105393 T0=0.000606 | anneal: iters=778752 accepted=516 T0=0.000205 | final F=10.480227 cost/B=0.67950 points~46.267495 time=1.35
+fp,fc_4.in,101,rep@2,1.35,46.4026870497,rep 2 21102592 244 696 0.17103 47 0 | anneal: iters=702976 accepted=363 T0=0.000208 | final F=10.453213 cost/B=0.67595 points~46.402687 time=1.35
+hard,h03a_q2_009.in,101,rep@2,1.35,44.8805542443,rep 2 19193856 214 614 0.16954 35 0 | anneal: iters=751360 accepted=590 T0=0.000219 | final F=10.423738 cost/B=0.47982 points~44.880554 time=1.35
+hard,h02a_q2_045.in,101,v14,1.35,37.2891273820,anneal: iters=23011328 accepted=112531 T0=0.000637 | anneal: iters=765184 accepted=799 T0=0.000213 | final F=10.247845 cost/B=0.76959 points~37.289127 time=1.35
+hard,h10a_q2_007.in,101,v14,1.35,36.5944671061,anneal: iters=19144704 accepted=93654 T0=0.000645 | anneal: iters=697344 accepted=729 T0=0.000216 | final F=10.202673 cost/B=0.74417 points~36.594467 time=1.35
+fp,fd_4.in,101,v14,1.35,39.4432029360,anneal: iters=23539968 accepted=117799 T0=0.000639 | anneal: iters=739840 accepted=416 T0=0.00021 | final F=10.281544 cost/B=0.82568 points~39.443203 time=1.35
+hard,h01a_q2_041.in,101,rep@4,1.35,40.5089775612,rep 4 16351232 0 0 0.12000 0 11 | anneal: iters=615680 accepted=528 T0=0.000217 | final F=10.309984 cost/B=0.65274 points~40.508978 time=1.35
+hard,h07b_q2_006.in,101,rep@1,1.35,44.2903322194,rep 1 20922368 0 0 0.12000 0 0 | anneal: iters=704768 accepted=558 T0=0.000239 | final F=10.195095 cost/B=0.54256 points~44.290332 time=1.35
+fp,fc_3.in,101,rep@1,1.35,46.3133131824,rep 1 21094400 0 0 0.12000 0 0 | anneal: iters=736256 accepted=406 T0=0.000206 | final F=10.463103 cost/B=0.68533 points~46.313313 time=1.35
+fp,fa_3.in,101,rep@2,1.35,39.6606605225,rep 2 20561920 241 626 0.21100 52 0 | anneal: iters=773632 accepted=496 T0=0.000208 | final F=10.303818 cost/B=0.82581 points~39.660661 time=1.35
+fp,fc_4.in,101,v14,1.35,46.2456386982,anneal: iters=20139776 accepted=100892 T0=0.000612 | anneal: iters=704768 accepted=470 T0=0.000208 | final F=10.449823 cost/B=0.67485 points~46.245639 time=1.35
+fp,fa_1.in,101,rep@1,1.35,39.5927862253,rep 1 19955712 0 0 0.12000 0 0 | anneal: iters=728576 accepted=483 T0=0.000208 | final F=10.293958 cost/B=0.82738 points~39.592786 time=1.35
+hard,h01a_q2_041.in,101,rep@1,1.35,40.1319711084,rep 1 15089664 0 0 0.12000 0 0 | anneal: iters=579840 accepted=534 T0=0.000216 | final F=10.300634 cost/B=0.65866 points~40.131971 time=1.35
+hard,h06a_q2_004.in,101,rep@3,1.35,34.8278267191,rep 3 18898944 156 582 0.12482 22 0 | anneal: iters=733696 accepted=591 T0=0.000212 | final F=10.162246 cost/B=0.87864 points~34.827827 time=1.35
+fp,fd_2.in,101,rep@3,1.35,39.9993583868,rep 3 22118400 251 665 0.25918 48 0 | anneal: iters=741120 accepted=451 T0=0.000209 | final F=10.298881 cost/B=0.82512 points~39.999358 time=1.35
+fp,fc_2.in,101,v14,1.35,50.9954818424,anneal: iters=21855744 accepted=105318 T0=0.000611 | anneal: iters=798976 accepted=569 T0=0.000207 | final F=10.552599 cost/B=0.58472 points~50.995482 time=1.35
+fp,fd_1.in,101,rep@3,1.35,40.2521296902,rep 3 22650880 223 720 0.16697 50 0 | anneal: iters=588544 accepted=317 T0=0.000208 | final F=10.311900 cost/B=0.82505 points~40.252130 time=1.35
+hard,h04a_q2_001.in,101,rep@3,1.35,45.6330499141,rep 3 17399808 99 555 0.07272 5 0 | anneal: iters=695296 accepted=633 T0=0.000217 | final F=10.437746 cost/B=0.51251 points~45.633050 time=1.35
+fp,fc_0.in,101,v14,1.35,46.2332325363,anneal: iters=19883520 accepted=94795 T0=0.000614 | anneal: iters=727808 accepted=436 T0=0.000207 | final F=10.452876 cost/B=0.67436 points~46.233233 time=1.35
+hard,h07a_q2_006.in,101,rep@1,1.35,43.8499869672,rep 1 18964480 0 0 0.12000 0 0 | anneal: iters=674048 accepted=636 T0=0.000217 | final F=10.406308 cost/B=0.56853 points~43.849987 time=1.35
+hard,h00b_q2_027.in,101,rep@4,1.35,34.1816332186,rep 4 20332544 0 0 0.12000 0 14 | anneal: iters=748032 accepted=568 T0=0.000238 | final F=9.930732 cost/B=0.78814 points~34.181633 time=1.35
+hard,h08a_q2_014.in,101,rep@3,1.35,32.7782192639,rep 3 16515072 37 491 0.04603 2 0 | anneal: iters=582400 accepted=733 T0=0.000217 | final F=10.109538 cost/B=0.74042 points~32.778219 time=1.35
+hard,h10b_q2_007.in,101,rep@3,1.35,37.0889633512,rep 3 16203776 126 473 0.13387 26 0 | anneal: iters=639232 accepted=735 T0=0.000237 | final F=9.998200 cost/B=0.74535 points~37.088963 time=1.35
+fp,fa_5.in,101,rep@4,1.35,39.7047547867,rep 4 18186240 0 0 0.12000 0 12 | anneal: iters=697088 accepted=374 T0=0.000208 | final F=10.303175 cost/B=0.82607 points~39.704755 time=1.35
+fp,fc_2.in,101,rep@1,1.35,51.0267520169,rep 1 17342464 0 0 0.12000 0 0 | anneal: iters=652800 accepted=423 T0=0.000207 | final F=10.553212 cost/B=0.58483 points~51.026752 time=1.35
+hard,h01b_q2_041.in,101,rep@4,1.35,41.6763012974,rep 4 14753792 0 0 0.12000 0 9 | anneal: iters=662016 accepted=531 T0=0.000236 | final F=10.114470 cost/B=0.63855 points~41.676301 time=1.35
+hard,h09a_q2_030.in,101,rep@2,1.35,43.7292558614,rep 2 18038784 213 541 0.19717 44 0 | anneal: iters=687104 accepted=626 T0=0.000216 | final F=10.389548 cost/B=0.61913 points~43.729256 time=1.35
+hard,h04b_q2_001.in,101,v14,1.35,45.9587716350,anneal: iters=18038016 accepted=99240 T0=0.00072 | anneal: iters=663296 accepted=768 T0=0.000238 | final F=10.216848 cost/B=0.50431 points~45.958772 time=1.35
+hard,h07a_q2_006.in,101,rep@4,1.35,43.5028696720,rep 4 16465920 0 0 0.12000 0 11 | anneal: iters=612864 accepted=807 T0=0.000218 | final F=10.398360 cost/B=0.56126 points~43.502870 time=1.35
+hard,h10a_q2_007.in,101,rep@1,1.35,36.0422378454,rep 1 13598720 0 0 0.12000 0 0 | anneal: iters=455424 accepted=419 T0=0.000218 | final F=10.187467 cost/B=0.73820 points~36.042238 time=1.35
+fp,fc_1.in,101,rep@4,1.35,46.1597761020,rep 4 17702912 0 0 0.12000 0 12 | anneal: iters=522496 accepted=237 T0=0.000205 | final F=10.477896 cost/B=0.68018 points~46.159776 time=1.35
+fp,fd_2.in,101,rep@1,1.35,39.9960583436,rep 1 20897792 0 0 0.12000 0 0 | anneal: iters=588032 accepted=282 T0=0.000208 | final F=10.298798 cost/B=0.82536 points~39.996058 time=1.35
+fp,fd_2.in,101,rep@2,1.35,39.9840890991,rep 2 20545536 224 631 0.17329 47 0 | anneal: iters=608512 accepted=423 T0=0.000209 | final F=10.298499 cost/B=0.82575 points~39.984089 time=1.35
+fp,fb_0.in,101,v14,1.35,39.9977379131,anneal: iters=22704128 accepted=122384 T0=0.000625 | anneal: iters=737024 accepted=487 T0=0.000207 | final F=10.317535 cost/B=0.82504 points~39.997738 time=1.35
+fp,fc_1.in,101,rep@2,1.35,46.1537490288,rep 2 18620416 176 598 0.11895 24 0 | anneal: iters=733440 accepted=465 T0=0.000205 | final F=10.477765 cost/B=0.67959 points~46.153749 time=1.35
+fp,fc_5.in,101,v14,1.35,46.9167328242,anneal: iters=19876608 accepted=98862 T0=0.000608 | anneal: iters=770304 accepted=462 T0=0.000206 | final F=10.471386 cost/B=0.67764 points~46.916733 time=1.35
+fp,fd_4.in,101,rep@3,1.35,39.3938139047,rep 3 20496384 254 633 0.29747 56 0 | anneal: iters=694016 accepted=423 T0=0.00021 | final F=10.280291 cost/B=0.82524 points~39.393814 time=1.35
+hard,h05b_q2_049.in,101,rep@1,1.35,35.8773065493,rep 1 17170432 0 0 0.12000 0 0 | anneal: iters=694272 accepted=621 T0=0.000247 | final F=9.974581 cost/B=0.66480 points~35.877307 time=1.35
+fp,fa_2.in,101,v14,1.35,40.3536119656,anneal: iters=22724096 accepted=119244 T0=0.000627 | anneal: iters=717312 accepted=352 T0=0.000208 | final F=10.306674 cost/B=0.82454 points~40.353612 time=1.35
+hard,h09b_q2_030.in,101,rep@2,1.35,44.2919312231,rep 2 20004864 220 632 0.16407 35 0 | anneal: iters=727040 accepted=650 T0=0.000234 | final F=10.186227 cost/B=0.61209 points~44.291931 time=1.35
+hard,h01a_q2_041.in,101,rep@2,1.35,40.5349516138,rep 2 14409728 138 460 0.11948 17 0 | anneal: iters=779264 accepted=752 T0=0.000217 | final F=10.310625 cost/B=0.65476 points~40.534952 time=1.35
+fp,fb_0.in,101,rep@2,1.35,40.0251391381,rep 2 21422080 234 668 0.17986 51 0 | anneal: iters=826624 accepted=480 T0=0.000207 | final F=10.318220 cost/B=0.82469 points~40.025139 time=1.35
+hard,h11a_q2_053.in,101,rep@3,1.35,42.3714216741,rep 3 18989056 161 623 0.11613 19 0 | anneal: iters=781568 accepted=711 T0=0.000224 | final F=10.369712 cost/B=0.51582 points~42.371422 time=1.35
+fp,fa_5.in,101,v14,1.35,39.7099291113,anneal: iters=21264640 accepted=109741 T0=0.000622 | anneal: iters=781056 accepted=511 T0=0.000208 | final F=10.303306 cost/B=0.82567 points~39.709929 time=1.35
+fp,fb_0.in,101,rep@1,1.35,39.9238588576,rep 1 21512192 0 0 0.12000 0 0 | anneal: iters=730112 accepted=729 T0=0.000207 | final F=10.315686 cost/B=0.82500 points~39.923859 time=1.35
+fp,fd_3.in,101,rep@2,1.35,39.9734565421,rep 2 23461888 278 741 0.21948 51 0 | anneal: iters=861440 accepted=566 T0=0.000208 | final F=10.307029 cost/B=0.82546 points~39.973457 time=1.35
+hard,h05a_q2_049.in,101,v14,1.35,36.2101001171,anneal: iters=19755776 accepted=98630 T0=0.000647 | anneal: iters=721664 accepted=650 T0=0.000222 | final F=10.229620 cost/B=0.65813 points~36.210100 time=1.35
+fp,fa_0.in,101,v14,1.35,39.8503470263,anneal: iters=24436992 accepted=129047 T0=0.000623 | anneal: iters=845056 accepted=468 T0=0.000209 | final F=10.292943 cost/B=0.82547 points~39.850347 time=1.35
+hard,h03b_q2_009.in,101,rep@2,1.35,46.6003545190,rep 2 22847488 229 700 0.15331 38 0 | anneal: iters=848128 accepted=632 T0=0.000239 | final F=10.231983 cost/B=0.48125 points~46.600355 time=1.35
+hard,h00a_q2_027.in,101,rep@1,1.35,33.1862755147,rep 1 19537920 0 0 0.12000 0 0 | anneal: iters=792064 accepted=596 T0=0.000219 | final F=10.126157 cost/B=0.81307 points~33.186276 time=1.35
+hard,h09b_q2_030.in,101,v14,1.35,44.5262418136,anneal: iters=24188928 accepted=132523 T0=0.000684 | anneal: iters=785152 accepted=628 T0=0.000234 | final F=10.191503 cost/B=0.61078 points~44.526242 time=1.35
+fp,fd_5.in,101,v14,1.35,39.8578034312,anneal: iters=23243264 accepted=127195 T0=0.000636 | anneal: iters=704512 accepted=515 T0=0.000208 | final F=10.299755 cost/B=0.82506 points~39.857803 time=1.35
+hard,h00b_q2_027.in,101,rep@1,1.35,33.9916463948,rep 1 19193856 0 0 0.12000 0 0 | anneal: iters=625920 accepted=536 T0=0.000239 | final F=9.925158 cost/B=0.78916 points~33.991646 time=1.35
+hard,h07b_q2_006.in,101,rep@3,1.35,44.2613242288,rep 3 19275776 106 596 0.07146 15 0 | anneal: iters=611328 accepted=531 T0=0.000238 | final F=10.194440 cost/B=0.53859 points~44.261324 time=1.35
+fp,fc_5.in,101,rep@4,1.35,46.7051675182,rep 4 19144704 0 0 0.12000 0 13 | anneal: iters=695552 accepted=384 T0=0.000207 | final F=10.466866 cost/B=0.67837 points~46.705168 time=1.35
+fp,fc_0.in,101,rep@1,1.35,46.2433787258,rep 1 17678336 0 0 0.12000 0 0 | anneal: iters=728064 accepted=455 T0=0.000207 | final F=10.453096 cost/B=0.67341 points~46.243379 time=1.35
+fp,fd_0.in,101,v14,1.35,39.5394541211,anneal: iters=22645504 accepted=124303 T0=0.000636 | anneal: iters=750080 accepted=444 T0=0.000209 | final F=10.285526 cost/B=0.82689 points~39.539454 time=1.35
+hard,h00a_q2_027.in,101,v14,1.35,33.1926022717,anneal: iters=19194112 accepted=94892 T0=0.00066 | anneal: iters=702720 accepted=519 T0=0.000218 | final F=10.126348 cost/B=0.81793 points~33.192602 time=1.35
+hard,h03b_q2_009.in,101,v14,1.35,46.5553982266,anneal: iters=22608896 accepted=119852 T0=0.000739 | anneal: iters=797952 accepted=714 T0=0.000239 | final F=10.231017 cost/B=0.48068 points~46.555398 time=1.35
+hard,h03b_q2_009.in,101,rep@3,1.35,46.5641266624,rep 3 21102592 200 658 0.16372 24 0 | anneal: iters=753664 accepted=519 T0=0.000238 | final F=10.231205 cost/B=0.48211 points~46.564127 time=1.35
+hard,h01a_q2_041.in,101,v14,1.35,40.7518411657,anneal: iters=16332800 accepted=83250 T0=0.000652 | anneal: iters=419840 accepted=301 T0=0.000216 | final F=10.315962 cost/B=0.65069 points~40.751841 time=1.35
+hard,h01b_q2_041.in,101,rep@1,1.35,41.8522225916,rep 1 16154624 0 0 0.12000 0 0 | anneal: iters=470784 accepted=551 T0=0.000236 | final F=10.118682 cost/B=0.64036 points~41.852223 time=1.35
+fp,fa_3.in,101,v14,1.35,39.7500888900,anneal: iters=21924096 accepted=117479 T0=0.000619 | anneal: iters=577536 accepted=279 T0=0.000208 | final F=10.306070 cost/B=0.82631 points~39.750089 time=1.35
+fp,fa_0.in,101,rep@2,1.35,39.7646445453,rep 2 20799488 243 660 0.18384 48 0 | anneal: iters=780288 accepted=432 T0=0.000209 | final F=10.290790 cost/B=0.82548 points~39.764645 time=1.35
+hard,h08b_q2_014.in,101,rep@4,1.35,34.4138154180,rep 4 19759104 0 0 0.12000 0 13 | anneal: iters=754432 accepted=672 T0=0.000235 | final F=9.933620 cost/B=0.74033 points~34.413815 time=1.35
+fp,fc_4.in,101,rep@3,1.35,46.1511076331,rep 3 19259392 180 625 0.14295 23 0 | anneal: iters=784128 accepted=464 T0=0.000208 | final F=10.447777 cost/B=0.67732 points~46.151108 time=1.35
+fp,fb_1.in,101,rep@4,1.35,39.2232475739,rep 4 21815296 0 0 0.12000 0 15 | anneal: iters=717312 accepted=419 T0=0.000209 | final F=10.286598 cost/B=0.82710 points~39.223248 time=1.35
+fp,fb_4.in,101,rep@2,1.35,39.0105440007,rep 2 21233664 296 663 0.32114 75 0 | anneal: iters=713984 accepted=371 T0=0.000209 | final F=10.280894 cost/B=0.82535 points~39.010544 time=1.35
+hard,h02b_q2_045.in,101,rep@1,1.35,35.7168292817,rep 1 21176320 0 0 0.12000 0 0 | anneal: iters=745216 accepted=604 T0=0.000236 | final F=9.959871 cost/B=0.79949 points~35.716829 time=1.35
+hard,h00a_q2_027.in,101,rep@4,1.35,32.9648724590,rep 4 18128896 0 0 0.12000 0 12 | anneal: iters=690688 accepted=554 T0=0.000219 | final F=10.119464 cost/B=0.81381 points~32.964872 time=1.35
+fp,fc_3.in,101,rep@2,1.35,46.2506387194,rep 2 20119552 286 664 0.30739 79 0 | anneal: iters=756992 accepted=467 T0=0.000206 | final F=10.461748 cost/B=0.68379 points~46.250639 time=1.35
+hard,h05a_q2_049.in,101,rep@3,1.35,36.0006795840,rep 3 17113088 53 559 0.04494 4 0 | anneal: iters=693504 accepted=591 T0=0.000223 | final F=10.223820 cost/B=0.65560 points~36.000680 time=1.35
+fp,fd_3.in,101,rep@3,1.35,39.8829064076,rep 3 22552576 254 715 0.23694 60 0 | anneal: iters=700160 accepted=468 T0=0.000208 | final F=10.304761 cost/B=0.82530 points~39.882906 time=1.35
+hard,h11b_q2_053.in,101,rep@4,1.35,42.5013548057,rep 4 20357120 0 0 0.12000 0 14 | anneal: iters=720896 accepted=632 T0=0.000247 | final F=10.157104 cost/B=0.50867 points~42.501355 time=1.35
+fp,fa_5.in,101,rep@3,1.35,39.7253490941,rep 3 21323776 195 681 0.13505 33 0 | anneal: iters=771328 accepted=407 T0=0.000208 | final F=10.303694 cost/B=0.82613 points~39.725349 time=1.35
+fp,fb_2.in,101,rep@3,1.35,39.4786789083,rep 3 22413312 268 684 0.30339 57 0 | anneal: iters=847360 accepted=575 T0=0.00021 | final F=10.274697 cost/B=0.82511 points~39.478679 time=1.35
+fp,fa_2.in,101,rep@4,1.35,40.3810102600,rep 4 22913024 0 0 0.12000 0 15 | anneal: iters=763136 accepted=444 T0=0.000208 | final F=10.307352 cost/B=0.82470 points~40.381010 time=1.35
+hard,h09b_q2_030.in,101,rep@1,1.35,44.4469642771,rep 1 21954560 0 0 0.12000 0 0 | anneal: iters=738304 accepted=670 T0=0.000234 | final F=10.189721 cost/B=0.61168 points~44.446964 time=1.35
+fp,fb_0.in,101,rep@3,1.35,39.9646368941,rep 3 23019520 220 689 0.17947 54 0 | anneal: iters=723968 accepted=506 T0=0.000207 | final F=10.316707 cost/B=0.82477 points~39.964637 time=1.35
+fp,fb_1.in,101,rep@2,1.35,39.2845883873,rep 2 22675456 291 684 0.30206 74 0 | anneal: iters=713216 accepted=441 T0=0.000209 | final F=10.288160 cost/B=0.82582 points~39.284588 time=1.35
+fp,fd_1.in,101,rep@2,1.35,40.2439960143,rep 2 22380544 258 677 0.21756 62 0 | anneal: iters=719104 accepted=521 T0=0.000208 | final F=10.311698 cost/B=0.82484 points~40.243996 time=1.35
+fp,fc_1.in,101,rep@3,1.35,46.1787936391,rep 3 18333696 211 595 0.22287 38 0 | anneal: iters=688384 accepted=395 T0=0.000205 | final F=10.478308 cost/B=0.67971 points~46.178794 time=1.35
+hard,h00b_q2_027.in,101,v14,1.35,34.1200683734,anneal: iters=20221952 accepted=102917 T0=0.000732 | anneal: iters=712448 accepted=502 T0=0.000239 | final F=9.928929 cost/B=0.78889 points~34.120068 time=1.35
+fp,fa_1.in,101,rep@3,1.35,39.7184325899,rep 3 19677184 210 625 0.20065 38 0 | anneal: iters=717824 accepted=446 T0=0.000208 | final F=10.297127 cost/B=0.82608 points~39.718433 time=1.35
+hard,h11b_q2_053.in,101,v14,1.35,42.4767715187,anneal: iters=20276480 accepted=101806 T0=0.00073 | anneal: iters=727808 accepted=725 T0=0.000247 | final F=10.156526 cost/B=0.51026 points~42.476772 time=1.35
+hard,h08a_q2_014.in,101,v14,1.35,32.8069290497,anneal: iters=19124480 accepted=98759 T0=0.000631 | anneal: iters=646400 accepted=832 T0=0.000216 | final F=10.110414 cost/B=0.73952 points~32.806929 time=1.35
+fp,fd_5.in,101,rep@4,1.35,39.8998692575,rep 4 21594112 0 0 0.12000 0 14 | anneal: iters=746240 accepted=490 T0=0.000208 | final F=10.300809 cost/B=0.82514 points~39.899869 time=1.35
+fp,fd_0.in,101,rep@4,1.35,39.5798970748,rep 4 22118400 0 0 0.12000 0 15 | anneal: iters=735744 accepted=437 T0=0.000209 | final F=10.286548 cost/B=0.82580 points~39.579897 time=1.35
+hard,h02b_q2_045.in,101,v14,1.35,35.7869260876,anneal: iters=22909184 accepted=118254 T0=0.000715 | anneal: iters=829440 accepted=644 T0=0.000235 | final F=9.961831 cost/B=0.80162 points~35.786926 time=1.35
+hard,h08a_q2_014.in,101,rep@1,1.35,32.7949090000,rep 1 18669568 0 0 0.12000 0 0 | anneal: iters=697088 accepted=715 T0=0.000216 | final F=10.110047 cost/B=0.73864 points~32.794909 time=1.35
+hard,h11b_q2_053.in,101,rep@3,1.35,42.4633134415,rep 3 19324928 114 615 0.06870 10 0 | anneal: iters=754176 accepted=661 T0=0.000246 | final F=10.156209 cost/B=0.50967 points~42.463313 time=1.35
+hard,h06b_q2_004.in,101,rep@3,1.35,35.4038170607,rep 3 21200896 187 665 0.13012 34 0 | anneal: iters=699904 accepted=405 T0=0.000229 | final F=9.964500 cost/B=0.86682 points~35.403817 time=1.35
+fp,fa_3.in,101,rep@3,1.35,39.7684558945,rep 3 21495808 239 666 0.23488 53 0 | anneal: iters=781312 accepted=459 T0=0.000208 | final F=10.306532 cost/B=0.82646 points~39.768456 time=1.35
+fp,fa_1.in,101,v14,1.35,39.6878326830,anneal: iters=21665792 accepted=107394 T0=0.000627 | anneal: iters=733696 accepted=465 T0=0.000208 | final F=10.296356 cost/B=0.82736 points~39.687833 time=1.35
+hard,h02b_q2_045.in,101,rep@2,1.35,35.5626210398,rep 2 20873216 274 669 0.26375 60 0 | anneal: iters=726016 accepted=580 T0=0.000237 | final F=9.955544 cost/B=0.79910 points~35.562621 time=1.35
+hard,h06a_q2_004.in,101,rep@1,1.35,34.8564793229,rep 1 19636224 0 0 0.12000 0 0 | anneal: iters=734208 accepted=583 T0=0.000211 | final F=10.163069 cost/B=0.87302 points~34.856479 time=1.35
+hard,h09b_q2_030.in,101,rep@4,1.35,44.3928900713,rep 4 21479424 0 0 0.12000 0 14 | anneal: iters=764160 accepted=706 T0=0.000234 | final F=10.188504 cost/B=0.61222 points~44.392890 time=1.35
+fp,fd_5.in,101,rep@3,1.35,39.8473369804,rep 3 21823488 241 702 0.21852 51 0 | anneal: iters=778496 accepted=546 T0=0.000208 | final F=10.299492 cost/B=0.82503 points~39.847337 time=1.35
+hard,h05b_q2_049.in,101,rep@3,1.35,35.8389586489,rep 3 17408000 115 565 0.08292 11 0 | anneal: iters=745216 accepted=756 T0=0.000245 | final F=9.973512 cost/B=0.66584 points~35.838959 time=1.35
+fp,fb_4.in,101,rep@3,1.35,39.0413137353,rep 3 23134208 269 724 0.27018 54 0 | anneal: iters=721664 accepted=385 T0=0.000209 | final F=10.281683 cost/B=0.82519 points~39.041314 time=1.35
+hard,h11a_q2_053.in,101,rep@2,1.35,42.3831672358,rep 2 20889600 200 683 0.11792 19 0 | anneal: iters=710144 accepted=685 T0=0.000225 | final F=10.369989 cost/B=0.51365 points~42.383167 time=1.35
+hard,h05b_q2_049.in,101,v14,1.35,35.9818941188,anneal: iters=20772352 accepted=102721 T0=0.000728 | anneal: iters=669184 accepted=590 T0=0.000246 | final F=9.977492 cost/B=0.66534 points~35.981894 time=1.35
+fp,fa_4.in,101,rep@4,1.35,39.9856159640,rep 4 23363584 0 0 0.12000 0 15 | anneal: iters=706048 accepted=398 T0=0.000208 | final F=10.298882 cost/B=0.82535 points~39.985616 time=1.35
+hard,h09b_q2_030.in,101,rep@3,1.35,44.4211514199,rep 3 23076864 188 727 0.11263 22 0 | anneal: iters=745472 accepted=656 T0=0.000234 | final F=10.189140 cost/B=0.61202 points~44.421151 time=1.35
+hard,h03b_q2_009.in,101,rep@4,1.35,46.5725266174,rep 4 23003136 0 0 0.12000 0 15 | anneal: iters=738560 accepted=534 T0=0.000239 | final F=10.231385 cost/B=0.48080 points~46.572527 time=1.35
+fp,fa_5.in,101,rep@1,1.35,39.6316058066,rep 1 22102016 0 0 0.12000 0 0 | anneal: iters=880640 accepted=508 T0=0.000208 | final F=10.301331 cost/B=0.82673 points~39.631606 time=1.35
+fp,fb_2.in,101,v14,1.35,39.4063560492,anneal: iters=24495616 accepted=129592 T0=0.000627 | anneal: iters=876288 accepted=1416 T0=0.00021 | final F=10.272864 cost/B=0.82637 points~39.406356 time=1.35
+hard,h06b_q2_004.in,101,rep@1,1.35,35.2867959119,rep 1 22364160 0 0 0.12000 0 0 | anneal: iters=780800 accepted=528 T0=0.000229 | final F=9.961190 cost/B=0.87340 points~35.286796 time=1.35
+hard,h04a_q2_001.in,101,v14,1.35,45.2960469533,anneal: iters=19243520 accepted=98064 T0=0.000654 | anneal: iters=823808 accepted=744 T0=0.000217 | final F=10.430334 cost/B=0.51223 points~45.296047 time=1.35
+hard,h06b_q2_004.in,101,v14,1.35,35.5516917662,anneal: iters=23784960 accepted=120768 T0=0.000669 | anneal: iters=860416 accepted=602 T0=0.000229 | final F=9.968668 cost/B=0.86738 points~35.551692 time=1.35
+fp,fd_0.in,101,rep@3,1.35,39.5939396341,rep 3 23085056 234 728 0.17636 43 0 | anneal: iters=853248 accepted=556 T0=0.00021 | final F=10.286903 cost/B=0.82657 points~39.593940 time=1.35
+hard,h11a_q2_053.in,101,rep@1,1.35,42.3373069020,rep 1 21602304 0 0 0.12000 0 0 | anneal: iters=751360 accepted=640 T0=0.000225 | final F=10.368907 cost/B=0.51579 points~42.337307 time=1.35
+hard,h05b_q2_049.in,101,rep@2,1.35,35.8043348269,rep 2 19709952 217 637 0.15033 18 0 | anneal: iters=730624 accepted=609 T0=0.000246 | final F=9.972545 cost/B=0.66362 points~35.804335 time=1.35
+hard,h07b_q2_006.in,101,rep@2,1.35,44.2615564309,rep 2 22183936 307 707 0.33112 71 0 | anneal: iters=662272 accepted=654 T0=0.000238 | final F=10.194445 cost/B=0.54495 points~44.261556 time=1.35
+hard,h07a_q2_006.in,101,rep@3,1.35,43.7534291030,rep 3 20430848 166 658 0.11287 15 0 | anneal: iters=692224 accepted=600 T0=0.000217 | final F=10.404104 cost/B=0.56661 points~43.753429 time=1.35
+fp,fa_0.in,101,rep@1,1.35,39.7926028588,rep 1 23904256 0 0 0.12000 0 0 | anneal: iters=775168 accepted=520 T0=0.000209 | final F=10.291493 cost/B=0.82568 points~39.792603 time=1.35
+fp,fb_3.in,101,rep@2,1.35,38.7216859372,rep 2 21938176 222 680 0.14675 37 0 | anneal: iters=763904 accepted=410 T0=0.00021 | final F=10.270322 cost/B=0.82506 points~38.721686 time=1.35
+hard,h05a_q2_049.in,101,rep@1,1.35,35.8731606821,rep 1 17563648 0 0 0.12000 0 0 | anneal: iters=692992 accepted=663 T0=0.000223 | final F=10.220271 cost/B=0.65474 points~35.873161 time=1.35
+fp,fb_0.in,101,rep@4,1.35,40.0344744246,rep 4 24158208 0 0 0.12000 0 15 | anneal: iters=865792 accepted=584 T0=0.000207 | final F=10.318453 cost/B=0.82485 points~40.034474 time=1.35
+hard,h03a_q2_009.in,101,rep@4,1.35,44.7665354904,rep 4 18825216 0 0 0.12000 0 12 | anneal: iters=815872 accepted=641 T0=0.000219 | final F=10.421195 cost/B=0.48256 points~44.766535 time=1.35
+hard,h10b_q2_007.in,101,rep@1,1.35,36.8589667221,rep 1 17547264 0 0 0.12000 0 0 | anneal: iters=793088 accepted=836 T0=0.000237 | final F=9.991979 cost/B=0.74053 points~36.858967 time=1.35
+hard,h01b_q2_041.in,101,rep@2,1.35,41.6322113620,rep 2 17039360 202 520 0.19290 36 0 | anneal: iters=772096 accepted=728 T0=0.000236 | final F=10.113411 cost/B=0.64203 points~41.632211 time=1.35
+fp,fb_4.in,101,rep@1,1.35,39.0672204350,rep 1 22609920 0 0 0.12000 0 0 | anneal: iters=795648 accepted=543 T0=0.000209 | final F=10.282346 cost/B=0.82568 points~39.067220 time=1.35
+fp,fa_4.in,101,rep@1,1.35,39.9817166713,rep 1 24313856 0 0 0.12000 0 0 | anneal: iters=780544 accepted=517 T0=0.000209 | final F=10.298784 cost/B=0.82547 points~39.981717 time=1.35
+hard,h06b_q2_004.in,101,rep@2,1.35,35.3360012778,rep 2 23076864 275 729 0.21614 64 0 | anneal: iters=792320 accepted=580 T0=0.00023 | final F=9.962583 cost/B=0.86550 points~35.336001 time=1.35
+hard,h07a_q2_006.in,101,v14,1.35,43.8866817414,anneal: iters=22429440 accepted=111178 T0=0.000646 | anneal: iters=769792 accepted=743 T0=0.000217 | final F=10.407144 cost/B=0.56648 points~43.886682 time=1.35
+hard,h10b_q2_007.in,101,rep@4,1.35,37.0160212490,rep 4 19652608 0 0 0.12000 0 13 | anneal: iters=703744 accepted=756 T0=0.000236 | final F=9.996231 cost/B=0.74422 points~37.016021 time=1.35
+fp,fa_0.in,101,rep@3,1.35,39.7810749566,rep 3 23773184 229 756 0.15705 42 0 | anneal: iters=814848 accepted=481 T0=0.000209 | final F=10.291203 cost/B=0.82635 points~39.781075 time=1.35
+fp,fd_2.in,101,rep@4,1.35,40.0007346358,rep 4 24952832 0 0 0.12000 0 16 | anneal: iters=796672 accepted=566 T0=0.000209 | final F=10.298915 cost/B=0.82544 points~40.000735 time=1.35
+fp,fb_4.in,101,rep@4,1.35,38.9828208391,rep 4 21848064 0 0 0.12000 0 14 | anneal: iters=707072 accepted=640 T0=0.000209 | final F=10.280183 cost/B=0.82557 points~38.982821 time=1.35
+hard,h03a_q2_009.in,101,v14,1.35,44.8984570843,anneal: iters=19758592 accepted=103569 T0=0.000666 | anneal: iters=702720 accepted=517 T0=0.000219 | final F=10.424137 cost/B=0.48119 points~44.898457 time=1.35
+fp,fd_4.in,101,rep@2,1.35,39.4331336317,rep 2 21635072 240 673 0.18065 29 0 | anneal: iters=788224 accepted=445 T0=0.00021 | final F=10.281288 cost/B=0.82451 points~39.433134 time=1.35
+fp,fb_3.in,101,rep@4,1.35,38.6773635909,rep 4 20389888 0 0 0.12000 0 13 | anneal: iters=769024 accepted=419 T0=0.00021 | final F=10.269176 cost/B=0.82519 points~38.677364 time=1.35
+fp,fc_5.in,101,rep@3,1.35,46.6647443696,rep 3 20029440 230 642 0.22730 45 0 | anneal: iters=745728 accepted=495 T0=0.000206 | final F=10.466000 cost/B=0.67681 points~46.664744 time=1.35
+hard,h11b_q2_053.in,101,rep@2,1.35,42.4920430059,rep 2 19054592 143 595 0.08475 12 0 | anneal: iters=743168 accepted=707 T0=0.000247 | final F=10.156885 cost/B=0.50896 points~42.492043 time=1.35
+hard,h00a_q2_027.in,101,rep@2,1.35,33.1639993349,rep 2 19488768 182 619 0.11948 28 0 | anneal: iters=772608 accepted=774 T0=0.000219 | final F=10.125486 cost/B=0.80921 points~33.163999 time=1.35
+hard,h03a_q2_009.in,101,rep@3,1.35,44.8392658677,rep 3 19021824 158 589 0.11948 20 0 | anneal: iters=644096 accepted=472 T0=0.000219 | final F=10.422818 cost/B=0.48148 points~44.839266 time=1.35
+hard,h05b_q2_049.in,101,rep@4,1.35,35.9445879397,rep 4 18710528 0 0 0.12000 0 12 | anneal: iters=644096 accepted=585 T0=0.000246 | final F=9.976455 cost/B=0.66303 points~35.944588 time=1.35
+hard,h05a_q2_049.in,101,rep@4,1.35,36.0792816473,rep 4 18456576 0 0 0.12000 0 13 | anneal: iters=604416 accepted=503 T0=0.000222 | final F=10.226001 cost/B=0.65235 points~36.079282 time=1.35
+fp,fa_4.in,101,rep@3,1.35,40.0082231562,rep 3 23068672 255 709 0.23955 49 0 | anneal: iters=687872 accepted=403 T0=0.000208 | final F=10.299447 cost/B=0.82550 points~40.008223 time=1.35
+fp,fb_2.in,101,rep@2,1.35,39.4950083053,rep 2 23330816 256 725 0.18344 50 0 | anneal: iters=703744 accepted=436 T0=0.00021 | final F=10.275111 cost/B=0.82513 points~39.495008 time=1.35
+hard,h03b_q2_009.in,101,rep@1,1.35,46.5578060179,rep 1 22241280 0 0 0.12000 0 0 | anneal: iters=731136 accepted=489 T0=0.000239 | final F=10.231069 cost/B=0.48188 points~46.557806 time=1.35
+hard,h10b_q2_007.in,101,rep@2,1.35,36.7510118733,rep 2 17145856 183 521 0.15843 30 0 | anneal: iters=641024 accepted=664 T0=0.000237 | final F=9.989046 cost/B=0.74621 points~36.751012 time=1.35
+fp,fa_3.in,101,rep@1,1.35,39.6984733775,rep 1 21127168 0 0 0.12000 0 0 | anneal: iters=673792 accepted=377 T0=0.000208 | final F=10.304771 cost/B=0.82631 points~39.698473 time=1.35
+fp,fc_4.in,101,rep@4,1.35,46.1763685900,rep 4 20373504 0 0 0.12000 0 14 | anneal: iters=711424 accepted=484 T0=0.000208 | final F=10.448324 cost/B=0.67442 points~46.176369 time=1.35
+fp,fa_2.in,101,rep@1,1.35,40.3661125472,rep 1 22667264 0 0 0.12000 0 0 | anneal: iters=727552 accepted=414 T0=0.000208 | final F=10.306983 cost/B=0.82456 points~40.366113 time=1.35
+hard,h09a_q2_030.in,101,v14,1.35,43.8108224772,anneal: iters=21812992 accepted=117905 T0=0.000633 | anneal: iters=703488 accepted=506 T0=0.000215 | final F=10.391412 cost/B=0.61752 points~43.810822 time=1.35
+hard,h07b_q2_006.in,101,v14,1.35,44.3354198956,anneal: iters=22211328 accepted=119912 T0=0.000712 | anneal: iters=800000 accepted=639 T0=0.000238 | final F=10.196113 cost/B=0.54611 points~44.335420 time=1.35
+fp,fa_4.in,101,v14,1.35,39.9986627842,anneal: iters=23927040 accepted=130177 T0=0.000623 | anneal: iters=797696 accepted=492 T0=0.000208 | final F=10.299208 cost/B=0.82562 points~39.998663 time=1.35
+fp,fc_2.in,101,rep@3,1.35,51.1545803933,rep 3 21045248 183 679 0.12239 24 0 | anneal: iters=849408 accepted=601 T0=0.000207 | final F=10.555714 cost/B=0.58418 points~51.154580 time=1.35
+hard,h10a_q2_007.in,101,rep@2,1.35,36.5897261697,rep 2 17145856 99 540 0.06461 13 0 | anneal: iters=791040 accepted=804 T0=0.000217 | final F=10.202543 cost/B=0.74105 points~36.589726 time=1.35
+fp,fb_5.in,101,rep@2,1.35,39.8170225480,rep 2 24256512 341 751 0.41845 95 0 | anneal: iters=833792 accepted=555 T0=0.000209 | final F=10.291355 cost/B=0.82481 points~39.817023 time=1.35
+hard,h02a_q2_045.in,101,rep@1,1.35,37.1997131186,rep 1 21823488 0 0 0.12000 0 0 | anneal: iters=856832 accepted=633 T0=0.000213 | final F=10.245444 cost/B=0.76839 points~37.199713 time=1.35
+hard,h04b_q2_001.in,101,rep@4,1.35,45.9239953628,rep 4 20193280 0 0 0.12000 0 13 | anneal: iters=761344 accepted=659 T0=0.000239 | final F=10.216091 cost/B=0.50504 points~45.923995 time=1.35
+hard,h02a_q2_045.in,101,rep@3,1.35,37.3173428271,rep 3 21544960 227 686 0.18956 37 0 | anneal: iters=647168 accepted=490 T0=0.000213 | final F=10.248601 cost/B=0.76844 points~37.317343 time=1.35
+hard,h11a_q2_053.in,101,rep@4,1.35,42.3594182734,rep 4 20078592 0 0 0.12000 0 14 | anneal: iters=725760 accepted=649 T0=0.000225 | final F=10.369429 cost/B=0.51411 points~42.359418 time=1.35
+fp,fd_0.in,101,rep@2,1.35,39.5443405299,rep 2 23134208 292 718 0.26899 63 0 | anneal: iters=717312 accepted=476 T0=0.000209 | final F=10.285650 cost/B=0.82666 points~39.544341 time=1.35
+hard,h09a_q2_030.in,101,rep@3,1.35,44.0318262118,rep 3 21774336 184 692 0.11715 25 0 | anneal: iters=721152 accepted=617 T0=0.000215 | final F=10.396444 cost/B=0.61760 points~44.031826 time=1.35
+fp,fa_4.in,101,rep@2,1.35,40.0394635653,rep 2 23027712 227 714 0.13955 42 0 | anneal: iters=754944 accepted=518 T0=0.000209 | final F=10.300228 cost/B=0.82532 points~40.039464 time=1.35

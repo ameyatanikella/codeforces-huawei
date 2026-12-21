@@ -1,0 +1,30 @@
+88 355433176 bytes 72 nonzero
+train 36769/1565813 heldout 10737/495135
+static r-1 t-1 n 10737 coverage 0.9894 CE 3.45389 rank 7.767 top 0.2392 top5 0.5893 top12 0.8014
+freq r-1 t-1 n 10737 coverage 0.9894 CE 2.10666 rank 4.038 top 0.4532 top5 0.8181 top12 0.9246
+start r0 join=-0.125 reg=1.594 plus=-1.374 tax=-0.679 freq=0.970 arr=0.026 age=-0.350 never=-0.152 mx=0.030 mn=-0.029 vol=0.024 dist=-0.333 span=0.084 static=0.594 staticIn=0.340
+start r0 t-1 n 5382 coverage 0.9879 CE 1.79548 rank 3.490 top 0.4677 top5 0.8350 top12 0.9402
+deriv r0 join=-0.115 reg=1.608 plus=-1.314 tax=-0.641 freq=0.962 arr=0.036 age=-0.340 never=-0.169 mx=0.029 mn=-0.029 vol=0.024 dist=-0.335 span=0.085 static=0.590 staticIn=0.342 score=0.033 hard=-0.032 tokens=0.039 risk=0.004 incr=-0.001 z=0.001
+deriv r0 t-1 n 5382 coverage 0.9879 CE 1.79409 rank 3.481 top 0.4697 top5 0.8348 top12 0.9389
+time r0 join=-0.027 reg=1.667 plus=-1.067 tax=-0.740 freq=0.887 arr=0.150 age=-0.047 never=-0.215 mx=0.015 mn=-0.031 vol=0.025 dist=-0.379 span=0.054 static=0.542 staticIn=0.350 time=0.984 first=-0.968 beta=0.778 avgT=-1.667 warm=-0.012 cold=-0.028 odds=-0.070 wall=-0.395 var=-0.201
+time r0 t-1 n 5382 coverage 0.9879 CE 1.77957 rank 3.453 top 0.4688 top5 0.8384 top12 0.9433
+full r0 join=-0.021 reg=1.677 plus=-1.020 tax=-0.699 freq=0.876 arr=0.150 age=-0.046 never=-0.226 mx=0.015 mn=-0.031 vol=0.025 dist=-0.378 span=0.056 static=0.539 staticIn=0.350 time=0.972 first=-1.005 beta=0.782 avgT=-1.604 warm=-0.023 cold=-0.010 odds=-0.087 wall=-0.386 var=-0.186 score=0.024 hard=-0.026 tokens=0.039 risk=0.005 incr=-0.001 z=0.001
+full r0 t-1 n 5382 coverage 0.9879 CE 1.77879 rank 3.455 top 0.4712 top5 0.8384 top12 0.9424
+full r0 t13 n 1453 coverage 0.9814 CE 1.83498 rank 3.865 top 0.4439 top5 0.8176 top12 0.9264
+full r0 t30 n 1181 coverage 0.9890 CE 1.76373 rank 3.443 top 0.4818 top5 0.8366 top12 0.9424
+full r0 t50 n 962 coverage 0.9906 CE 1.70779 rank 3.133 top 0.4906 top5 0.8586 top12 0.9522
+full r0 t70 n 913 coverage 0.9901 CE 1.76067 rank 3.246 top 0.4797 top5 0.8510 top12 0.9529
+full r0 t90 n 873 coverage 0.9920 CE 1.80365 rank 3.371 top 0.4719 top5 0.8396 top12 0.9473
+start r1 join=-0.114 reg=1.731 plus=-1.524 tax=-0.509 freq=0.930 arr=0.069 age=-0.334 never=-0.290 mx=0.040 mn=-0.039 vol=0.038 dist=-0.160 span=0.074 static=0.569 staticIn=0.280
+start r1 t-1 n 5355 coverage 0.9908 CE 1.81946 rank 3.585 top 0.4568 top5 0.8314 top12 0.9417
+deriv r1 join=-0.108 reg=1.738 plus=-1.500 tax=-0.494 freq=0.927 arr=0.075 age=-0.327 never=-0.298 mx=0.039 mn=-0.039 vol=0.038 dist=-0.166 span=0.073 static=0.568 staticIn=0.280 score=0.032 hard=-0.031 tokens=0.017 risk=0.003 incr=-0.003 z=0.000
+deriv r1 t-1 n 5355 coverage 0.9908 CE 1.81838 rank 3.582 top 0.4570 top5 0.8327 top12 0.9419
+time r1 join=-0.025 reg=1.802 plus=-1.223 tax=-0.572 freq=0.906 arr=0.205 age=-0.045 never=-0.140 mx=0.028 mn=-0.041 vol=0.038 dist=-0.206 span=0.041 static=0.557 staticIn=0.265 time=1.027 first=-0.722 beta=0.762 avgT=-1.453 warm=0.058 cold=-0.149 odds=0.005 wall=-0.425 var=-0.367
+time r1 t-1 n 5355 coverage 0.9908 CE 1.80083 rank 3.523 top 0.4635 top5 0.8345 top12 0.9445
+full r1 join=-0.023 reg=1.806 plus=-1.207 tax=-0.556 freq=0.902 arr=0.205 age=-0.044 never=-0.143 mx=0.027 mn=-0.041 vol=0.038 dist=-0.210 span=0.041 static=0.555 staticIn=0.265 time=1.027 first=-0.732 beta=0.760 avgT=-1.429 warm=0.052 cold=-0.139 odds=-0.005 wall=-0.415 var=-0.361 score=0.021 hard=-0.024 tokens=0.016 risk=0.004 incr=-0.001 z=0.001
+full r1 t-1 n 5355 coverage 0.9908 CE 1.80048 rank 3.527 top 0.4648 top5 0.8364 top12 0.9434
+full r1 t13 n 1438 coverage 0.9812 CE 1.94128 rank 4.211 top 0.4346 top5 0.7900 top12 0.9166
+full r1 t30 n 1169 coverage 0.9914 CE 1.75286 rank 3.355 top 0.4850 top5 0.8469 top12 0.9461
+full r1 t50 n 993 coverage 0.9950 CE 1.74639 rank 3.155 top 0.4723 top5 0.8570 top12 0.9557
+full r1 t70 n 864 coverage 0.9942 CE 1.69701 rank 3.306 top 0.4919 top5 0.8588 top12 0.9572
+full r1 t90 n 891 coverage 0.9978 CE 1.79918 rank 3.292 top 0.4523 top5 0.8530 top12 0.9562

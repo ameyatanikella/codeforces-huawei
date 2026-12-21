@@ -1,0 +1,5 @@
+exec(Path('offline.py').read_text())
+rep('    ll prevO=s.PO[a[i]],prevP=s.PP[a[i]];','    ll prevO=0,prevP=0;')
+rep('     Bits r=v.done.m[k];','     Bits r=~v.done.m[k];')
+rep('prevO-=o[j];prevP-=p[j];','prevO+=o[j];prevP+=p[j];')
+rep(' int best=-1;\n  for(int j=i-1;', ' int best=-1;\n  for(int j=i-1;')

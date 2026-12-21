@@ -1,0 +1,11 @@
+juniperV juniperM wakeF wakeD 100 local cases 28 versions falcon to teal
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.210 +0.179 +0.157 +0.11 +0.31  213/378  56.3 0.2840 0.7370
+score          -0.012 -0.003 -0.033 -0.18 +0.06  190/378  50.3 0.9565 1.0000
+lower risk     -0.222 -0.256 -0.230 -0.31 -0.15  157/378  41.5 0.2650 0.7000
+quality        +0.027 +0.041 +0.077 -0.04 +0.12  194/378  51.3 0.9025 1.0000
+rank           +0.012 +0.023 -0.026 -0.13 +0.12  191/377  50.7 0.9545 1.0000
+omitting a single test lower bill range 0.086 to 0.275
+omitting a single test score range -0.083 to 0.066
+bill r minus mean r +0.221 with exploratory percentile interval -0.239, +0.710
+cost-risk r -0.279 score-controlled r 0.214

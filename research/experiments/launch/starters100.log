@@ -1,0 +1,6 @@
+bw         n 100 avg +0.00042 SE 0.00304 wins 42 overlap 0.813 avg passes 0.0
+deep       n 100 avg -0.00449 SE 0.00405 wins 36 overlap 0.798 avg passes 0.0
+fw         n 100 avg +0.00065 SE 0.00266 wins 46 overlap 0.796 avg passes 0.0
+repeat     n 100 avg +0.00136 SE 0.00193 wins 36 overlap 0.817 avg passes 0.0
+v36d       n 100 avg -0.00359 SE 0.00401 wins 43 overlap 0.798 avg passes 0.0
+v38        n 100 avg -0.00136 SE 0.00193 wins 42 overlap 1.000 avg passes 0.0

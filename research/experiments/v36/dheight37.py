@@ -1,0 +1,5 @@
+exec(open('dpost37.py').read())
+exec(open('height37.py').read())
+height37()
+rep('int width=244,degree=15,span=112,cap=6;', 'int width=atoi(envs("WIDTH","244")),degree=atoi(envs("DEG","15")),span=atoi(envs("SPAN","112")),cap=atoi(envs("CAP","6"));')
+rep('double fee=0.188,noise=.044,','double fee=atof(envs("FEE",".188")),noise=atof(envs("NOISE",".044")),')

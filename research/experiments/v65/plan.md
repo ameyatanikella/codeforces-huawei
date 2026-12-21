@@ -1,0 +1,1 @@
+Optimize the priced objective over a graph of prefix sets before windows close. The current state, including its potentially infeasible suffix, anchors the comparison. Use an arc-specific position charge, verify the full reconstruction and recompute all window state. Retain the hard incumbent and final legal search. Compare against both controls.

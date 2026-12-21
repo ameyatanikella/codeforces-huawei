@@ -1,0 +1,17 @@
+Units: paired points per case ± standard error, twelve inputs, three seeds
+p03      new -      ref  +0.0346 ± 0.0175
+p03 newShort -      new  -0.1024 ± 0.0161
+p03 refShort -      ref  -0.0208 ± 0.0252
+p03 newShort -      ref  -0.0678 ± 0.0231
+p10      new -      ref  -0.0087 ± 0.0338
+p10 newShort -      new  -0.1004 ± 0.0308
+p10 refShort -      ref  -0.1188 ± 0.0223
+p10 newShort -      ref  -0.1090 ± 0.0433
+p23      new -      ref  +0.0084 ± 0.0241
+p23 newShort -      new  -0.2014 ± 0.0305
+p23 refShort -      ref  -0.2039 ± 0.0389
+p23 newShort -      ref  -0.1929 ± 0.0280
+all      new -      ref  +0.0115 ± 0.0149
+all newShort -      new  -0.1347 ± 0.0170
+all refShort -      ref  -0.1145 ± 0.0209
+all newShort -      ref  -0.1232 ± 0.0203

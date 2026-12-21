@@ -1,0 +1,5 @@
+1 2 3 valid: yes
+1 2 2 duplicate agent
+2 1 3 precedence constraint violated
+1 2 3 1 extra output token
+1 3 2 token-cost budget exceeded

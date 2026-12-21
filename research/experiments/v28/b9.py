@@ -1,0 +1,8 @@
+exec(open("b6.py").read().rsplit('put("lab.cpp")',1)[0])
+exec(open("b1.py").read().split('\n',1)[1].rsplit('put("lab.cpp")',1)[0])
+pre(' const double lose=2.4;', ''' const int creditN=atoi(envs("CREDIT","8"));''')
+rep(' const int freq=8;', ' const int freq=creditN;')
+rep(' const int freq=creditN;',' const int freq=atoi(envs("CREDIT","8"));')
+rep(' const int creditN=atoi(envs("CREDIT","8"));','')
+s=s.replace('"LEN","2"','"SPAN","2"').replace('"STEP","128"','"STEP","256"').replace('"AT",".36"','"AT",".5"')
+put("lab.cpp")

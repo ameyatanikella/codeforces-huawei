@@ -1,0 +1,19 @@
+LF, newlines, CRLF, local names, macros 64304 110 64414 59 49
+Verified zipwalk37 64414 9f1e6ebad9c84f257124e0c2fc64b56a216c07aad9756385f89001053b20a11d
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+trellis disagreement on test 6 expected 0.00147457 saw 0.0035997
+audit36.sh: line 9: 83526 Abort trap: 6           "$D/check36"

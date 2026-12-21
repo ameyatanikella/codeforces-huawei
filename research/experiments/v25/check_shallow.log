@@ -1,0 +1,8 @@
+Assertion failed: (attemptedLevel[5]&&acceptedLevel[5]), function main, file verify.cpp, line 177.
+paired 93954, rejected 92507
+level 0 entries 186461 accepts 93267
+level 1 entries 762 accepts 643
+level 2 entries 55 accepts 37
+level 3 entries 9 accepts 6
+level 4 entries 2 accepts 1
+level 5 entries 0 accepts 0

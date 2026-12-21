@@ -1,0 +1,28 @@
+52 75 24 all omit panels orchardC orchardT
+signal filter       pairs wins   pct    gain  leave 1 out min/max
+score  first        275  174  63.3 +0.0443 +0.0279 +0.0778 ties 1
+score  disagree     101   70  69.3 +0.0777 +0.0466 +0.0995 
+score  agree        174  104  59.8 +0.0250 +0.0031 +0.0683 
+score  both 1SE      45   32  71.1 +0.0434 -0.0108 +0.1481 
+rank   first        270  158  58.5 +0.0255 +0.0070 +0.0698 ties 6
+rank   disagree     114   68  59.6 +0.0358 +0.0089 +0.0806 
+rank   agree        156   90  57.7 +0.0179 -0.0119 +0.0744 
+rank   both 1SE      27   19  70.4 +0.0888 +0.0307 +0.1770 
+bill   first        275  151  54.9 +0.0195 +0.0058 +0.0399 ties 1
+bill   disagree     119   73  61.3 +0.0624 +0.0212 +0.0792 
+bill   agree        156   78  50.0 -0.0132 -0.0448 +0.0251 
+bill   both 1SE      71   23  32.4 -0.1045 -0.1501 -0.0499 
+52 75 24 trios omit panels orchardC orchardT
+signal filter       pairs wins   pct    gain  leave 1 out min/max
+score  first         24   16  66.7 +0.0594 +0.0360 +0.1134 ties 0
+score  disagree      12    8  66.7 +0.0368 -0.0028 +0.1046 
+score  agree         12    8  66.7 +0.0820 +0.0437 +0.1222 
+score  both 1SE       .       .       .       .      . 
+rank   first         24   15  62.5 +0.0564 +0.0326 +0.1101 ties 0
+rank   disagree      11    6  54.5 -0.0021 -0.0651 +0.1150 
+rank   agree         13    9  69.2 +0.1059 +0.0674 +0.1448 
+rank   both 1SE       1    0   0.0 -0.3600 -0.3600 -0.3600 
+bill   first         24   13  54.2 +0.0410 -0.0034 +0.0736 ties 0
+bill   disagree       9    5  55.6 +0.0146 -0.0346 +0.0854 
+bill   agree         15    8  53.3 +0.0569 -0.0158 +0.1145 
+bill   both 1SE       7    1  14.3 -0.1224 -0.2010 -0.0442 

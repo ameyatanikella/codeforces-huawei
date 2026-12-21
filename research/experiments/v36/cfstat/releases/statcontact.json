@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64436,
+  "crlf": 64533,
+  "lines": 97,
+  "name": "statcontact",
+  "readable_sha256": "09ee82b5868492b1557582955a9a27c6186bc896308c32a6f76af7f5d56f99cd",
+  "sha256": "827c34ee10d702046734940849274047aa9e91de408298529634b678b1af4b98"
+}

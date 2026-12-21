@@ -1,0 +1,886 @@
+; static bool CPU_BUDGET = false ;   [-extern "C" __declspec ( dllimport ) int __stdcall GetProcessTimes ( void * , void * , void * , void * , void * ) ; static double processCPU ( ) { uint64_t c = 0 , e = 0 , k = 0 , u = 0 ; if ( ! GetProcessTimes ( ( void * ) ( intptr_t ) - 1 , & c , & e , & k , & u ) ) return - 1 . 0 ; return ( double ) ( k + u ) * 1e - 7 ; } static double processCPU ( ) { rusage r ; if ( getrusage ( RUSAGE_SELF , & r ) ) return - 1 . 0 ; return r . ru_utime . tv_sec + r . ru_stime . tv_sec + 1e - 6 * ( r . ru_utime . tv_usec + r . ru_stime . tv_usec ) ; } static double elapsed ( ) { double wall = chrono : : duration < double > ( chrono : : steady_clock : : now ( ) - T_START ) . count ( ) ; if ( ! CPU_BUDGET ) return wall ; static double lastWall = - 1 . 0 , lastCPU = 0 . 0 ; if ( wall - lastWall > 0 . 005 ) { double c = processCPU ( ) ; lastCPU = c > = 0 . 0 ? c : wall ; lastWall = wall ; } double cpu = lastCPU + ( wall - lastWall ) ; return max ( cpu , wall * ( 4 . 75 / 4 . 82 ) ) ; }]   [+]   static double elapsed (
+. 0 / 9007199254740992 . 0 )   [-; } int]   [+Wo]   range ( int n
+22 ) ; size_t len = 0   [-; for ( ; ; ) { if (]   [+Zk ; ; Xb]   len = = IN
+( ) - len , stdin )   [-; if (]   [+Zs]   r = = 0
+) v = v * 10 +   [-( IN [ IP + + ] - ' 0 ' )]   [+Uf]   ; return v ;
+v * 10 + ( uint32_t )   [-( IN [ IP + + ] - ' 0 ' )]   [+Uf]   ; v * =
++ = scale * ( uint32_t )   [-( IN [ IP + + ] - ' 0 ' )]   [+Uf]   ; scale / =
+readReal ( ) { skipWs ( )   [-; double]   [+Vh]   v = 0 ;
+) v = v * 10 +   [-( IN [ IP + + ] - ' 0 ' ) ; if (]   [+Uf Zs]   IN [ IP ]
+. ' ) { IP + +   [-; double]   [+Vh]   f = 0 .
+9 ' ) { v + =   [-( IN [ IP + + ] - ' 0 ' )]   [+Uf]   * f ; f
+, U ; static inline uint32_t sr   [-( int a , int b )]   [+Y2]   { return ( a
+0 ) ? 0u : SR [   [-( size_t]   [+Zp]   ) a * N
+] ; } static inline double sv   [-( int a , int b )]   [+Y2]   { return ( a
+: ( double ) ( SR [   [-( size_t]   [+Zp]   ) a * N
+001 ; } static inline double rv   [-( int a , int b )]   [+Y2]   { return ( a
+: ( double ) ( SR [   [-( size_t]   [+Zp]   ) a * N
+) a * N + b ]   [-> > 17 )]   [+Vq]   * 0 . 001
+G , double invQG , double dG   [-) { if (]   [+Xb]   U = = 0
+dG ) - logq ( G )   [-; double]   [+Vh]   x = dG *
+, & bits , sizeof r )   [-; double]   [+Vh]   v = z >
+) { uint32_t v = SR [   [-( size_t]   [+Zp]   ) p [ k
+const vector < int > & p   [-) { if (]   [+Xb]   ( int ) p
+k < N ; k + +   [-) { if (]   [+Xb]   p [ k ]
+, DESC_BS ; static inline bool isAnc   [-( int a , int b ) { return ( ANC_BS [ ( size_t]   [+Y2 { return ( ANC_BS [ Zp]   ) a * ANC_W
+1ULL ; } static inline bool hasInter   [-( int a , int b )]   [+Y2]   { const uint64_t *
+uint64_t * da = & DESC_BS [   [-( size_t]   [+Zp]   ) a * ANC_W
+, * ab = & ANC_BS [   [-( size_t ) b * ANC_W ] ; for ( int]   [+Zp ) b * ANC_W ] Yy]   w = 0 ;
+false ; } static inline bool canBeAdj   [-( int a , int b )]   [+Y2]   { return a !
+( ! st . empty ( )   [-) { int]   [+Z9]   u = st .
+; topo . push_back ( u )   [-; for ( int]   [+Yy]   v : succ [
+) st . push_back ( v )   [-; } int]   [+Wo]   W = ( N
+; vector < uint64_t > desc (   [-( size_t]   [+Zp]   ) N * W
+W , 0 ) , anc (   [-( size_t]   [+Zp]   ) N * W
+) N * W , 0 )   [-; for ( int]   [+Yy]   i = N -
+> = 0 ; i - -   [-) { int]   [+Z9]   u = topo [
+int u = topo [ i ]   [-; for ( int]   [+Yy]   v : succ [
+[ u ] ) { desc [   [-( size_t]   [+Zp]   ) u * W
+< < ( v % 64 )   [-; for ( int]   [+Yy]   w = 0 ;
+; w + + ) desc [   [-( size_t]   [+Zp]   ) u * W
++ w ] | = desc [   [-( size_t]   [+Zp]   ) v * W
+i < N ; i + +   [-) { int]   [+Z9]   v = topo [
+int v = topo [ i ]   [-; for ( int]   [+Yy]   u : pred [
+[ v ] ) { anc [   [-( size_t]   [+Zp]   ) v * W
+< < ( u % 64 )   [-; for ( int]   [+Yy]   w = 0 ;
+; w + + ) anc [   [-( size_t]   [+Zp]   ) v * W
++ w ] | = anc [   [-( size_t]   [+Zp]   ) u * W
+) { uint64_t x = bs [   [-( size_t]   [+Zp]   ) u * W
++ w ] ; while ( x   [-) { int]   [+Z9]   b = __builtin_ctzll (
+; } } return out ; }   [-; for ( int]   [+Yy]   round = 0 ;
+> = 0 ; i - -   [-) { int]   [+Z9]   u = topo [
+= members ( desc , u )   [-; if ( d . empty ( ) ) continue ;]   [+Zs d . empty ( ) Zf]   vector < int >
+, hs . end ( ) )   [-; int]   [+Y8]   best = hi [
+int best = hi [ u ]   [-; for (]   [+Zk]   size_t k = 0
+best , hs [ k ] -   [-( int]   [+Up]   ) ( k +
+) ( k + 1 ) )   [-; if (]   [+Zs]   best < hi [
+i < N ; i + +   [-) { int]   [+Z9]   v = topo [
+= members ( anc , v )   [-; if ( a . empty ( ) ) continue ;]   [+Zs a . empty ( ) Zf]   vector < int >
+, ls . rend ( ) )   [-; int]   [+Y8]   best = lo [
+int best = lo [ v ]   [-; for (]   [+Zk]   size_t k = 0
+best , ls [ k ] +   [-( int]   [+Up]   ) ( k +
+) ( k + 1 ) )   [-; if (]   [+Zs]   best > lo [
+best ; changed = true ; }   [-} if (]   [+Vn]   ! changed ) break
+] ( int v , int k   [-) { if (]   [+Xb]   lo [ v ]
+) release ( u , start )   [-; for ( int]   [+Yy]   k = start ;
+[ k ] . clear ( )   [-; if (]   [+Zs]   ready . empty (
+) ; ready . pop ( )   [-; if (]   [+Zs]   h < k )
+out - > push_back ( v )   [-; for ( int]   [+Yy]   w : succ [
+< char > placed ( N )   [-; for ( int]   [+Yy]   v = 0 ;
+k < N ; + + k   [-) { int]   [+Z9]   count = 0 ,
+count = 0 , cut = k   [-; for (]   [+Zk]   ; cut < N
+count + = due [ cut ]   [-; if (]   [+Zs]   count > = cut
+double > : : infinity ( )   [-; for ( int]   [+Yy]   v = 0 ;
+v < N ; + + v   [-) { if (]   [+Xb]   placed [ v ]
+| hi [ v ] < k   [-) continue ;]   [+Zf]   double x = priority
+= priority ( last , v )   [-; if (]   [+Zs]   x > value )
+v ; value = x ; }   [-} if (]   [+Vn]   best < 0 )
+due [ hi [ best ] ]   [-; for ( int]   [+Yy]   v : succ [
+return listSchedule ( priority , [ ]   [-( int]   [+Up]   ) { } )
+. 0 ; static inline double wEdge   [-( int a , int b )]   [+Y2]   { return sv (
+push_back ( { b , c ,   [-( int]   [+Up]   ) g [ b
+push_back ( { a , 0 ,   [-( int]   [+Up]   ) g [ a
+< int > q { s }   [-; for (]   [+Zk]   size_t i = 0
+v , int t , double f   [-) { if (]   [+Xb]   v = = t
+it [ v ] ; i <   [-( int]   [+Up]   ) g [ v
+g [ v ] [ i ]   [-; if (]   [+Zs]   e . cap >
+f , e . cap ) )   [-; if (]   [+Zs]   d > 1e -
+; seen [ s ] = 1   [-; for (]   [+Zk]   size_t i = 0
+> left ( N , 0 )   [-; for ( int]   [+Yy]   v = 0 ;
+( ! pq . empty ( )   [-) { int]   [+Z9]   v = - pq
+; out . push_back ( v )   [-; for ( int]   [+Yy]   w : succ [
+> rem ( N , 1 )   [-; int]   [+Y8]   remCount = N ;
+) avail . push_back ( v )   [-; } int]   [+Wo]   zero = - 1
+int bestV = avail [ 0 ]   [-; for ( int]   [+Yy]   v : avail )
++ lambda * O [ v ]   [-; for ( int]   [+Yy]   iter = 0 ;
+iter < 40 ; iter + +   [-) { int]   [+Z9]   s = N ,
+Dinic d ( N + 2 )   [-; double]   [+Vh]   pos = 0 ;
+- lambda * O [ v ]   [-; if (]   [+Zs]   w > 0 )
+v , t , - w )   [-; for ( int]   [+Yy]   u : pred [
+. flow ( s , t )   [-; if (]   [+Zs]   pos - f <
+, C ( N , 0 )   [-; double]   [+Vh]   sp = 0 ,
+v ] ; cnt + + ;   [-} if (]   [+Vn]   ! cnt | |
+> part = smithWithin ( A )   [-; for ( int]   [+Yy]   v : part )
+0 ; remCount - - ; }   [-} if (]   [+Vn]   remCount > 0 )
+, 0 . 5 , 1000 }   [-; for ( double price : prices ) { if (]   [+Zk double price : prices Xb]   elapsed ( ) >
+= listSchedule ( value , picked )   [-; if (]   [+Zs]   validOrder ( order )
+> used ( n + 1 )   [-; for ( int]   [+Yy]   i = 1 ;
+double * row = & w [   [-( size_t]   [+Zp]   ) ( i0 -
+i0 - 1 ) * n ]   [-; for ( int]   [+Yy]   j = 1 ;
+i0 ] - v [ j ]   [-; if (]   [+Zs]   cur < minv [
+way [ j ] = j0 ;   [-} if (]   [+Vn]   minv [ j ]
+int > cycleCoverPath ( double & coverBound   [-) { int]   [+Z9]   n = N +
+; vector < double > w (   [-( size_t]   [+Zp]   ) n * n
+) n * n , FORBID )   [-; for ( int]   [+Yy]   a = 0 ;
+b < N ; b + +   [-) { if (]   [+Xb]   ! canBeAdj ( a
+! canBeAdj ( a , b )   [-) continue ; w [ ( size_t]   [+Zf w [ Zp]   ) a * n
+v < N ; v + +   [-) { if (]   [+Xb]   lo [ v ]
+] = = 0 ) w [   [-( size_t]   [+Zp]   ) N * n
+= N - 1 ) w [   [-( size_t]   [+Zp]   ) v * n
+< int > nxt ( n )   [-; for ( int]   [+Yy]   j = 1 ;
++ ) coverBound + = w [   [-( size_t]   [+Zp]   ) a * n
+end ( ) , - 1 )   [-; int]   [+Y8]   c = 0 ;
+( cyc [ s ] < 0   [-) { int]   [+Z9]   x = s ;
++ ; } return c ; }   [-; int]   [+Y8]   ncyc = label (
+) { double wa = w [   [-( size_t]   [+Zp]   ) a * n
+n + nxt [ a ] ]   [-; for ( int]   [+Yy]   b = a +
+) { double g = w [   [-( size_t]   [+Zp]   ) a * n
+[ b ] ] + w [   [-( size_t]   [+Zp]   ) b * n
+] ] - wa - w [   [-( size_t]   [+Zp]   ) b * n
+n + nxt [ b ] ]   [-; if (]   [+Zs]   g > best )
+int a , int c ) {   [-]   [+ll o = PO [ a ] , q = PP [ a ] ;]   for ( int k
+c ; k + + ) {   [-pos [ p [ k ]]   [+int v = p [ k ] ; pos [ v]   ] = k ;
+PO [ k + 1 ] =   [-PO [ k ] + O [ p [ k ] ]]   [+o + = data0 [ v ] . o]   ; PP [ k
+PP [ k + 1 ] =   [-PP [ k ] + PIN [ p [ k ] ]]   [+q + = data0 [ v ] . p]   ; } } double
+INV_B - 0 . 002 * E   [-; } int]   [+Wo]   at ( int k
+State & s , Move & m   [-) { int]   [+Z9]   a = m .
+. dEi = int ( ( n1   [-> > 17 ) + ( n2 > > 17 ) + ( n3 > > 17 )]   [+Vq + ( n2 Vq + ( n3 Vq]   ) - int (
+) ) - int ( ( o1   [-> > 17 ) + ( o2 > > 17 ) + ( o3 > > 17 )]   [+Vq + ( o2 Vq + ( o3 Vq]   ) ; ll OA
+& s , const Move & m   [-) { int]   [+Z9]   a = m .
+s . p [ k ] ]   [-) { int]   [+Z9]   q = s .
+= s . pos [ y ]   [-; if (]   [+Zs]   q > = b
+s . p [ k ] ]   [-) { int]   [+Z9]   q = s .
+= s . pos [ x ]   [-; if (]   [+Zs]   q > = a
+& s , const Move & m   [-) { int]   [+Z9]   a = m .
+& s , const Move & m   [-) { int]   [+Z9]   * p = s
+. b , t [ 505 ]   [-; if (]   [+Zs]   x < y )
+State & s , Move & m   [-) { int]   [+Z9]   p1 = m .
+. dEi = int ( ( n1   [-> > 17 ) + ( n2 > > 17 ) + ( n3 > > 17 ) + ( n4 > > 17 )]   [+Vq + ( n2 Vq + ( n3 Vq + ( n4 Vq]   ) - int (
+) ) - int ( ( o1   [-> > 17 ) + ( o2 > > 17 ) + ( o3 > > 17 ) + ( o4 > > 17 )]   [+Vq + ( o2 Vq + ( o3 Vq + ( o4 Vq]   ) ; ll OM
+& s , const Move & m   [-) { int]   [+Z9]   p1 = m .
+= s . p [ p2 ]   [-; for ( int]   [+Yy]   z : succ [
+int z : succ [ x ]   [-) { int]   [+Z9]   q = s .
+= s . pos [ z ]   [-; if (]   [+Zs]   q > p1 &
+int z : pred [ y ]   [-) { int]   [+Z9]   q = s .
+= s . pos [ z ]   [-; if (]   [+Zs]   q > = p1
+& s , const Move & m   [-) { int]   [+Z9]   p1 = m .
+= s . p [ p2 ]   [-; if (]   [+Zs]   hi [ x ]
+inline int pickDist ( RNG & rng   [-) { if (]   [+Xb]   N < = 1
+- 1 ) ; return 1 +   [-( int]   [+Up]   ) ( ( (
+u < N ; u + +   [-) { int]   [+Z9]   l = 0 ,
+0 ; ll a [ 505 ]   [-; for ( int]   [+Yy]   v = 0 ;
+) if ( u ! = v   [-) { if (]   [+Xb]   isAnc ( u ,
+k ] + a [ k ]   [-; int]   [+Y8]   x = lowP [
+, p + y + 1 )   [-; for ( int]   [+Yy]   k = x ;
+v < N ; v + +   [-) { int]   [+Z9]   l = max (
+highP [ v ] - 1 )   [-; if (]   [+Zs]   l > r )
+} ; while ( l < r   [-) { int]   [+Z9]   m = ( l
+j ] - bid [ j ]   [-; if (]   [+Zs]   q > best )
+> second ) second = q ;   [-} if (]   [+Vn]   second < - 10
+assign ( N , { } )   [-; for ( int]   [+Yy]   a = 0 ;
+& row = preferred [ a ]   [-; for ( int]   [+Yy]   b = 0 ;
+) row . push_back ( b )   [-; int]   [+Y8]   count = min (
+) ; } PREF . assign (   [-( size_t]   [+Zp]   ) N * 24
+. assign ( N , 0 )   [-; for ( int]   [+Yy]   a = 0 ;
+) { PREFN [ a ] =   [-( int]   [+Up]   ) preferred [ a
+, PREF . begin ( ) +   [-( size_t]   [+Zp]   ) a * 24
+next [ 505 ] [ 16 ]   [-; int]   [+Y8]   count = 0 ,
+State & s , RNG & rng   [-) { if (]   [+Xb]   N < 4 )
+1 < N ; + + i   [-) { int]   [+Z9]   a = s .
+, b ) * s . invQG   [-- 0 . 002 * rv ( a , b ) ; int]   [+V6 ( a , b ) Y8]   freq = 0 ;
++ ( N - 1 ) )   [-; double]   [+Vh]   thr = tmp [
+double thr = tmp [ qidx ]   [-; int]   [+Y8]   start = 0 ;
+i < N ; + + i   [-) { if (]   [+Xb]   i + 1 =
+1 < N ; + + k   [-) { int]   [+Z9]   a = s .
+. p [ k + 1 ]   [-; double]   [+Vh]   v = sv (
+, b ) * s . invQG   [-- 0 . 002 * rv]   [+V6]   ( a , b
+( shortlist ? 3650722201u : 2018634629u )   [-) { int x = ( int]   [+Z9 x = Up]   ) ( ( (
+16 ] ] , msk = -   [-( int]   [+Up]   ) ( ( BADN
+r1 = rng . next ( )   [-; int]   [+Y8]   prefDir = 0 ;
+r1 > > 32 ) < 1073741824u   [-) { int]   [+Z9]   v = recent .
+range ( recent . count ) ]   [-; if (]   [+Zs]   v < 0 )
+32 ) < 687194767u ) y =   [-( int]   [+Up]   ) ( ( (
+* cs ) > > 32 )   [-; int entry = PREF [ ( size_t]   [+Y8 entry = PREF [ Zp]   ) px * 24
+* 24 + rng . range (   [-( int]   [+Up]   ) k1 ) ]
+prefDir = entry > > 16 ;   [-} if (]   [+Vn]   y = = x
+r2 = rng . next ( )   [-; int]   [+Y8]   glim = ( shortlist
+N ; int gap = 1 +   [-( int]   [+Up]   ) ( ( (
+= ( prefDir = = 2 )   [-; if (]   [+Zs]   shortlist & & (
+42 ) & 7ULL ) < 3ULL   [-) { int]   [+Z9]   clen = sd ?
+[ px ] ; gap = clen   [-; } int]   [+Wo]   a1 = sd ?
+= 3 & & b1 < 1073741824u   [-) { int]   [+Z9]   p1 = rng .
+next ( ) > > 32 )   [-; int]   [+Y8]   len = 1 +
++ ( rl > = 3435973837u )   [-; if (]   [+Zs]   rl > = 3951369912u
++ rng . range ( 5 )   [-; int]   [+Y8]   d = pickDist (
+r = rng . next ( )   [-; int]   [+Y8]   x = rng .
+. range ( N ) , y   [-; if (]   [+Zs]   ( r & 7
+. range ( BADN ) ] ]   [-; int]   [+Y8]   u = s .
+= s . p [ x ]   [-; if (]   [+Zs]   ( r & 24
+[ u ] ) ) ) ]   [-& 65535]   [+Vm]   ] ; else if
+& recent . count > = 4   [-) { int]   [+Z9]   v = recent .
+range ( recent . count ) ]   [-; if (]   [+Zs]   v < 0 )
+= rng . range ( N )   [-; if (]   [+Zs]   y = = x
+( x + 1 , y )   [-; int]   [+Y8]   p = 1 +
++ rng . range ( width )   [-; if (]   [+Zs]   ( r & 192
+, q = coalBwd [ u ]   [-; if (]   [+Zs]   ( ( r >
+] ( int i , int j   [-) { int]   [+Z9]   x = s .
+dEi + = int ( ( t   [-> > 17 ) + ( z > > 17 )]   [+Vq + ( z Vq]   ) - int (
+) ) - int ( ( l   [-> > 17 ) + ( h > > 17 )]   [+Vq + ( h Vq]   ) ; } ;
+& s , const Move & m   [-) { int]   [+Z9]   a = m .
+& s , const Move & m   [-) { int]   [+Z9]   a = m .
+c - ( b - a )   [-; if (]   [+Zs]   step ) for (
+& s , const Move & m   [-) { int]   [+Z9]   a = m .
+& s , const Move & m   [-) { if (]   [+Xb]   m . type =
+, double price = 1 . 0   [-) { if (]   [+Xb]   phase = = 0
+it + + ) { Move m   [-; if (]   [+Zs]   ! propose ( s
+( s , rng , m )   [-) continue ;]   [+Zf]   double d = deltaF
+( s , m , phase )   [-; if (]   [+Zs]   d < 0 &
+void offerBest ( const State & s   [-) { if (]   [+Xb]   s . cost >
+f = s . F ( )   [-; if (]   [+Zs]   f > BEST_F )
+T , start = elapsed ( )   [-; for (]   [+Zk]   long it = 0
+cost > B ; it + +   [-) { if (]   [+Xb]   ( it & 255
+{ double t = elapsed ( )   [-; if (]   [+Zs]   t > deadline )
+0 / T ; } Move m   [-; if (]   [+Zs]   ! propose ( s
+( s , rng , m )   [-) continue ;]   [+Zf]   double d = deltaF
+( s , m , 0 )   [-; if (]   [+Zs]   d < 0 &
+= fastAccept ( d * invT )   [-) continue ;]   [+Zf]   if ( ! feasibleMove
+! feasibleMove ( s , m )   [-) continue ;]   [+Zf]   applyMove ( s ,
+; applyMove ( s , m )   [-; if (]   [+Zs]   s . cost <
+k < N ; + + k   [-) { int]   [+Z9]   & w = multiplier
+const State & s , int k   [-) { int]   [+Z9]   v = s .
+) refresh ( s , k )   [-; } int]   [+Wo]   before ( const Move
+= to ; j0 + = 16   [-) { int]   [+Z9]   mx = 0 ,
+j0 + 16 ; j + +   [-) { int]   [+Z9]   w = max (
+< = to ; j + +   [-) { int]   [+Z9]   w = max (
+* weight [ j ] ; }   [-} if (]   [+Vn]   mx > 8 )
+( m . type = = 2   [-) { int]   [+Z9]   j = m .
++ 1 , z = - old   [-; if (]   [+Zs]   ! run ( a
+) return forbidden ; return z ;   [-} if ( m . type ) { int]   [+Vn m . type Z9]   x = s .
+= distance ( y , a )   [-; if (]   [+Zs]   max ( u ,
+a ] - D [ c ]   [-; } int diff = - old ; if (]   [+Wo diff = - old Zs]   ! run ( a
+const Move & m , int diff   [-) { if (]   [+Xb]   freeAll ) return ;
+) refresh ( s , k )   [-; if (]   [+Zs]   total ) { for
+k ] + D [ k ]   [-; if (]   [+Zs]   was & & diff
+const State & s , int u   [-) { int]   [+Z9]   i = s .
+01 , s . invQG ) )   [-; double]   [+Vh]   key [ 24 ]
+int v : preferred [ u ]   [-) { int]   [+Z9]   j = s .
+. at ( j - 1 )   [-; double]   [+Vh]   join = sv (
+, v ) * s . invQG   [-- 0 . 002 * rv]   [+V6]   ( u , v
+, v ) * s . invQG   [-- 0 . 002 * rv ( p , v ) ; int]   [+V6 ( p , v ) Y8]   dv = WindowPenalty :
+, 2 . 0 * scale )   [-; double]   [+Vh]   penU = scale *
+, 2 . 0 * scale )   [-; int]   [+Y8]   entry = ( (
+: lost - res [ p ]   [-; double]   [+Vh]   value = join -
+i - j ) / N )   [-; if (]   [+Zs]   p > = 0
+p ] / 16 . 0 )   [-; if (]   [+Zs]   v = = preferred
+tax [ u ] [ v ]   [-; double]   [+Vh]   pu = dCu *
+dCv * ( r * INV_B )   [-; double]   [+Vh]   place = clamp (
+- 1 . , 3 . )   [-; double]   [+Vh]   win = . 29
+. , . 2 * dv )   [-; double]   [+Vh]   fresh = 1 .
+i + 1 = = j )   [-; int]   [+Y8]   k = count +
+fillQ ( int u , unsigned sh   [-) { int]   [+Z9]   cs = min (
+i < 32 ; + + i   [-) { int]   [+Z9]   h = slotsQ [
+{ fillQ ( u , sh )   [-; for ( int]   [+Yy]   v = 0 ;
+( sr ( u , v )   [-> > 17 )]   [+Vq]   < < 19 )
+r = rng . next ( )   [-; int]   [+Y8]   u = int (
+* N ) > > 32 )   [-; if (]   [+Zs]   int ( r >
+[ ( ( r > > 16   [-& 65535]   [+Vm]   ) * na )
+[ ( ( r > > 16   [-& 65535]   [+Vm]   ) * BADN )
+* BADN ) > > 16 ]   [-; int]   [+Y8]   x = s .
+> > 35 ) & 31 ]   [-; int v = e & 65535]   [+Y8 v = e Vm]   ; if ( int
+. count ) > > 8 ]   [-; if (]   [+Zs]   v < 0 )
+) return false ; e = v   [-; } int]   [+Wo]   y = s .
+= s . pos [ v ]   [-; if (]   [+Zs]   y = = x
+3 ) ) ? bool ( e   [-> > 17 )]   [+Vq]   : bool ( r
+r > > 42 & 1 )   [-; int]   [+Y8]   gap = 1 +
+( ( ( r > > 50   [-& 65535]   [+Vm]   ) * GAP )
+* GAP ) > > 14 )   [-; if (]   [+Zs]   int ( ( r
+y + 1 , z ) )   [-; int]   [+Y8]   c = left ?
+s , int a , int c   [-) { int]   [+Z9]   u = s .
+const State & s , int u   [-) { int]   [+Z9]   a = s .
+= 0 , k [ 6 ]   [-; if (]   [+Zs]   a < N )
+[ u ] ; z + +   [-) { int]   [+Z9]   b = s .
+[ 24 * u + z ]   [-& 65535 ] ; int]   [+Vm ] Y8]   d = abs (
+= abs ( b - a )   [-; if (]   [+Zs]   ! b | |
+! b | | d < 2   [-) continue ;]   [+Zf]   int v = s
+= s . p [ b ]   [-; int]   [+Y8]   A = WindowPenalty :
+: distance ( y , a )   [-; int]   [+Y8]   B = WindowPenalty :
+( v , a - 1 )   [-; int]   [+Y8]   g = crossVal (
+A , B ) ) ) )   [-; if (]   [+Zs]   n > = 6
+g < = k [ 5 ]   [-) continue ;]   [+Zf]   int t = min
+m , int width , int bias   [-) { int]   [+Z9]   u = r .
+. pos [ u ] + 1   [-; if (]   [+Zs]   ! xc [ u
+[ u ] ) ) ] ]   [-; if (]   [+Zs]   x > y )
+) swap ( x , y )   [-; if (]   [+Zs]   ! x | |
+w = r . next ( )   [-; int]   [+Y8]   i = 1 +
+* width ) > > 32 )   [-; int]   [+Y8]   k = ( w
+( ( ( w > > 8   [-& 65535]   [+Vm]   ) * width )
+* width ) > > 16 )   [-; int]   [+Y8]   A = x -
+i , D = C + k   [-; if (]   [+Zs]   ! A | |
+C | | D > = N   [-) continue ;]   [+Zf]   int f = w
+s . PO [ A ] )   [-; double]   [+Vh]   q = f -
+, m . dC = cost ;   [-} if (]   [+Vn]   ! a ) return
+] ( int i , int j   [-) { int]   [+Z9]   x = s .
+dEi + = int ( ( t   [-> > 17 ) + ( z > > 17 )]   [+Vq + ( z Vq]   ) - int (
+) ) - int ( ( l   [-> > 17 ) + ( h > > 17 )]   [+Vq + ( h Vq]   ) ; } ;
+b = r . next ( )   [-; int]   [+Y8]   u = int (
+* N ) > > 32 )   [-; if (]   [+Zs]   int ( a >
+[ ( ( a > > 16   [-& 65535]   [+Vm]   ) * na )
+[ ( ( a > > 16   [-& 65535]   [+Vm]   ) * BADN )
+* BADN ) > > 16 ]   [-; int]   [+Y8]   i = s .
+& 31 ] , v = e   [-& 65535]   [+Vm]   ; if ( int
+recent . count > > 8 ]   [-; if (]   [+Zs]   v < 0 )
+) return false ; e = v   [-; } int]   [+Wo]   j = s .
+= s . pos [ v ]   [-; if (]   [+Zs]   i = = j
+& 3 ) ? bool ( e   [-> > 17 )]   [+Vq]   : bool ( a
+a > > 42 & 1 )   [-; if (]   [+Zs]   side ? WindowPenalty :
+- s . PP [ i ]   [-; double]   [+Vh]   P = INV_B *
+* nShift ) > > 14 )   [-; int]   [+Y8]   mn = i <
+t < multiK ; t + +   [-) { int]   [+Z9]   w = k +
+side ? t : - t )   [-; if (]   [+Zs]   w > mx |
+junction [ o ] [ d ]   [-; int]   [+Y8]   dg = int (
+int ( old > > 19 )   [-; double]   [+Vh]   coin = coins [
+} b > > = 12 ;   [-} if (]   [+Vn]   kept < 0 )
+, double pressure , RNG & r   [-) { int]   [+Z9]   a = m .
+& row [ ANC_W * v ]   [-; for ( int]   [+Yy]   z = 0 ;
+= p [ z ] ; }   [-; int]   [+Y8]   l = right ?
+s . p [ k ] )   [-; int]   [+Y8]   p [ 505 ]
+h - l ; d + +   [-) { int]   [+Z9]   k = right ?
+( x & 63 ) & 1   [-; if (]   [+Zs]   ! force & &
+true ; add ( x ) ;   [-} if ( force ) { if (]   [+Vn force Xb]   n > = maxBlock
+f + + ] = x ;   [-} if (]   [+Vn]   ! n | |
+, p + a + n )   [-; } int]   [+Wo]   dg = 0 ,
+< = c ; i + +   [-) { int]   [+Z9]   x = i =
+; de + = int ( j   [-> > 17 ) - int ( k > > 17 )]   [+Vq - int ( k Vq]   ; u = x
+: distance ( x , i )   [-; if (]   [+Zs]   d > 8 )
++ = O [ x ] ;   [-} if (]   [+Vn]   s . cost +
+, double pressure , double & carry   [-) { int]   [+Z9]   a = ( BADN
+: r . range ( N )   [-; int]   [+Y8]   len = min (
+r . range ( lenG ) )   [-; int]   [+Y8]   b = a +
+i < b ; i + +   [-) { int]   [+Z9]   u = s .
+u ] - i + a )   [-; for ( int]   [+Yy]   v : pred [
+pos [ v ] + 1 )   [-; for ( int]   [+Yy]   v : succ [
+[ v ] - len ) ;   [-} if (]   [+Vn]   lo0 > hi0 )
+* . 001 - int ( z   [-> > 17 )]   [+Vq]   * 2 . e
+2 . e - 6 ; }   [-; double]   [+Vh]   alpha = price *
+s . PO [ a ] )   [-; double]   [+Vh]   c0 = value (
+mask = r . next ( )   [-& 65535]   [+Vm]   ; double T =
+shock [ r . next ( )   [-& 65535]   [+Vm]   ] - min (
+- 3 , pressure * 8 )   [-; for ( int]   [+Yy]   k = lo0 ;
+hi0 + len ; k + +   [-) { if (]   [+Xb]   ( k > =
+: k - len ) > hi0   [-) continue ;]   [+Zf]   int i = s
+= s . at ( k )   [-; double]   [+Vh]   z = value (
+* s . PP [ k ]   [-; double]   [+Vh]   nx = shock [
+shock [ ( mask + k )   [-& 65535]   [+Vm]   ] * T ;
+= k , ss = nx ;   [-} if (]   [+Vn]   pos < 0 )
+v < N ; v + +   [-) { int]   [+Z9]   n = 0 ;
+] [ v ] < - 1e6   [-) continue ;]   [+Zf]   double x = weight
+- alpha * res [ u ]   [-; int]   [+Y8]   t = min (
+= min ( 11 , n )   [-; if (]   [+Zs]   n = = 12
+x < = rank [ 11 ]   [-) continue ;]   [+Zf]   while ( t &
+const Move & m , int diff   [-) { if (]   [+Xb]   w . freeAll )
+( s , m ) ; return   [-; } int]   [+Wo]   * p = s
+. b , t [ 505 ]   [-; if (]   [+Zs]   x < y )
+sizeof ( int ) * y )   [-; } int]   [+Wo]   was = w .
+. PP [ m . a ]   [-; for ( int]   [+Yy]   k = m .
+m . c ; k + +   [-) { int]   [+Z9]   v = s .
+( l , h ) ) ;   [-} if ( w . total ) { if (]   [+Vn w . total Xb]   ! was ) fill
+. a + 1 , 0 )   [-; int]   [+Y8]   start = w .
+. prefix [ m . a ]   [-; for ( int]   [+Yy]   k = m .
+= w . D [ k ]   [-; if (]   [+Zs]   ! was ) fill
+price , double pressure , int depth   [-) { int]   [+Z9]   old = w .
+} ; auto no = [ ]   [-( int]   [+Up]   ) { return false
+int ) { return false ; }   [-; int]   [+Y8]   v = w .
+, m , old , no )   [-; if (]   [+Zs]   v = = w
+, m . c + 1 }   [-; int]   [+Y8]   g = - 1
+( k & & k < N   [-) { int]   [+Z9]   x = s .
+junction [ x ] [ y ]   [-; double]   [+Vh]   z = ( e
+> 19 ) * . 001 )   [-; if (]   [+Zs]   z < low )
+= k , low = z ;   [-} if ( g > 0 ) { int]   [+Vn g > 0 Z9]   u = s .
+= s . p [ g ]   [-; int]   [+Y8]   limit = min (
+PREFN [ u ] , stepK )   [-; int]   [+Y8]   n = min (
+invK , nr [ v ] )   [-; double]   [+Vh]   best = depth ?
+junction [ a0 ] [ b0 ]   [-; for ( int]   [+Yy]   t = 0 ;
+< trials ; t + = 2   [-) { int]   [+Z9]   z = limit =
+[ u * 24 + z ]   [-& 65535]   [+Vm]   ] ; else i
++ 1 ; int gap = len   [-; if (]   [+Zs]   + + z0 =
+| i = = j + 1   [-) continue ;]   [+Zf]   int a = min
+= max ( i , j )   [-; int]   [+Y8]   xi = i =
+( N , b + gap )   [-; for ( int]   [+Yy]   side = 0 ;
+side < 2 ; side + +   [-) { int]   [+Z9]   k = side ?
+a | | k = = b   [-) continue ;]   [+Zf]   Move h ; int
+C = = cuts [ 1 ]   [-) continue ;]   [+Zf]   int xk = k
+= w . before ( h )   [-; if (]   [+Zs]   rem + pressure *
++ pressure * d < = bound   [-) continue ;]   [+Zf]   int p = w
+, h , d , no )   [-; if (]   [+Zs]   p = = w
+< = pressure * p + bound   [-) continue ;]   [+Zf]   double val = room
+, h , 1 , price )   [-; double]   [+Vh]   gain = val -
+; if ( gain < = bound   [-) continue ;]   [+Zf]   array < ll ,
+. Ei + h . dEi }   [-; int]   [+Y8]   ix = depth ;
+! = key ) ix + +   [-; if ( ix < = prevDepth ) continue ; if ( gain > 0 ) { if (]   [+Zs ix < = prevDepth Zf if ( gain > 0 Xb]   ! precedenceBlock ( s
+! precedenceBlock ( s , h )   [-) continue ;]   [+Zf]   turn ( s ,
+] ( int x , int y   [-) { if (]   [+Xb]   x = = N
+) * . 001 ) ; }   [-; double]   [+Vh]   opt = max (
+( ceiling , weightR * opt )   [-; if ( gain < = best ) continue ;]   [+Zs gain < = best Zf]   int x = s
+. p [ D - 1 ]   [-; if (]   [+Zs]   tick - dead [
+! precedenceBlock ( s , h )   [-) continue ;]   [+Zf]   best = gain ;
+best - ceiling ) ; } }   [-} if ( more . b ) { if (]   [+Vn more . b Xb]   chainStep ( s ,
+k < N ; k + +   [-) { int]   [+Z9]   u = s .
+. at ( k + 1 )   [-; if (]   [+Zs]   n [ u ]
+= v ; } } double strength   [-( int a , int b )]   [+Y2]   const { return n
+Set cells [ M + 1 ]   [-; int]   [+Y8]   count = 0 ;
+first , 0 , sizeof first )   [-; } int]   [+Wo]   slot ( U64 x
+H - 1 ) ; return g   [-; } int]   [+Wo]   add ( U64 x
+U64 x , U64 sig = 0   [-) { int]   [+Z9]   & i = row
+row [ slot ( x ) ]   [-; if (]   [+Zs]   ! i ) {
+- 1 , 0 , sig }   [-; for ( int]   [+Yy]   b = 0 ;
+505 ] , trace [ M ]   [-; int]   [+Y8]   n = 0 ;
+0 . 283 , next = start   [-]   [+, step = ( . 985 - 0 . 283 ) / 3840 .]   ; Trellis ( )
+) { RNG r ( 93979 )   [-; for ( int]   [+Yy]   z = 0 ;
+const State & s , double frac   [-) { if (]   [+Xb]   frac < next |
++ ] ) ; next + =   [-( . 985 - start ) / size]   [+step]   ; } void solve
+double stop , int offset = 0   [-]   [+, double cp = 1 .]   ) { copy_n (
+N , p [ n ] )   [-; int]   [+Y8]   r = n +
+N , - 1 , 0 }   [-; double]   [+Vh]   slope = s .
+; auto w = [ & ]   [-( int a , int b )]   [+Y2]   { uint32_t h =
+19 ) * . 000002 ; }   [-; int]   [+Y8]   by [ M ]
+k < N ; k + +   [-) { if (]   [+Xb]   ! ( k &
+; y - > init ( )   [-; for ( int]   [+Yy]   j = 0 ;
+j < r ; j + +   [-) { int]   [+Z9]   v = p [
+] , trace [ j ] )   [-; } int]   [+Wo]   q = 0 ;
+w ( prior , ref ) -   [-]   [+cp *]   s . PO [
+x - > cells [ h ]   [-; if ( from . head < 0 ) continue ;]   [+Zs from . head < 0 Zf]   for ( int b
+; int z = diff & 511   [-; if (]   [+Zs]   ( z & 3
+| hi [ z ] < k   [-) continue ;]   [+Zf]   double val = -
+i ] . tail , z )   [-; if (]   [+Zs]   f > val )
+= i ; } val - =   [-]   [+cp *]   from . tokens *
+. tokens + O [ z ]   [-; if ( q > = K ) continue ;]   [+Zs q > = K Zf]   choice [ k ]
+= by [ r - 1 ]   [-) { int]   [+Z9]   last = k +
+- w ( ref , last )   [-; if (]   [+Zs]   f > best )
+; } + + q ; }   [-} if (]   [+Vn]   ! q ) break
+swap ( x , y ) ;   [-} if (]   [+Vn]   end < 0 )
+} if ( validOrder ( ans )   [-& &]   [+) { if (]   fullCost ( ans )
+fullCost ( ans ) < = B   [-& &]   [+) { if (]   scoreF ( ans )
+, offerBest ( s ) ; }   [-]   [+else if ( cp < 3 . 5 & & scoreF ( ans ) > s . F ( ) + 1e - 12 & & elapsed ( ) < stop ) solve ( s , stop , offset , cp * 1 . 6 ) ; }]   } } ; static
+place [ 505 ] = { }   [-; int]   [+Y8]   periods = 0 ;
+const State & s , double fraction   [-) { int]   [+Z9]   dif = 0 ,
+k < N ; k + +   [-) { int]   [+Z9]   u = s .
+prev [ u ] = v ;   [-} if (]   [+Vn]   + + periods =
+( add / z - nov )   [-; double]   [+Vh]   movement = clamp (
+( 0 . 5625 * movement )   [-; double]   [+Vh]   detect = nov ;
+List { Option a [ 16 ]   [-; int]   [+Y8]   n , edge ;
+edge ; void put ( Option q   [-) { int]   [+Z9]   j = n +
+41 ] , right [ 41 ]   [-; int]   [+Y8]   sizes [ 2 ]
+junction [ f ] [ t ]   [-; for ( int]   [+Yy]   side = 0 ;
+side < 2 ; side + +   [-) { int]   [+Z9]   n = side ?
+, extent ) ; shift + +   [-) { int]   [+Z9]   i = side ?
+. p [ i - 1 ]   [-; if (]   [+Zs]   WindowPenalty : : distance
+& & mode = = 2 )   [-) continue ;]   [+Zf]   auto & q =
+0 ; q . edge = u   [-; if (]   [+Zs]   ! shift ) q
+, outer ) ; len + +   [-) { int]   [+Z9]   c = side ?
+? c : h ) - 1   [-; if (]   [+Zs]   ! precedenceBlock ( s
+before ( m ) , [ ]   [-( int]   [+Up]   ) { return false
+) { return false ; } )   [-; if (]   [+Zs]   diff = = w
+( diff = = w . forbidden   [-) continue ;]   [+Zf]   int p = c
+junction [ f ] [ d ]   [-; int]   [+Y8]   g = int (
+, r , diff } ) ;   [-} if (]   [+Vn]   q . n )
+& y = right [ b ]   [-; int]   [+Y8]   u = x .
+edge , v = y . edge   [-; if (]   [+Zs]   ( u = =
+& & v ! = t )   [-) continue ;]   [+Zf]   unsigned e = junction
+junction [ u ] [ v ]   [-; int]   [+Y8]   g = int (
+int ( base > > 19 )   [-; double]   [+Vh]   center = g *
+, seed , u , v )   [-; double cutoff]   [+Vh ct]   = max ( 0
+= x . a [ i ]   [-; if (]   [+Zs]   clean & & l
+a [ 0 ] . key <   [-cutoff]   [+ct]   ) break ; for
+= y . a [ j ]   [-; if (]   [+Zs]   clean & & l
+. key + z . key <   [-cutoff]   [+ct]   ) break ; Move
+( d + coin < = 0   [-) continue ;]   [+Zf]   double total = d
+diff , d , total } ,   [-cutoff]   [+ct]   = max ( 0
+s . p . begin ( )   [-; if (]   [+Zs]   m . b <
+. b , b + h )   [-; if (]   [+Zs]   m . j >
+invT , double price , double pressure   [-) { int]   [+Z9]   h = 1 +
+. range ( N - 1 )   [-; if (]   [+Zs]   BADN & & r
+seed = r . next ( )   [-; if (]   [+Zs]   ! choose ( s
+( s , w , a )   [-; if (]   [+Zs]   ! w . total
+i < N ; i + +   [-) { int]   [+Z9]   l = lo [
+recent . count ; t + +   [-) { int]   [+Z9]   a [ 505 ]
+u < N ; u + +   [-) { int]   [+Z9]   v = recent .
+next [ u ] [ t ]   [-; if (]   [+Zs]   v > = 0
+) ; flip ( BEST ) ;   [-]   [+for ( int i = 0 ; i < N ; i + + ) swap ( coalFwd [ i ] , coalBwd [ i ] ) ; { int nn [ 505 ] = { } , nl [ 505 ] ; fill_n ( nl , N , - 1 ) ; for ( int u = 0 ; u < N ; u + + Z9 v = memory0 . last [ u ] Zs memory0 . n [ u ] & & v > = 0 & & v < N ) nn [ v ] = memory0 . n [ u ] , nl [ v ] = u ; } copy_n ( nn , N , memory0 . n ) ; copy_n ( nl , N , memory0 . last ) ; }]   w . init (
+p [ i ] + N )   [-; int]   [+Y8]   lower [ 505 ]
+u < N ; u + +   [-) { int]   [+Z9]   a = lo [
+, b = hi [ u ]   [-; for ( int]   [+Yy]   v : pred [
+pos [ v ] + 1 )   [-; for ( int]   [+Yy]   v : succ [
+[ v ] > - 100 .   [-) { int]   [+Z9]   i = s .
+a , int k , int d   [-) { int]   [+Z9]   pos = k -
+k - ( d < k )   [-; double]   [+Vh]   charge = double (
+. 24 * gap ) ; }   [-; double]   [+Vh]   fee = min (
+invT , double price , double pressure   [-) { int]   [+Z9]   u = r .
+= r . range ( N )   [-; if (]   [+Zs]   BADN & & r
+r . range ( BADN ) ]   [-; int]   [+Y8]   v = tableQ [
+r . range ( 32 ) ]   [-& 65535]   [+Vm]   ; if ( r
+v ] , 5 ) ) ]   [-; } int]   [+Wo]   b = s .
+= s . pos [ v ]   [-; if (]   [+Zs]   b + 2 >
+r . range ( archLen ) )   [-; if (]   [+Zs]   r . range (
+) l = coalBwd [ u ]   [-; if (]   [+Zs]   r . range (
+) q = coalFwd [ v ]   [-; int]   [+Y8]   a = b -
+[ v ] + 5 } )   [-; if (]   [+Zs]   hi0 < lo0 )
+- s . PP [ c ]   [-; int]   [+Y8]   x = s .
+junction [ y ] [ j ]   [-; double]   [+Vh]   temp = archHeat /
+< = hi0 ; h + +   [-) { int]   [+Z9]   k = s .
+before ( m ) < = best   [-) continue ;]   [+Zf]   Move p = m
+c ; auto no = [ ]   [-( int]   [+Up]   ) { return false
+int ) { return false ; }   [-; int]   [+Y8]   left = w .
+before ( p ) , no )   [-; if (]   [+Zs]   left = = w
+( left = = w . forbidden   [-) continue ;]   [+Zf]   int right = w
+before ( p2 ) , no )   [-; if (]   [+Zs]   right = = w
+( right = = w . forbidden   [-) continue ;]   [+Zf]   double diff = deltaF
+pressure * ( left + right )   [-; if (]   [+Zs]   diff < = best
+! precedenceBlock ( s , p2 )   [-) continue ;]   [+Zf]   best = diff ;
+right , diff , diff } ;   [-} if (]   [+Vn]   ! ans . mid
+( s , w , ans )   [-; if (]   [+Zs]   ! w . total
+, double mu0 = 0 . 0   [-) { if (]   [+Xb]   heat > . 5
+> = 50 ) prepareIncoming ( )   [-; double]   [+Vh]   fraction = 0 ;
+. 01 , s . invQG )   [-; double]   [+Vh]   T0 = adapt ?
+( s , rng , 1 )   [-; double]   [+Vh]   Tend = adapt ?
+( ) ; int arcs = 0   [-; for (]   [+Zk]   const auto & row
+] ( ) { soft = false   [-; if (]   [+Zs]   ! win . total
+= repairToward ( s . p )   [-; if (]   [+Zs]   validOrder ( p )
+; offerBest ( s ) ; }   [-; double]   [+Vh]   nextMerge = . 625
+( rng . s ^ 0xabb195c18ULL )   [-; for ( ; ; iters + + ) { if (]   [+Zk ; ; iters + + Xb]   ( iters & 255
+int ( iters > > 10 )   [-; if (]   [+Zs]   t > deadline )
+at ( i + 1 ) ;   [-} if (]   [+Vn]   soft & & frac
+, invT , price , pressure )   [-; if (]   [+Zs]   soft & & dual
+) memory0 . update ( s )   [-; if (]   [+Zs]   mainPass & & shortlist
+. observe ( s , frac )   [-; if (]   [+Zs]   mainPass & & shortlist
+. save ( s , frac )   [-; if (]   [+Zs]   mainPass & & shortlist
+net . n - 960 ) )   [-; if (]   [+Zs]   BEST_F > f +
+init ( s ) ; } }   [-} if (]   [+Vn]   N > = 20
+iters & 16383 ) = = 0   [-) { if (]   [+Xb]   ! iters | |
+, c ) * s . invQG   [-- 0 . 002 * rv]   [+V6]   ( a , c
+; } refreshBad ( s ) ;   [-} if ( shortlist ) { if (]   [+Vn shortlist Xb]   ( iters & 8191
+) updateCoalitions ( s , rng )   [-; if (]   [+Zs]   mainPass & & (
+f = s . F ( )   [-; if (]   [+Zs]   f > high )
+= s ; high = f ;   [-} if (]   [+Vn]   ( iters & 131071
+: : infinity ( ) ; }   [-} if (]   [+Vn]   ( iters & 511
+iters & 511 ) = = 0   [-) { int]   [+Z9]   u = int (
+) % N , shortlist ) ;   [-} if (]   [+Vn]   mainPass ) price =
+1 . 2 * frac ) ;   [-} if (]   [+Vn]   soft ) { double
+. 0 ) ; feasibleSamples = 0   [-; if (]   [+Zs]   ! win . freeAll
+win . freeAll & & ( iters   [-& 65535]   [+Vm]   ) = = 0
+, u * u ) ; }   [-} if (]   [+Vn]   adapt & & iters
+- frac ) ) * cooldown )   [-; int]   [+Y8]   changes = 0 ;
+i < N ; i + +   [-) { int]   [+Z9]   & h = hist
+target * 8192 / N ) )   [-; double]   [+Vh]   ratio = changes /
+/ ( goal + . 02 )   [-; if (]   [+Zs]   mainPass & & shortlist
+& iters % GRate = = 0   [-) { if (]   [+Xb]   ! heatBath ( s
+? pressure : 0 , carry )   [-) continue ;]   [+Zf]   } else if (
+60 ) < ( unsigned ) mode   [-) { if (]   [+Xb]   ! ( ( rng
+m , width , bias ) )   [-) continue ;]   [+Zf]   } else if (
+60 ) ) < mode + fq   [-) { if (]   [+Xb]   ( int ) (
+> 48 & 15 ) < chance   [-) { if (]   [+Xb]   ! fan ( s
+win . total ) , carry )   [-) continue ;]   [+Zf]   } else if (
+( s , rng , m )   [-) continue ;]   [+Zf]   } else if (
+, rng , m , shortlist )   [-) continue ;]   [+Zf]   double d = deltaF
+, m , 1 , price )   [-; if ( soft ) { int]   [+Zs soft Z9]   old = win .
+= win . before ( m )   [-; double]   [+Vh]   coin = carry >
+= [ & ] ( double bump   [-) { if (]   [+Xb]   m . type |
++ fraction * fraction * ramp )   [-; if (]   [+Zs]   fraction > = origin
+34 ) & 15 ) < freq   [-) { if (]   [+Xb]   d + grant +
+; auto loss = [ & ]   [-( int a , int b )]   [+Y2]   { if ( a
+19 ) * . 000002 ; }   [-; double]   [+Vh]   opt = max (
+* grant + grantW * opt ;   [-} if (]   [+Vn]   d + grant >
+prevDepth ) ) { + + accepted   [-; if (]   [+Zs]   ! win . total
+( s ) ; } } }   [-; if (]   [+Zs]   d + coin +
+< = pressure * x ; }   [-; int]   [+Y8]   diff = win .
+, m , old , reject )   [-; if (]   [+Zs]   diff = = WindowPenalty
+forbidden | | reject ( diff )   [-) continue ;]   [+Zf]   if ( ! (
+precedenceBlock ( s , m ) )   [-) { if (]   [+Xb]   ! m . type
+rng ) ) { accepted + +   [-; if (]   [+Zs]   ! win . total
+( s ) ; } continue ;   [-} if (]   [+Vn]   ! m . type
+] / invT ) < = 0   [-) continue ;]   [+Zf]   if ( ! feasibleMove
+! feasibleMove ( s , m )   [-) continue ;]   [+Zf]   applyMove ( s ,
+m ) ; } accepted + +   [-; if (]   [+Zs]   ! win . total
+= 0 ; static void buildNetEdges (   [-) { if (]   [+Xb]   ! net . n
+sizeof ( uint16_t ) * N )   [-; for ( int]   [+Yy]   r = 0 ;
+n ; } static inline double netStrength   [-( int a , int b )]   [+Y2]   { if ( a
+< ( k & 63 ) )   [-; } int]   [+Wo]   first ( ) const
+: 64 + __builtin_ctzll ( b )   [-; } int pop ( ) { if ( a ) { int]   [+Wo pop ( Xb a Z9]   i = __builtin_ctzll (
+= a - 1 ; return i   [-; } int]   [+Wo]   i = __builtin_ctzll (
+k & 63 ) ) & 1   [-; } int]   [+Wo]   count ( ) const
+{ short father , job ; }   [-; int]   [+Y8]   width = 244 ,
+* ( K + 8 ) ]   [-; double]   [+Vh]   margin = . 11
+126 ; double noise0 [ 4096 ]   [-; double]   [+Vh]   wobble = . 1
+brk [ 505 ] = { }   [-; int]   [+Y8]   tries = 5 ,
+6 , wide = 1 . 4   [-]   [+, cp = 1 .]   ; pair < int
+State & s , RNG & rng   [-) { int]   [+Z9]   n = min (
+. range ( span ) } )   [-; if (]   [+Zs]   rng . uni (
+. uni ( ) > = chance   [-) { int]   [+Z9]   start = rng .
+( N - n + 1 )   [-; if (]   [+Zs]   rng . range (
+{ start , start + n }   [-; } int]   [+Wo]   count = min (
+n + 10 ) / 11 )   [-; double]   [+Vh]   unit = . 001
+505 ] , center [ 2 ]   [-; int]   [+Y8]   left = N ,
+i < N ; i + +   [-) { int]   [+Z9]   a = s .
+= s . p [ i ]   [-; double]   [+Vh]   ev = sv (
+= rng . range ( N )   [-; for ( int]   [+Yy]   r = 0 ;
+r < tries ; r + +   [-) { int]   [+Z9]   i = 1 +
+. p [ i - 1 ]   [-; int]   [+Y8]   num = min (
+PREFN [ a ] , 14 )   [-; if ( ! num ) continue ;]   [+Zs ! num Zf]   int u = preferred
+rng . range ( num ) ]   [-; int]   [+Y8]   j = s .
+= s . pos [ u ]   [-; if (]   [+Zs]   ! j | |
+- i ) > capRange * N   [-) continue ;]   [+Zf]   double b = cash
++ rng . uni ( ) )   [-; double]   [+Vh]   w = wide *
+uni ( ) ) ) ) )   [-; for ( int]   [+Yy]   i = 1 ;
+i < N ; + + i   [-) { int]   [+Z9]   d = N ;
+- center [ j ] ) )   [-; double]   [+Vh]   z = ( d
+shock [ rng . next ( )   [-& 65535]   [+Vm]   ] ; brk [
+N - 1 , [ & ]   [-( int a , int b )]   [+Y2]   { return val [
+n - 1 ; k + +   [-) { int]   [+Z9]   i = ranking [
+( N , right + 1 )   [-; if (]   [+Zs]   left < n /
+; return { left , right }   [-; } int]   [+Wo]   generation = 0 ,
+units ; unsigned key [ M ]   [-; double]   [+Vh]   value [ M ]
+M ] , pp [ M ]   [-; int]   [+Y8]   pi [ M ]
+) { RNG gen ( 212733 )   [-; for (]   [+Zk]   auto & x :
+next ( ) ; } double w   [-( int a , int b )]   [+Y2]   const { uint32_t e
+own , N , - 1 )   [-; for ( int]   [+Yy]   i = l ;
+= l ; i < r ;   [-) { int]   [+Z9]   j = i +
+& z = job [ i ]   [-; int]   [+Y8]   a = z .
+k < b ; k + +   [-) { int]   [+Z9]   u = s .
+- s . PP [ a ]   [-; if (]   [+Zs]   rev ) swap (
+; auto arc = [ & ]   [-( int a , int b )]   [+Y2]   { return rev ?
+( a , b ) ; }   [-; for ( int]   [+Yy]   a = 0 ;
+< = m ; a + +   [-) { int]   [+Z9]   u = job [
+; d . pred = { }   [-; if (]   [+Zs]   i < m )
+d . to ; k + +   [-) { int]   [+Z9]   v = s .
+= s . p [ k ]   [-; for ( int]   [+Yy]   a : ( rev
+; } double rank [ K ]   [-; int]   [+Y8]   nn = 0 ,
+= 0 , ind [ K ]   [-; int]   [+Y8]   k = i =
+job [ j ] . from )   [-; if (]   [+Zs]   ns > 0 .
+. 12 * unit * ns ;   [-} if (]   [+Vn]   j = = m
+i | | j = = k   [-) continue ;]   [+Zf]   double z = delta
+] . late } ) ) )   [-; if (]   [+Zs]   nn = = degree
+nn - 1 ] > = z   [-) continue ;]   [+Zf]   int t = min
+, l , r , rev )   [-; int]   [+Y8]   m = units ;
+, m , 0 , 0 }   [-; int]   [+Y8]   n = 1 ,
+7 * rng . uni ( )   [-; double inv = INV_B]   [+Vh inv = INV_B * cp]   / unit ; ev
+shock [ rng . next ( )   [-& 65535]   [+Vm]   ] ; for (
+& & n ; k + +   [-) { if (]   [+Xb]   ! ( k &
+num = 0 ; generation + +   [-; int]   [+Y8]   counts [ 256 ]
+counts [ 256 ] = { }   [-; double]   [+Vh]   floor = low -
+prefix ( m ) . b }   [-; for ( int]   [+Yy]   j = 0 ;
+tm ; if ( expires < at   [-) continue ;]   [+Zf]   int v = t
+a > > 63 ) ) }   [-; int]   [+Y8]   gaps = heads .
+base = heads . first ( )   [-; if (]   [+Zs]   base + 1 <
+. mark ( base + 1 )   [-; if (]   [+Zs]   expires = = at
+( w ) ; while ( choices   [-) { int]   [+Z9]   i = choices .
+& z = job [ i ]   [-; if (]   [+Zs]   z . early >
+( z . pred & a )   [-) continue ;]   [+Zf]   int g = gaps
+1 ; if ( g > cap   [-) continue ;]   [+Zf]   ll C = 0
+( i ) ; while ( b   [-) { int]   [+Z9]   u = b .
+u = b . first ( )   [-; int]   [+Y8]   e ; if (
+( ~ 0ULL < < u )   [-; if (]   [+Zs]   bits ) { e
+; tail . del ( i )   [-; if (]   [+Zs]   tail . a =
+i ] [ k + 1 ]   [-; if (]   [+Zs]   cost > high )
+. hash ^ key [ i ]   [-; int]   [+Y8]   b = ( h
+. next ( ) & 4095 ]   [-; if (]   [+Zs]   fit < floor &
+2 & & h ! = 0   [-) continue ;]   [+Zf]   int e ; if
+{ e = loc [ b ]   [-; if (]   [+Zs]   d < = pool
+= pool [ e ] . raw   [-) continue ;]   [+Zf]   counts [ cutbin [
+] = e = num + +   [-; int]   [+Y8]   bin = 84 +
+= counts [ minbin - - ]   [-; if (]   [+Zs]   num > = width
+n < width ; a + +   [-) { int]   [+Z9]   b = cutbin [
+int b = cutbin [ a ]   [-; if (]   [+Zs]   b < minbin |
+& - - cap < 0 )   [-) continue ;]   [+Zf]   int j = n
+& c = pool [ a ]   [-; int]   [+Y8]   i = c .
+swap ( x , y ) ;   [-} if ( best > = 0 ) { int]   [+Vn best > = 0 Z9]   ids [ M ]
+best - k : k ] ]   [-; for ( int]   [+Yy]   j = z .
+s . p [ j ] ;   [-} if (]   [+Vn]   ! validOrder ( p
+validOrder ( p ) ) return ;   [-if ( fullCost ( p ) < = B & &]   [+ll fc = fullCost ( p ) ; if ( fc < = B ) { cp = max ( 1 . , cp * . 92 ) ; if (]   scoreF ( p )
+> s . F ( ) +   [-1 . e]   [+1e]   - 12 ) s
+, offerBest ( s ) ; }   [-]   [+else if ( scoreF ( p ) > s . F ( ) + 1e - 12 ) cp = min ( 6 . , cp * 1 . 35]   ) ; } }
+= select ( s , rng )   [-; int]   [+Y8]   a = r -
+; } } } ; static void   [-]   [+windowDPPolish ( State & s , double deadline ) { static constexpr int K = 10 ; if ( N < 3 ) return ; int W = min ( K , N ) , fm = ( 1 < < W ) - 1 ; vector < double > dp ( ( 1 < < W ) * W ) ; vector < int8_t > par ( ( 1 < < W ) * W ) ; vector < ll > co ( 1 < < W ) ; for ( int ps = 0 ; ps < 2 & & elapsed ( ) < deadline ; + + ps ) { bool imp = false ; int st = max ( 1 , W / 2 ) ; for ( int l = 0 ; l + W < = N & & elapsed ( ) < deadline ; l + = st ) { int nd [ K ] , ne [ K ] = { } ; for ( int i = 0 ; i < W ; + + i ) nd [ i ] = s . p [ l + i ] ; for ( int i = 0 ; i < W ; + + i ) for ( int j = 0 ; j < W ; + + j ) if ( i ! = j & & isAnc ( nd [ j ] , nd [ i ] ) ) ne [ j ] | = 1 < < i ; ll bO = L0 + s . PO [ l ] ; co [ 0 ] = bO ; for ( int m = 1 ; m < = fm ; + + m ) co [ m ] = co [ m & ( m - 1 ) ] + O [ nd [ __builtin_ctz ( m ) ] ] ; double sl = s . invQG ; int pv = l ? s . p [ l - 1 ] : - 1 , nx = l + W < N ? s . p [ l + W ] : - 1 ; auto eW = [ & ] ( int u , int v ) - > double { return ( u < 0 | | v < 0 ) ? 0 . : sv ( u , v ) * sl - . 002 * rv ( u , v ) ; } ; const double NG = - 1e100 ; fill ( dp . begin ( ) , dp . end ( ) , NG ) ; for ( int i = 0 ; i < W ; + + i ) { int v = nd [ i ] ; if ( ! ne [ i ] & & lo [ v ] < = l & & l < = hi [ v ] ) { dp [ ( 1 < < i ) * W + i ] = eW ( pv , v ) - double ( bO * PIN [ v ] ) * INV_B ; par [ ( 1 < < i ) * W + i ] = - 1 ; } } for ( int m = 1 ; m < fm ; + + m ) { int p0 = l + __builtin_popcount ( m ) ; ll cO = co [ m ] ; int rm = fm ^ m ; while ( rm ) { int j = __builtin_ctz ( rm ) ; rm & = rm - 1 ; int v = nd [ j ] ; if ( ( ne [ j ] & ~ m ) | | p0 < lo [ v ] | | p0 > hi [ v ] ) continue ; double cT = double ( cO * PIN [ v ] ) * INV_B , bV = NG ; int bI = - 1 , mm = m ; while ( mm ) { int i = __builtin_ctz ( mm ) ; mm & = mm - 1 ; double vl = dp [ m * W + i ] ; if ( vl < = - 1e90 ) continue ; double nv = vl + eW ( nd [ i ] , v ) - cT ; if ( nv > bV ) bV = nv , bI = i ; } if ( bI > = 0 ) { int ix = ( m | ( 1 < < j ) ) * W + j ; if ( bV > dp [ ix ] ) dp [ ix ] = bV , par [ ix ] = ( int8_t ) bI ; } } } double bF = NG ; int bL = - 1 ; for ( int i = 0 ; i < W ; + + i ) { double vl = dp [ fm * W + i ] ; if ( vl < = - 1e90 ) continue ; vl + = eW ( nd [ i ] , nx ) ; if ( vl > bF ) bF = vl , bL = i ; } if ( bL < 0 ) continue ; vector < int > cd = s . p ; int m = fm , cr = bL ; for ( int k = W - 1 ; k > = 0 ; - - k ) { cd [ l + k ] = nd [ cr ] ; int pr = par [ m * W + cr ] ; m ^ = 1 < < cr ; cr = pr ; } if ( cd ! = s . p & & validOrder ( cd ) & & fullCost ( cd ) < = B & & scoreF ( cd ) > s . F ( ) + 1e - 12 ) { s . init ( cd ) ; offerBest ( s ) ; imp = true ; } } if ( ! imp ) break ; } }]   static void polish (
+. a = a - d ;   [-} if (]   [+Vn]   m . a <
+; deltaBlock ( s , m )   [-; if (]   [+Zs]   deltaF ( s ,
+) ; improved = true ; }   [-} if (]   [+Vn]   elapsed ( ) >
+i < N ; + + i   [-) { int]   [+Z9]   fs = N ,
+s . pos [ v ] )   [-; for ( int]   [+Yy]   u : pred [
+) < deadline ; + + a   [-) { int]   [+Z9]   x = s .
+[ a ] - 1 } )   [-; for ( int]   [+Yy]   c = a +
+< = cMax ; + + c   [-) { int]   [+Z9]   y = s .
+= s . p [ c ]   [-; if (]   [+Zs]   lo [ y ]
+lastPred [ c ] > = a   [-) continue ;]   [+Zf]   Move m { }
+; deltaSwap ( s , m )   [-; if (]   [+Zs]   deltaF ( s ,
+, rank ( N , 0 )   [-; int]   [+Y8]   side = 0 ;
++ rng . range ( 6 )   [-; for ( int]   [+Yy]   k = left ;
+= left ; k < right ;   [-) { int]   [+Z9]   stop = min (
+rng . range ( run ) )   [-; for (]   [+Zk]   ; k < stop
+k < stop ; + + k   [-) { int]   [+Z9]   v = s .
+; } side ^ = 1 ;   [-} if (]   [+Vn]   chain [ 1 ]
+: chain [ d ] . jobs   [-) { int]   [+Z9]   need = 0 ;
+* sv ( u , v )   [-- 0 . 002 * rv]   [+V6]   ( u , v
+< = n1 ; + + j   [-) { int]   [+Z9]   offset = i *
+offset + 1 ] = = impossible   [-) continue ;]   [+Zf]   int prev0 = i
+1 ] . tokens [ j ]   [-; for ( int]   [+Yy]   d = 0 ;
+d < 2 ; + + d   [-) { int]   [+Z9]   h = d ?
+& c = chain [ d ]   [-; if (]   [+Zs]   h = = int
+. required [ h ] > other   [-) continue ;]   [+Zf]   int v = c
+= c . jobs [ h ]   [-; if (]   [+Zs]   k < lo [
+| k > hi [ v ]   [-) continue ;]   [+Zf]   double f0 = dp
++ arc ( prev1 , v )   [-; int]   [+Y8]   dest = d ?
+> = left ; - - k   [-) { int]   [+Z9]   prev = parent [
+< int > owner ( N )   [-; for ( int]   [+Yy]   a = 0 ;
+= 0 ; a < N ;   [-) { int]   [+Z9]   b = min (
+s . PP [ a ] }   [-; for ( int]   [+Yy]   h = a ;
+h < b ; + + h   [-) { int]   [+Z9]   v = s .
+( n * width , 0 )   [-; for ( int]   [+Yy]   front = 0 ;
+= units [ front + t ]   [-; for ( int]   [+Yy]   h = u .
+s . p [ h ] ]   [-) { int]   [+Z9]   idx = owner [
+int idx = owner [ p ]   [-; if (]   [+Zs]   idx > = front
+4 * width + 1 ) )   [-; for ( int]   [+Yy]   a = 0 ;
++ 1 ) ; + + b   [-) { int]   [+Z9]   x = s .
+* sv ( x , y )   [-- 0 . 002 * rv]   [+V6]   ( x , y
+advance ( 1 < < width )   [-; for ( int]   [+Yy]   m = 1 ;
+] + ( m & 1 )   [-; for ( int]   [+Yy]   m = 1 ;
+layer < n ; + + layer   [-) { if (]   [+Xb]   ( layer & 7
+. end ( ) , impossible )   [-; for ( int]   [+Yy]   m = 0 ;
+m < masks ; + + m   [-) { int]   [+Z9]   front = layer -
+= layer - count [ m ]   [-; if (]   [+Zs]   front < 0 |
+0 | | front > = n   [-) continue ;]   [+Zf]   int selected = m
+> ( n - front ) )   [-) continue ;]   [+Zf]   int pos = units
++ s . PO [ pos ]   [-; for ( int]   [+Yy]   bits = selected ;
+; ctx + = u . tokens   [-; } int]   [+Wo]   available = ( (
+) - 1 ) & ~ selected   [-; for (]   [+Zk]   ; available ; available
+; available & = available - 1   [-) { int]   [+Z9]   t = __builtin_ctz (
+) , b = front + t   [-; if (]   [+Zs]   ( needed [ front
+> units [ b ] . latest   [-) continue ;]   [+Zf]   int combined = selected
+[ m * span + z ]   [-; if ( val = = impossible ) continue ;]   [+Zs val = = impossible Zf]   int a = front
+* width + b - a ]   [-; if (]   [+Zs]   val > best )
+m * span + z ; }   [-} if ( best = = impossible ) continue ;]   [+Vn best = = impossible Zf]   best - = costWeight
+} dp . swap ( next )   [-; } int]   [+Wo]   z = max_element (
+) - dp . begin ( )   [-; if (]   [+Zs]   dp [ z ]
+< int > p ( N )   [-; int]   [+Y8]   end = N ;
+layer > 0 ; - - layer   [-) { int]   [+Z9]   front = layer -
+static void exactBudget ( State & s   [-) { if (]   [+Xb]   N > 18 |
+> need ( N , 0 )   [-; for ( int]   [+Yy]   v = 0 ;
+mask < size ; + + mask   [-) { if (]   [+Xb]   mask ) ctx [
+O [ __builtin_ctz ( mask ) ]   [-; if (]   [+Zs]   best [ mask ]
+( best [ mask ] > B   [-) continue ;]   [+Zf]   int pos = __builtin_popcount
+int pos = __builtin_popcount ( mask )   [-; for ( int]   [+Yy]   left = ( size
+; left & = left - 1   [-) { int]   [+Z9]   v = __builtin_ctz (
+int v = __builtin_ctz ( left )   [-; if (]   [+Zs]   ( need [ v
+| pos > hi [ v ]   [-) continue ;]   [+Zf]   ll cost = best
+v ] * POUT [ v ]   [-; int]   [+Y8]   dest = mask |
+| ( 1 < < v )   [-; if (]   [+Zs]   cost < best [
+dest ] = v ; } }   [-} if (]   [+Vn]   best . back (
+< int > p ( N )   [-; int]   [+Y8]   mask = size -
+( State & s , double deadline   [-) { if (]   [+Xb]   N < 2 |
+> ctx ( size , L0 )   [-; for ( int]   [+Yy]   m = 1 ;
+> need ( N , 0 )   [-; for ( int]   [+Yy]   v = 0 ;
+; vector < double > dp (   [-( size_t]   [+Zp]   ) size * N
+; vector < uint8_t > par (   [-( size_t]   [+Zp]   ) size * N
+) size * N , 255 )   [-; double]   [+Vh]   cw = price *
+] = = 0 ) dp [   [-( size_t]   [+Zp]   ) ( 1 <
+] * POUT [ v ] )   [-; for ( int]   [+Yy]   m = 1 ;
+m < size ; + + m   [-) { if (]   [+Xb]   ( m & 1023
+> = deadline ) return { }   [-; int]   [+Y8]   pos = __builtin_popcount (
+int pos = __builtin_popcount ( m )   [-; if ( pos > = N ) continue ;]   [+Zs pos > = N Zf]   ll c = ctx
+double * row = & dp [   [-( size_t ) m * N ] ; for ( int]   [+Zp ) m * N ] Yy]   bits = ( (
+; bits & = bits - 1   [-) { int]   [+Z9]   v = __builtin_ctz (
+int v = __builtin_ctz ( bits )   [-; if (]   [+Zs]   ( need [ v
+| pos > hi [ v ]   [-) continue ;]   [+Zf]   double costTerm = cw
+; ub & = ub - 1   [-) { int]   [+Z9]   u = __builtin_ctz (
+int u = __builtin_ctz ( ub )   [-; double]   [+Vh]   val = row [
+double val = row [ u ]   [-; if ( val < = - 1e90 ) continue ;]   [+Zs val < = - 1e90 Zf]   double nv = val
+* sv ( u , v )   [-- 0 . 002 * rv]   [+V6]   ( u , v
+nv ; bestU = u ; }   [-} if (]   [+Vn]   bestU > = 0
+= 0 ) { size_t idx =   [-( size_t]   [+Zp]   ) ( m |
+) { double val = dp [   [-( size_t]   [+Zp]   ) ( size -
+1 ) * N + v ]   [-; if (]   [+Zs]   val > bestVal )
+val ; bestLast = v ; }   [-} if (]   [+Vn]   bestLast < 0 )
+< int > p ( N )   [-; int]   [+Y8]   m = size -
+cur ; int prev = par [   [-( size_t]   [+Zp]   ) m * N
+prev ; } return p ; }   [-; double]   [+Vh]   price = 1 .
+= solveLinear ( slope , price )   [-; if (]   [+Zs]   p . empty (
+; considerRoute ( s , p )   [-; if (]   [+Zs]   c > B )
+N ) , need ( N )   [-; for ( int]   [+Yy]   v = 0 ;
+v < N ; + + v   [-) { if (]   [+Xb]   ( mask & (
+| lo [ v ] > k   [-) continue ;]   [+Zf]   int last = k
+( State & s , double deadline   [-) { if (]   [+Xb]   N < = 15
+( N + 1 , L0 )   [-; int]   [+Y8]   maxC = 0 ;
+v < N ; + + v   [-) { if (]   [+Xb]   hi [ v ]
+} maxC = max ( maxC ,   [-( int]   [+Up]   ) C [ k
+k ] . size ( ) )   [-; if (]   [+Zs]   maxC > 20 )
+int b = 0 ; b <   [-( int]   [+Up]   ) C [ k
+k < N ; + + k   [-) { if (]   [+Xb]   ( k & 7
+> = deadline ) return { }   [-; int]   [+Y8]   mustBitMask = 0 ,
+{ elig . push_back ( v )   [-; if (]   [+Zs]   hi [ v ]
+hi [ v ] = = k   [-) { if (]   [+Xb]   bitOf [ k ]
+v ; } } int szK =   [-( int]   [+Up]   ) C [ k
+( ) , nextBit [ 22 ]   [-; for ( int]   [+Yy]   b = 0 ;
+int u : pred [ v ]   [-) { if (]   [+Xb]   hi [ u ]
+( hi [ u ] < k   [-) continue ;]   [+Zf]   int bu = bitOf
+bitOf [ k ] [ u ]   [-; if (]   [+Zs]   bu > = 0
+blk = true ; break ; }   [-} if (]   [+Vn]   ! blk ) einf
+= lay [ k + 1 ]   [-; for ( int]   [+Yy]   pos : touched )
+; } touched . clear ( )   [-; for ( int]   [+Yy]   si = 0 ;
+int si = 0 ; si <   [-( int]   [+Up]   ) curL . size
+= 0 ? 1 : 0 )   [-; if ( nMiss > 1 ) continue ;]   [+Zs nMiss > 1 Zf]   ll ctx = forcedO
+proj = 0 ; while ( mm   [-) { int]   [+Z9]   b = __builtin_ctz (
+[ k ] [ b ] ]   [-; int]   [+Y8]   nb = nextBit [
+int nb = nextBit [ b ]   [-; if (]   [+Zs]   nb > = 0
+( const auto & ei : einf   [-) { int]   [+Z9]   v = ei .
+ei . ob ) & 1u )   [-) continue ;]   [+Zf]   if ( nMiss =
+; if ( nMiss = = 1   [-) { if ( mustFresh > = 0 ) { if ( v ! = mustFresh ) continue ;]   [+Xb mustFresh > = 0 Xb v ! = mustFresh Zf]   } else if (
+ei . ob ) & 1u )   [-) continue ; } if (]   [+Zf Vn]   ( ei . preq
+st . mask ) ! = 0   [-) continue ;]   [+Zf]   uint32_t nm = proj
+ei . nb ) : 0u )   [-; double]   [+Vh]   lk = st .
+( st . last , v )   [-- 0 . 002 * rv]   [+V6]   ( st . last
+uint64_t ) ( v + 1 )   [-; int]   [+Y8]   h = int (
+) & ( HSIZE - 1 )   [-; if (]   [+Zs]   hkey [ h ]
+[ h ] = = ~ 0ULL   [-) { if (]   [+Xb]   ( int ) nxtL
+key ; hval [ h ] =   [-( int]   [+Up]   ) nxtL . size
+int ix = hval [ h ]   [-; if (]   [+Zs]   nv > nxtL [
+parent = si ; } } }   [-} if (]   [+Vn]   nxtL . empty (
+& fin = lay [ N ]   [-; if (]   [+Zs]   fin . empty (
+empty ( ) ) return { }   [-; int]   [+Y8]   bi = 0 ;
+int i = 1 ; i <   [-( int]   [+Up]   ) fin . size
+< int > ord ( N )   [-; int]   [+Y8]   ci = bi ;
+parent ; } return ord ; }   [-; double]   [+Vh]   price = 1 .
+= solveLinear ( slope , price )   [-; if (]   [+Zs]   p . empty (
+ll c = fullCost ( p )   [-; double]   [+Vh]   prevBest = BEST_F ;
+; considerRoute ( s , p )   [-; if (]   [+Zs]   c > B )
+; readAll ( ) ; N =   [-( int]   [+Up]   ) readInt ( )
+] ; } SR . assign (   [-( size_t]   [+Zp]   ) N * N
+) N * N , 0 )   [-; for (]   [+Zk]   size_t i = 0
+size_t i = 0 ; i <   [-( size_t]   [+Zp]   ) N * N
+( readMilli ( ) , 100000u )   [-; for (]   [+Zk]   size_t i = 0
+size_t i = 0 ; i <   [-( size_t]   [+Zp]   ) N * N
+< < 17 ; int M =   [-( int]   [+Up]   ) readInt ( )
+assign ( N , { } )   [-; for ( int]   [+Yy]   e = 0 ;
+e < M ; e + +   [-) { int u = ( int]   [+Z9 u = Up]   ) readInt ( )
+( ) - 1 , v =   [-( int]   [+Up]   ) readInt ( )
+) { lo [ i ] =   [-( int]   [+Up]   ) readInt ( )
+1 ; hi [ i ] =   [-( int]   [+Up]   ) readInt ( )
+( hi [ i ] ) }   [-; double]   [+Vh]   maxRowS = 0 ;
+> edf = scheduleBy ( [ ]   [-( int]   [+Up]   , int v )
+smithRatio ( v ) ; } )   [-; if (]   [+Zs]   edf . empty (
+( { "edf" , edf } )   [-; if (]   [+Zs]   N > 1 )
+. 55 ) ) ) } )   [-; if (]   [+Zs]   N > 1 )
+{ "nn" , scheduleBy ( [ ]   [-( int]   [+Up]   last , int v
+v ) ; } ) } )   [-; double]   [+Vh]   coverBound = 0 ;
+cycleCoverPath ( coverBound ) ) } )   [-; if (]   [+Zs]   N > 10 )
+; bool have = false ; double   [-bestSeedF]   [+bf]   = - numeric_limits <
+> : : max ( ) ;   [-]   [+vector < pair < double , vector < int > > > fp]   ; for ( auto
+( ! validOrder ( p ) )   [-continue ; ll]   [+Zgll]   c = fullCost (
+f = scoreF ( p ) ;   [-]   [+if ( c < = B ) fp . push_back ( { f , p }]   ) ; bool better
+bestSeedCost > B | | f >   [-bestSeedF]   [+bf]   ) ) | |
+p ) ; have = true ;   [-bestSeedF]   [+bf]   = f ; bestSeedCost
+, TL * 0 . 8 )   [-; if (]   [+Zs]   N > = 2
+exact ) { exactBudget ( cur )   [-; if (]   [+Zs]   N < = 15
+) + 0 . 45 ) )   [-; if (]   [+Zs]   cur . cost >
+, TL * 0 . 2 )   [-; for ( int]   [+Yy]   pass = 0 ;
+, 0 , N , 1e6 )   [-; for ( int]   [+Yy]   restart = 0 ;
+TL * 0 . 065 ) )   [-; if (]   [+Zs]   attempt . cost <
+std : : move ( attempt )   [-; if (]   [+Zs]   cur . cost >
+offerBest ( cur ) ; { int   [-mobility]   [+mb]   = 0 ; for
+< N ; + + i )   [-mobility]   [+mb]   + = hi [
+- lo [ i ] ; double   [-cutoff]   [+ct]   = N > =
+= N > = 150 & &   [-mobility]   [+mb]   > . 22 *
+? . 91 : . 82 ;   [-]   [+if ( N < 50 ) {]   anneal ( cur ,
+( cur , rng , TL *   [-( N < 50 ? . 962 : cutoff ) , . 7 ) ;]   [+. 962 , . 7 ) ; } else { vector < vector < int > > st ; st . push_back ( cur . p ) ; sort ( fp . begin ( ) , fp . end ( ) , [ ] ( const auto & a , const auto & b ) { return a . first > b . first ; } ) ; for ( auto & [ sf , sp ] : fp ) { if ( ( int ) st . size ( ) > = 3 ) Xfif ( sf < bf - 0 . 18 ) XfYt dup = false ; for ( auto & ex : st ) if ( ex = = sp ) { dup = true ; break ; } if ( ! dup ) st . push_back ( sp ) ; } bool sm = mirrored ; double t0 = elapsed ( ) , se = TL * ct ; int nr = ( mb > . 50 * N * N & & M < 2 * N ) ? 2 : 3 ; int per = 3834 / nr ; for ( int r = 0 ; r < nr & & elapsed ( ) < se ; + + r ) { if ( r > 0 ) { vector < int > p0 = st [ r % ( int ) st . size ( ) ] ; if ( mirrored ! = sm ) reverse ( p0 . begin ( ) , p0 . end ( ) ) ; cur . init ( p0 ) ; fill_n ( res , N , 0 . 0 ) ; fill_n ( bid , N , 0 . 0 ) ; edgePrices ( 1 . 0 / max ( 1 . 0 , Qsum + cur . G ) ) ; makeCandidates ( ) ; flow = Flow { } ; memset ( dead , 0 , sizeof ( dead ) ) ; } net . size = min ( 3834 , ( r + 1 ) * per ) ; net . step = ( . 985 - net . start ) / per ; net . next = net . start ; double rEnd = r + 1 = = nr ? se : ( t0 + ( se - t0 ) * ( r + 1 ) / nr ) ; anneal ( cur , rng , rEnd , . 7 ) ; if ( net . n < 3840 & & cur . cost < = B ) copy_n ( cur . p . data ( ) , N , net . p [ net . n + + ] ) ; } }]   cur = BEST .
+, tm + TL * 0 .   [-05 ) )]   [+06 ) ) ; cur = BEST]   ; buildNetEdges ( )
+cur , rng , TL * .   [-98]   [+976]   ) ; if (
+elapsed ( ) < TL * .   [-990]   [+986]   ) { cur =
+cur , min ( TL * .   [-992]   [+988]   , elapsed ( )
+( ) ? cur : BEST ;   [-]   [+windowDPPolish ( s , TL * 0 . 992 )]   ; polish ( s
+( s , TL * 0 .   [-994 ) ; if (]   [+996 ) Zs]   ! BEST . p

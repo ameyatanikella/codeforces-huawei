@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64427,
+  "crlf": 64531,
+  "lines": 104,
+  "name": "mutual",
+  "readable_sha256": "adbd087c2db3463111a050a613f02241a623b691fcb381aab3ea8ca7cba5c79d",
+  "sha256": "9eb8c7c6e685b85f0fd82e67e6a8c5a123eddf78b92dab77eb6791d626140b06"
+}

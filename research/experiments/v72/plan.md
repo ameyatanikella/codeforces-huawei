@@ -1,0 +1,1 @@
+Across the repeat controls, good basins diverge in the bill, gain and risk components. Test a multiobjective walk that changes the marginal price of link gain while preserving the cost vs risk ratio, then returns to the original objective. Retain a separate exact incumbent under original prices throughout. Reject if mixed-price searches fail to yield better actual points.

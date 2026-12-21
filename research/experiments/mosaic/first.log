@@ -1,0 +1,8 @@
+half       n 12 avg +0.00940 SE 0.01387 wins 8 overlap 0.656 avg passes 0.0
+init       n 12 avg +0.00781 SE 0.01235 wins 6 overlap 0.644 avg passes 0.0
+local      n 12 avg +0.03317 SE 0.01610 wins 9 overlap 0.654 avg passes 0.0
+long       n 12 avg +0.01010 SE 0.01456 wins 9 overlap 0.657 avg passes 0.0
+mid        n 12 avg -0.00230 SE 0.01440 wins 6 overlap 0.654 avg passes 0.0
+repeat     n 12 avg +0.00695 SE 0.00720 wins 7 overlap 0.648 avg passes 0.0
+v36d       n 12 avg -0.01505 SE 0.01725 wins 5 overlap 0.650 avg passes 0.0
+v38        n 12 avg -0.00695 SE 0.00720 wins 5 overlap 1.000 avg passes 0.0

@@ -1,0 +1,22 @@
+Fixed first 51 G++23 versions. All differences use unrounded test points.
+comparison                 n+/n-    total   SEcase  W/L/T  excl best case
+schedule all              29/22  +0.6839  0.1850  22/2/1  +0.5301
+schedule w both caches    29/ 2  +0.3031  0.1879  14/10/1  +0.1386
+screen early               6/16  -0.0617  0.0820  11/13/1  -0.0963
+screen later              24/ 5  -0.0148  0.0693  13/11/1  -0.0559
+caches early               2/20  +0.4189  0.1289  19/5/1  +0.3371
+relief early               7/15  +0.3810  0.1007  21/3/1  +0.3045
+Falcon vs Harrier          1/ 1  +0.2960  0.2385  12/9/4  +0.1293
+Eagle vs Linnet            1/ 1  +0.2757  0.2691  12/10/3  +0.0598
+two schedule changes       2/ 2  +0.2859  0.2346  10/12/3  +0.0946
+after Eagle vs first two  27/ 2  +0.0185  0.0844  15/9/1  -0.0187
+after Loon vs earlier     15/14  +0.0622  0.0687  15/9/1  +0.0250
+binary schedule correlation +0.862, fraction of total variance 0.744
+all before 22 mean 912.9983  sd 0.2767
+earliest of new 14 mean 913.6497  sd 0.0985
+Loon onward 15 mean 913.7123  sd 0.1342
+Within paired generator experiments, average over all pairs differing only in that choice.
+aimB aim history(2) -0.112 +-0.124 price(2) +0.004 +-0.136 onset(2) +0.310 +-0.186 recovery(2) -0.188 +-0.103 scan(2) +0.249 +-0.154 credit(2) -0.105 +-0.153 expiry(2) -0.127 +-0.117 depth(2) +0.003 +-0.103 history ramp(4) -0.100 +-0.119 price ramp(4) -0.229 +-0.159 first six(2) -0.005 +-0.165
+aimB aimH history(2) -0.280 +-0.146 price(2) +0.282 +-0.158 onset(2) -0.080 +-0.184 recovery(2) -0.058 +-0.200 scan(2) +0.297 +-0.159 credit(2) +0.058 +-0.134 expiry(2) +0.032 +-0.156 depth(2) +0.141 +-0.152 history ramp(4) -0.090 +-0.197 price ramp(4) +0.066 +-0.135 first six(2) +0.172 +-0.214
+aimX aim history(2) -0.200 +-0.092 price(2) +0.065 +-0.142 onset(2) +0.132 +-0.100 recovery(2) -0.089 +-0.094 scan(2) +0.156 +-0.134 credit(2) +0.024 +-0.138 expiry(2) +0.063 +-0.079 depth(2) -0.002 +-0.109 history ramp(4) -0.097 +-0.070 price ramp(4) -0.056 +-0.096 first six(2) +0.094 +-0.160
+aimX aimH history(2) -0.090 +-0.136 price(2) -0.159 +-0.105 onset(2) -0.039 +-0.097 recovery(2) +0.036 +-0.121 scan(2) +0.238 +-0.100 credit(2) +0.097 +-0.128 expiry(2) +0.072 +-0.109 depth(2) -0.148 +-0.136 history ramp(4) +0.077 +-0.065 price ramp(4) -0.067 +-0.080 first six(2) +0.220 +-0.130

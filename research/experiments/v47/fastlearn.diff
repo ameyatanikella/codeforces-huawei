@@ -1,0 +1,134 @@
+--- solver_v38_original.cpp
++++ solver_v47.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1548,6 +1553,20 @@
+ static int dead[505][505];
+ 
+ static int nextK,stepK;
++struct Returns47{
++ float residual[505][505]={};
++ static constexpr double use=.9,focus=0.,eta=.135,bias=.55;
++ static constexpr int part=2;
++ struct Trial{ll g,e,c;double inv;};
++ void finish(int u,int v,Trial start,const State&s,bool ok){
++  double d=ok?((s.Gi-start.g)*.001*start.inv-(s.Ei-start.e)*.000002-(s.cost-start.c)*INV_B):0.;
++  unsigned h=junction[u][v];
++  double estimate=res[u]+bid[v]-(h&524287)*.001*start.inv+(h>>19)*.000002;
++  float &p=residual[u][v];
++  double target=clamp(d,0.,2.*scal)-bias*clamp(estimate,0.,2.*scal);
++  p+=float(eta*(target-p));
++ }
++} returns47;
+ 
+ static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
+  if(w.freeAll){applyMove(s,m);return;}
+@@ -1592,12 +1611,14 @@
+   int x=s.p[k-1],y=s.p[k];
+   uint32_t e=junction[x][y];
+   double z=(e&524287)*.001*s.invQG-.002*((e>>19)*.001);
++  z-=returns47.focus*returns47.residual[x][y];
+   if(z<low)g=k,low=z;
+  }
+ 
+  if(g>0){
+   int u=s.p[g-1],v=s.p[g];int limit=min(PREFN[u],stepK);
+   int n=min(invK,nr[v]);
++  Returns47::Trial before47{s.Gi,s.Ei,s.cost,s.invQG};
+   // Request u -> successor or predecessor -> v. The third cut
+   // lies between the chosen cuts for a backward arc and outside
+   // them for a forward arc. Vary its distance from either end.
+@@ -1650,14 +1671,14 @@
+    if(ix<=prevDepth)continue;
+    if(gain>0){
+     if(!precedenceBlock(s,h))continue;
+-    turn(s,w,h,p);return true;
++    turn(s,w,h,p);returns47.finish(u,v,before47,s,true);return true;
+    }
+    // Treat one transition as provisional. Compare it with the price
+    // of freeing both endpoints. This credit orders partial routes only.
+    {
+     auto weak=[&](int x,int y){
+      if(x==N||y==N)return 0.;
+-     double q=res[x]+bid[y];
++     double q=res[x]+bid[y]+((returns47.part&1)?returns47.use*returns47.residual[x][y]:0.);
+      uint32_t e=junction[x][y];
+      return q-(e&524287)*.001*s.invQG+.002*((e>>19)*.001);
+     };
+@@ -1674,9 +1695,12 @@
+   }
+   }
+   if(more.b){
+-   if(chainStep(s,w,more,remain,price,pressure,depth-1))return true;
++   if(chainStep(s,w,more,remain,price,pressure,depth-1)){
++    returns47.finish(u,v,before47,s,true);return true;
++   }
+    dead[arg1][arg2]=tick;
+   }
++  returns47.finish(u,v,before47,s,false);
+  }
+  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+  turn(s,w,inv,-v);return false;
+@@ -2139,7 +2163,7 @@
+      auto loss=[&](int a,int b){
+       if(a<0||b>=N)return 0.;
+       int x=s.p[a],y=s.p[b];uint32_t e=junction[x][y];
+-      return res[x]+bid[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
++      return res[x]+bid[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002+((returns47.part&2)?returns47.use*returns47.residual[x][y]:0.);
+      };
+      double opt=max({loss(m.a-1,m.b),loss(m.c,m.a),loss(m.b-1,m.c+1)});
+      grant=gateW*grant+grantW*opt;
+@@ -2821,7 +2845,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v47. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

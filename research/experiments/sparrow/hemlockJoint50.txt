@@ -1,0 +1,11 @@
+Half the high-minus-low change in slope. Within each group the same 50 inputs are used.
+terms	first SE second SE
+rescue,movement +0.1112 0.0329
+fan_archive,rescue -0.1225 0.0396
+relief,cuts -0.0697 0.0268
+fan_rate,active +0.0789 0.0332
+movement,cuts -0.0620 0.0299
+fan_rate,relief +0.0857 0.0431
+allowance,depth -0.0558 0.0281
+fan_rate,rescue +0.0885 0.0460
+fan_archive,relief +0.0763 0.0404

@@ -1,0 +1,37 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fitmatch.cpp:3058:20: error: redefinition of 'out' with a different type: 'const vector<int> &' vs 'int[3][505]'
+ 3058 |  const vector<int>&out=BEST.p.empty()?cur.p:BEST.p;
+      |                    ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fitmatch.cpp:2884:6: note: previous definition is here
+ 2884 |  int out[count][505],in[count][505];
+      |      ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fitmatch.cpp:3061:8: error: no matching function for call to 'to_string'
+ 3061 |   buf+=to_string(out[k]+1);
+      |        ^~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3871:34: note: candidate function not viable: no known conversion from 'int *' to 'int' for 1st argument; dereference the argument with *
+ 3871 | _LIBCPP_EXPORTED_FROM_ABI string to_string(int __val);
+      |                                  ^         ~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3872:34: note: candidate function not viable: no known conversion from 'int *' to 'unsigned int' for 1st argument; dereference the argument with *
+ 3872 | _LIBCPP_EXPORTED_FROM_ABI string to_string(unsigned __val);
+      |                                  ^         ~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3873:34: note: candidate function not viable: no known conversion from 'int *' to 'long' for 1st argument; dereference the argument with *
+ 3873 | _LIBCPP_EXPORTED_FROM_ABI string to_string(long __val);
+      |                                  ^         ~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3874:34: note: candidate function not viable: no known conversion from 'int *' to 'unsigned long' for 1st argument; dereference the argument with *
+ 3874 | _LIBCPP_EXPORTED_FROM_ABI string to_string(unsigned long __val);
+      |                                  ^         ~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3875:34: note: candidate function not viable: no known conversion from 'int *' to 'long long' for 1st argument; dereference the argument with *
+ 3875 | _LIBCPP_EXPORTED_FROM_ABI string to_string(long long __val);
+      |                                  ^         ~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3876:34: note: candidate function not viable: no known conversion from 'int *' to 'unsigned long long' for 1st argument; dereference the argument with *
+ 3876 | _LIBCPP_EXPORTED_FROM_ABI string to_string(unsigned long long __val);
+      |                                  ^         ~~~~~~~~~~~~~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3877:34: note: candidate function not viable: no known conversion from 'int *' to 'float' for 1st argument; dereference the argument with *
+ 3877 | _LIBCPP_EXPORTED_FROM_ABI string to_string(float __val);
+      |                                  ^         ~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3878:34: note: candidate function not viable: no known conversion from 'int *' to 'double' for 1st argument; dereference the argument with *
+ 3878 | _LIBCPP_EXPORTED_FROM_ABI string to_string(double __val);
+      |                                  ^         ~~~~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:3879:34: note: candidate function not viable: no known conversion from 'int *' to 'long double' for 1st argument; dereference the argument with *
+ 3879 | _LIBCPP_EXPORTED_FROM_ABI string to_string(long double __val);
+      |                                  ^         ~~~~~~~~~~~~~~~~~
+2 errors generated.

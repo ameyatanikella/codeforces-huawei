@@ -1,0 +1,6 @@
+version,suite,case_seed_or_set,seconds,trial,cases,wins,ties,losses,delta_per25_vs_mean_of_v39b_and_repeat,se_per25_within_family,s00_delta,s01_delta,s02_delta,s03_delta
+orbit,screen50,contrast100,1.8,share,50,21,12,17,0.14603,0.099949,0.237804,0.054256
+orbit,hold100,12260219,2,orbit,100,44,21,35,0.164537,0.083708,-0.014715,0.407581,0.0757,0.18958
+orbit,retest50,s1217a,1.8,orbit,50,22,8,20,0.047281,0.125699,0.086241,0.00832
+orbit,direction50,v39_conf100,1.8,orbit,50,17,13,20,-0.024382,0.115794,-0.107986,0.059223
+orbit,second100,12181752,2,orbit,100,43,21,36,0.118263,0.085753,0.083418,0.168508,0.173771,0.047354

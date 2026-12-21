@@ -1,0 +1,2 @@
+variant,expt,reference,delta25,delta_worst25,12345,87643,236639,731509,lo95,hi95,min_drop_one_family,max_drop_one_family,wins,losses
+waypoint,baseclock,compass,0.213193,0.380098,0.21161,-0.054113,0.401107,0.294169,-0.004542,0.430928,0.143185,0.230105,13,8

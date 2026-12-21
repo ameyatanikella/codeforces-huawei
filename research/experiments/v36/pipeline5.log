@@ -1,0 +1,15 @@
+Wed Dec 16 03:44:58 UTC 2026
+mentor
+1
+  File "/Users/ameya/Downloads/files/research/experiments/v36/mentorrun.py", line 10, in one
+    assert not q.returncode,(k,a,q.stderr[-250:])
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('study0_01_N335', 'ordinary', '')
+Wed Dec 16 03:45:02 UTC 2026
+science
+0
+volume:BEND=2.5:VOL=.43:FAIR=.82 pre,trellis,beam,rest,net,nset K,edges K,time ms
+100 0.2018 0.4694 0.1719 0.0003 0.8434 77.0571 138.8919 21.9621
+volume:BEND=4.2:VOL=1:FAIR=.55 pre,trellis,beam,rest,net,nset K,edges K,time ms
+100 0.0517 0.4738 0.2959 0.0022 0.8236 74.8917 134.6417 21.3233
+Wed Dec 16 03:48:58 UTC 2026

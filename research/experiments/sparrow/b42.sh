@@ -1,0 +1,12 @@
+set -eo pipefail
+D=research/experiments/sparrow
+B=bin/sparrow
+{ python3 "$D"/hinge.py && bash "$D"/compile.sh hinge; } || exit 1; { python3 "$D"/hoopoe.py hoopoe grouse tanager && bash "$D"/compile.sh hoopoe hoopoe_min grouse grouse_min tanager tanager_min; } || exit 1
+{ python3 "$D"/check.py hoopoe && python3 "$D"/check.py grouse && python3 "$D"/check.py tanager && python3 "$D"/lexcmp.py hoopoe grouse tanager; } || exit 1
+base='kagu_min kagu_min:r spinnaker spinnaker:r v36d v38_original v38_original:r ibis_min kite_min harrier_min eagle_min aimH:511 crane_min vireo_min auk_min falcon_min sora_min petrel_min plume_min skua_min grebe_min avocet_min murre_min redpoll_min loon_min scoter_min ruff_min wigeon_min guillemot_min curlew_min lapwing_min jacana_min chough_min turnstone_min godwit_min teal_min gannet_min eider_min stilt_min pochard_min sanderling_min puffin_min fulmar_min razorbill_min coot_min egret_min drongo_min kiwi_min hoopoe_min grouse_min tanager_min starling_min dipper_min robin_min redstart_min scaup_min cuckoo_min myna_min macaw_min dunlin_min thrush_min jay_min bittern_min gull_min barbet_min munia_min manakin_min lorikeet_min jacamar_min whimbrel_min swan_min goldcrest_min ibisbill_min spoonbill_min hawfinch_min waxwing_min tinamou_min auklet_min pitta_min potoo_min bushtit_min fulvetta_min pintail_min roller_min seriema_min grosbeak_min fantail_min courser_min sunbird_min kinglet_min palmchat_min gallinule_min sapsucker_min woodlark_min reedling_min goldeneye_min'
+SEED=7992334 PANEL=0,1,3,4,5,7,10,11,14,16,18,20,23,24 python3 "$D"/bench.py hingeTest @"$B"/mixed 1 .63 $base hinge:16777216 hinge:16777217 hinge:16777224 hinge:16777232 hinge:16777249 hinge:16779264 hinge:16809984 hinge:16908288 hinge:17301504 hinge:17825792 hinge:20971520 hinge:16777745
+python3 "$D"/hinge_results.py hingeTest
+arms="$base hinge:0 hinge:8388608 hinge:1 hinge:2 hinge:4 hinge:8 hinge:16 hinge:32 hinge:64 hinge:128 hinge:256 hinge:512 hinge:1024 hinge:2048 hinge:4096 hinge:8192 hinge:16384 hinge:32768 hinge:65536 hinge:131072 hinge:262144 hinge:524288 hinge:1048576 hinge:2097152 hinge:4194304 hinge:513 hinge:517 hinge:521 hinge:529 hinge:545 hinge:641 hinge:20 hinge:24 hinge:2056 hinge:2064 hinge:32785 hinge:65553 hinge:131089 hinge:524305 hinge:4194321"
+SEED=7111902 python3 "$D"/bench.py hingeT @"$B"/tundra 0 1.88 $arms
+SEED=7217299 python3 "$D"/bench.py hingeF @"$B"/fjord 0 1.88 $arms
+python3 "$D"/hinge_results.py hingeT hingeF

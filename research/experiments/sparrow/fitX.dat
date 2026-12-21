@@ -1,0 +1,169 @@
+training 215713 test 206227
+Q0 all 63169 win 0.232 up 0.128 us 1.353 links 4.00 remain 0.06 utility 2.285
+selected 14388 win 0.438 up 0.196 us 1.464 links 4.09 remain 0.13 utility 3.508
+Q1 all 48556 win 0.169 up 0.097 us 2.319 links 4.65 remain 0.08 utility 0.758
+selected 9968 win 0.335 up 0.152 us 2.935 links 4.53 remain 0.21 utility 0.936
+Q2 all 47004 win 0.091 up 0.054 us 2.270 links 4.56 remain 0.13 utility 0.323
+selected 9916 win 0.199 up 0.092 us 2.985 links 4.49 remain 0.29 utility 0.423
+Q3 all 47498 win 0.053 up 0.030 us 1.871 links 4.22 remain 0.20 utility 0.174
+selected 11656 win 0.119 up 0.054 us 2.299 links 4.22 remain 0.36 utility 0.274
+fit 0 kind 0   beta 0=-0.6321 1=-2.7756 2=3.0840 3=3.2211 4=-0.5602 5=0.4721 6=0.7516 7=-0.4814 8=-1.7466 9=0.0000 10=0.5708 11=0.0219 12=-0.3297 13=2.0945 14=-0.2299 15=-0.4729 16=0.0877 17=2.1659 18=-0.0000 19=0.0000 20=-3.0913 21=-0.3689 22=3.3609 23=-0.1508 24=0.0747 25=-0.1194 26=-0.0173 27=-0.4067 28=-0.1452 29=0.2841 30=0.1352 31=0.2516 32=-0.4257 33=-0.0000 34=0.4547 35=-0.0571 36=0.1634 37=1.4307
+entropy 0.29190 null 0.41154 reduction 0.291
+top 0.05 threshold 0.6854321 win 0.57 cost 0.18 gain 0.86 kept 0.33
+top 0.1 threshold 0.4873897 win 0.98 cost 0.40 gain 1.36 kept 0.54
+top 0.15 threshold 0.3460520 win 1.27 cost 0.64 gain 1.71 kept 0.67
+top 0.2 threshold 0.2502553 win 1.48 cost 0.88 gain 1.94 kept 0.76
+top 0.3 threshold 0.1441342 win 1.79 cost 1.33 gain 2.24 kept 0.87
+top 0.5 threshold 0.0611877 win 2.09 cost 2.11 gain 2.55 kept 0.95
+top 0.75 threshold 0.0220531 win 2.24 cost 2.94 gain 2.70 kept 0.99
+top 1 threshold 0.0005219 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 1 kind 1   beta 0=-1.1139 1=-2.6785 2=4.2480 3=-3.6486 4=-0.2805 5=0.5153 6=0.3505 7=-0.0382 8=-1.5781 9=0.0000 10=0.6873 11=0.1300 12=-0.2848 13=1.5232 14=-0.3477 15=-0.4706 16=0.0482 17=2.1193 18=-0.0000 19=0.0000 20=-2.7836 21=-0.3979 22=3.1267 23=-0.2025 24=0.1021 25=0.0193 26=-0.0290 27=-0.4300 28=-0.2328 29=0.2606 30=0.1426 31=0.3363 32=-0.3483 33=-0.0000 34=0.3504 35=-0.0724 36=0.1677 37=1.2100
+entropy 0.21594 null 0.28185 reduction 0.234
+top 0.05 threshold 0.3750629 win 0.51 cost 0.20 gain 1.05 kept 0.25
+top 0.1 threshold 0.2330653 win 0.86 cost 0.43 gain 1.53 kept 0.41
+top 0.15 threshold 0.1603368 win 1.13 cost 0.65 gain 1.82 kept 0.54
+top 0.2 threshold 0.1171785 win 1.34 cost 0.88 gain 2.02 kept 0.63
+top 0.3 threshold 0.0707383 win 1.64 cost 1.31 gain 2.30 kept 0.76
+top 0.5 threshold 0.0314707 win 1.98 cost 2.07 gain 2.57 kept 0.89
+top 0.75 threshold 0.0116378 win 2.19 cost 2.91 gain 2.69 kept 0.96
+top 1 threshold 0.0001307 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 2 kind 2   beta 0=-1.2608 1=-2.0361 2=0.2474 3=0.8918 4=-0.4742 5=1.0297 6=-0.3358 7=0.4727 8=-1.2339 9=0.0000 10=0.4442 11=0.1844 12=0.0092 13=1.6315 14=-0.2157 15=-0.3790 16=0.0240 17=1.0383 18=0.0000 19=-0.0000 20=-2.3611 21=-0.3659 22=3.1150 23=-0.1644 24=0.2176 25=0.0240 26=-0.0626 27=-0.8785 28=-0.0070 29=0.2915 30=0.0774 31=-0.1704 32=-0.4009 33=-0.0000 34=0.2452 35=-0.0115 36=0.0171 37=0.9866
+entropy 0.35324 null 0.41990 reduction 0.159
+top 0.05 threshold 0.3268897 win 0.55 cost 0.23 gain 0.84 kept 0.36
+top 0.1 threshold 0.2339804 win 0.94 cost 0.45 gain 1.36 kept 0.56
+top 0.15 threshold 0.1762808 win 1.23 cost 0.68 gain 1.68 kept 0.69
+top 0.2 threshold 0.1375907 win 1.45 cost 0.92 gain 1.93 kept 0.77
+top 0.3 threshold 0.0927237 win 1.75 cost 1.35 gain 2.23 kept 0.86
+top 0.5 threshold 0.0518822 win 2.07 cost 2.09 gain 2.55 kept 0.94
+top 0.75 threshold 0.0248570 win 2.23 cost 2.92 gain 2.69 kept 0.98
+top 1 threshold 0.0000001 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 3 kind 3   beta 0=-0.9452 1=-2.0128 2=1.4910 3=-0.0879 4=-0.4133 5=1.0335 6=-0.1704 7=0.4670 8=-1.2618 9=0.0000 10=0.1877 11=0.1148 12=-0.2341 13=1.5158 14=-0.0416 15=-0.4981 16=-0.0108 17=1.3612 18=-0.0000 19=0.0000 20=-2.3075 21=-0.3775 22=2.7006 23=-0.1412 24=0.0654 25=-0.0249 26=-0.0528 27=-0.4911 28=-0.2114 29=0.2123 30=0.0964 31=0.0658 32=-0.3189 33=-0.0000 34=0.2541 35=-0.0712 36=0.0341 37=0.8815
+entropy 0.34726 null 0.40888 reduction 0.151
+top 0.05 threshold 0.3315808 win 0.55 cost 0.20 gain 0.99 kept 0.31
+top 0.1 threshold 0.2354246 win 0.95 cost 0.42 gain 1.47 kept 0.50
+top 0.15 threshold 0.1763748 win 1.23 cost 0.65 gain 1.77 kept 0.63
+top 0.2 threshold 0.1385283 win 1.45 cost 0.88 gain 1.99 kept 0.73
+top 0.3 threshold 0.0946899 win 1.75 cost 1.32 gain 2.28 kept 0.83
+top 0.5 threshold 0.0526871 win 2.05 cost 2.08 gain 2.56 kept 0.93
+top 0.75 threshold 0.0251051 win 2.23 cost 2.92 gain 2.69 kept 0.98
+top 1 threshold 0.0008946 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 4 kind 0   beta 0=-0.7169 1=-3.2911 2=4.6076 3=3.1053 4=-0.3097 6=1.6841 7=-0.7400 8=-1.5247 9=0.0000 12=-0.2842 13=2.1150 14=-0.3579 15=-0.7633 17=2.3531 18=-0.0000 24=0.2224 25=-0.2980 28=-0.2429 37=1.4967
+entropy 0.29805 null 0.41154 reduction 0.276
+top 0.05 threshold 0.6950215 win 0.57 cost 0.17 gain 0.86 kept 0.31
+top 0.1 threshold 0.4960867 win 0.96 cost 0.39 gain 1.36 kept 0.51
+top 0.15 threshold 0.3519818 win 1.25 cost 0.63 gain 1.69 kept 0.64
+top 0.2 threshold 0.2550265 win 1.47 cost 0.87 gain 1.91 kept 0.74
+top 0.3 threshold 0.1501369 win 1.76 cost 1.32 gain 2.21 kept 0.85
+top 0.5 threshold 0.0670234 win 2.07 cost 2.10 gain 2.53 kept 0.95
+top 0.75 threshold 0.0260898 win 2.23 cost 2.94 gain 2.69 kept 0.99
+top 1 threshold 0.0010366 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 5 kind 1   beta 0=-1.1776 1=-3.2643 2=5.6193 3=-3.7867 4=0.0715 6=1.3696 7=-0.2401 8=-1.2943 9=0.0000 12=-0.1687 13=1.6350 14=-0.2818 15=-0.6635 17=2.2495 18=-0.0000 24=0.2610 25=-0.1653 28=-0.4072 37=1.2800
+entropy 0.21955 null 0.28185 reduction 0.221
+top 0.05 threshold 0.3825482 win 0.50 cost 0.19 gain 1.07 kept 0.22
+top 0.1 threshold 0.2358826 win 0.86 cost 0.42 gain 1.53 kept 0.39
+top 0.15 threshold 0.1620744 win 1.12 cost 0.65 gain 1.81 kept 0.51
+top 0.2 threshold 0.1198948 win 1.33 cost 0.88 gain 2.00 kept 0.61
+top 0.3 threshold 0.0743319 win 1.62 cost 1.31 gain 2.27 kept 0.74
+top 0.5 threshold 0.0352134 win 1.96 cost 2.07 gain 2.54 kept 0.88
+top 0.75 threshold 0.0142823 win 2.17 cost 2.92 gain 2.68 kept 0.96
+top 1 threshold 0.0002052 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 6 kind 2   beta 0=-1.5330 1=-2.3655 2=0.6643 3=0.7764 4=-0.1741 6=1.2191 7=-0.2322 8=-1.2339 9=0.0000 12=0.0929 13=1.5862 14=-0.4299 15=-0.5137 17=1.1013 18=0.0000 24=0.4481 25=-0.1400 28=-0.0554 37=1.0996
+entropy 0.36173 null 0.41990 reduction 0.139
+top 0.05 threshold 0.3160535 win 0.56 cost 0.22 gain 0.87 kept 0.34
+top 0.1 threshold 0.2254379 win 0.95 cost 0.45 gain 1.35 kept 0.53
+top 0.15 threshold 0.1687629 win 1.24 cost 0.70 gain 1.67 kept 0.68
+top 0.2 threshold 0.1329411 win 1.44 cost 0.94 gain 1.88 kept 0.76
+top 0.3 threshold 0.0900679 win 1.73 cost 1.38 gain 2.18 kept 0.86
+top 0.5 threshold 0.0513963 win 2.04 cost 2.13 gain 2.50 kept 0.94
+top 0.75 threshold 0.0270509 win 2.22 cost 2.95 gain 2.68 kept 0.99
+top 1 threshold 0.0000085 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 7 kind 3   beta 0=-1.1205 1=-2.5314 2=2.0514 3=-0.2161 4=-0.2468 6=1.1323 7=-0.3427 8=-1.2837 9=0.0000 12=-0.1733 13=1.4126 14=-0.0276 15=-0.5845 17=1.4425 18=-0.0000 24=0.1975 25=-0.1737 28=-0.2453 37=0.9441
+entropy 0.35210 null 0.40888 reduction 0.139
+top 0.05 threshold 0.3335595 win 0.55 cost 0.18 gain 1.00 kept 0.28
+top 0.1 threshold 0.2367207 win 0.94 cost 0.41 gain 1.47 kept 0.47
+top 0.15 threshold 0.1778604 win 1.22 cost 0.65 gain 1.76 kept 0.60
+top 0.2 threshold 0.1408954 win 1.44 cost 0.88 gain 1.96 kept 0.70
+top 0.3 threshold 0.0978112 win 1.72 cost 1.33 gain 2.24 kept 0.82
+top 0.5 threshold 0.0569276 win 2.03 cost 2.09 gain 2.54 kept 0.92
+top 0.75 threshold 0.0297330 win 2.22 cost 2.94 gain 2.69 kept 0.97
+top 1 threshold 0.0026411 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 8 kind 0   beta 0=-1.5133 1=-3.6929 2=3.7185 3=1.8124 4=2.1622 7=2.2160 8=-0.4460 9=0.0000 12=1.0539 14=-3.1952 16=0.6567 37=1.1770
+entropy 0.32175 null 0.41154 reduction 0.218
+top 0.05 threshold 0.5035627 win 0.51 cost 0.16 gain 0.73 kept 0.27
+top 0.1 threshold 0.3582187 win 0.87 cost 0.36 gain 1.20 kept 0.43
+top 0.15 threshold 0.2765007 win 1.13 cost 0.56 gain 1.52 kept 0.54
+top 0.2 threshold 0.2228196 win 1.33 cost 0.78 gain 1.74 kept 0.62
+top 0.3 threshold 0.1533583 win 1.62 cost 1.19 gain 2.06 kept 0.74
+top 0.5 threshold 0.0810636 win 1.97 cost 1.98 gain 2.44 kept 0.88
+top 0.75 threshold 0.0349041 win 2.20 cost 2.89 gain 2.66 kept 0.98
+top 1 threshold 0.0000674 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 9 kind 1   beta 0=-1.7550 1=-3.7684 2=4.9710 3=-4.2805 4=2.1967 7=2.3541 8=-0.2185 9=0.0000 12=1.0883 14=-2.7957 16=0.5764 37=1.0610
+entropy 0.23354 null 0.28185 reduction 0.171
+top 0.05 threshold 0.2638368 win 0.45 cost 0.17 gain 0.99 kept 0.18
+top 0.1 threshold 0.1814252 win 0.75 cost 0.37 gain 1.39 kept 0.31
+top 0.15 threshold 0.1394376 win 0.97 cost 0.58 gain 1.66 kept 0.40
+top 0.2 threshold 0.1126931 win 1.16 cost 0.78 gain 1.86 kept 0.47
+top 0.3 threshold 0.0786110 win 1.44 cost 1.18 gain 2.14 kept 0.60
+top 0.5 threshold 0.0424269 win 1.84 cost 1.96 gain 2.47 kept 0.77
+top 0.75 threshold 0.0190123 win 2.13 cost 2.87 gain 2.65 kept 0.92
+top 1 threshold 0.0000220 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 10 kind 2   beta 0=-1.7021 1=-2.8036 2=0.1016 3=0.1966 4=1.0395 7=1.5948 8=-0.7019 9=0.0000 12=0.7609 14=-3.2045 16=0.5394 37=0.8717
+entropy 0.38627 null 0.41990 reduction 0.080
+top 0.05 threshold 0.2496875 win 0.49 cost 0.19 gain 0.76 kept 0.25
+top 0.1 threshold 0.2000337 win 0.81 cost 0.41 gain 1.18 kept 0.38
+top 0.15 threshold 0.1712468 win 1.06 cost 0.61 gain 1.48 kept 0.48
+top 0.2 threshold 0.1504459 win 1.26 cost 0.82 gain 1.69 kept 0.56
+top 0.3 threshold 0.1210403 win 1.55 cost 1.22 gain 2.00 kept 0.67
+top 0.5 threshold 0.0825031 win 1.92 cost 1.97 gain 2.39 kept 0.82
+top 0.75 threshold 0.0486853 win 2.17 cost 2.86 gain 2.63 kept 0.95
+top 1 threshold 0.0011154 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 11 kind 3   beta 0=-1.6175 1=-3.0019 2=1.7202 3=-0.8594 4=1.0183 7=1.5439 8=-0.4805 9=0.0000 12=0.6652 14=-2.7234 16=0.5489 37=0.7336
+entropy 0.37439 null 0.40888 reduction 0.084
+top 0.05 threshold 0.2720138 win 0.47 cost 0.16 gain 0.90 kept 0.20
+top 0.1 threshold 0.2183029 win 0.79 cost 0.35 gain 1.30 kept 0.31
+top 0.15 threshold 0.1876418 win 1.02 cost 0.54 gain 1.56 kept 0.40
+top 0.2 threshold 0.1649411 win 1.21 cost 0.74 gain 1.78 kept 0.47
+top 0.3 threshold 0.1325175 win 1.50 cost 1.13 gain 2.06 kept 0.59
+top 0.5 threshold 0.0886944 win 1.88 cost 1.89 gain 2.42 kept 0.75
+top 0.75 threshold 0.0491102 win 2.15 cost 2.84 gain 2.64 kept 0.92
+top 1 threshold 0.0019998 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 12 kind 0   beta 0=-1.3277 1=-3.5917 2=4.3828 3=1.7822 4=2.0072 7=2.0267 8=-0.5362 12=0.5604 37=1.2070
+entropy 0.32465 null 0.41154 reduction 0.211
+top 0.05 threshold 0.4960769 win 0.49 cost 0.16 gain 0.72 kept 0.27
+top 0.1 threshold 0.3537597 win 0.84 cost 0.36 gain 1.18 kept 0.44
+top 0.15 threshold 0.2754312 win 1.11 cost 0.57 gain 1.50 kept 0.55
+top 0.2 threshold 0.2241957 win 1.32 cost 0.78 gain 1.75 kept 0.63
+top 0.3 threshold 0.1577546 win 1.62 cost 1.20 gain 2.08 kept 0.74
+top 0.5 threshold 0.0873478 win 1.97 cost 2.00 gain 2.46 kept 0.87
+top 0.75 threshold 0.0407272 win 2.20 cost 2.91 gain 2.66 kept 0.98
+top 1 threshold 0.0006218 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 13 kind 1   beta 0=-1.5930 1=-3.6985 2=5.5414 3=-4.2413 4=2.0631 7=2.1968 8=-0.3087 12=0.6959 37=1.0970
+entropy 0.23477 null 0.28185 reduction 0.167
+top 0.05 threshold 0.2624303 win 0.43 cost 0.17 gain 0.97 kept 0.18
+top 0.1 threshold 0.1799225 win 0.72 cost 0.38 gain 1.38 kept 0.30
+top 0.15 threshold 0.1398602 win 0.96 cost 0.58 gain 1.67 kept 0.40
+top 0.2 threshold 0.1141200 win 1.15 cost 0.79 gain 1.88 kept 0.48
+top 0.3 threshold 0.0813547 win 1.43 cost 1.19 gain 2.15 kept 0.59
+top 0.5 threshold 0.0457300 win 1.82 cost 1.97 gain 2.48 kept 0.76
+top 0.75 threshold 0.0216912 win 2.12 cost 2.88 gain 2.66 kept 0.92
+top 1 threshold 0.0000634 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 14 kind 2   beta 0=-1.6744 1=-2.6774 2=0.7010 3=0.3391 4=0.9426 7=1.4237 8=-0.7836 12=0.4555 37=0.9579
+entropy 0.39101 null 0.41990 reduction 0.069
+top 0.05 threshold 0.2294775 win 0.48 cost 0.21 gain 0.74 kept 0.26
+top 0.1 threshold 0.1858659 win 0.80 cost 0.43 gain 1.17 kept 0.41
+top 0.15 threshold 0.1606564 win 1.06 cost 0.65 gain 1.48 kept 0.51
+top 0.2 threshold 0.1428754 win 1.27 cost 0.86 gain 1.70 kept 0.59
+top 0.3 threshold 0.1175944 win 1.58 cost 1.26 gain 2.06 kept 0.70
+top 0.5 threshold 0.0844101 win 1.94 cost 2.02 gain 2.44 kept 0.84
+top 0.75 threshold 0.0539444 win 2.18 cost 2.90 gain 2.66 kept 0.96
+top 1 threshold 0.0106893 win 2.28 cost 3.69 gain 2.73 kept 1.00
+fit 15 kind 3   beta 0=-1.5479 1=-2.8868 2=2.2729 3=-0.7135 4=0.9262 7=1.3887 8=-0.5637 12=0.4077 37=0.8157
+entropy 0.37890 null 0.40888 reduction 0.073
+top 0.05 threshold 0.2507511 win 0.47 cost 0.17 gain 0.92 kept 0.20
+top 0.1 threshold 0.2025546 win 0.78 cost 0.37 gain 1.32 kept 0.33
+top 0.15 threshold 0.1753532 win 1.03 cost 0.57 gain 1.60 kept 0.43
+top 0.2 threshold 0.1561776 win 1.23 cost 0.77 gain 1.81 kept 0.50
+top 0.3 threshold 0.1292318 win 1.53 cost 1.17 gain 2.11 kept 0.61
+top 0.5 threshold 0.0916630 win 1.89 cost 1.92 gain 2.46 kept 0.76
+top 0.75 threshold 0.0543745 win 2.15 cost 2.85 gain 2.65 kept 0.91
+top 1 threshold 0.0105692 win 2.28 cost 3.69 gain 2.73 kept 1.00

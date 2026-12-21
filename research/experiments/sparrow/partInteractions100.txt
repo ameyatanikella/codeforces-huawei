@@ -1,0 +1,9 @@
+two-way contrasts, true points / 25, discovery mean SE z then validation
+archive_cuts/mirror          -0.248 +0.092 -2.708 -0.037 +0.038 -0.979
+price_relief/prices          +0.079 +0.102 +0.776 +0.080 +0.040 +2.017
+fan_scan/learned_filter      +0.004 +0.082 +0.052 +0.025 +0.043 +0.583
+lift/long_drift              +0.179 +0.067 +2.675 -0.030 +0.039 -0.769
+long_drift/mirror            -0.243 +0.108 -2.254 +0.052 +0.041 +1.293
+fan_scan/retry               -0.144 +0.064 -2.249 +0.011 +0.029 +0.368
+memo/price_relief            +0.192 +0.089 +2.155 +0.016 +0.037 +0.442
+top five test -0.008 +0.019 -0.407

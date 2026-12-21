@@ -1,0 +1,6 @@
+altitude v38mean 300 point estimate 0.1265 within-stratum SE 0.0503 approximate 95% interval [0.0279, 0.2250]
+altitude v39b 300 point estimate 0.1013 within-stratum SE 0.0699 approximate 95% interval [-0.0357, 0.2383]
+updraft v38mean 200 point estimate 0.1192 within-stratum SE 0.0882 approximate 95% interval [-0.0537, 0.2920]
+updraft v39b 200 point estimate 0.0457 within-stratum SE 0.0894 approximate 95% interval [-0.1295, 0.2210]
+glide v38mean 100 point estimate -0.0056 within-stratum SE 0.0983 approximate 95% interval [-0.1983, 0.1871]
+glide v39b 100 point estimate 0.0658 within-stratum SE 0.1155 approximate 95% interval [-0.1605, 0.2922]

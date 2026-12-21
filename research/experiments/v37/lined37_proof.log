@@ -1,0 +1,24 @@
+LF, newlines, CRLF, local names, macros 64270 138 64408 152 77
+Verified lined37 64408 b16ce27db99ed8d0815358cb503cb40bc6239d17c9ff4db16f925b054671b360
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+     138   64270 /Users/ameya/Downloads/files/bin/v36_study/v37/lined37.cpp
+b16ce27db99ed8d0815358cb503cb40bc6239d17c9ff4db16f925b054671b360  /Users/ameya/Downloads/files/bin/v36_study/v37/lined37.cpp
+751afb18b3fe07ed69ab57d2625cbf1c8ff5f7fa8c82f7c1000a002d2e779000  /Users/ameya/Downloads/files/bin/v36_study/v37/readable_lined37.cpp
+Panel candidate passed

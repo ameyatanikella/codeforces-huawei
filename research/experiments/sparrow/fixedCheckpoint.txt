@@ -1,0 +1,40 @@
+Checkpoint percentages   12      32      55      76      90      before polish    final
+equalL 550 runs
+no gain %           88.000  83.636  53.091   4.000   4.000   4.000   4.000
+mean gap           187.808 171.824 104.195   0.695   0.061   0.000   0.000
+gap if gained      189.915  90.260   4.529   0.724   0.063   0.000   0.000
+Share of the 55 to 90 gain with no gain at 55: 97.98%
+equalM 550 runs
+no gain %           50.182  42.545  10.182   0.000   0.000   0.000   0.000
+mean gap           131.283 100.909  24.712   0.213   0.030   0.000   0.000
+gap if gained       92.611  46.546   3.044   0.213   0.030   0.000   0.000
+Share of the 55 to 90 gain with no gain at 55: 89.04%
+22 releases sparrow linnet
+checkpoint   points     rank  Spearman  rank panels    r by panel    control work   pairs
+early        +0.216   +0.224   +0.286   +0.000   +0.000   +0.224   +0.224 134/219
+third        +0.662   +0.588   +0.559   +0.825   +0.544   +0.577   +0.588 162/230
+middle       +0.467   +0.482   +0.494   +0.870   +0.541   +0.395   +0.482 156/230
+threeq       +0.119   +0.492   +0.466   +0.406   +0.352   +0.508   +0.492 156/230
+late         +0.579   +0.612   +0.564   +0.258   +0.328   +0.665   +0.612 164/230
+walk         +0.588   +0.635   +0.586   +0.327   +0.336   +0.694   +0.635 168/230
+finish       +0.588   +0.635   +0.586   +0.327   +0.336   +0.694   +0.635 168/230
+Checkpoint percentages   12      32      55      76      90      before polish    final
+equalL 1025 runs
+no gain %           87.610  80.390  47.610   4.000   4.000   4.000   4.000
+mean gap           187.900 166.835  95.737   0.369   0.043   0.000   0.000
+gap if gained      188.716  74.936   5.255   0.384   0.045   0.000   0.000
+Share of the 55 to 90 gain with no gain at 55: 97.14%
+equalM 1025 runs
+no gain %           49.756  38.439   7.122   0.000   0.000   0.000   0.000
+mean gap           133.583  93.201  18.639   0.195   0.031   0.000   0.000
+gap if gained       96.747  41.015   3.386   0.195   0.031   0.000   0.000
+Share of the 55 to 90 gain with no gain at 55: 83.27%
+41 releases falcon robin
+checkpoint   points     rank  Spearman  rank panels    r by panel    control work   pairs
+early        +0.188   +0.252   +0.252   -0.166   -0.154   +0.275   +0.252 463/795
+third        +0.337   +0.265   +0.261   +0.748   +0.186   +0.276   +0.265 477/817
+middle       +0.212   +0.165   +0.165   +0.836   +0.273   +0.089   +0.165 454/818
+threeq       +0.334   +0.276   +0.241   +0.434   +0.267   +0.192   +0.276 474/817
+late         +0.435   +0.365   +0.386   -0.015   +0.335   +0.175   +0.365 524/818
+walk         +0.443   +0.346   +0.363   -0.007   +0.318   +0.166   +0.346 509/816
+finish       +0.443   +0.346   +0.363   -0.007   +0.318   +0.166   +0.346 509/816

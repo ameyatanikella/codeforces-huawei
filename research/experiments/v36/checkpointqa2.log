@@ -1,0 +1,10 @@
+stagecheck1 v0assembly v27b rows,groups 25 25 Δ/G/C/E/treatment/base 0.34899 -0.66941 -0.09977 1.11817 913.2373 912.8883 SE 0.12497
+rows WLT [14, 4, 7] groups WLT 14 4 7 2-sided grouped sign p 0.0309
+panels 0.349
+worst, best [(-0.04317706460000181, '06'), (-0.022237512800003856, '17')] [(0.05770177349999983, '05'), (0.0819785519000007, '23')] minimum w/o one 0.27814
+95% group bootstrap 0.11623 0.59319
+coast1 vcurr v27b rows,groups 100 25 Δ/G/C/E/treatment/base 0.70246 0.35109 -0.24015 0.59151 910.38341 909.68096 SE 0.138
+rows WLT [61, 14, 25] groups WLT 19 1 5 2-sided grouped sign p 4.01e-05
+panels 0.8695 0.7666 0.4743 0.6995
+worst, best [(-0.001335452600001119, '01'), (0.0, '07')] [(0.06388705084999913, '17'), (0.108012377175001, '06')] minimum w/o one 0.61921
+95% group bootstrap 0.4528 0.98521

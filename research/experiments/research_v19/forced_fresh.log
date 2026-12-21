@@ -1,0 +1,5 @@
+Running 192 jobs across 48 instances x 2 seeds x 2 arms (J=5, TL=1.40)...
+
+Baseline: forced_control
+  forced_control      : ALL +0.0000% [+0.0000%, +0.0000%] (0W/0L/48T) | fp:+0.0000%(0W/0L) hard:+0.0000%(0W/0L) | 23.87M it
+  forced_anneal       : ALL +0.0588% [+0.0059%, +0.1135%] (29W/19L/0T) | fp:+0.0268%(15W/9L) hard:+0.0919%(14W/10L) | 23.57M it

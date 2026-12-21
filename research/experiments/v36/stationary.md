@@ -1,0 +1,9 @@
+## 79. Resolve the terminal comparison on the same live state
+
+On chef1 the occupation-guided policy gained only .0167 more than counter on 75 full timed tests, yet its last regional stage added .3504 per 25 compared to .2715. The sum before this change differed by −.0622 due to ordinary runtime noise in the trajectory and the history graph. The previous 88 frozen orders are also the selection set for the placement and grouping policies, and come from an earlier trajectory.
+
+Save the exact position after the history optimization from the primary new trajectory, before entering the regional solver. Save the two-price arrays, original trajectory samples, static memory counters, outgoing graph, PRNG state and noise table. Use the final submitted output for the normal score in the capture experiment, and independently score every archived starting order. Run the alternatives on matched copies of the exact state, for a common time allowance, in randomized order. Test the ordinary policy, static frequencies, start proposals, grouped openings and learned break rules separately. Include all 25 cases per panel in reporting. Orders not requiring either stage are a tie on this specific intervention. The initial capture and deferred scoring are solely causal diagnostics. Do not count them as an improvement in normal wall time.
+
+### Matched results
+
+On the 150 captured inputs in vault1, casebase gained .20490 per 25. POLICY=2 of casepick gained .29404 (+.08914, paired SE .02668, 57 wins, 12 losses and 81 ties). Default casepick gained .27452 (+.06962, SE .01652). See vaultpost.csv and cabinet.log. This is evidence of an improvement conditional on the identical post-history state. It does not justify expecting the same increment on fresh full solves or selecting the best of these settings as a release.

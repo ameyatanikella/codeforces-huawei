@@ -1,0 +1,30 @@
+Fixed-work diagnostics 524288 4 repeat seed 131974, memory 73
+parity1 124 remaining
+parity1 112 left 0 failed 0.2 s CPU/wall 0.887
+parity1 100 left 0 failed 0.8 s CPU/wall 0.976
+parity1 88 left 0 failed 2.0 s CPU/wall 0.97
+parity1 76 left 0 failed 3.1 s CPU/wall 0.976
+parity1 64 left 0 failed 3.5 s CPU/wall 0.933
+parity1 52 left 0 failed 4.9 s CPU/wall 0.866
+parity1 40 left 0 failed 5.6 s CPU/wall 0.943
+parity1 28 left 0 failed 6.3 s CPU/wall 0.969
+parity1 16 left 0 failed 7.6 s CPU/wall 0.969
+parity1 4 left 0 failed 8.8 s CPU/wall 0.968
+parity1 0 left 0 failed 9.2 s CPU/wall 0.96
+parity1 25 cases, arm score delta_v38 delta_v36d quality cost risk W/L/T fails max_s MiB
+v38_original 895.9496 -0.2757 -0.0413 +0.085 +0.093 -0.454 7/14/4 0 0.3725 32.1
+v36d 895.9909 -0.2345 +0.0000 -0.867 +0.481 +0.151 10/12/3 0 0.2954 32.0
+repeat 896.5011 +0.2757 +0.5102 -0.085 -0.093 +0.454 14/7/4 0 0.3434 31.9
+balance44 896.8676 +0.6422 +0.8767 +1.095 -0.315 -0.138 15/6/4 0 0.4301 36.0
+balance44_readable 896.8676 +0.6422 +0.8767 +1.095 -0.315 -0.138 15/6/4 0 0.4463 35.8
+cachedCompass 896.6922 +0.4668 +0.7013 -0.783 +0.368 +0.882 14/8/3 0 0.3365 32.1
+cachedCompass_readable 896.6922 +0.4668 +0.7013 -0.783 +0.368 +0.882 14/8/3 0 0.3338 30.8
+counter 895.9496 -0.2757 -0.0413 +0.085 +0.093 -0.454 7/14/4 0 0.3680 32.1
+dualDefault 897.1099 +0.8845 +1.1190 +0.978 -0.037 -0.056 11/10/4 0 0.4288 36.1
+dualDefault_readable 897.1099 +0.8845 +1.1190 +0.978 -0.037 -0.056 11/10/4 0 0.4447 36.1
+early44 895.9658 -0.2596 -0.0251 +0.425 -0.069 -0.616 9/13/3 0 0.4342 35.8
+early44_readable 895.9658 -0.2596 -0.0251 +0.425 -0.069 -0.616 9/13/3 0 0.4433 36.0
+fusion 896.7100 +0.4846 +0.7191 +0.525 +0.182 -0.222 13/9/3 0 0.4553 35.9
+fusion_readable 896.7100 +0.4846 +0.7191 +0.525 +0.182 -0.222 13/9/3 0 0.4159 35.7
+scarce44 897.0005 +0.7751 +1.0096 +0.403 +0.456 -0.084 14/8/3 0 0.4484 36.1
+scarce44_readable 897.0005 +0.7751 +1.0096 +0.403 +0.456 -0.084 14/8/3 0 0.4288 36.0

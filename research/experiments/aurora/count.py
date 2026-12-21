@@ -1,0 +1,8 @@
+inject('static bool chainStep(','''static long enters,commits,expanded,trialsN,closes,repairs;''')
+change('int old=w.before(m);\n oldKey', '++enters;int old=w.before(m);\n oldKey')
+change('turn(s,w,m,v);room-=v*pressure;','++commits;turn(s,w,m,v);room-=v*pressure;')
+inject("  int z0=0,len=1;", "  trialsN+=trials;")
+change('   if(rem+pressure*d<=bound)continue;','   if(rem+pressure*d<=bound)continue;\n   ++expanded;')
+change('turn(s,w,h,p);return true;', '++closes;turn(s,w,h,p);return true;')
+change('prevDepth=fraction>=origin?layers:0;', 'repairs++;prevDepth=fraction>=origin?layers:0;')
+change(' BADN=0;\n}', ' fprintf(stderr,"%ld %ld %ld %ld %ld %ld %ld %ld\\n",iters,accepted,repairs,enters,commits,trialsN,expanded,closes);BADN=0;\n}')

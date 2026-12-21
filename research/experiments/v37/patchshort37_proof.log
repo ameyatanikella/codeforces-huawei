@@ -1,0 +1,24 @@
+LF, newlines, CRLF, local names, macros 64294 122 64416 117 61
+Verified patchshort37 64416 5657f256e6dec5d4351f28381548cfa678d5fa917ae879f2d3e86b925c49c5a3
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+     122   64294 /Users/ameya/Downloads/files/bin/v36_study/v37/patchshort37.cpp
+5657f256e6dec5d4351f28381548cfa678d5fa917ae879f2d3e86b925c49c5a3  /Users/ameya/Downloads/files/bin/v36_study/v37/patchshort37.cpp
+60e2f9dfedc0c001c8aa8d37b556ccd7002ada17e9b182ac59f564ada03bea55  /Users/ameya/Downloads/files/bin/v36_study/v37/readable_patchshort37.cpp
+Panel candidate passed

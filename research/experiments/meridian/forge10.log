@@ -1,0 +1,16 @@
+bytes lines CRLF definitions 67091 99 67190 43
+bytes lines CRLF definitions 67079 96 67175 40
+mr09 47473 preprocessed tokens matched after restoring names
+mr07 47257 preprocessed tokens matched after restoring names
+compiled cpu_sprout 114628
+compiled sprAud 114912
+compiled ringAud 117074
+compiled cpu_ring 116548
+after single-letter aliases mr09 64341
+compiled mr09_min 64242
+after single-letter aliases mr07 64286
+compiled mr07_min 64190
+mr09 CRLF 64341 d20fb731de2ba94542809d1b4aa97965e21e37f81e48e0e1737047f294649fa6
+mr07 CRLF 64286 f1d2fd4c2df22ca5384eef216bd7f2a2b14f0c101b6759611ec9f759f192c535
+compiled cpu_mr09 64314
+compiled cpu_mr07 64262

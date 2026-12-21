@@ -1,0 +1,7 @@
+# v35 experiment
+
+v27b scored 911.7276417861 on the official 25 cases. Its SHA-256 is 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d. Even taking the best known result through v27b per case gives 912.4866628523. The required improvement is 2.2723582139, or 0.0908943 per case.
+
+A single global acceptance controller treats many short edits in a small region like progress throughout the route. The last feasible record can also miss good local orders at different times. Measure the distance from the incumbent, violations, temperature and rate of persistent changes through the anneal. Find out whether proposals concentrate on a small fraction of positions. Test whether allowing structured changes in parts of the order left behind can yield better feasible routes at a fixed deadline. Alternatives include insufficient exploration early, premature freezing and time wasted in redundant proposals. Reject improvements that depend on extra time, a single profile or a single selected development sample.
+
+Use v20 and v27b controls. Use Apple Clang 21, C++20, -O3 -march=native -Wall. Screen on fresh siblings from generator calib/gen_param.py, dev seeds starting at 350701000. Keep 351801000 and later for new validation profiles. Run the unchanged default time on bench_shadow_holdout. Group siblings by profile. Report changes in points, log-mean contributions, validity and resource use. Keep submission decisions separate from research.

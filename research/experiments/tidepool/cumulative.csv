@@ -1,0 +1,3 @@
+variant,expt,reference,delta25,delta_worst25,45871,227791,376351,693413,lo95,hi95,min_drop_one_family,max_drop_one_family,wins,losses
+spinnaker,distinct+creektest+fixcourse,eddy,0.081441,0.166066,0.069233,0.041416,0.123867,0.091247,-0.017702,0.180584,0.048412,0.086958,13,8
+spinnaker,distinct+creektest+fixcourse,tempo,0.150101,0.265323,0.111247,0.082386,0.213159,0.193612,0.034159,0.266043,0.109604,0.155958,16,5

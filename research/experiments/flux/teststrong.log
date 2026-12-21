@@ -1,0 +1,6 @@
+1 903.591008 0.011035 1 wins 13.0 attempts 9.1 new [('p25', 0.011)]
+2 903.591008 0.01633 4 wins 13.0 attempts 8.7 new [('p02', 0.0055), ('p15', 0.0071)]
+3 903.015466 0.003387 1 wins 12.0 attempts 3.2 new []
+4 903.015466 0.0 0 wins 13.0 attempts 0.0 new []
+3,BASE=.98,KEEP=.75 903.015466 0.0 0 wins 12.0 attempts 2.8 new []
+4,BASE=.94,KEEP=.0 903.015466 0.0 0 wins 13.0 attempts 0.0 new []

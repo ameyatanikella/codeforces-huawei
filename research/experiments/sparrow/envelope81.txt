@@ -1,0 +1,25 @@
+Archived complete 215 G++23 series 81 previous and other 134
+through               overall   group   gain raw improved cases
+  0 prior             914.300        - +0.00000   0
+ 22 linnet_g23        914.440  914.163 +0.13973   8
+ 36 murre_g23         914.590  914.530 +0.14960  11
+ 51 stilt_g23         914.657  914.611 +0.06661   8
+ 63 robin_g23         914.696  914.650 +0.03979   3
+ 66 cuckoo_g23        914.696  914.650 +0.00000   0
+ 69 macaw_g23         914.698  914.652 +0.00193   2
+ 72 bittern_g23       914.698  914.652 +0.00000   0
+ 75 munia_g23         914.698  914.652 +0.00000   0
+ 78 jacamar_g23       914.698  914.669 +0.00000   0
+ 81 goldcrest_g23     914.698  914.669 +0.00000   0
+Greedy selection of additional complete programs by raw marginal gain
+1 kagu_g23 914.101 +914.10015 25
+2 guillemot_g23 914.355 +0.25542 11
+3 loon_g23 914.484 +0.12845 6
+4 soundings_g23 914.561 +0.07738 3
+5 jacana_g23 914.602 +0.04020 2
+6 razorbill_g23 914.621 +0.01927 2
+7 dunlin_g20 914.639 +0.01756 5
+8 drongo_g23 914.650 +0.01155 2
+9 petrel_g23 914.658 +0.00859 1
+10 merlin_g23 914.665 +0.00745 1
+Beyond best entry +0.59751. Remaining 0.30235 to 915 before rounding.

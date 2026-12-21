@@ -1,0 +1,12 @@
+[
+  {
+    "label": "checkpoint1",
+    "readable": "v0release",
+    "compact": "v0assembly",
+    "hashes": {
+      "../../../versions/v36.cpp": "c4ed8be3b8d86717b502329fa56870e41cf066bc25d950e0a1e96dcb043f6afe",
+      "../../sources/solver_v36.cpp": "44418b458938e2f185a1eb7a2971deb4a0a0e3d069d4a1d7e3bafacf7d38b333",
+      "../../../bin/v36": "efc65a21bf24b4cb0790a88dec4b65126a49aa10b1059b4e8c45f58181a89619"
+    }
+  }
+]

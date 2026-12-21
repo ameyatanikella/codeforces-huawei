@@ -1,0 +1,21 @@
+fitfrag.cpp:32:49: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+   32 |    if(d.pos.size()&&d.neg.size())data.push_back(move(d));
+      |                                                 ^
+      |                                                 std::
+1 warning generated.
+previous 0.8688 0.6626 0.9302 0.9864 0.7138 | 0.8311 0.5796 0.8754 0.9718 0.4118
+freq 0.8814 0.6946 0.9450 0.9828 0.7423 | 0.8562 0.6135 0.8998 0.9803 0.4706
+set 0 491 records train 155 test 58796 pairs
+fit0_26 0.8800 0.6915 0.9384 0.9889 0.7837 | 0.8517 0.6092 0.8941 0.9807 0.5000
+ ratio=0.739 first=-0.603 last=0.114 half=0.355 loghit=0.029 logmiss=-0.037 hmiss=0.021 lmiss=0.357 count=-0.330 max=0.081 end=-0.229 stay=0.217 near=0.061 move=0.282 length=0.405 out=0.240 in=0.267 link=-1.031 delta=-1.196 plus=-1.337 fee=0.080 gout=-0.195 gin=-0.093 slack=0.060 at=-0.171 mem=-0.274
+fit0_11 0.8808 0.6931 0.9359 0.9888 0.7814 | 0.8500 0.6097 0.8959 0.9793 0.4706
+ ratio=0.619 loghit=-0.061 logmiss=0.635 hmiss=-0.060 lmiss=0.189 count=-0.039 link=-1.027 delta=-0.995 plus=-1.413 fee=0.234 mem=-0.267
+fit0_5 0.8818 0.7009 0.9420 0.9900 0.8102 | 0.8512 0.6132 0.9013 0.9805 0.4706
+ ratio=0.307 logmiss=0.691 hmiss=0.038 delta=-2.176 mem=-0.325
+set 1 110 records train 34 test 56336 pairs
+fit1_26 0.8813 0.6915 0.9386 0.9885 0.7878 | 0.8591 0.6203 0.9083 0.9807 0.5000
+ ratio=-0.385 first=-0.478 last=0.208 half=-0.236 loghit=-0.115 logmiss=-0.005 hmiss=-0.073 lmiss=0.038 count=-0.356 max=0.032 end=0.022 stay=-0.003 near=0.283 move=0.466 length=0.381 out=0.341 in=0.320 link=-0.169 delta=-0.968 plus=-1.170 fee=0.714 gout=0.169 gin=0.091 slack=0.075 at=0.216 mem=-0.326
+fit1_11 0.8845 0.7021 0.9384 0.9907 0.8169 | 0.8586 0.6208 0.9020 0.9805 0.4706
+ ratio=-0.851 loghit=-0.144 logmiss=0.756 hmiss=-0.125 lmiss=-0.053 count=-0.096 link=-0.154 delta=-1.202 plus=-1.140 fee=0.857 mem=-0.306
+fit1_5 0.8840 0.7027 0.9360 0.9905 0.8169 | 0.8578 0.6164 0.9033 0.9800 0.5000
+ ratio=-1.466 logmiss=0.733 hmiss=-0.194 delta=-1.500 mem=-0.294

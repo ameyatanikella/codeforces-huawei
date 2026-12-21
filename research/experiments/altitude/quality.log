@@ -1,0 +1,44 @@
+ascent100 all rows retained. Time groups use the two original controls
+    altitude  longer 60 mean +0.00763 SE 0.00413
+    altitude   other 88 mean -0.00177 SE 0.00289
+    altitude   short 40 mean +0.00301 SE 0.00858
+    altitude    wide 12 mean +0.06117 SE 0.02306
+     updraft  longer 60 mean +0.00474 SE 0.00755
+     updraft   other 88 mean +0.01218 SE 0.00344
+     updraft   short 40 mean +0.01402 SE 0.00941
+     updraft    wide 12 mean -0.01885 SE 0.04271
+     sundial  longer 60 mean -0.00050 SE 0.00620
+     sundial   other 88 mean +0.00259 SE 0.00351
+     sundial   short 40 mean +0.00877 SE 0.00615
+     sundial    wide 12 mean +0.00771 SE 0.02787
+        v39b  longer 60 mean +0.00613 SE 0.00509
+        v39b   other 88 mean -0.00109 SE 0.00262
+        v39b   short 40 mean -0.00128 SE 0.00393
+        v39b    wide 12 mean +0.03440 SE 0.01966
+        v36d  longer 60 mean -0.00086 SE 0.00611
+        v36d   other 88 mean -0.00096 SE 0.00347
+        v36d   short 40 mean +0.01121 SE 0.00949
+        v36d    wide 12 mean +0.04011 SE 0.03545
+aloft100 all rows retained. Time groups use the two original controls
+    altitude  longer 100 mean +0.00605 SE 0.00377
+    altitude   other 88 mean +0.00273 SE 0.00348
+    altitude    wide 12 mean +0.03035 SE 0.01736
+     updraft  longer 100 mean +0.00108 SE 0.00428
+     updraft   other 88 mean +0.00083 SE 0.00287
+     updraft    wide 12 mean +0.00290 SE 0.02988
+        v39b  longer 100 mean +0.00270 SE 0.00384
+        v39b   other 88 mean +0.00182 SE 0.00266
+        v39b    wide 12 mean +0.00920 SE 0.02633
+        v36d  longer 100 mean +0.00030 SE 0.00361
+        v36d   other 88 mean -0.00376 SE 0.00314
+        v36d    wide 12 mean +0.03011 SE 0.01775
+glide100 all rows retained. Time groups use the two original controls
+    altitude  longer 99 mean +0.00329 SE 0.00385
+    altitude   other 88 mean -0.00103 SE 0.00327
+    altitude    wide 12 mean +0.03542 SE 0.01905
+        v39b  longer 99 mean -0.00302 SE 0.00391
+        v39b   other 88 mean -0.00235 SE 0.00288
+        v39b    wide 12 mean -0.00657 SE 0.02530
+        v36d  longer 99 mean +0.00340 SE 0.00400
+        v36d   other 88 mean -0.00176 SE 0.00262
+        v36d    wide 12 mean +0.04102 SE 0.02514

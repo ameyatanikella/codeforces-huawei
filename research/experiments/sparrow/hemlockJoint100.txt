@@ -1,0 +1,16 @@
+Half the high-minus-low change in slope. Within each group the same 50 inputs are used.
+terms	first SE second SE
+rescue,movement +0.1112 0.0329 -0.0122 0.0268
+fan_archive,rescue -0.1225 0.0396 +0.0289 0.0363
+relief,cuts -0.0697 0.0268 -0.0556 0.0279
+fan_rate,active +0.0789 0.0332 +0.0073 0.0259
+movement,cuts -0.0620 0.0299 -0.0197 0.0236
+fan_rate,relief +0.0857 0.0431 +0.0075 0.0290
+allowance,depth -0.0558 0.0281 +0.0002 0.0251
+fan_rate,rescue +0.0885 0.0460 +0.0342 0.0341
+fan_archive,relief +0.0763 0.0404 -0.0386 0.0248
+top 4 sign agrees 2 test +0.0055 0.0124
+top 8 sign agrees 5 test +0.0104 0.0097
+top 12 sign agrees 8 test +0.0151 0.0068
+top 24 sign agrees 17 test +0.0151 0.0054
+top 120 sign agrees 63 test +0.0009 0.0020

@@ -1,0 +1,32 @@
+Mon Dec 14 21:59:34 PST 2026
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v33b acf042be705305a317107cca0137c17e920ebe8ba382e0d51f13d5340af66b63
+v33c 01b1e1c2fdd2d03aac50483e7f574a3420286c3aa1c95f441f2cb74c6264e1aa
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+90 runs completed
+105 runs completed
+120 runs completed
+135 runs completed
+150 runs completed
+v27b 50 valid 50 under 5s 50 total 1812.7505346429 mean/max wall, max CPU, peak MiB 4.80343 4.893534 4.713136 28.0312
+v33b 50 valid 50 under 5s 50 total 1812.8040720473 mean/max wall, max CPU, peak MiB 4.79741 4.881563 4.713146 28.0312
+v33c 50 valid 50 under 5s 50 total 1812.9276347476 mean/max wall, max CPU, peak MiB 4.79748 4.883727 4.716956 28.1094
+150 independently verified external outputs
+v27b max wall 4.893534 max CPU 4.713136 max MiB 28.0312 exceeded 0
+proxy4 904.784366 0.0
+proxy5 907.966168 0.0
+v33b max wall 4.881563 max CPU 4.713146 max MiB 28.0312 exceeded 0
+proxy4 904.717749 -0.066617
+proxy5 908.086323 0.120154
+v33c max wall 4.883727 max CPU 4.716956 max MiB 28.1094 exceeded 0
+proxy4 904.888549 0.104182
+proxy5 908.039086 0.072918
+v33b profile 50 0.38477 -0.09876 -0.25925 0.02677 0.1034 16 20
+v33b all 50 0.38477 -0.09876 -0.25925 0.02677 0.1034 16 20
+v33c profile 50 0.31403 -0.31594 0.09046 0.08855 0.10798 20 17
+v33c all 50 0.31403 -0.31594 0.09046 0.08855 0.10798 20 17
+Mon Dec 14 22:01:12 PST 2026

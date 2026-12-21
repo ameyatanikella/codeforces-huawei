@@ -1,0 +1,11 @@
+scale 225 orders checked
+one short total 911.69689237 delta -1.042831 se 0.301976 WLT 2 17 6 95% interval -1.67176 -0.51868
+best four short total 912.67644272 delta -0.063281 se 0.149956 WLT 7 11 7 95% interval -0.35878 0.23025
+one normal total 912.73972352 delta 0.000000 se 0.000000 WLT 0 0 25 95% interval 0.00000 0.00000
+best four normal total 913.36355429 delta 0.623831 se 0.145293 WLT 18 0 7 95% interval 0.35842 0.92190
+one long total 912.80116622 delta 0.061443 se 0.243541 WLT 11 7 7 95% interval -0.46516 0.47290
+one long vs four normal total 912.80116622 delta -0.562388 se 0.284586 WLT 4 14 7 95% interval -1.19197 -0.10573
+1.1875 runs 100 mean wall 1.2073
+4.75 runs 100 mean wall 4.7302
+19 runs 25 mean wall 18.763
+Largest differences [(0.08668, 'shh_23_N497.in'), (0.07028, 'shh_03_N497.in'), (0.0529, 'shh_02_N406.in'), (0.04466, 'shh_10_N497.in'), (0.02357, 'shh_09_N387.in'), (0.01642, 'shh_06_N497.in'), (0.016, 'shh_25_N478.in'), (0.01512, 'shh_15_N493.in')]

@@ -1,0 +1,22 @@
+12 waxwing tinamou auklet official auklet score/rank waxwing/waxwing auklet/auklet auklet/tinamou
+13 pitta potoo bushtit official pitta score/rank potoo/potoo potoo/potoo potoo/potoo
+14 fulvetta pintail roller official pintail score/rank pintail/roller fulvetta/fulvetta pintail/fulvetta
+15 seriema grosbeak fantail official seriema score/rank fantail/fantail seriema/seriema fantail/fantail
+16 courser sunbird kinglet official sunbird score/rank sunbird/kinglet kinglet/kinglet sunbird/kinglet
+versions 85 to 99 trios 5 best possible lift 0.1705
+measure      set      lift  SE   hit actual pairs local repeat
+score       first  +0.0541 0.0825  2.0   9/15   9/15
+score       second +0.0161 0.0881  2.0   9/15   9/15
+score       both   +0.0865 0.0776  3.0   9/15   9/15
+rank        first  -0.0189 0.0443  0.0   6/15   7/15
+rank        second +0.0161 0.0881  2.0  10/15   7/15
+rank        both   -0.0955 0.0521  0.0   6/15   7/15
+lower bill  first  -0.0365 0.0993  1.0   7/15   7/15
+lower bill  second -0.1479 0.0614  1.0   7/15   7/15
+lower bill  both   -0.0365 0.0993  1.0   4/15   7/15
+lower risk  first  -0.0673 0.0761  1.0   7/15   5/15
+lower risk  second -0.0173 0.0446  1.0   7/15   5/15
+lower risk  both   +0.0191 0.0519  2.0   8/15   5/15
+quality     first  +0.1325 0.0719  3.0  11/15   2/15
+quality     second +0.0099 0.0965  2.0   6/15   2/15
+quality     both   +0.0959 0.0500  2.0  11/15   2/15

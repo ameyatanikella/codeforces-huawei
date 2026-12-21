@@ -1,0 +1,9 @@
+# The v37b candidate test
+
+A request for a real-judge test arrived as two separate approaches were being implemented. Preselect among three compact files. Keep the prior submissions untouched. Compare each to the exact v36d file on every input. Controls include v20, v27b and v36c. See [the literature record](literature.md) for the math and the checks.
+
+- equator37 computes the cost of forcing every directed link in a relaxed one-to-one assignment. It uses that information when ordering its static candidate lists and again when refreshing live choices.
+- stride37 estimates which links and positions occur in complete walks through the time windows. It uses a sparse transition table, forward and backward messages and four updates of the distribution including the initial estimate.
+- together37 uses both mechanisms. The assignment estimate contributes 33% of the adjusted link weight going into the path model. It contributes 27% of the final correction, the rest coming from log edge mass. The combined build uses three rounds. None of the builds uses a probabilistic or relaxed score to accept a finished answer.
+
+Use maps37first, two fresh draws in each of 25 modeled families, seed 4532164096, shuffle 191337. Use maps37shh, with unmodified default limits and no seed override on the fixed 25 inputs, shuffle 998310. Take the equally weighted average of the two modeled totals and the fixed-panel total for the main ranking, i.e. two thirds for modeling. Check the actual number of wins, losses, ties, family intervals, peak memory and wall time, and v27b as a secondary control. Do not mix a failed output or an altered source into a release. Every failure counts as zero in statistical reporting. A test build is an experiment for the user, with separate confirmation after selection. There is no new official score until the user supplies it.

@@ -1,0 +1,9 @@
+altitude   vs v38mean    n=300 902.7794 delta +0.1265 SE 0.0566 grouped SE 0.0788 W/L/T 135/109/56
+altitude   vs v39b       n=300 902.7794 delta +0.1013 SE 0.0703 grouped SE 0.0608 W/L/T 125/112/63
+altitude   vs v36d       n=300 902.7794 delta +0.0628 SE 0.0677 grouped SE 0.0545 W/L/T 122/115/63
+v36d       vs v38mean    n=300 902.7166 delta +0.0637 SE 0.0625 grouped SE 0.0887 W/L/T 124/116/60
+v36d       vs v39b       n=300 902.7166 delta +0.0386 SE 0.0688 grouped SE 0.0683 W/L/T 117/114/69
+v36d       vs altitude   n=300 902.7166 delta -0.0628 SE 0.0677 grouped SE 0.0545 W/L/T 115/122/63
+v39b       vs v38mean    n=300 902.6780 delta +0.0251 SE 0.0537 grouped SE 0.0451 W/L/T 128/114/58
+v39b       vs v36d       n=300 902.6780 delta -0.0386 SE 0.0688 grouped SE 0.0683 W/L/T 114/117/69
+v39b       vs altitude   n=300 902.6780 delta -0.1013 SE 0.0703 grouped SE 0.0608 W/L/T 112/125/63

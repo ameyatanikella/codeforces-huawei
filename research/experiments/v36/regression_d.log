@@ -1,0 +1,48 @@
+Verified archived source. Spaces added to working copy 1
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+v36d 64427 104 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+release/v36c_vs_v27b.diff 48785 73f8e2eb3818afcf9074849b7335d92fc03df7d63501769e4b281405a7c20db6
+release/v36c_vs_v36b.diff 10509 4930dae25fb26e7ed7ef5416727128ca0a83ffa2b2422cdc4772375766b772bb
+release/v36d_vs_v27b.diff 53006 e5a96ac1e7939ff771e1d24a7d62cfc8add6d8746ab28d367b4dd7786b7a3a1f
+release/v36d_vs_v36c.diff 5079 0971a2540773cf64b16fb456e90255b884b92afb24dfd9acee1e7dee335e9fc2
+rotary vs v20 100 2.6402 fixed families 2.3909 2.6363 2.9096 mix 1.9307 3.4491 positive panels 4 / 4
+rotary vs v27b 100 1.001 fixed families 0.7883 0.9979 1.2228 mix 0.7158 1.296 positive panels 4 / 4
+rotary vs v36 100 0.2703 fixed families 0.1106 0.2703 0.4302 mix 0.1403 0.4037 positive panels 4 / 4
+rotary vs v36b 100 0.1871 fixed families -0.0013 0.1876 0.3734 mix 0.0315 0.3425 positive panels 3 / 4
+rotary vs blue2 100 -0.0413 fixed families -0.1905 -0.0402 0.101 mix -0.2176 0.138 positive panels 2 / 4
+## Local recheck of the exact v36d file
+
+Each difference uses the same input, seed and time policy in both arms. Intervals resample the 25 family means. The changes in quality, token cost and risk are measured in points per 25. A failed run scores zero. Its contribution is separate from those three columns. The default-time shadow cases were used in past research. Keep them distinct from generated siblings and from the judge.
+
+| Group | Cases | Total per 25 | Control | Change | 95% family interval | Wins / losses / ties | Quality | Token | Risk | Failures (d / control) |
+|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| coherent01 | 100 | 905.0111 | v27b | +1.0010 | +0.7158 to +1.2960 | 73 / 11 / 16 | +1.2075 | -0.4927 | +0.2861 | 0 / 0 |
+| coherent01 | 100 | 905.0111 | v36c | -0.0413 | -0.2176 to +0.1380 | 38 / 37 / 25 | +0.1740 | +0.0961 | -0.3115 | 0 / 0 |
+| shadow | 25 | 880.4102 | v27b | -32.6506 | -99.0012 to +0.7188 | 14 / 4 / 7 | -1.0393 | +0.8640 | +0.6052 | 1 / 0 |
+| shadow | 25 | 880.4102 | v36c | -33.3285 | -99.7392 to -0.0461 | 6 / 11 / 8 | -0.1480 | +0.3424 | -0.3473 | 1 / 0 |
+
+On shadow the 24 mutually valid pairs against v27b gave +0.4478 per 25. On shadow the 24 mutually valid pairs against v36c gave -0.1593 per 25. This sensitivity check is conditional on completion.
+
+In coherent01, v36d beat v27b on 4 of 4 panels. Omitting any one family gave +0.9330 to +1.0436 per 25. The largest gain was +0.2498 on p23_s03_N497. The largest loss was -0.0867 on p03_s01_N497.
+
+The shadow release test used compiler mode project20. The slowest measured wall time was 5.006 s. Peak memory was 40.03 MiB.
+
+The [full checks](v36d/local_summary.csv) include v20, v36 and v36b. The [paired data](v36d/local_comparisons.csv) retain each attempt. The [diff from v27b](../experiments/v36/release/v36d_vs_v27b.diff) and [diff from v36c](../experiments/v36/release/v36d_vs_v36c.diff) use readable sources.
+set cases solver failures simulated actual bias mae rmse corr zero_gain
+coherent01 100 v36c 0 905.05246 912.42957 -7.37711 0.79405 1.69567 0.97063 -
+coherent01 100 v36d 0 905.01115 912.39779 -7.38665 0.78433 1.68681 0.97096 -
+coherent01 100 v36c-v27b 0 1.04233 0.70193 0.3404 0.0542 0.07701 -0.3134 -0.00282
+coherent01 100 v36c-v36 0 0.31161 0.5017 -0.19009 0.02997 0.05258 0.32933 -0.00099
+coherent01 100 v36c-v36b 0 0.22837 0.62544 -0.39707 0.0438 0.07231 0.08126 -0.0033
+coherent01 100 v36d-v27b 0 1.00101 0.67015 0.33086 0.05788 0.08522 -0.23474 0.00361
+coherent01 100 v36d-v36c 0 -0.04132 -0.03178 -0.00954 0.02874 0.04197 0.14758 -0.00137
+shh36d 25 v36c 0 913.73877 912.42957 1.3092 1.89499 2.75515 0.92089 -
+shh36d 25 v36d 1 880.41022 912.39779 -31.98758 3.20125 7.15762 0.70633 -
+shh36d 25 v36c-v27b 0 0.67795 0.70193 -0.02398 0.05743 0.07657 -0.27189 -0.00605
+shh36d 25 v36c-v36 0 0.48738 0.5017 -0.01431 0.02907 0.05421 0.29892 -9e-05
+shh36d 25 v36c-v36b 0 0.25772 0.62544 -0.36772 0.03888 0.06558 0.3912 0.00162
+shh36d 25 v36d-v27b 1 -32.6506 0.67015 -33.32075 1.38381 6.59644 0.36107 -1.32232
+shh36d 25 v36d-v36c 1 -33.32855 -0.03178 -33.29677 1.35639 6.63046 0.11422 -1.32902
+/Users/ameya/Downloads/files/research/results/cf_local/validation.md 3aef4a786b61d049e5410561435904768cb5653f85c08d0dd6a4150bcf09c4c6

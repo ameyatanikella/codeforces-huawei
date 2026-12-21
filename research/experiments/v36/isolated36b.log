@@ -1,0 +1,70 @@
+/var/folders/2n/c7y9wp2x0dlfx0hrv59_gm4h0000gn/T//proof36b.S7hn9eHC
+    5425 hashes.log
+Build directory /var/folders/2n/c7y9wp2x0dlfx0hrv59_gm4h0000gn/T//replay36b.xF26azAm
+../../../versions/v36b.cpp LF 64785 newlines 72 CRLF 64857 b51aa052dd080419786df999c4dad194f2b1a382abbf26d52cf29421ffe9b75a
+LF, lines, CRLF, aliases 64862 131 64993 19
+bytes lines CRLF definitions 64785 72 64857 26
+graphredo 25 cases, 5 arms, 125 hashes and scores checked, 125 feasible, 125 timely and feasible.
+countpacked per25 913.529166532 max wall, cpu, RSS 4.766355 4.675458 34.6875
+guardpacked per25 913.535845708 max wall, cpu, RSS 4.922178 4.618294 34.5312
+v20 per25 911.234486521 max wall, cpu, RSS 4.835941 4.743155 17.5469
+v27b per25 912.815942902 max wall, cpu, RSS 4.790013 4.703759 26.4844
+v36 per25 913.101548239 max wall, cpu, RSS 4.773845 4.678007 33.2812
+graphfull 25 cases, 7 arms, 175 hashes and scores checked, 175 feasible, 173 timely and feasible.
+core36b per25 913.048283195 max wall, cpu, RSS 4.983901 4.680036 33.8438
+countpacked per25 868.160696910 max wall, cpu, RSS 5.209168 4.688548 34.6094
+leanpacked per25 868.313804595 max wall, cpu, RSS 5.000442 4.691347 34.4531
+oldpacked per25 913.003985740 max wall, cpu, RSS 4.939853 4.682095 36.2031
+v20 per25 911.714438448 max wall, cpu, RSS 4.903674 4.746292 15.375
+v27b per25 912.802501802 max wall, cpu, RSS 4.84988 4.705124 27.0312
+v36 per25 913.098820860 max wall, cpu, RSS 4.806034 4.680543 32.9062
+graphclock 4 cases, 4 arms, 16 hashes and scores checked, 16 feasible, 12 timely and feasible.
+coldcountgraph per25 685.908179849 max wall, cpu, RSS 5.51779 4.683413 34.0625
+coldv20 per25 683.393033645 max wall, cpu, RSS 5.165476 4.539507 15.125
+coldv27b per25 685.171051321 max wall, cpu, RSS 5.053596 4.704589 27.1094
+coldv36 per25 685.543085719 max wall, cpu, RSS 5.769479 4.678494 31.0156
+graphredo guardpacked v27b rows,groups 25 25 Δ/G/C/E/treatment/base 0.7199 -0.4163 1.01823 0.11797 913.53585 912.81594 SE 0.20309
+rows WLT [17, 2, 6] groups WLT 17 2 6 2-sided grouped sign p 0.000729
+panels 0.7199
+worst, best [(-0.023840347799996664, '04'), (-0.016283618499997488, '10')] [(0.10740250019999564, '01'), (0.13784711079999923, '25')] minimum w/o one 0.60631
+95% group bootstrap 0.3549 1.12753
+guardfresh guardpacked v27b rows,groups 200 25 Δ/G/C/E/treatment/base 0.78441 -0.05709 0.19071 0.65079 907.04347 906.25906 SE 0.11496
+rows WLT [127, 26, 47] groups WLT 21 0 4 2-sided grouped sign p 9.54e-07
+panels 0.9447 1.1025 0.7129 0.7317 0.7846 0.9908 0.5941 0.4141
+worst, best [(0.0, '07'), (0.0, '16')] [(0.05717557211249957, '12'), (0.08087292389999856, '17')] minimum w/o one 0.73286
+95% group bootstrap 0.56737 1.00564
+coraledge guardpacked v27b rows,groups 70 70 Δ/G/C/E/treatment/base 0.75597 -0.40668 0.35782 0.80483 956.262 955.50604 SE 0.18733
+rows WLT [46, 22, 2] groups WLT 46 22 2 2-sided grouped sign p 0.0049
+panels 0.0511 1.5655 -0.0317 -0.0699 1.823 0.8743 0.3488 0.3551 1.2423 1.2906
+worst, best [(-0.0852830566999998, ('coraledge', 'g0_6')), (-0.07723443369999927, ('coraledge', 'g2_5'))] [(0.2064185721000058, ('coraledge', 'a1_3')), (0.22294015399999978, ('coraledge', 'a4_4'))] minimum w/o one 0.68615
+95% group bootstrap 0.40029 1.13083
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+guardfresh 200 cases, 4 arms, 800 hashes and scores checked, 800 feasible, 800 timely and feasible.
+guardpacked per25 907.043473035 max wall, cpu, RSS 1.95728 1.921069 35.875
+v20 per25 904.470927606 max wall, cpu, RSS 1.953041 1.935411 18.8438
+v27b per25 906.259059078 max wall, cpu, RSS 1.956444 1.929765 27.6094
+v36 per25 906.857141329 max wall, cpu, RSS 1.946325 1.923696 33.1719
+coraledge 70 cases, 4 arms, 280 hashes and scores checked, 280 feasible, 280 timely and feasible.
+guardpacked per25 956.262003544 max wall, cpu, RSS 1.951771 1.921649 35.0
+v20 per25 952.840855482 max wall, cpu, RSS 1.954332 1.933163 19.2656
+v27b per25 955.506036218 max wall, cpu, RSS 1.951847 1.92857 27.8906
+v36 per25 956.464282183 max wall, cpu, RSS 1.951692 1.922753 33.0469
+graphcheck1 200 cases, 7 arms, 1400 hashes and scores checked, 1400 feasible, 1400 timely and feasible.
+adjusted per25 905.820887464 max wall, cpu, RSS 1.979706 1.91973 33.5156
+posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 per25 905.931678648 max wall, cpu, RSS 2.004292 1.91864 40.4688
+posterior:FIT=2:PUSH=0:USED=0:COMBINE=.5 per25 905.732039039 max wall, cpu, RSS 1.982712 1.919184 40.4844
+posterior:FIT=7:COMBINE=.43:PUSH=.52 per25 905.903891268 max wall, cpu, RSS 1.975195 1.920236 40.375
+v20 per25 903.250729926 max wall, cpu, RSS 1.983877 1.93491 18.8594
+v27b per25 904.858021451 max wall, cpu, RSS 1.978294 1.927833 27.4688
+v36 per25 905.792765149 max wall, cpu, RSS 1.968675 1.927027 32.8594
+graphcheck2 200 cases, 6 arms, 1200 hashes and scores checked, 1200 feasible, 1200 timely and feasible.
+adjusted per25 910.263692045 max wall, cpu, RSS 1.954584 1.937774 33.5938
+posterior:FIT=1:RENEW=1:PUSH=.56:COMBINE=.53 per25 910.307330587 max wall, cpu, RSS 1.979641 1.930384 40.4688
+posterior:FIT=7:COMBINE=.43:PUSH=.52 per25 910.419601624 max wall, cpu, RSS 1.960882 1.93587 40.4375
+v20 per25 907.753367781 max wall, cpu, RSS 1.965053 1.945665 18.4844
+v27b per25 909.522965486 max wall, cpu, RSS 1.962155 1.938266 27.5
+v36 per25 910.234640243 max wall, cpu, RSS 1.963608 1.9398 33.0469

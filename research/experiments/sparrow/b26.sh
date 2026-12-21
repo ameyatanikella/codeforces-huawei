@@ -1,0 +1,12 @@
+set -eo pipefail
+D=research/experiments/sparrow
+B=bin/sparrow
+{ bash "$D"/compile.sh inclination caldera; } || exit 1
+true
+base='kagu_min kagu_min:r spinnaker spinnaker:r v36d v38_original v38_original:r ibis_min kite_min crane_min harrier_min eagle_min falcon_min ruff_min dunlin_min'
+arms="$base inclination:15 inclination:0 inclination:16 inclination:1 inclination:17 inclination:2 inclination:18 inclination:3 inclination:19 inclination:4 inclination:20 inclination:5 inclination:21 inclination:6 inclination:22 inclination:7 inclination:23 inclination:8 inclination:24 inclination:9 inclination:25 inclination:10 inclination:26 inclination:11 inclination:27 inclination:12 inclination:28 inclination:13 inclination:29 inclination:14 inclination:30 inclination:32 inclination:48 inclination:34 inclination:50 inclination:39 inclination:55 inclination:64 inclination:80 inclination:65 inclination:81 inclination:66 inclination:82 inclination:70 inclination:86 inclination:71 inclination:87 inclination:74 inclination:90 inclination:128 inclination:144 inclination:258 inclination:274 inclination:514 inclination:530 inclination:1026 inclination:1042 inclination:2050 inclination:2066 inclination:4098 inclination:4114 inclination:8194 inclination:8210 inclination:16386 inclination:16402 inclination:32770 inclination:32786 inclination:65538 inclination:65554"
+SEED=4231048 python3 "$D"/bench.py inclinationB @"$B"/broad 1 1.65 $arms
+SEED=4231707 python3 "$D"/bench.py inclinationX @"$B"/mixed 2 1.65 $arms
+arms="$base caldera:15 caldera:0 caldera:16 caldera:1 caldera:17 caldera:2 caldera:18 caldera:3 caldera:19 caldera:4 caldera:20 caldera:5 caldera:21 caldera:6 caldera:22 caldera:7 caldera:23 caldera:8 caldera:24 caldera:9 caldera:25 caldera:10 caldera:26 caldera:11 caldera:27 caldera:12 caldera:28 caldera:13 caldera:29 caldera:14 caldera:30 caldera:32 caldera:48 caldera:33 caldera:49 caldera:35 caldera:51 caldera:37 caldera:53 caldera:64 caldera:80 caldera:65 caldera:81 caldera:66 caldera:82 caldera:67 caldera:83 caldera:68 caldera:84 caldera:69 caldera:85 caldera:128 caldera:144 caldera:129 caldera:145 caldera:131 caldera:147 caldera:257 caldera:273 caldera:514 caldera:530 caldera:1024 caldera:1040 caldera:1025 caldera:1041 caldera:1026 caldera:1042 caldera:1027 caldera:1043 caldera:2048 caldera:2064 caldera:2049 caldera:2065 caldera:2050 caldera:2066 caldera:2051 caldera:2067"
+SEED=4261827 python3 "$D"/bench.py calderaB @"$B"/broad 2 1.65 $arms
+SEED=4262486 python3 "$D"/bench.py calderaX @"$B"/mixed 0 1.65 $arms

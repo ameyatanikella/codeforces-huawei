@@ -1,0 +1,10 @@
+altitude   vs v38mean    n=100 905.6263 delta +0.1512 SE 0.0941 grouped SE 0.1040 W/L/T 44/32/24
+altitude   vs v39b       n=100 905.6263 delta +0.0836 SE 0.1280 grouped SE 0.1261 W/L/T 44/32/24
+altitude   vs v36d       n=100 905.6263 delta +0.1436 SE 0.1127 grouped SE 0.1058 W/L/T 41/32/27
+updraft    vs v38mean    n=100 905.5022 delta +0.0270 SE 0.1069 grouped SE 0.0555 W/L/T 48/31/21
+updraft    vs v39b       n=100 905.5022 delta -0.0406 SE 0.1145 grouped SE 0.0964 W/L/T 36/41/23
+updraft    vs v36d       n=100 905.5022 delta +0.0194 SE 0.1132 grouped SE 0.1141 W/L/T 35/42/23
+v36d       vs v38mean    n=100 905.4828 delta +0.0076 SE 0.0903 grouped SE 0.1204 W/L/T 39/38/23
+v36d       vs v39b       n=100 905.4828 delta -0.0600 SE 0.1157 grouped SE 0.1414 W/L/T 36/39/25
+v39b       vs v38mean    n=100 905.5428 delta +0.0676 SE 0.0961 grouped SE 0.1204 W/L/T 43/37/20
+v39b       vs v36d       n=100 905.5428 delta +0.0600 SE 0.1157 grouped SE 0.1414 W/L/T 39/36/25

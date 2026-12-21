@@ -1,0 +1,7 @@
+coat       n 12 avg -0.03439 SE 0.02449 wins 4 overlap 0.651 avg passes 129.9
+local      n 12 avg -5.06964 SE 0.32571 wins 0 overlap 0.312 avg passes 2436.7
+repeat     n 12 avg +0.00297 SE 0.01270 wins 7 overlap 0.671 avg passes 0.0
+short      n 12 avg -0.02517 SE 0.02683 wins 4 overlap 0.643 avg passes 24.9
+tree       n 12 avg -4.90310 SE 0.35365 wins 0 overlap 0.312 avg passes 543.2
+v36d       n 12 avg -0.02995 SE 0.03223 wins 5 overlap 0.666 avg passes 0.0
+v38        n 12 avg -0.00297 SE 0.01270 wins 5 overlap 1.000 avg passes 0.0

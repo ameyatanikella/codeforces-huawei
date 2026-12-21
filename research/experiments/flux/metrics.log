@@ -1,0 +1,23 @@
+solver_v40_assignment 100
+reassign mean, median, max 12.09 12.0 14.0
+improved mean, median, max 4.58 5.0 10.0
+matcher_time mean, median, max 0.11634 0.10462 0.27443
+constructed mean, median, max 35.69477 35.44438 48.6928
+score mean, median, max 35.85483 35.63788 48.83067
+moves mean, median, max 71299.36 68316.0 196957.0
+reconstruction mean, median, max 0.04245 0.02586 0.30066
+mean gain after initial phase 0.160059
+profile averages [('p23', -0.582), ('p10', -0.36), ('p17', -0.312), ('p03', -0.228), ('p14', -0.192), ('p16', -0.184), ('p15', -0.175), ('p01', -0.163), ('p22', -0.156), ('p02', -0.144)]
+solver_v40_population 100
+parents mean, median, max 6.0 6.0 6.0
+children mean, median, max 19.81 20.0 21.0
+survived mean, median, max 11.26 13.0 18.0
+patches mean, median, max 28.01 28.0 61.0
+slowest_parent mean, median, max 0.12912 0.12906 0.13152
+parent_best mean, median, max 35.72776 35.58331 48.93119
+score mean, median, max 35.86645 35.66814 49.05434
+moves mean, median, max 108610.52 106326.0 275465.0
+reconstruction mean, median, max 0.22802 0.19602 1.37378
+mean gain after initial phase 0.138694
+profile averages [('p23', -0.854), ('p10', -0.494), ('p03', -0.295), ('p17', -0.194), ('p04', -0.179), ('p06', -0.166), ('p07', -0.156), ('p15', -0.14), ('p14', -0.138), ('p02', -0.123)]
+selector among fresh solvers -2.585731

@@ -1,0 +1,1 @@
+Freeze the state at the end of v38 annealing and trellis optimization. Replay all finishing strategies with equal time and identical state, including RNG, edge prices and search history. Evaluate incremental gains relative to the original Band and approximate the maximum headroom with extra time.

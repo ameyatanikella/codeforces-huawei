@@ -1,0 +1,75 @@
+--- research/sources/solver_v38_original.cpp
++++ span8_readable.cpp
+@@ -1282,6 +1282,19 @@
+   for(int v=0;v<N;++v)junction[u][v]=(sr(u,v)&131071)+((sr(u,v)>>17)<<19);
+  }
+ }
++// A proposed adjacency picks its own block boundaries. Take the
++// contiguous edges still intact in that same sample on each side.
++// No edge is imposed. Rotation scoring and legal checks are unchanged.
++static const int spanRate=4,spanCap=8;
++static inline int runSpan(const State&s,int at,int slot,bool forward){
++ int n=1;
++ if(forward){
++  while(n<spanCap&&at+n<N&&recent.next[s.p[at+n-1]][slot]==s.p[at+n])++n;
++ }else{
++  while(n<spanCap&&at-n>=0&&recent.next[s.p[at-n]][slot]==s.p[at-n+1])++n;
++ }
++ return n;
++}
+ static int oldP=2,GAP=6,coalP=3;
+ static inline bool quick(const State&s,RNG&rng,Move&m){
+  uint64_t r=rng.next();
+@@ -1290,8 +1303,9 @@
+  else if((r&3)==0&&BADN)u=BADA[((r>>16&65535)*BADN)>>16];
+  int x=s.pos[u],e=tableQ[u][(r>>35)&31];
+  int v=e&65535;
++ int slot=-1;
+  if(int((r>>47)&7)<oldP&&recent.count>=4){
+-  v=recent.next[u][((r>>56)*recent.count)>>8];if(v<0)return false;
++  slot=((r>>56)*recent.count)>>8;v=recent.next[u][slot];if(v<0)return false;
+   e=v;
+  }
+  int y=s.pos[v];
+@@ -1302,6 +1316,10 @@
+  if(int((r>>43)&7)<coalP)gap=side?coalFwd[v]:coalBwd[u];
+  {
+   if(side?(x+int(left)<lo[v]-8||x+int(left)>hi[v]+8):(y-int(left)<lo[u]-8||y-int(left)>hi[u]+8))return false;
++ }
++ if(slot>=0&&int((r>>26)&7)<spanRate){
++  int len=runSpan(s,side?y:x,slot,side);
++  if(len>1)gap=len;
+  }
+  int z=side?y+gap:x+1-gap;
+  int a=m.a=left?min(x+1,max(0,z)):y;
+@@ -1380,8 +1398,9 @@
+  if(int(a>>56&15)<activeP&&na)u=active[((a>>16&65535)*na)>>16];
+  else if(!(a&3)&&BADN)u=BADA[((a>>16&65535)*BADN)>>16];
+  int i=s.pos[u]+1,e=tableQ[u][a>>35&31],v=e&65535;
++ int slot=-1;
+  if(int(a>>46&7)<oldP&&recent.count>=4){
+-  v=recent.next[u][(a>>56)*recent.count>>8];if(v<0)return false;
++  slot=((a>>56)*recent.count)>>8;v=recent.next[u][slot];if(v<0)return false;
+   e=v;
+  }
+  int j=s.pos[v];if(i==j||i-1==j)return false;
+@@ -1391,6 +1410,10 @@
+  ll q=s.PO[j]-s.PO[i],p=s.PP[j]-s.PP[i];
+  double P=INV_B*price*p,Q=INV_B*price*q;
+  int gap=int(a>>43&7)<coalP?(side?coalFwd[v]:coalBwd[u]):1+int(((a>>50)*nShift)>>14);
++ if(slot>=0&&int((a>>26)&7)<spanRate){
++  int len=runSpan(s,side?j:i-1,slot,side);
++  if(len>1)gap=len;
++ }
+  int mn=i<j?(side?j+1:0):j+1,mx=i<j?(side?N:i-1):i-1;
+  if(mn>mx)return false;
+  int k=side?min(mx,j+gap):max(mn,i-gap);
+@@ -2821,7 +2844,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v45b. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

@@ -1,0 +1,7 @@
+Running 192 jobs across 48 instances x 1 seeds x 4 arms (J=6, TL=full)...
+
+Baseline: release17
+  release17           : ALL +0.0000% [+0.0000%, +0.0000%] (0W/0L/48T) | fp:+0.0000%(0W/0L) hard:+0.0000%(0W/0L) | 81.56M it
+  holdout2_8          : ALL +0.0110% [-0.0465%, +0.0646%] (24W/23L/1T) | fp:-0.0459%(9W/14L) hard:+0.0698%(15W/9L) | 81.78M it
+  holdout3_4          : ALL +0.0109% [-0.0509%, +0.0761%] (28W/20L/0T) | fp:+0.0051%(14W/10L) hard:+0.0169%(14W/10L) | 78.63M it
+  holdout4_2          : ALL +0.0320% [-0.0217%, +0.0888%] (24W/24L/0T) | fp:+0.0236%(14W/10L) hard:+0.0407%(10W/14L) | 79.66M it

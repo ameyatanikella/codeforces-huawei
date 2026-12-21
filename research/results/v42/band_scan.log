@@ -1,0 +1,6 @@
+band_scan 3_48_.018 v38_original 100 wins 6 delta 0.00687 max 0.011589 ms 17.3 18.1
+band_scan 3_48_.018 v36d 100 wins 2 delta 0.00086 max 0.002294 ms 17.3 18.07
+band_scan 4_96_.018 v38_original 100 wins 1 delta 0.00105 max 0.004209 ms 17.3 18.06
+band_scan 4_96_.018 v36d 100 wins 2 delta 0.00081 max 0.002294 ms 17.3 18.07
+band_scan 6_72_.018 v38_original 100 wins 4 delta 0.00762 max 0.014644 ms 17.31 18.18
+band_scan 6_72_.018 v36d 100 wins 3 delta 0.00148 max 0.002713 ms 17.3 18.15

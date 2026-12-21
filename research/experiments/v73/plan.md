@@ -1,0 +1,1 @@
+Whenever a recorded prefix is incompatible with hard windows, force due jobs into the prefix and remove prematurely scheduled ones. Project by local stable shifts while preserving precedence. Compare this legal projection of the order-ideal graph to both the original and soft-price search.

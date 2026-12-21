@@ -1,0 +1,11 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64447,
+  "comparisons": [],
+  "crlf": 64533,
+  "lines": 86,
+  "name": "blue2",
+  "readable_sha256": "88a7f070c22b02307e79d57655c51cb0e4f6a9bca57f2e222dd7113c1e04bbaa",
+  "sha256": "d817b6ac9791157587898d8854534887ab9be4682b179af8777f0ac8825cd565"
+}

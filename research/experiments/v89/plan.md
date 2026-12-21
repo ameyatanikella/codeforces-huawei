@@ -1,0 +1,1 @@
+Retain samples at several time scales. The distinct successor experiment did poorly, so keep frequencies as well as the highest-scoring route for each period. Price windows and context cost at the selection time. Compare matched family, then full panel. Need +0.014 per wide case vs guide.

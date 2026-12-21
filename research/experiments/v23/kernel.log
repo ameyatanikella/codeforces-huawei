@@ -1,0 +1,7 @@
+        4.70 real         4.44 user         0.24 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+cost: 1279642952114 / 1297106054108
+gain: 45260.210000
+risk: 34.355000
+points: 32.6889743340

@@ -1,0 +1,28 @@
+v20 ../../tests/tests/cost_500.in 4.777 4.74 13975552 13.328 MiB
+valid: yes
+cost: 1280007713805 / 1297106054108
+gain: 45134.746000
+risk: 35.703000
+points: 32.5345956986
+
+v21 ../../tests/tests/cost_500.in 4.734 4.731 30212096 28.812 MiB
+valid: yes
+cost: 1282974634282 / 1297106054108
+gain: 45174.139000
+risk: 34.683000
+points: 32.5445051958
+
+v20 ../research_v20/bench_shadow/sh_12_N450.in 4.743 4.741 12763136 12.172 MiB
+valid: yes
+cost: 9377024723 / 10393395806
+gain: 35455.557000
+risk: 78.028000
+points: 27.4055754208
+
+v21 ../research_v20/bench_shadow/sh_12_N450.in 4.742 4.731 27361280 26.094 MiB
+valid: yes
+cost: 9367047606 / 10393395806
+gain: 35011.170000
+risk: 72.050000
+points: 27.4138834332
+

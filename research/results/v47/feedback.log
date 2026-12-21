@@ -1,0 +1,17 @@
+feedback 25 instances, 250 outputs, 0 failures
+repeat vs v38_original 905.66190 +0.3479 [-0.1851,+0.8835] 13/7/5 q/c/r +0.9142 +0.0569 -0.6231 profiles3,6,10,13,23/rest +0.0074 +0.3406 omit-best +0.1871
+counter vs v38_original+repeat 905.09324 -0.3947 [-0.8608,-0.0139] 8/12/5 q/c/r +0.8508 -0.0662 -1.1792 profiles3,6,10,13,23/rest -0.2664 -0.1283 omit-best -0.4456
+counter vs v36d 905.09324 -0.6396 [-1.1471,-0.1718] 5/15/5 q/c/r +1.4578 +0.1296 -2.2270 profiles3,6,10,13,23/rest -0.3339 -0.3058 omit-best -0.7140
+gradient vs v38_original+repeat 905.56752 +0.0796 [-0.2286,+0.3721] 13/7/5 q/c/r +0.6746 -0.5343 -0.0607 profiles3,6,10,13,23/rest -0.0051 +0.0847 omit-best +0.0115
+gradient vs v36d 905.56752 -0.1654 [-0.5051,+0.1650] 9/9/7 q/c/r +1.2814 -0.3382 -1.1086 profiles3,6,10,13,23/rest -0.0726 -0.0928 omit-best -0.2326
+gradient:BETA47=-.32 vs v38_original+repeat 905.54463 +0.0567 [-0.2681,+0.4270] 10/10/5 q/c/r +0.6125 -0.4439 -0.1119 profiles3,6,10,13,23/rest +0.1912 -0.1345 omit-best -0.0674
+gradient:BETA47=-.32 vs v36d 905.54463 -0.1882 [-0.6193,+0.3072] 8/11/6 q/c/r +1.2191 -0.2480 -1.1593 profiles3,6,10,13,23/rest +0.1237 -0.3120 omit-best -0.3671
+gradient:FEED47=1,BETA47=.5 vs v38_original+repeat 905.57507 +0.0871 [-0.2711,+0.4611] 12/9/4 q/c/r +0.6264 -0.4164 -0.1229 profiles3,6,10,13,23/rest +0.0350 +0.0521 omit-best -0.0232
+gradient:FEED47=1,BETA47=.5 vs v36d 905.57507 -0.1578 [-0.5883,+0.2540] 9/10/6 q/c/r +1.2333 -0.2201 -1.1709 profiles3,6,10,13,23/rest -0.0325 -0.1253 omit-best -0.2493
+react vs v38_original+repeat 905.51522 +0.0273 [-0.4153,+0.5283] 10/10/5 q/c/r +0.6451 +0.2207 -0.8386 profiles3,6,10,13,23/rest +0.1794 -0.1521 omit-best -0.1234
+react vs v36d 905.51522 -0.2177 [-0.6869,+0.1918] 9/10/6 q/c/r +1.2517 +0.4172 -1.8866 profiles3,6,10,13,23/rest +0.1119 -0.3295 omit-best -0.2860
+react:BETA47=-.32 vs v38_original+repeat 905.38364 -0.1043 [-0.5104,+0.2127] 10/10/5 q/c/r +0.7225 -0.9358 +0.1090 profiles3,6,10,13,23/rest -0.1568 +0.0526 omit-best -0.1711
+react:BETA47=-.32 vs v36d 905.38364 -0.3492 [-0.7416,+0.0020] 7/12/6 q/c/r +1.3301 -0.7404 -0.9390 profiles3,6,10,13,23/rest -0.2243 -0.1249 omit-best -0.4154
+trace vs v38_original+repeat 905.71715 +0.2292 [-0.0805,+0.5538] 14/6/5 q/c/r +0.3770 -0.4012 +0.2535 profiles3,6,10,13,23/rest +0.0520 +0.1772 omit-best +0.1382
+trace vs v36d 905.71715 -0.0157 [-0.3062,+0.2734] 11/8/6 q/c/r +0.9838 -0.2051 -0.7944 profiles3,6,10,13,23/rest -0.0155 -0.0002 omit-best -0.0879
+external CPU mean, peak (% of 1 core), min memory free (%) 451 719.1 66.0

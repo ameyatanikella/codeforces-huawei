@@ -1,0 +1,5 @@
+1200 small DP comparisons and 852 nested rearrangement checks
+type 0 checked 49314 (22587 feasible)
+type 1 checked 51255 (16575 feasible)
+type 2 checked 49222 (20279 feasible)
+type 3 checked 49473 (20035 feasible)

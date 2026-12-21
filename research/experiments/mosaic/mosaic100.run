@@ -1,0 +1,12 @@
+Reference v38_original
+run mosaic100 native-arm64-cxx23 screen rate 1.0 workers 9 jobs 400
+100 / 400
+200 / 400
+300 / 400
+400 / 400
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3601.035613  900.25890  +0.14579  0.13903   40/38/22    0    2.2075    41.78
+v36d      100  3600.516978  900.12924  +0.01614  0.09401   39/38/23    0    2.0100    41.62
+mosaic    100  3600.672051  900.16801  +0.05490  0.09379   40/38/22    0    2.4921    41.83
+v38_original 100  3600.452436  900.11311  +0.00000  0.00000    0/0/100    0    2.0090    41.80
+/Users/ameya/Downloads/files/bin/cf_local/runs/mosaic100/scores.csv

@@ -1,0 +1,11 @@
+orchardC orchardT 50 local cases 24 versions pochard to munia
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     -0.156 +0.114 -0.222 -0.24 -0.05  147/275  53.5 0.4480 0.8885
+score          +0.135 +0.215 +0.080 +0.05 +0.31  156/275  56.7 0.5155 0.9295
+lower risk     +0.242 +0.290 +0.211 +0.14 +0.41  168/275  61.1 0.2575 0.6550
+quality        +0.116 +0.023 +0.169 -0.03 +0.22  141/275  51.3 0.5815 0.9530
+rank           +0.173 +0.297 +0.140 +0.09 +0.45  168/275  61.1 0.4200 0.8455
+omitting a single test lower bill range -0.242 to -0.059
+omitting a single test score range 0.016 to 0.226
+bill r minus mean r -0.291 with exploratory percentile interval -0.781, +0.230
+cost-risk r -0.490 score-controlled r -0.158

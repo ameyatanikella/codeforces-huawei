@@ -1,0 +1,22 @@
+run submit36c gnu-x86_64-cxx23 release rate 1.0 workers 1 jobs 6
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0184    49.52
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0155    25.43
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0139    25.44
+/output/runs/submit36c/scores.csv
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0184    49.52
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0155    25.43
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0139    25.44
+run submit36c gnu-x86_64-cxx20 release rate 1.0 workers 1 jobs 6
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0179    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0165    24.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0142    24.71
+/output/runs/submit36c/scores.csv
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36c        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0179    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0165    24.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0142    24.71

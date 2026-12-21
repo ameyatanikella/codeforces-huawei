@@ -1,0 +1,7 @@
+23 63 bondC bondL resinA resinH quarryW quarryA n 41 m 8 excluded
+score      first eider       -0.106 top-mid +0.0602 (0.0538) 13+ mid-low +0.0281 (0.0364) 13+ within mid r -0.130
+top eider,guillemot,chough,petrel,gannet,falcon,egret,loon bottom turnstone,sanderling,pochard,ruff,coot,auk,fulmar,robin
+rank       first eider       -0.106 top-mid +0.0906 (0.0404) 15+ mid-low +0.0130 (0.0474) 12+ within mid r -0.089
+top eider,petrel,chough,guillemot,gannet,wigeon,falcon,loon bottom sanderling,pochard,crane,ruff,auk,fulmar,coot,robin
+lower bill first coot        -0.182 top-mid +0.0084 (0.0484) 12+ mid-low +0.0277 (0.0555) 14+ within mid r -0.012
+top coot,kiwi,robin,jacana,razorbill,chough,curlew,gannet bottom guillemot,plume,skua,grebe,avocet,petrel,auk,eagle

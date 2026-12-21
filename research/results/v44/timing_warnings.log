@@ -1,0 +1,4 @@
+bin/v44_study/timed.cpp:1118:12: warning: unused variable 'phase44' [-Wunused-variable]
+ 1118 | static int phase44;
+      |            ^~~~~~~
+1 warning generated.

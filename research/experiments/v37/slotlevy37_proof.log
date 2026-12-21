@@ -1,0 +1,24 @@
+LF, newlines, CRLF, local names, macros 64319 112 64431 64 51
+Verified slotlevy37 64431 209fc7f1e52c64eaf2c8fddf16139f57f01dd53281b50b5d3d6a73773d2783c7
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 14.0714859355
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+valid: yes
+points: 0.1836316438
+360 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+Exact on 120 small cases with byte-identical output in the three builds
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48208 16979 14722, feasible with slack 31263 9553 4803.
+Chain checks 7764, deep 6753, accepted 7548. Band orders 2697, units 135595.
+     112   64319 /Users/ameya/Downloads/files/bin/v36_study/v37/slotlevy37.cpp
+209fc7f1e52c64eaf2c8fddf16139f57f01dd53281b50b5d3d6a73773d2783c7  /Users/ameya/Downloads/files/bin/v36_study/v37/slotlevy37.cpp
+1b1797434f85f0f1bef33245199d92168c89b1b88e260536e300a23125da9f37  /Users/ameya/Downloads/files/bin/v36_study/v37/readable_slotlevy37.cpp
+Panel candidate passed

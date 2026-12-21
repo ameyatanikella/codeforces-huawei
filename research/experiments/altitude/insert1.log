@@ -1,0 +1,9 @@
+gap        n 12 avg +0.00126 SE 0.02285 wins 8 overlap 0.626 avg passes 0.0
+gap2       n 12 avg -0.02443 SE 0.02090 wins 4 overlap 0.634 avg passes 0.0
+gap3       n 12 avg -0.02681 SE 0.02479 wins 5 overlap 0.624 avg passes 0.0
+hybrid     n 12 avg +0.00306 SE 0.01755 wins 6 overlap 0.641 avg passes 0.0
+old        n 12 avg -0.03114 SE 0.02312 wins 4 overlap 0.646 avg passes 0.0
+ref        n 12 avg -0.04719 SE 0.02307 wins 4 overlap 0.629 avg passes 0.0
+repeat     n 12 avg -0.00914 SE 0.00969 wins 4 overlap 0.643 avg passes 0.0
+v36d       n 12 avg -0.02515 SE 0.02197 wins 6 overlap 0.640 avg passes 0.0
+v38        n 12 avg +0.00914 SE 0.00969 wins 8 overlap 1.000 avg passes 0.0

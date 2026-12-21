@@ -1,0 +1,128 @@
+--- base.cpp	2026-12-14 22:25:36
++++ release.cpp	2026-12-14 22:37:32
+@@ -1079,14 +1079,25 @@
+  }
+  return cnt?(sum/cnt)/0.9:1e-6;
+ }
++// Distribute a temporary risk surcharge across selected joins.
++// Recompute unpenalized risk only for routes that could set a record.
++static int aug[505][505],debt=0;
++static int breakage(const State&s){
++ int z=0;for(int i=1;i<N;++i)z+=aug[s.p[i-1]][s.p[i]];
++ return z;
++}
++
+ static State BEST;
+ static double BEST_F=-numeric_limits<double>::infinity();
+ static void offerBest(const State&s){
+  if(s.cost>B)return;
+  double f=s.F();
++ if(f+debt*.000002<=BEST_F)return;
++ int marked=debt?breakage(s):0;
++ f+=marked*.000002;
+  if(f>BEST_F){
+   BEST_F=f;
+-  BEST=s;
++  BEST=s;BEST.Ei-=marked;BEST.syncGE();
+  }
+ }
+ static void budgetPhase(State&s,RNG&rng,double deadline){
+@@ -1712,7 +1723,53 @@
+  int feasibleSamples=0;
+  const double extra=(mainPass&&shortlist)?initialExtraPrice(s):0.0;
+  double pressure=0.0,price=1.0;
++ struct Mark{int x,y,c;};
++ vector<Mark> recentMarks;
++ int aging[505]={},lastArc[505];
++ fill_n(lastArc,N,-1);
++ const double level=.09,when=.52,rateM=.06,offM=.91;
++ const int everyM=131072;
++ auto surcharge=[&](State&z,bool add){
++  auto adjust=[&](int x,int y,int d){
++   // The largest marked risk is 1350 milli-units. The two tables
++   // encode the same quantity, with different bit offsets.
++   SR[x*N+y]+=d*(1<<17);
++   junction[x][y]+=d*(1<<19);
++   aug[x][y]+=d;debt+=d;
++  };
++  z.Ei-=breakage(z);
++  for(auto e:recentMarks)adjust(e.x,e.y,-e.c);
++  recentMarks.clear();
++  if(add){
++   pair<double,int> rank[505];
++   for(int j=1;j<N;++j){
++    int x=z.p[j-1],y=z.p[j];
++    aging[x]=lastArc[x]==y?min(10,aging[x]+1):0;
++    lastArc[x]=y;
++    // Select persistent joins by age, with a little random tie breaking.
++    rank[j-1]={-scale*(.04*aging[x]+.07*rng.uni()),j};
++   }
++   int q=clamp(int(rateM*N),1,N-1);
++   nth_element(rank,rank+q,rank+N-1);
++   int size=clamp(int(level*scale*500000),1,350);
++   for(int j=0;j<q;j++){
++    int k=rank[j].second,x=z.p[k-1],y=z.p[k];
++    recentMarks.push_back({x,y,size});adjust(x,y,size);
++   }
++  }
++  z.Ei+=breakage(z);z.syncGE();
++ };
++
++ // Retain separate components so an old route can be priced at today's rates.
++ struct Stamp{double ge,c;int w;};
++ Stamp ring[512];long saved=0;
++ const int lag=64;
++ const double onset=.53,part=.25,ceilingM=3.2;
++ double allowance=0,share=0;
++
+  auto closeWindows=[&](){
++  // Restore both risk tables even when interrupted mid-epoch.
++  if(debt)surcharge(s,false);
+   soft=false;
+   if(!win.total)return;
+   auto p=repairToward(s.p);
+@@ -1758,6 +1815,8 @@
+     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
+    }
+    if(soft){
++    if(frac>when&&frac<offM&&iters%everyM==0)surcharge(s,true);
++    if(frac>=offM&&debt)surcharge(s,false);
+     double u=frac/stopsoft;
+     if(u>=1.0)closeWindows();
+     else{
+@@ -1788,6 +1847,16 @@
+     last=accepted;
+    }
+    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
++   if(soft){
++    Stamp here{logq(s.G)-.002*(s.E-(debt?breakage(s)*.001:0)),s.cost*INV_B,win.total};
++    if(saved>=lag&&frac>=onset){
++     auto&prev=ring[(saved-lag)&511];
++     double delta=here.ge-prev.ge-price*(here.c-prev.c)-pressure*(here.w-prev.w);
++     share=part;allowance=part*clamp(delta,0.,ceilingM/invT);
++    }
++    ring[saved++&511]=here;
++   }
++
+   }
+   extension=recovery/invT;
+   Move m;
+@@ -1805,6 +1874,9 @@
+   if(soft){
+    int old=win.before(m);
+    double coin=carry>=0?carry:coins[rng.next()&4095]/invT;
++   // Give the delayed threshold a quarter of the acceptance budget.
++   // The stored best always uses the original unmarked objective.
++   coin+=allowance-share*coin;
+    // The widening gate controls work only. Passing a pair still
+    // requires the original draw over the complete chain and penalties.
+    auto rescue=[&](double bump){
+@@ -2751,7 +2823,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27b. One instance per process.
++// Multi-Agent Collaboration Routing v34. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

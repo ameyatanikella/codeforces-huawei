@@ -1,0 +1,5 @@
+v45 CRLF bytes 65165
+v45_analysis.md 49 references, local targets present
+README.md 11 references, local targets present
+timed outputs 2325 {'OK': 2325} max workers 4 peak background CPU in cores 8.684 minimum free memory % 37.0
+All 25 rows match browser checksums.

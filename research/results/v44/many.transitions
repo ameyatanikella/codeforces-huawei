@@ -1,0 +1,60 @@
+bin/v44_study/dev/p01_s00_N335.in
+checked 24000
+stats 167568 2708480 112618
+roots 141156 26145 0
+accepted 1137 0 0 0 0 0
+valid: yes
+bin/v44_study/dev/p02_s00_N406.in
+checked 24000
+stats 125554 2790400 85916
+roots 100970 24078 1
+accepted 1191 0 1 0 0 0
+valid: yes
+bin/v44_study/dev/p03_s00_N497.in
+checked 24000
+stats 138546 2306304 74615
+roots 111950 15406 1
+accepted 907 0 1 0 0 0
+valid: yes
+bin/v44_study/dev/p05_s00_N434.in
+checked 24000
+stats 122722 2403072 99532
+roots 100565 24436 1
+accepted 1032 0 1 0 0 0
+valid: yes
+bin/v44_study/dev/p10_s00_N497.in
+checked 24000
+stats 96831 2848512 65271
+roots 80218 17453 12
+accepted 1175 0 2 1 0 9
+valid: yes
+bin/v44_study/dev/p12_s00_N450.in
+checked 24000
+stats 99879 2369280 101475
+roots 75115 28088 1
+accepted 1075 0 1 0 0 0
+valid: yes
+bin/v44_study/dev/p16_s00_N181.in
+checked 24000
+stats 154524 2854656 150256
+roots 124815 36919 0
+accepted 1255 0 0 0 0 0
+valid: yes
+bin/v44_study/dev/p18_s00_N478.in
+checked 24000
+stats 92174 2446592 81098
+roots 72026 21842 0
+accepted 1106 0 0 0 0 0
+valid: yes
+bin/v44_study/dev/p23_s00_N497.in
+checked 24000
+stats 73718 2308352 48105
+roots 60538 11990 0
+accepted 1032 0 0 0 0 0
+valid: yes
+bin/v44_study/dev/p25_s00_N478.in
+checked 24000
+stats 99822 2138368 86781
+roots 70146 25054 0
+accepted 942 0 0 0 0 0
+valid: yes

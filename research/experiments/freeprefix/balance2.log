@@ -1,0 +1,8 @@
+fund       n 12 avg -0.04122 SE 0.02319 wins 4 overlap 0.627 avg passes 43462.8
+lean       n 12 avg -0.05166 SE 0.02836 wins 4 overlap 0.624 avg passes 34222.0
+local      n 12 avg -0.07326 SE 0.02365 wins 3 overlap 0.619 avg passes 57614.4
+long       n 12 avg -0.01226 SE 0.01419 wins 5 overlap 0.627 avg passes 47621.0
+refill     n 12 avg -0.06041 SE 0.01999 wins 3 overlap 0.621 avg passes 49485.2
+repeat     n 12 avg +0.00701 SE 0.01315 wins 6 overlap 0.640 avg passes 0.0
+v36d       n 12 avg +0.00463 SE 0.01391 wins 5 overlap 0.662 avg passes 0.0
+v38        n 12 avg -0.00701 SE 0.01315 wins 6 overlap 1.000 avg passes 0.0

@@ -1,0 +1,5 @@
+bands      n 25 avg -0.00351 SE 0.00655 wins 10 overlap 0.829 avg passes 0.0
+graph      n 25 avg +0.00491 SE 0.00646 wins 11 overlap 0.825 avg passes 0.0
+repeat     n 25 avg -0.00579 SE 0.00607 wins 12 overlap 0.841 avg passes 0.0
+v36d       n 25 avg +0.00054 SE 0.00589 wins 11 overlap 0.844 avg passes 0.0
+v38        n 25 avg +0.00579 SE 0.00607 wins 6 overlap 1.000 avg passes 0.0

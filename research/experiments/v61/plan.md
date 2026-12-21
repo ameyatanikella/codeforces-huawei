@@ -1,0 +1,1 @@
+Separate rapid pilots with distinct random seeds. Learn an empirical edge probability prior from whole pilot routes, then let a final full search optimize against that prior. Do not share any prefixes, suffixes, trellises or route segments. Test weak and strong priors versus simple warm start.

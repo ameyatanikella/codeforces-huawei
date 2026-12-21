@@ -1,0 +1,23 @@
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v28 7cf78af11745694c9f2c7724bade462d70f96d5304fb0d1bc680cc6a2cd0ff04
+v28b c3104642b368c26d5b839ffb418f7f07b99ad45438a18a6a9c7fe9a99632d2ed
+v28c 07b4e2bef45180fb99ecbade4a1217dbba6cc19a56166374ba1fbf1d16fe1498
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+90 runs completed
+v27b 25 valid 25 under 5s 25 total 907.8501702753 mean/max wall, max CPU, peak MiB 4.74453 4.865429 4.711092 27.9219
+v28 25 valid 25 under 5s 25 total 907.655542516 mean/max wall, max CPU, peak MiB 4.74479 4.855578 4.712694 28.0
+v28b 25 valid 25 under 5s 25 total 907.6346704158 mean/max wall, max CPU, peak MiB 4.74494 4.871937 4.712159 27.9375
+v28c 25 valid 25 under 5s 25 total 907.5124265562 mean/max wall, max CPU, peak MiB 4.74235 4.841425 4.713686 28.0781
+100 holdout orders checked
+v27b total 907.85017028 delta 0.000000 se 0.000000 WLT 0 0 25 95% interval 0.00000 0.00000
+max wall 4.865429 max cpu 4.711092 max RSS 27.9219
+v28 total 907.65554252 delta -0.194628 se 0.120746 WLT 6 12 7 95% interval -0.43092 0.03109
+max wall 4.855578 max cpu 4.712694 max RSS 28.0
+v28b total 907.63467042 delta -0.215500 se 0.128905 WLT 6 13 6 95% interval -0.48417 0.01016
+max wall 4.871937 max cpu 4.712159 max RSS 27.9375
+v28c total 907.51242656 delta -0.337744 se 0.357689 WLT 6 12 7 95% interval -1.04830 0.33861
+max wall 4.841425 max cpu 4.713686 max RSS 28.0781

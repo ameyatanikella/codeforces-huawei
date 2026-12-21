@@ -1,0 +1,8 @@
+free       n 25 avg -0.01572 SE 0.00734 wins 6 overlap 0.790 avg passes 0.0
+pinch      n 25 avg -0.01212 SE 0.00479 wins 6 overlap 0.786 avg passes 0.0
+ref        n 25 avg +0.00945 SE 0.00563 wins 12 overlap 0.792 avg passes 0.0
+repeat     n 25 avg +0.00287 SE 0.00325 wins 10 overlap 0.818 avg passes 0.0
+slack      n 25 avg +0.00150 SE 0.01001 wins 10 overlap 0.818 avg passes 0.0
+v36d       n 25 avg +0.00192 SE 0.00723 wins 11 overlap 0.818 avg passes 0.0
+v38        n 25 avg -0.00287 SE 0.00325 wins 8 overlap 1.000 avg passes 0.0
+wide       n 25 avg -0.00771 SE 0.00992 wins 10 overlap 0.785 avg passes 0.0

@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     r2_all_wide_san
+relocations:     []
+...

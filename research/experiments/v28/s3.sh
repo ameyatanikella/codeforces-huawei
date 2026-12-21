@@ -1,0 +1,1 @@
+bash run.sh 3 'lab,lab:STEP=48:START=.62:HEAT=.36,lab:STEP=32:START=.28:FAVOR=0,lab:STEP=64:START=.48:FAVOR=4:EX=.65' 1.38 3

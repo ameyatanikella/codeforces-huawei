@@ -1,0 +1,12 @@
+single trajectories on two panels, require five logged arms, default to average on missing cases
+0 99 +0.01391 SE 0.07525
+10 99 -0.07309 SE 0.08875
+20 99 +0.02320 SE 0.06870
+30 99 -0.05283 SE 0.06865
+40 99 +0.09005 SE 0.07072
+50 99 +0.05968 SE 0.07552
+60 99 +0.20662 SE 0.06421
+70 99 +0.16498 SE 0.06728
+80 99 +0.33956 SE 0.07100
+90 99 +0.29541 SE 0.07403
+100 99 +0.57307 SE 0.06500

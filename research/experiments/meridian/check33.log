@@ -1,0 +1,372 @@
+compiled cpu_ferry 116902
+compiled ferryAud 117682
+compiled cpu_ferryN 117840
+bin/meridian/dag4147/p03_s01_N361.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p04_s01_N361.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p05_s01_N371.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p02_s01_N466.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p01_s01_N468.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p06_s01_N366.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p08_s01_N381.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p07_s01_N422.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p12_s01_N341.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p09_s01_N500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p11_s01_N424.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p13_s01_N357.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p10_s01_N487.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p18_s01_N357.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p17_s01_N383.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p16_s01_N380.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p14_s01_N442.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p15_s01_N449.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p20_s01_N381.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p23_s01_N367.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p19_s01_N476.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p21_s01_N458.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p22_s01_N490.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p24_s01_N393.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/dag4147/p25_s01_N344.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p01_s00_N474.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p02_s00_N489.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p05_s00_N356.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p04_s00_N434.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p06_s00_N469.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p07_s00_N438.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p09_s00_N333.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p11_s00_N341.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p10_s00_N471.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p12_s00_N443.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p14_s00_N354.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p16_s00_N366.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p18_s00_N364.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p17_s00_N441.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p19_s00_N409.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p20_s00_N415.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p22_s00_N452.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p23_s00_N405.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p24_s00_N463.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/order30256/p25_s00_N456.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p01_s02_N458.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p02_s02_N472.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p04_s02_N312.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p03_s02_N463.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p06_s02_N345.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p05_s02_N449.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p07_s02_N479.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p10_s02_N331.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p09_s02_N435.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p11_s02_N288.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p08_s02_N489.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p12_s02_N320.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p14_s02_N345.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p15_s02_N375.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p13_s02_N434.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p16_s02_N486.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p19_s02_N282.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p18_s02_N338.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p17_s02_N456.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p20_s02_N324.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p21_s02_N324.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p23_s02_N299.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/cost_060.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/cost_150.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p22_s02_N499.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p24_s02_N461.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+bin/meridian/traits36411/p25_s02_N458.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/cost_300.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/plant_060.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/plant_150.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/prec_060.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/plant_300.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/prec_150.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/rand_060.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/cost_500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/prec_300.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/rand_150.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/plant_500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/rand_300.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/risk_060.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/risk_150.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/prec_500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/risk_300.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/rand_500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+research/tests/tests/risk_500.in ferryAud -6 b'' valid: no
+reason: not enough agent identifiers
+points: 0.0000000000
+
+checked ferryAud 12 / 102
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/meridian/audit.py", line 43, in <module>
+    else:test(*sys.argv[1:])
+         ~~~~^^^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/meridian/audit.py", line 20, in test
+    assert len(files)==ok and ok>0
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

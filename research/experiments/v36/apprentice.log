@@ -1,0 +1,36 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/apprentice.cpp:2307:51: warning: variable 'far' set but not used [-Wunused-but-set-variable]
+ 2307 |   int u=j,top=0,firstDue=1000,npen=0,tm=at,peak=0,far=0;
+      |                                                   ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/apprentice.cpp:2309:17: warning: unused variable 'margin' [-Wunused-variable]
+ 2309 |   int touched=0,margin=1000;
+      |                 ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/apprentice.cpp:2310:8: warning: variable 'firstPiece' set but not used [-Wunused-but-set-variable]
+ 2310 |   bool firstPiece=true,can=false;
+      |        ^
+3 warnings generated.
+setting cases sum/4 | weighted freq span cuts gaps | inside segmented traversable lostChoices lostCap | have100 haveAny recovered
+ordinary:DRAWS=160 646 2.9614 5.5132 82.4684 37.3665 6.5089 0.4707 0.0456 0.0133 0.0277 0.0046 0.1561 0.1858 0.0349
+ordinary:DRAWS=160_1 308 1.7338 1.0 88.8238 40.4836 6.8289 0.461 0.0317 0.0064 0.0215 0.0038 0.0793 0.0913 0.0109
+ordinary:DRAWS=160_2 170 0.686 2.8603 80.4619 36.1659 6.3564 0.451 0.0455 0.0154 0.0257 0.0044 0.1911 0.2289 0.0319
+ordinary:DRAWS=160_6 84 0.3442 10.0763 74.792 33.3584 6.1064 0.4998 0.0606 0.0175 0.0352 0.008 0.2891 0.3661 0.0228
+ordinary:DRAWS=160_20 84 0.1974 46.4159 47.0048 21.1489 4.9291 0.5728 0.1424 0.0596 0.0764 0.0064 0.4764 0.5511 0.2766
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8 646 2.9614 5.5132 82.4684 37.3665 6.5089 0.5443 0.0588 0.0298 0.0282 0.0009 0.3195 0.3842 0.0354
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8_1 308 1.7338 1.0 88.8238 40.4836 6.8289 0.5371 0.0412 0.0155 0.0248 0.0009 0.2019 0.2533 0.0078
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8_2 170 0.686 2.8603 80.4619 36.1659 6.3564 0.5204 0.0605 0.0343 0.0246 0.0016 0.3949 0.4807 0.0305
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8_6 84 0.3442 10.0763 74.792 33.3584 6.1064 0.5734 0.0798 0.0495 0.0303 0.0 0.5287 0.6144 0.0449
+dense:DRAWS=160:SPAN=142:DEG=21:CAP=8_20 84 0.1974 46.4159 47.0048 21.1489 4.9291 0.6396 0.1713 0.1048 0.0666 0.0 0.7255 0.7977 0.278
+train 565301 pairs 81693 groups test 196058 pairs 28378 groups
+base            loss 0.7863 lost 0.3386 bad 0.2551 | w/out prior loss win 0.7463 top 0.1850 bad 0.1425 harsh 0.0857 worst 0.0250
+history         loss 0.6921 lost 0.2850 bad 0.1866 | w/out prior loss win 0.7835 top 0.1837 bad 0.0978 harsh 0.0503 worst 0.0161
+ gaps=-0.2717 pop=0.6905 slot=2.6736
+calibrate       loss 0.6342 lost 0.2467 bad 0.1496 | w/out prior loss win 0.8006 top 0.2461 bad 0.0872 harsh 0.0463 worst 0.0110
+ gaps=-0.3186 edge=-0.1698 bill=-0.8011 pop=0.8073 slot=2.2913 broken=0.0672 skips=0.0119 remain=0.2889
+simple          loss 0.5952 lost 0.2326 bad 0.1478 | w/out prior loss win 0.8097 top 0.2814 bad 0.0878 harsh 0.0437 worst 0.0085
+ gaps=-0.2962 edge=0.1517 pop=0.7014 slot=2.1859 allpop=0.0366 allslot=-0.0375 gain=0.0536 risk=0.0220 moved=0.0124 edges=-0.4223 displaced=-0.0033 broken=0.0399 skips=0.0105 remain=0.2738
+cumulative      loss 0.5165 lost 0.2167 bad 0.1333 | w/out prior loss win 0.8052 top 0.2931 bad 0.0931 harsh 0.0476 worst 0.0106
+ gaps=-0.1214 edge=0.2894 pop=0.2540 slot=1.7914 allpop=-0.0048 allslot=-0.0428 gain=0.0846 risk=0.0427 moved=0.0102 edges=-0.3253 displaced=-0.0087 broken=0.0086 skips=0.0005 mass=0.0181 span=0.0381 travel=0.0126 slack=0.1507 exact=0.0347 late=-0.0653 delay=-0.1222 back=0.1262 splice=0.2732 bond=-0.5236 close=0.0181 next=0.3143 potential=0.7970 seguir=0.2522 remain=0.0880 first=-0.0833 runs=0.0305 len=0.0005 expire=-0.0139 release=-0.0358 suffix=-2.2284
+survive         loss 0.2966 lost 0.1257 bad 0.0636 | w/out prior loss win 0.8754 top 0.5452 bad 0.0564 harsh 0.0239 worst 0.0024
+ gaps=-0.2500 pop=0.5098 slot=1.7454 allpop=0.0030 allslot=-0.0022 moved=0.0006 edges=-0.3779 skips=0.0058 exact=-0.2084 remain=0.1990 suffix=-1.2913
+sparse          loss 0.5852 lost 0.1969 bad 0.1310 | w/out prior loss win 0.8444 top 0.4638 bad 0.0817 harsh 0.0422 worst 0.0090
+ gaps=-0.3788 pop=0.9692 slot=2.8827 allpop=0.0304 allslot=-0.0138 moved=0.0023 edges=-0.2560 skips=0.0089 exact=-0.3218 remain=0.3203 suffix=-2.2620
+smooth          loss 0.4047 lost 0.1728 bad 0.1071 | w/out prior loss win 0.8514 top 0.4877 bad 0.0756 harsh 0.0364 worst 0.0068

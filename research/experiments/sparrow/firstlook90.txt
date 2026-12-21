@@ -1,0 +1,19 @@
+12 waxwing tinamou auklet official auklet score/rank waxwing/waxwing auklet/auklet auklet/tinamou
+13 pitta potoo bushtit official pitta score/rank potoo/potoo potoo/potoo potoo/potoo
+versions 85 to 90 trios 2 best possible lift 0.0583
+measure      set      lift  SE   hit actual pairs local repeat
+score       first  -0.0267 0.0327  0.0   2/6   4/6
+score       second +0.0543 0.0483  1.0   4/6   4/6
+score       both   +0.0543 0.0483  1.0   3/6   4/6
+rank        first  -0.0267 0.0327  0.0   2/6   3/6
+rank        second +0.0543 0.0483  1.0   5/6   3/6
+rank        both   -0.0187 0.0247  0.0   3/6   3/6
+lower bill  first  -0.0397 0.0197  0.0   2/6   3/6
+lower bill  second -0.0227 0.0367  1.0   3/6   3/6
+lower bill  both   -0.0397 0.0197  0.0   1/6   3/6
+lower risk  first  -0.0187 0.0247  0.0   4/6   1/6
+lower risk  second -0.0227 0.0367  1.0   3/6   1/6
+lower risk  both   +0.0543 0.0483  1.0   4/6   1/6
+quality     first  -0.0227 0.0367  1.0   4/6   0/6
+quality     second -0.0317 0.0117  0.0   2/6   0/6
+quality     both   +0.0543 0.0483  1.0   4/6   0/6

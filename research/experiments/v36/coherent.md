@@ -1,0 +1,5 @@
+## 113. Recheck the new movements in compact builds
+
+The structure01 study measured overhead as well as direct scores. A timed compiler can make very different decisions after counters and diagnostics are stripped from the inner loop. Prepare the three independent neighborhoods as compact submissions using the same path from v27b to the frozen c release. Preserve the submitted code. The alternative builds are diagnostics until a fresh confirmation.
+
+Use the full 100-case deployed validation generator at seed 4672110517, shuffle 642800. Compare rotary, mutual, partway, parted, rowsopt, blue2 and the four controls. Match the three subsets against the earlier study as follows. Rotary uses the first pivot parameterization. Mutual requires moving both sides. Partway and parted use backward-only and bidirectional generation from the binary search. Rowsopt uses the standard arbitrary segmentation. Test the five matched differences against blue2 with shared profile sign flips and inspect score attribution, bad tails and sensitivity to omitting one family. A first screen is not sufficient to declare a contender. There are no hand-tuned per-input rules.

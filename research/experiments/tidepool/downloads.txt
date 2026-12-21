@@ -1,0 +1,52 @@
+Routing candidates in Downloads, 18 December
+============================================
+
+I found 23 C++ files, including partial snippets. Two pairs are byte
+duplicates. The inventory records original hashes and sizes. The diff
+files expand simple macros and compare neighboring tokens to Summit.
+The text comparison includes both sides of conditional compilation.
+It is a guide for inspection. I used new implementations based on Eddy
+for the tests. None of the downloaded programs were run or uploaded.
+
+base_913.cpp matches Tempo after macro expansion. The file ending
+30624651 matches versions/gemini402751221.cpp byte for byte. The two
+ending 28915210 and 29777946 match one another. The submit_cf.cpp and
+summit_multi_2.cpp files are identical. The short multi-start variant
+is 65,413 bytes with LF and 65,616 with CRLF. The latter exceeds the
+65,536 limit.
+
+Implementation and test map
+---------------------------
+summit_v24.cpp reserves the tail of its outgoing lists for a second
+ranking of less expensive joins. Schooner keeps the first 20 of 24
+choices and uses the slot cost and endpoint price for the rest. This
+does not change the size of Eddy's shortlist or the search schedule.
+
+summit_fast.cpp skips snapshots when the token bill and gain match the
+prior snapshot. Such a tie can hide two different permutations. Skiff
+compares the full order and keeps Eddy's original sampling schedule.
+
+summit_band.cpp separates the beam search into three chunks with a
+prefix recombination in between. Ferry reacts to a new record instead
+of cutting a search short on a fixed schedule. See salvage.py.
+
+The multi variants use two or three shorter walks and share an archive.
+Some choose additional feasible seeds and clear the dual prices. The
+two adaptations in relay.py transfer the best path to the second walk
+in its current orientation, retain the archive and prices, then reset
+the turnover measurements. Catamaran restarts at normal heat. Undertow
+starts at the geometric mean of the initial and final temperatures.
+
+The files ending 28228998 and 28915210 use a linear assignment on
+separated positions. The assignment can only estimate cross terms in
+the token bill. The local experiment in assignment.inc checks the exact
+objective, budget and order on every proposed replacement. It compares
+isolated jobs and separated equal-length groups on the same finished
+Eddy routes. Gannet independently tests three-cycle exchanges inside
+annealing with the exact cross terms included in the search itself.
+
+The other variants include price retries, mirror repairs, diagnostics
+and bitmask windows. Several of these changes are already present in
+Eddy. A scalar bitmask table does not prove optimality when two labels
+trade gain against risk or token cost. None of these routines changes
+the scoring formula used to compare the variants here.

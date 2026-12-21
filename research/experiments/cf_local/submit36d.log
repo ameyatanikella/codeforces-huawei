@@ -1,0 +1,31 @@
+/Users/ameya/Downloads/files/bin/cf_local/portable 38 source and example files
+x86_64
+14.2.0
+x86_64-linux-gnu
+Python 3.11.2
+run submit36d gnu-x86_64-cxx23 release rate 1.0 workers 1 jobs 6
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0202    49.57
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0168    25.44
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0152    25.45
+/output/runs/submit36d/scores.csv
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0202    49.57
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0168    25.44
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0152    25.45
+x86_64
+13.2.0
+x86_64-linux-gnu
+Python 3.11.2
+run submit36d gnu-x86_64-cxx20 release rate 1.0 workers 1 jobs 6
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0181    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0153    25.09
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0135    25.10
+/output/runs/submit36d/scores.csv
+Verified 6 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0181    49.59
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0153    25.09
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0135    25.10

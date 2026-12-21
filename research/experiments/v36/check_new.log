@@ -1,0 +1,15 @@
+Wed Dec 16 18:36:38 UTC 2026
+slotcheck114 0
+LF, lines, CRLF, aliases 64862 131 64993 19
+Checked 4050 slot assignments (550 large), 277268 full permutations, 140173 allowed, 1988 changed, 671 moving 3+ runs, 1136 changing run order, 1257 walk updates.
+Checked 4050 slot assignments (550 large), 277268 full permutations, 140173 allowed, 1988 changed, 671 moving 3+ runs, 1136 changing run order, 1257 walk updates.
+Wed Dec 16 18:36:54 UTC 2026
+foldcheck115 0
+LF, lines, CRLF, aliases 64862 131 64993 19
+Checked 8000 folding decisions, 1226 large, 1500000 full permutations, 380173 feasible, 4758 changed, 2340 multi-pull, 1139 three or more, 1577 accepted updates.
+Checked 8000 folding decisions, 1226 large, 1500000 full permutations, 380173 feasible, 4758 changed, 2340 multi-pull, 1139 three or more, 1577 accepted updates.
+Wed Dec 16 18:37:10 UTC 2026
+fold_study 1
+    raise ValueError((f, p.returncode, p.stderr[-250:]))
+ValueError: (PosixPath('/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/drift1/hollow0_11_N240_thermalpath:ROUTE_RNG=93871.bin'), -6, ' 157 177 34 50 54 68 219 48 178 176 227 98 182 163 19 214 99 185 201 13 170 146 5 36 193 87 113 192 186 144 155 46 206 \nAssertion failed: (abs(pick.profit-value)<1.e-9&&value<pick.upper+1.e-9), function measureMotion, file fold_study.cpp, line 2951.\n')
+Wed Dec 16 18:37:12 UTC 2026

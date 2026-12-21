@@ -1,0 +1,7 @@
+Sanitizer checks: 70 valid of 70
+Check c++17
+Check c++20
+Check c++23
+720 small output orders matched the independently enumerated optimum on 120 inputs. 4582246 topological window-feasible permutations out of 16613982 orders.
+Invalid controls for duplicates, trailing tokens, over-budget, out-of-range, missing, malformed, backwards and outside-window outputs all rejected.
+All three timing and assembly builds agree on tiny cases

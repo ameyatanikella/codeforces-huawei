@@ -1,0 +1,4 @@
+2026-12-16 19:36:17.983438+00:00 bash checkweave.sh asan
+LF, lines, CRLF, aliases 64862 131 64993 19
+Verified 2500 queue programs, 216128 outcomes with 57817 feasible, 1243 changed optima, 394 blocked by budget, 848 applied, 1056 large checks.
+Verified 2500 queue programs, 216128 outcomes with 57817 feasible, 1243 changed optima, 394 blocked by budget, 848 applied, 1056 large checks.

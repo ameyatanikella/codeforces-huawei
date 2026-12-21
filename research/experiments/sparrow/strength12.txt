@@ -1,0 +1,5 @@
+52 63 all bondC bondL resinA resinH quarryW quarryA
+signal Npairs, unique, HHI effective, gain, p(raw, max3), high exposure, min gain removing two
+score    17  12   6.3 +0.1116 0.3726 0.6244 robin(-11/11) fulmar(-2/4) egret(+4/4)             -0.2098 coot robin
+rank     12  12   4.8 +0.2413 0.0360 0.1228 robin(-10/10) puffin(+2/2) coot(-2/2)              -0.0540 razorbill robin
+bill     30  12   9.9 -0.1323 0.1346 0.2720 coot(+9/9) kiwi(+9/9) razorbill(+3/7)              -0.2130 razorbill kiwi

@@ -1,0 +1,5 @@
+## Current reading of the development experiments
+
+The strongest paired fresh effects were about +.7 per 25 at near 2 seconds, and +.44–.62 at full default on the standard panel. The gap to 914 on the official controls is +2.2723582139 per 25. On the repeated standard set, even taking the per-case max of all arms from checkpoint, follow1, standard1, standard2, longshh and long36 (including the additional time diagnostics) gave 913.801. Unattainable as selection only. Improve the orders searched.
+
+Reserve independent seeds and compare only the strongest new candidates at release, preserving all rows. For each check, group resampling by input profile, use the signer at input level and provide rates without ties. The independent model shifts address overfitting to calibrated fresh repetitions, not judge score. For traffic changes, preserve both the speed-insensitive metrics (geometric proposals and total work) and wall measures. Raw results are valuable even if a mechanism is declined. Keep observed max and timing warnings separate from claims about deployment.

@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64438,
+  "crlf": 64530,
+  "lines": 92,
+  "name": "statwalk",
+  "readable_sha256": "ab7a75ceda5c36dd6803a776057d0ca376b5ca3b3f2bc3502e4d0762b9952b82",
+  "sha256": "0b646b00a57a0df4cd0332753553901b226f3d543d9988fee206fc2c53f56c74"
+}

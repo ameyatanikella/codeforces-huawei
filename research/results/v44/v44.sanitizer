@@ -1,0 +1,36 @@
+research/experiments/research_v20/bench_shadow_holdout/shh_03_N497.in
+valid: yes
+cost: 3701249831 / 5373114855
+gain: 32227.764000
+risk: 46.704000
+points: 32.9383448625
+research/experiments/research_v20/bench_shadow_holdout/shh_07_N87.in
+valid: yes
+cost: 2026491117 / 4052928350
+gain: 5899.272000
+risk: 28.107000
+points: 39.3311288743
+research/experiments/research_v20/bench_shadow_holdout/shh_10_N497.in
+valid: yes
+cost: 925320993 / 1243029031
+gain: 36531.621000
+risk: 41.673000
+points: 36.0132075879
+research/experiments/research_v20/bench_shadow_holdout/shh_13_N497.in
+valid: yes
+cost: 12054126350 / 12303437334
+gain: 38196.930000
+risk: 32.530000
+points: 27.0892784658
+research/experiments/research_v20/bench_shadow_holdout/shh_23_N497.in
+valid: yes
+cost: 1000729089 / 1230386376
+gain: 38459.922000
+risk: 38.040000
+points: 35.0042101041
+research/experiments/research_v20/bench_shadow_holdout/shh_25_N478.in
+valid: yes
+cost: 11739606094 / 12962658046
+gain: 37191.503000
+risk: 81.823000
+points: 26.7631261632

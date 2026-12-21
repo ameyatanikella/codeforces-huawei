@@ -1,0 +1,7 @@
+23 51 wakeF wakeD n 29 m 5 excluded
+score      first chough      +0.135 top-mid +0.0009 (0.0456) 11+ mid-low +0.1060 (0.0547) 15+ within mid r +0.164
+top chough,crane,wigeon,eider,skua bottom petrel,redpoll,stilt,avocet,grebe
+rank       first chough      +0.135 top-mid +0.0959 (0.0589) 15+ mid-low +0.0574 (0.0473) 14+ within mid r +0.339
+top chough,dunlin,wigeon,crane,teal bottom scoter,stilt,jacana,redpoll,grebe
+lower bill first jacana      +0.226 top-mid +0.0679 (0.0822) 15+ mid-low +0.0176 (0.0750) 13+ within mid r +0.299
+top jacana,falcon,ibis,curlew,gannet bottom grebe,skua,loon,plume,eagle

@@ -1,0 +1,10 @@
+5 different constructors, four original controls per case
+largest starting score Counter({'deep': 82, 'bw': 15, 'cross': 2, 'fw': 1})
+highest opening -0.04160 SE 0.08596
+lowest opening +0.05680 SE 0.07387
+average -0.05687 SE 0.04812
+highest final +0.52156 SE 0.06446
+comparison -0.09840 SE 0.10742
+All outputs 8 versions; 8 originals
+Candidates alone highest final +0.73163
+Including controls highest final +0.89556

@@ -1,0 +1,10 @@
+2 1 48 1045192 completions, long jumps 0 improved 1 delta/25 0.000881 average ms 9.78 v38 full trellis n/a
+2 2 48 4510025 completions, long jumps 0 improved 1 delta/25 0.000881 average ms 20.34 v38 full trellis n/a
+2 3 48 16929396 completions, long jumps 0 improved 1 delta/25 0.000881 average ms 38.06 v38 full trellis n/a
+2 4 48 72981915 completions, long jumps 1 improved 2 delta/25 0.001145 average ms 78.49 v38 full trellis n/a
+2 5 48 374813868 completions, long jumps 1 improved 2 delta/25 0.002437 average ms 234.5 v38 full trellis n/a
+0 1 48 1042307 completions, long jumps 0 improved 4 delta/25 0.008586 average ms 9.8 v38 full trellis 0.090175
+0 2 48 4499107 completions, long jumps 6 improved 4 delta/25 0.009372 average ms 20.78 v38 full trellis 0.090175
+0 3 48 16888230 completions, long jumps 8 improved 5 delta/25 0.010652 average ms 38.08 v38 full trellis 0.090175
+0 4 48 72797141 completions, long jumps 12 improved 6 delta/25 0.019245 average ms 78.86 v38 full trellis 0.090175
+0 5 48 373839054 completions, long jumps 22 improved 9 delta/25 0.02765 average ms 234.82 v38 full trellis 0.090175

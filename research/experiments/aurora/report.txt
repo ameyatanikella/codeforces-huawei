@@ -1,0 +1,473 @@
+Routing search validation                 2026-12-18
+======================================================
+
+Official scores
+---------------
+Version         Submission  Points    Time      Memory
+aurora_g23      402742286   912.866   4718 ms   45 MB
+latitude_g23    402742617   912.771   4703 ms   45 MB
+ridge_g23       402743106   912.585   4703 ms   45 MB
+current_g23     402743371   912.873   4687 ms   45 MB
+compass_g23     402745480   913.026   4750 ms   53 MB
+sail_g23        402748054   912.312   4609 ms   54 MB
+meridian2_g23   402748929   912.455   4671 ms   53 MB
+sundial2_g23    402749259   912.691   4718 ms   53 MB
+waypoint2_g23   402749737   912.533   4734 ms   53 MB
+capstan2_g23    402750235   912.946   4734 ms   53 MB
+forktip_g23     402750917   912.752   4750 ms   53 MB
+gemini_g23      402751221   913.027   4703 ms   61 MB
+cove_g23        402752212   913.041   4734 ms   53 MB
+tempo_g23       402752446   913.070   4734 ms   53 MB
+
+Locked 100-case check
+---------------------
+After the Tempo submission both sources were frozen for the last check.
+Each of 25 modeled families supplied four new siblings. These inputs
+were excluded from development. The judge inputs are hidden, so the
+model cannot establish how closely it matches the 100 official siblings.
+Both programs ran with 2.0 process CPU seconds and the same four seeds.
+This isolates search quality from differences in Windows timekeeping.
+A separate Python check verified all 800 outputs, including every
+window, precedence relation, bill and score. See locked_stats.py.
+
+Tempo minus the attachment on the equivalent 25-case scale
+Mean                  +0.145
+Mean of case minima   +0.216
+Approx. 95% interval  -0.099 to +0.390
+Seed differences      +0.146 +0.201 +0.078 +0.156
+Positive seeds        4/4
+Families won / lost   14 / 7
+Cases won / lost      54 / 27
+Single-case range     -0.101 to +0.134
+
+The interval uses the 25 family means as clusters. All totals and
+seed minima use matched inputs. See locked_results.csv for the summary,
+locked_absolute.csv for 100-case totals and locked_cases.csv for paired
+differences. Reproduce with finals_dry_run.py in a fresh run directory.
+
+Tempo and the attached submission
+----------------------------------
+Tempo scored 913.070, up 0.043 displayed points. It beat the attachment
+on 12 tests, tied 3 and lost 10. Times ranged from 4625 to 4734 ms. The
+packed file uses 64,980 bytes including CRLF. See three_judge_runs.csv.
+A single leaderboard run cannot establish a general improvement.
+
+Cove and Tempo use the same search under a fixed process CPU budget.
+Two earlier interleaved comparisons cover 100 distinct cases with
+four seeds. Their difference from the attachment on a 25-case scale was
++0.152 on average, +0.275 for the worst seed per case. The approximate
+family interval for the mean runs from -0.003 to +0.307. The seed means were
++0.153 +0.153 +0.192 +0.109. These tests do not include any extra CPU time
+recovered from scheduling delays.
+
+Other repair and beam variants
+------------------------------
+Jetty updates replacement costs for each proposed link. Keel applies
+the attached file's displacement estimate to Band. Pier adds the window
+charge on the two endpoints to the repair priority. The first screen
+reuses tidal50. Portblind uses 50 fresh inputs from original profiles.
+Control and candidate were interleaved within each batch. In the
+combined comparison to Gem the reference runs are tidal and portblind.
+
+Arm   Control  Batch                  Mean    Worst    Approx. 95%         Seeds
+jetty cove     porttest             -0.137  -0.093   -0.339 to +0.065   1/4
+keel  cove     porttest             +0.039  +0.144   -0.096 to +0.175   2/4
+cove  gem      portblind            +0.214  +0.311   +0.073 to +0.355   4/4
+keel  cove     portblind            -0.052  -0.107   -0.179 to +0.075   2/4
+keel  cove     porttest+portblind   -0.006  +0.018   -0.124 to +0.111   2/4
+pier  cove     portblind            -0.047  -0.193   -0.200 to +0.106   2/4
+keel  gem      portblind            +0.162  +0.204   -0.066 to +0.390   4/4
+pier  gem      portblind            +0.167  +0.118   -0.020 to +0.353   4/4
+cove  gem      tidal+portblind      +0.152  +0.275   -0.003 to +0.307   4/4
+
+Performance when the processor is shared
+----------------------------------------
+Cove gained 0.014 displayed points over the supplied program. It won
+11 cases, lost 11 and tied three. It used 2.921 and 2.640 CPU seconds
+on its two shortest tests. Scheduling delay is a possible explanation.
+Codeforces does not report actual elapsed wall times for these runs.
+
+Tempo keeps Cove's search byte for byte starting at struct RNG. Only
+the Windows wall fallback changes. The target stays at 4.75 seconds
+of process CPU. Reliable process timing now permits up to 9.5 wall
+seconds under contention, up from 5.8. Explicit ROUTE_TL is unchanged.
+The wall guard is a solver choice. No separate judge wall cutoff was
+verified. Under normal CPU availability the two clocks agree.
+
+A virtual clock tested two CPU shares. Each row covers 50 cases with
+four seeds. The first uses levelfresh50 and the second uses tidal50.
+This experiment isolates the time recovered under each condition.
+These gains do not estimate average improvement on Codeforces.
+
+CPU share  Cove CPU  Tempo CPU  Mean    Worst    Approx. 95%          Seeds
+2/3        1.372     1.681    +0.268  +0.404   -0.043 to +0.578   3/4
+1/2        1.032     1.681    +0.535  +0.751   +0.163 to +0.907   4/4
+
+All 56 strict four-second budget runs were valid. Peak wall time was
+4.043 s. A full-budget test simulated 50% CPU availability and
+CPU readings rounded down to 1/64 s. All 56 were valid. The verification
+hook requires a legal incumbent and CPU time below five seconds. In
+56 runs it observed reversal, Trellis, Band and polish with time left
+after annealing. Maximum observed solver time was 4.700 s.
+
+New pricing comparisons
+-----------------------
+The supplied file is identical to submission 402751221. SHA-256 verified.
+The judge displayed 913.027 to Compass's 913.026. Raw totals in
+attached_vs_compass.csv are 913.0267871537 and 913.0275369376.
+The attachment won 13 tests. The rounding difference is too small
+to distinguish the searches.
+
+Gem is the attachment, tip is Forktip. Reef uses the attachment's
+extra edge-price sweeps and its displacement bill when choosing Band
+arcs. It refreshes prices when the prefix archive opens. Cove refreshes
+at that same point. It excludes the current match while estimating the
+best alternatives on either side and repeats that calculation at route
+reversal. Neither variant uses test identities or fits solver constants.
+
+These comparisons use four seeds and 1.7 s process CPU. The Mac version
+of the attachment substitutes Summit's portable includes and uses the
+same explicit time override as all other diagnostic builds. Earlier
+controls ran in separate batches on these inputs. Median wall seconds
+per run including scheduling delay were
+
+leveltest   1.80 s
+gem_A       2.10 s
+verifygate  1.82 s
+gem_B       2.85 s
+coasts      2.85 s
+tidal       1.77 s
+
+The first 50 inputs use shifted profiles. The next 50 use the original
+profiles. The difference in host loads makes these screens exploratory.
+
+Arm   Control  Batch                  Mean    Worst    Approx. 95%         Seeds
+gem   compass  gem_A                +0.418  +0.687   +0.030 to +0.806   4/4
+gem   compass  gem_B                -0.186  -0.361   -0.404 to +0.032   1/4
+gem   compass  gem_A+gem_B          +0.116  +0.163   -0.095 to +0.328   4/4
+gem   tip      gem_A+gem_B          +0.109  +0.093   -0.089 to +0.308   4/4
+reef  tip      coasts               +0.506  +0.669   +0.172 to +0.840   4/4
+cove  tip      coasts               +0.528  +0.624   +0.218 to +0.838   4/4
+reef  gem      coasts               +0.140  +0.090   -0.024 to +0.304   4/4
+cove  gem      coasts               +0.162  +0.045   +0.012 to +0.311   4/4
+reef  compass  coasts               +0.558  +0.777   +0.135 to +0.981   4/4
+cove  compass  coasts               +0.580  +0.733   +0.176 to +0.984   4/4
+
+The fresh tidal panel interleaves all five solvers on 50 cases. One
+original sibling and one shifted sibling per family use previously
+unseen seeds. The final two rows pool earlier screens with this panel.
+The absolute totals in matched_scores.csv are for comparison on the
+synthetic distribution. They do not forecast a Codeforces score.
+
+Arm   Control  Batch                  Mean    Worst    Approx. 95%         Seeds
+gem   compass  tidal                -0.046  -0.113   -0.261 to +0.168   1/4
+gem   tip      tidal                -0.007  -0.041   -0.155 to +0.141   3/4
+reef  gem      tidal                +0.028  +0.071   -0.144 to +0.199   2/4
+cove  gem      tidal                +0.089  +0.238   -0.119 to +0.298   4/4
+reef  tip      tidal                +0.021  +0.030   -0.080 to +0.122   2/4
+cove  tip      tidal                +0.083  +0.197   -0.065 to +0.230   3/4
+reef  compass  tidal                -0.019  -0.042   -0.158 to +0.120   2/4
+cove  compass  tidal                +0.043  +0.126   -0.124 to +0.210   2/4
+gem   tip      gem_A+gem_B+tidal    +0.071  +0.048   -0.095 to +0.236   3/4
+gem   compass  gem_A+gem_B+tidal    +0.062  +0.071   -0.128 to +0.252   3/4
+
+Cove led mean and worst-seed outcomes in this fresh panel. Against
+the attachment its gain was +0.183 on original profiles and -0.004 on
+shifted profiles. On the combined panel all four seed averages were
+positive. The 95% family interval includes zero. There were 25 case
+wins, 16 losses and nine ties in the four-seed case averages. Reef
+lost to Compass on the fresh panel and was not advanced.
+
+Early rejection in repair chains
+---------------------------------
+The failed-rotation cache with an early cost check gained 0.158 on
+dev50 but lost 0.119 against Forktip on levelfresh50. The check alone
+gained 0.062 in that second test but lost 0.052 on verify50, with three
+of four seed means negative. See level_evidence.csv and gate_evidence.csv.
+Both variants were excluded.
+
+An instrumented copy of the attachment exercised Trellis on 188
+of 200 runs. Peak layer occupancy was 3,330 of 20,480 slots.
+The original 12,288 slots were exceeded on 0 layers in total.
+
+Gem completed 56 tightened-budget runs at ROUTE_TL=4.0 with
+0 invalid outputs. The maximum elapsed time was 4.271 s.
+See gem_limits.csv for the separate per-threshold comparisons.
+
+Cove completed 56 tightened-budget runs at ROUTE_TL=4.0 with
+0 invalid outputs. The maximum elapsed time was 4.018 s.
+See cove_limits.csv for the separate per-threshold comparisons.
+
+Summit scored 913.007 on submission 402741717. Displayed scores add the
+rounded per-test values. Time and memory are the largest per-test values.
+
+Development and confirmation evidence
+-------------------------------------
+Comparison tables use the equivalent of a 25-case total. Positive favors
+the candidate. The last column counts seeds with positive mean differences.
+
+Candidate Suite       Control    Mean     Worst     Approx. 95% interval  Seeds
+compass   test50      Summit x2  +0.101   +0.051    -0.074 to +0.276     3/4
+compass   holdout     Summit x2  +0.022   +0.021    -0.174 to +0.218     3/4
+panels    test50      Summit x2  +0.058   +0.029    -0.076 to +0.193     4/4
+panels    holdout     Summit x2  -0.027   +0.034    -0.132 to +0.079     2/4
+tandem    cross50     Summit x2  +0.061   +0.018    -0.039 to +0.161     2/4
+tandem    transfer50  Summit x2  -0.003   +0.056    -0.179 to +0.173     2/4
+rapid     varied      Summit x2  +0.042   +0.195    -0.197 to +0.282     4/4
+rapid     transfer50  Summit x2  +0.144   +0.293    -0.036 to +0.325     4/4
+sail      sailtest    Summit x2  +0.086   +0.203    -0.175 to +0.347     3/4
+sail      sailtest    Compass    +0.137   +0.182    -0.044 to +0.318     4/4
+
+Worst takes each solver's minimum across four seeds on each case, then
+averages the paired differences. Each case has equal weight. Summit x2
+uses the average of two independent runs of Summit for every case and
+seed. The approximate intervals treat the 25 synthetic family averages
+as independent and use a t multiplier of 2.064. They do not account for
+selection among experiments or error in the generator assumptions.
+
+The reserve Sail comparison shows a positive mean against Compass on each
+seed. Its interval still includes zero. A small preliminary lead alone
+does not establish an advantage on the unseen final cases.
+
+Meridian 2 and the return to Compass
+------------------------------------
+Meridian 2 keeps Compass's schedule and weights. It inverts the short
+and long history of successors at each reversal and rejects impossible
+window shifts early. The packer checked token equivalence. The name in
+the experiment tables is meridian. The release uses meridian2.cpp to
+preserve an unrelated older source file.
+
+Suite         Control    Mean     Worst     Approx. 95% interval  Seeds
+reserve 50    Compass    +0.175   +0.149    -0.010 to +0.360     4/4
+reserve 50    Summit x2  +0.124   +0.170    +0.016 to +0.231     4/4
+fresh 50      Compass    -0.005   -0.137    -0.131 to +0.121     3/4
+fresh 50      Summit x2  +0.161   +0.269    +0.026 to +0.297     4/4
+combined 100  Compass    +0.085   +0.006    -0.048 to +0.219     4/4
+combined 100  Summit x2  +0.143   +0.219    +0.061 to +0.224     4/4
+
+The reserve comparison used prior controls at the same CPU budget.
+The fresh batch used 50 new inputs created after freezing the candidate,
+with all six arms interleaved. Both used 1.7 seconds of process CPU per
+solver and four seeds. The combined results reuse the screening set.
+meridian_evidence.csv includes per-seed results and the range of totals
+after leaving out one family at a time. meridian_limits.csv compares both
+sides of the thresholds to earlier Summit runs on the same inputs.
+
+The release passed 56/56 four-second budget checks.
+Peak wall time was 4.024 seconds including startup.
+The highest cost used 99.9406% of its allowed budget.
+
+stability.csv averages both sets of Compass development timings before
+pooling the four original 50-case suites. The overall estimated lift
+over Summit is +0.024 with a worst-seed difference of +0.072. In separate
+tests using Sail as the base, Harbor considered direct precedence
+obstacles and Beacon ranked repair opportunities by foregone value.
+Their development results in reach_pair.csv are exploratory.
+
+Scheduling delay experiment
+---------------------------
+Sundial 2 uses Meridian 2's search. On Windows it targets 4.75 s of CPU
+and keeps a backup 5.8 s wall watchdog from older solver builds. The CPU
+estimate can only advance. A failed time query falls back to wall time.
+The explicit ROUTE_TL override still measures elapsed wall time.
+
+The diagnostic clock used virtual wall time equal to 1.25 times CPU time
+with a 1.7 s scaled solver limit. This simulates 20% descheduling. More
+CPU time for the new version is the intended effect. These differences
+apply to that condition only. The experiment reuses dev50 and blind50.
+The average CPU measurements are in clocks.csv.
+
+Suite         Mean     Worst     Approx. 95% interval  Seeds
+dev50         +0.365   +0.421    +0.028 to +0.703     4/4
+blind50       +0.209   +0.311    +0.060 to +0.359     4/4
+combined      +0.287   +0.366    +0.100 to +0.475     4/4
+The mock Windows release passed 56/56 budget checks in wall mode.
+Peak wall time was 4.252 seconds including process startup.
+The Codeforces timing explanation and Windows clock documentation are at
+https://codeforces.com/blog/entry/85677
+https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getprocesstimes
+
+Compass and the same Windows clock
+-----------------------------------
+Waypoint 2 restores the complete Compass search. The two readable files
+are byte identical starting at struct RNG. Against Compass on fresh50 at
+20% simulated descheduling, it gained +0.213 on the mean and +0.380 on the
+worst-seed metric. Three seeds gained, one lost. The family interval
+runs from -0.005 to +0.431. See baseclock_evidence.csv.
+
+With each solver given the same CPU budget, Zenith and Capstan choose
+the next repair by accounting for the other available connections.
+Zenith uses Compass as a base, Capstan uses Meridian 2. Paired comparisons
+on reserve50 and guard50 found mean gains of +0.011 and +0.097 over
+Waypoint. The seed counts were 2/4 and 3/4. Both intervals include zero.
+The paired experiments are in return_evidence.csv. The Meridian control
+in the final row was timed separately, the Waypoint control concurrently.
+
+Capstan confirmation
+--------------------
+The final draw used 50 new cases from the shifted family model. The code
+and seed list were frozen first. All seven arms ran in shuffled order
+with equal process CPU limits. The combined row includes the two earlier
+screening batches. Details are in prospect_evidence.csv.
+
+Suite         Control    Mean     Worst     Approx. 95% interval  Seeds
+shifted 50    Waypoint   +0.111   +0.135    -0.055 to +0.278     4/4
+shifted 50    Meridian   +0.102   +0.151    -0.091 to +0.295     4/4
+shifted 50    Summit x2  +0.143   +0.225    +0.001 to +0.285     3/4
+combined 150  Waypoint   +0.102   +0.143    -0.009 to +0.213     3/4
+
+Capstan 2 release checks
+-------------------------
+The 64,972-byte CRLF submission is versions/capstan2.cpp. The full source
+is research/sources/solver_capstan2.cpp. Only one expression changed in
+the search from Sundial 2. It selects the cut whose endpoints have the
+highest estimated gain from reconnecting, using the same prices as the
+following repair step. All other search weights and timers are unchanged.
+
+The archive includes 56 four-second release runs on tightened budgets.
+0 violations. Peak elapsed process time including startup was
+4.032 s and the highest cost ratio was 99.9406%.
+On two native runs with a mock Windows clock and default limits, the
+largest observed wall time was 4.69 s and peak RSS was 47,792,128 bytes.
+The static GNU 14.2 smoke test and 50 native release samples passed.
+
+The half-speed diagnostic advances the wall clock twice as fast with
+ROUTE_TL at four seconds. In 112/112 tests of Capstan and Compass the
+instrumented solvers had time for the post-anneal Trellis pass, entered
+Band and entered polish. All final outputs verified. This checks stage
+entry and feasibility. Individual time-bounded searches may exit early.
+See halfclock_details.csv and the separate capstanguard.csv release run.
+
+capstan_limits.csv covers both sides of the size, window, mobility and
+density cutoffs. The multiple-instance density panels gained on both
+sides of both thresholds. One single-instance panel at M just below 3N
+lost 0.0075 points on average with a mean repeat variation of 0.0500.
+In response to this variation, a separate 32-case replication used
+eight more pairs at each density threshold, four seeds, two Summit
+runs and matched v38 and v36d. Capstan improved every side's mean by
+0.0004 to 0.0025 points per case. Those differences are smaller than the
+corresponding standard errors. See expanded_density in cutoffs.csv.
+Small regressions remain possible.
+
+Repair workload and bounded retries
+-----------------------------------
+Capstan reserved about 5.5 million trial slots per short diagnostic run
+on average on the 192 runs with rotations. Some slots were rejected
+before expansion. Two speed experiments returned exactly the same routes
+as Capstan on 400 deterministic replays each. The CPU check on 200 pairs
+found 0.94% less CPU for vectorization and 0.21% more CPU for reusing
+penalties and rejecting more infeasible endpoints. Both were excluded.
+
+Forktip follows the highest-ranked repair then tries at most one backup,
+starting with the deepest failed expansion. Retrying only at the root
+gained +0.016 points and lost on two seeds so it was excluded.
+fork_evidence.csv covers matched comparisons and per-seed details.
+
+Suite         Control    Mean     Worst     Approx. 95% interval  Seeds
+development   Capstan    +0.164   +0.103    -0.028 to +0.356     4/4
+fresh         Capstan    +0.165   +0.070    -0.083 to +0.412     4/4
+combined      Capstan    +0.164   +0.086    -0.026 to +0.355     4/4
+fresh         Waypoint   +0.266   +0.269    +0.052 to +0.479     4/4
+fresh         Summit x2  +0.207   +0.205    +0.039 to +0.376     4/4
+
+The diagnostic logged 946,064 backups with 143,189 successful completions.
+It recomputed route state after 7,294 rollbacks and 1,028 successes.
+The release had 0 invalid results on 56 tightened budgets at four seconds.
+Peak wall time was 4.014 s. See tip_limits.csv for threshold pairs.
+
+Earlier paired search comparisons
+--------------------------------------------
+Forktip and Compass ran in four paired comparisons, blind50, fork50,
+levelfresh50 and verify50. The reference in fork50 was Waypoint, which
+uses the Compass search. Their default Windows timers differ but the
+1.7 s process-time builds bypass both. These tests measure the algorithms
+at equal CPU budgets, with 200 distinct cases across 25 modeled families.
+
+Forktip versus Compass, on a 25-case scale
+Mean difference     +0.128
+Worst-seed metric   +0.183
+95% family interval +0.029 to +0.227
+Four seed means     +0.246 +0.049 +0.122 +0.095
+Families won / lost 15 / 7
+
+See tip_compass.csv and combined_tip.csv. This summary is exploratory.
+Some family configurations were also used to screen other methods.
+
+One mock Windows Forktip run under competing load took 5.57 wall
+seconds with 4.69 charged CPU seconds. Another took 4.72 wall seconds.
+The timing guard permits at most 5.8 s of wall time on Windows when the
+default CPU clock works. Explicit ROUTE_TL uses the stricter wall clock.
+The 25 official cases peaked at 4,750 ms and 53 MB. The submission fits
+in 64,977 bytes with CRLF.
+
+Three other repair variants all trailed Forktip at equal CPU
+budgets on blind50. See divergence.csv. The results do not justify
+replacing Forktip with a wider search.
+
+Data and controls
+-----------------
+Codeforces shows the judge results and hides the inputs. The size estimates
+and generation parameters come from the workspace's frozen profile model.
+The twelve sets use 650 distinct input hashes and distinct generator seeds.
+The first eleven sets contain two draws per family. The last contains
+four draws per family. The held-out
+set also varies sizes and family parameters. The solver RNG seeds are
+12345, 87643, 236639 and 731509. No test ID or family index enters the solver.
+
+The test50, test51, cross50 and varied runs used dev50 for development.
+The holdout run used blind50, transfer50 used fresh50, and sailtest used
+reserve50. These comparisons pair the main candidates with controls run in
+the same batch. Each of the latter two runs uses 1.7 seconds of process CPU in
+diagnostic builds. On a busy machine those runs can exceed five wall
+seconds. The packed releases retain the time guard. Run audit.csv keeps
+the clock modes separate.
+
+The outer timeout interrupted 4 process-CPU measurements during system
+contention. The original rows with no output remain in the raw CSVs.
+retry_cpu.py required an empty output, an expired harness clock and a
+matching binary hash before rerunning those measurements. The tables use
+the completed pairs. Release runs use wall time and are never replaced.
+
+dev_profiles.csv records N, M/N, interval width, S and R quantiles, and
+bounds on B divided by minimum cost. The bound from below uses a legal
+witness. The upper bound uses the cheaper orientation of every job pair
+unless a window or DAG path forces the other order. The exact optimum is
+unknown for full-size cases.
+
+Safety and search checks
+------------------------
+32,576 scored outputs across the main comparisons and stress checks.
+0 invalid outputs. The local scorer checks permutation, intervals, DAG,
+budget and output format.
+
+The budget slice applies cuts of 2% and 5% on seven families, each at
+four seeds. The tightest control starts at 1.053 times witness cost to
+keep a legal witness after a 5% cut. Sail and Compass each passed 56/56
+at ROUTE_TL=4.0. Their largest measured process wall times including
+startup were 4.013 and 4.053 seconds. The separate instrumented Panels
+run reached Trellis, Band, window search and polish in all 56 runs.
+An additional binding example exercises both budget retries at 368/368.
+
+cutoffs.csv contains the simultaneous tests around size, density, mobility
+and active-window cutoffs. The smooth Rapid variant is named glidefast in
+those rows and Sail in the release. Their readable C++ sources matched
+byte for byte. The score changes near a single threshold vary by seed.
+
+Compass synchronizes both directions of the route history, updates
+candidate estimates at reversal, retries over-budget solutions, and caps
+wide DP layers at 24,000 labels. Sail adds earlier rejection of costly
+repair chains, a failed-rotation cache, variable repair breadth and
+continuous scheduling based on size, edge density and window mobility.
+Panels' local window optimizer matched brute force in 400 small checks.
+It improved one of 200 fixed Summit solutions. That sweep and the
+experimental crossing moves were left out of Sail and Compass.
+
+Reproduction
+------------
+Run bash research/experiments/aurora/summarize.sh from the workspace root
+to rebuild the comparison tables from the recorded runs. Then run
+python3 research/experiments/aurora/readout.py to refresh this report.
+The twelve JSON manifests retain the original input generation parameters,
+random seeds and hashes. Each bin/stride run folder includes a cmd.txt with
+the invoked command and executable hashes. The extra Rapid arm used by
+transfer50 is recorded in transfer50.arms. Use a new run name to rerun trials.

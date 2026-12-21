@@ -1,0 +1,1 @@
+bash run.sh 2 'lab,lab:REACH=48:TRI=1,lab:SIDE=1:REACH=128:TRI=4,lab:REACH=8:TRI=1:SK=3:NK=36,lab:TRI=3:NK=32:REACH=60' 1.4

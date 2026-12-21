@@ -1,0 +1,10 @@
+{
+  "base_sha256": "66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d",
+  "base_source": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+  "bytes": 64429,
+  "crlf": 64523,
+  "lines": 94,
+  "name": "aimslots",
+  "readable_sha256": "108cc73fd03f45deb1fbdfd2b3db539152a1f2f83df467232799ace04e2e1af4",
+  "sha256": "8ed1c0ed367e9442de7ee3d29fd9ebbcc8b707bef0a47f3be348470280bbc346"
+}

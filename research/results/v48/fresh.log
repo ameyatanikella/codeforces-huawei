@@ -1,0 +1,5 @@
+fresh 50 instances, 200 outputs, 0 failures
+repeat vs v38_original 904.70185 +0.2023 [-0.0217,+0.4446] 23/14/13 q/c/r +1.0154 -0.5106 -0.3024 profiles3,6,10,13,23/rest +0.0881 +0.1142 omit-best +0.1458
+grouped vs v38_original+repeat 904.64036 +0.0397 [-0.1728,+0.2796] 17/24/9 q/c/r +0.0684 -0.0826 +0.0540 profiles3,6,10,13,23/rest +0.0035 +0.0361 omit-best -0.0382
+grouped vs v36d 904.64036 +0.1234 [-0.0862,+0.3470] 19/20/11 q/c/r +0.0018 +0.0404 +0.0812 profiles3,6,10,13,23/rest +0.0644 +0.0589 omit-best +0.0702
+external CPU mean, peak (% of 1 core), min memory free (%) 172 435.4 68.0

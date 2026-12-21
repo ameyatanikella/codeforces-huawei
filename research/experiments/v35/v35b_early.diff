@@ -1,0 +1,168 @@
+--- ../../sources/solver_v27b.cpp	2026-12-14 17:12:31
++++ ../../sources/solver_v35b.cpp	2026-12-15 13:52:07
+@@ -1630,13 +1630,71 @@
+  }
+  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+  applyMove(s,inv);w.update(s,inv,-v);return false;
++}
++
++// Project a relaxed route to the legal domain. A DP edge is either a
++// singleton left in place or a rotation followed by one untouched agent.
++// That separator makes every changed arc belong to just one DP edge.
++// Charge exactly the reversed token pairs and use one common gain slope.
++// Rebuild and rescore the winner before publishing any improvement.
++static bool project(const State&s,int width,double stop){
++ if(s.F()<BEST_F-.0001)return false;
++ int next[506],left[505],right[505],prev[506],turn[506];
++ double dp[507];
++ int n=N;next[n]=n;
++ for(int i=n-1;i>=0;--i){
++  int u=s.p[i];
++  left[i]=i-lo[u];right[i]=hi[u]-i;
++  next[i]=(left[i]<0||right[i]<0)?i:next[i+1];
++ }
++ if(next[0]==n)return false;
++ fill_n(dp,n+2,-1e8);dp[0]=0;
++ for(int l=0;l<n;l++){
++  if((l&31)==0&&elapsed()>=stop)return false;
++  if(dp[l]<-1e6)continue;
++  int bad=next[l];
++  if(bad>l&&dp[l]>dp[l+1])dp[l+1]=dp[l],prev[l+1]=l,turn[l+1]=0;
++  if(bad>=n||bad-l>=width)continue;
++  // The first block shifts by r-b, in the intersection [loR,hiR].
++  // The second shifts by l-b. Its first violation or a crossed arc
++  // rules out every longer suffix for the same l,b.
++  int hiR=n,loR=1;
++  for(int b=l+1;b<min(n,l+width);b++){
++   loR=max(loR,-left[b-1]);hiR=min(hiR,right[b-1]);
++   if(loR>hiR)break;
++   int end=min({l+width,n,hiR+b});
++   if(end<=bad)continue;
++   for(int r=b+1;r<=end;r++){
++    if(left[r-1]<b-l||right[r-1]<l-b)break;
++    if(r<b+loR||r<=bad||(r<n&&next[r]==r))continue;
++    Move h{0,l,b,r-1};deltaBlock(s,h);
++    double z=dp[l]+h.dGi*.001*s.invQG-h.dEi*2e-6-h.dC*INV_B;
++    if(z<=dp[r+1])continue;
++    if(!precedenceBlock(s,h))break;
++    dp[r+1]=z;prev[r+1]=l;turn[r+1]=b;
++   }
++  }
++ }
++ int t=dp[n+1]>dp[n]?n+1:n;
++ if(dp[t]<-1e6)return false;
++ if(s.F()+dp[t]<=BEST_F+1e-12)return false;
++ auto q=s.p;
++ while(t){
++  int l=prev[t];
++  if(turn[t])rotate(q.begin()+l,q.begin()+turn[t],q.begin()+t-1);
++  t=l;
++ }
++ State result;result.init(q);
++ if(result.cost>B||result.F()<=BEST_F+1e-12||!validOrder(q))return false;
++ offerBest(result);
++ return true;
+ }
+ 
+ static State stash[64];
+ static int ns=0;
+ // Feedback is based on how many successors actually changed within each
+ // 8192-step batch as well as the number of accepted proposals.
+-static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
++static void anneal(State&s,RNG&rng,double deadline,double tail,double heat=1.0,double mu0=0.0){
+ 
+  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+ const double cooldown=1,stopsoft=.955,CH=.12;
+@@ -1668,6 +1726,10 @@
+  const double lose=2.4;
+  invK=stepK;
+  if(invK&&N>=50)prepareIncoming();
++ // Measure the temperature and window charge reached by this instance.
++ // Use those scales for two short searches starting at the best legal route.
++ double anchor=0,anchorP=0,local=0;
++ int part=-1;
+  double fraction=0;
+  const double ramp=4.5,pivot=.15;
+ 
+@@ -1726,8 +1788,28 @@
+   if((iters&255)==0){
+    double t=elapsed();
+    tick=1+timeoutR+int(iters>>10);
+-   if(t>deadline)break;
+-   double frac=(t-start)*invDur;fraction=frac;
++   if(t>(soft?tail:deadline))break;
++   double frac=(t-start)*invDur;
++   if(soft&&frac>=stopsoft&&!BEST.p.empty()){
++    if(part<0){
++     anchor=1/invT;anchorP=pressure;
++    }
++    // Retain a repair of the outgoing state before the next rollback.
++    double begin=start+(deadline-start)*stopsoft;
++    double z=2*(t-begin)/(tail-begin);
++    local=z-int(z);
++    if(int(z)!=part){
++     if(win.total)project(s,80,tail);
++     closeWindows();
++     part=int(z);
++     s=BEST;
++     soft=true;
++     win.init(s);
++     feasibleSamples=0;
++    }
++    frac=stopsoft-.00001;
++   }
++   fraction=frac;
+    if(N>=20&&(iters&16383)==0){
+     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
+      BESTV[a]=-1e9;
+@@ -1758,6 +1840,7 @@
+     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
+    }
+    if(soft){
++    if(part>=0&&win.total&&!(iters&16383))project(s,40,tail);
+     double u=frac/stopsoft;
+     if(u>=1.0)closeWindows();
+     else{
+@@ -1788,6 +1871,10 @@
+     last=accepted;
+    }
+    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
++   if(part>=0){
++    invT=1/(anchor*2.2*pow(.48/2.2,local));
++    pressure=anchorP*(.75+local*local*1.9);
++   }
+   }
+   extension=recovery/invT;
+   Move m;
+@@ -1855,6 +1942,7 @@
+   accepted++;
+   if(!win.total&&(d>0||soft||price!=1.0)&&s.cost<=B)offerBest(s);
+  }
++ if(part>=0&&win.total)project(s,80,tail+.001);
+  closeWindows();
+  offerBest(s);
+  BADN=0;
+@@ -2751,7 +2839,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27b. One instance per process.
++// Multi-Agent Collaboration Routing v35b. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();
+@@ -2883,12 +2971,12 @@
+   {
+    double cutoff=.925,until=.974;
+    int len=24,cap=2,skip=1;
+-   anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
++   anneal(cur,rng,TL*(N<50?.962:cutoff),TL*.956,.7);
+    cur=BEST.p.empty()?cur:BEST;
+    int loops=0;
+ 
+    if(N>=50&&!BEST.p.empty()){
+-    const double f=.949;
++    const double f=.968;
+     for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j+=2)
+      splice(cur,stash[(ns-1-j)%64],TL*f,153,1.);
+    }

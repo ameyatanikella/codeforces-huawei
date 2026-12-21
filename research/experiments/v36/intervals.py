@@ -1,0 +1,6 @@
+exec(open('counter.py').read())
+add('static void anneal(State&s,RNG&rng,double deadline',inc('intervals'))
+add(' for(;;iters++){',' static Intervals iv;RNG ivrng(rng.s^0x3158719273ULL);')
+add('   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);','''   if(soft&&iv.width&&frac>=iv.enter&&frac<iv.until&&!(iters&(iv.every-1))
+         &&iv.drive(s,win,ivrng,price,pressure,invT))++accepted;''')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"INTERVAL %lld %lld %lld %lld %lld %lld %lld\n",iv.calls,iv.moves,iv.solos,iv.doublets,iv.triple,iv.legal,iv.hits);''')

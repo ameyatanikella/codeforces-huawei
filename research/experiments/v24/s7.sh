@@ -1,0 +1,1 @@
+bash run.sh 7 'lab,lab:RAMP=0:WHEN=0:X=2.5,lab:RAMP=6:X=1.5:WHEN=.25:JOIN=1,lab:RAMP=2:CREDIT=.4:BR=5,lab:X=4.5:RAMP=5:BR=9:SK=6:REV=6:NK=72,lab:WHEN=.4:RAMP=12:X=1.7:BR=7:JOIN=1' 1.55 5

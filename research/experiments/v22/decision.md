@@ -1,0 +1,1 @@
+I kept the frozen version. The matching variant trailed it by 0.101 points per 25 on the second set of primary proxies. With just one official result for each source and no real test inputs, I would treat v22 as a candidate to evaluate. v20 remains the best measured submission. No forecast of 915 is supported by these data.

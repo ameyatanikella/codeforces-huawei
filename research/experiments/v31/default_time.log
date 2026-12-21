@@ -1,0 +1,9 @@
+Suite=shh (n=25), TL=default, seed=default, workers=6, arms=['v27b', 'v31']
+  v27b          : valid=25/25 mean=36.510411 scaled25=912.7603 max_wall=4.739s
+  v31           : valid=25/25 mean=36.506710 scaled25=912.6677 max_wall=4.741s
+
+=== v31 vs v27b (n=25) ===
+  Delta/25 = -0.0925 +/- 0.1000 (t=-0.93) | W/L/T = 7/11/7
+  Components/25: Gain=-0.8386, Cost=+0.1173, Risk=+0.6287
+  Best=+0.0303 (shh_14_N387.in), Worst=-0.0706 (shh_17_N406.in)
+  By fam (d/25): shh:-0.093(25)

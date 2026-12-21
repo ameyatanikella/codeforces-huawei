@@ -1,0 +1,29 @@
+LF/lines/CRLF/aliases 64790 154 64944 37
+Alternative matches noRepair assembly
+Smoke checks 60
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v25 e4df0246a2c089e694fb83f0426889e44ace495dc7964f968d868cd399aa470e
+v26 8ddf605dc08dd85dc2bc3440e059f8af992af333f820d041e4683d508bef2396
+v26b 032bf71cf209035d7dd3119c869e04049f81d3865bcd726ba28006ace684cf18
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+90 runs completed
+v20 25 valid 25 under 5s 25 total 911.85582707 mean/max wall, max CPU, peak MiB 4.7834 4.847278 4.74526 17.2031
+v25 25 valid 25 under 5s 25 total 912.8282130165 mean/max wall, max CPU, peak MiB 4.74321 4.805611 4.706536 26.1094
+v26 25 valid 25 under 5s 25 total 912.5552243396 mean/max wall, max CPU, peak MiB 4.73992 4.809433 4.703988 26.2969
+v26b 25 valid 25 under 5s 25 total 912.8673747069 mean/max wall, max CPU, peak MiB 4.74075 4.815354 4.703825 25.7812
+All 100 outputs independently rescored.
+v20 total 911.8558270700 wall min mean max 4.747818 4.783405 4.847278 slowest shh_19_N311.in CPU max 4.74526 peak MiB 17.2031 shh_18_N478.in under 5s 25
+v25 total 912.8282130165 wall min mean max 4.698197 4.743209 4.805611 slowest shh_08_N332.in CPU max 4.706536 peak MiB 26.1094 shh_10_N497.in under 5s 25
+v26 total 912.5552243396 wall min mean max 4.697719 4.739915 4.809433 slowest shh_09_N387.in CPU max 4.703988 peak MiB 26.2969 shh_13_N497.in under 5s 25
+v26b total 912.8673747069 wall min mean max 4.698016 4.740752 4.815354 slowest shh_09_N387.in CPU max 4.703825 peak MiB 25.7812 shh_10_N497.in under 5s 25
+v26b vs v20 1.0115476369 W/L/T 16 3 6
+v26b vs v25 0.0391616904 W/L/T 9 9 7
+v26b vs v26 0.3121503673 W/L/T 13 6 6
+default v20 25 QG cost risk total 1.619 -0.8472 0.2398 1.0115 95% bootstrap 0.5301 1.5388
+default v25 25 QG cost risk total -0.0355 0.1525 -0.0779 0.0392 95% bootstrap -0.2143 0.2867
+default v26 25 QG cost risk total 0.4794 -0.3953 0.2281 0.3122 95% bootstrap -0.0572 0.8656

@@ -1,0 +1,217 @@
+180 exhaustive rectangular comparisons passed
+dense mean 0.51854 dense 4 borrowed 9
+families_assigned.json f7fe405076105121b0501d73d1a23d480c193e824b4e48bbe46ab592b87f6905
+Input seed 991351783
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/refine
+Validated 100 feasible witnesses with the official scorer
+run refine native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 1000
+work check 1 rate 2.0564 host cpu share 0.993 workers 4
+100 / 1000
+work check 2 rate 1.9665 host cpu share 0.983 workers 4
+200 / 1000
+work check 3 rate 2.2045 host cpu share 0.992 workers 4
+300 / 1000
+work check 4 rate 2.0481 host cpu share 0.991 workers 4
+400 / 1000
+work check 5 rate 2.0319 host cpu share 0.991 workers 4
+500 / 1000
+work check 6 rate 1.9664 host cpu share 0.983 workers 4
+600 / 1000
+work check 7 rate 1.9224 host cpu share 0.991 workers 4
+700 / 1000
+work check 8 rate 2.0629 host cpu share 0.992 workers 4
+800 / 1000
+work check 9 rate 1.9243 host cpu share 0.98 workers 4
+900 / 1000
+work check 10 rate 2.1148 host cpu share 0.991 workers 4
+1000 / 1000
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v17q      100  3619.899750  904.97494  -5.98893  1.24813     0/92/8    0    0.6140    15.45
+v17d      100  3636.313080  909.07827  -1.88559  0.30316   10/78/12    0    2.4229    16.14
+v26b      100  3643.573926  910.89348  -0.07038  0.12160   40/41/19    0   11.7386    25.70
+v4        100  3554.900403  888.72510 -22.23876  4.19935     0/91/9    0    2.4157    15.80
+v20cf     100  3635.722899  908.93072  -2.03314  0.41359    8/81/11    0   10.9380    16.05
+v27b      100  3643.855459  910.96386  +0.00000  0.00000    0/0/100    0    2.5441    26.59
+v6        100  3577.034650  894.25866 -16.70520  3.42041    1/87/12    0   11.6805    15.81
+v10       100  3623.652508  905.91313  -5.05074  0.79905    4/85/11    0    2.3820    15.67
+v20       100  3635.658337  908.91458  -2.04928  0.34148    7/83/10    0    2.5283    17.06
+v17       100  3633.792247  908.44806  -2.51580  0.44124    6/82/12    0   12.8443    16.23
+/Users/ameya/Downloads/files/bin/cf_local/runs/refine/scores.csv
+Verified 1000 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v17q      100  3619.899750  904.97494  -5.98893  1.24813     0/92/8    0    0.6140    15.45
+v17d      100  3636.313080  909.07827  -1.88559  0.30316   10/78/12    0    2.4229    16.14
+v26b      100  3643.573926  910.89348  -0.07038  0.12160   40/41/19    0   11.7386    25.70
+v4        100  3554.900403  888.72510 -22.23876  4.19935     0/91/9    0    2.4157    15.80
+v20cf     100  3635.722899  908.93072  -2.03314  0.41359    8/81/11    0   10.9380    16.05
+v27b      100  3643.855459  910.96386  +0.00000  0.00000    0/0/100    0    2.5441    26.59
+v6        100  3577.034650  894.25866 -16.70520  3.42041    1/87/12    0   11.6805    15.81
+v10       100  3623.652508  905.91313  -5.05074  0.79905    4/85/11    0    2.3820    15.67
+v20       100  3635.658337  908.91458  -2.04928  0.34148    7/83/10    0    2.5283    17.06
+v17       100  3633.792247  908.44806  -2.51580  0.44124    6/82/12    0   12.8443    16.23
+refine v20cf as historical v20 refine 100 matched rows
+complete families 25 kept 25 selected pre-update MAE {'dense': 0.2516, 'early': 0.4108, 'extension': 0.2073, 'later': 0.2372, 'level': 0.4488, 'middle': 0.5248, 'modern': 0.1261, 'overall': 0.5036, 'time': 0.3353}
+families [('incumbent-law', 3), ('p1-228', 2), ('roles', 2), ('p2-87', 1), ('p2-35', 1), ('price', 1)]
+wrote families_prior.json eee976ee4a8e09edd4ef33f36367262df3399626e37f4a1974b33b50f244d52c
+97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64  families_lock.json
+eee976ee4a8e09edd4ef33f36367262df3399626e37f4a1974b33b50f244d52c  families_prior.json
+Input seed 222376919
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/reviewlock
+Validated 100 feasible witnesses with the official scorer
+run reviewlock native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 900
+work check 1 rate 1.998 host cpu share 0.991 workers 4
+100 / 900
+work check 2 rate 2.1979 host cpu share 0.99 workers 4
+200 / 900
+work check 3 rate 2.0815 host cpu share 0.99 workers 4
+300 / 900
+work check 4 rate 2.2095 host cpu share 0.991 workers 4
+400 / 900
+work check 5 rate 2.1018 host cpu share 0.992 workers 4
+500 / 900
+work check 6 rate 2.2077 host cpu share 0.992 workers 4
+600 / 900
+work check 7 rate 2.1974 host cpu share 0.993 workers 4
+700 / 900
+work check 8 rate 2.0969 host cpu share 0.991 workers 4
+800 / 900
+work check 9 rate 2.2155 host cpu share 0.993 workers 4
+900 / 900
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3596.760091  899.19002  -3.97101  0.49096    2/84/14    0    2.2784    15.53
+v23       100  3610.058035  902.51451  -0.64652  0.13196   20/64/16    0    2.6221    26.33
+v27b      100  3612.644126  903.16103  +0.00000  0.00000    0/0/100    0    2.4145    26.27
+v22       100  3608.811846  902.20296  -0.95807  0.22067   19/66/15    0    2.9101    23.86
+v24       100  3612.519628  903.12991  -0.03112  0.12639   47/34/19    0    2.5902    25.05
+v21       100  3609.583270  902.39582  -0.76521  0.22650   27/59/14    0    2.6277    29.91
+v14       100  3600.200532  900.05013  -3.11090  0.43586    1/84/15    0    2.5467    14.98
+v20cf     100  3604.850880  901.21272  -1.94831  0.32940    6/79/15    0    2.3328    17.08
+v20       100  3605.138704  901.28468  -1.87636  0.39099    9/78/13    0    2.4174    17.06
+/Users/ameya/Downloads/files/bin/cf_local/runs/reviewlock/scores.csv
+Verified 900 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3596.760091  899.19002  -3.97101  0.49096    2/84/14    0    2.2784    15.53
+v23       100  3610.058035  902.51451  -0.64652  0.13196   20/64/16    0    2.6221    26.33
+v27b      100  3612.644126  903.16103  +0.00000  0.00000    0/0/100    0    2.4145    26.27
+v22       100  3608.811846  902.20296  -0.95807  0.22067   19/66/15    0    2.9101    23.86
+v24       100  3612.519628  903.12991  -0.03112  0.12639   47/34/19    0    2.5902    25.05
+v21       100  3609.583270  902.39582  -0.76521  0.22650   27/59/14    0    2.6277    29.91
+v14       100  3600.200532  900.05013  -3.11090  0.43586    1/84/15    0    2.5467    14.98
+v20cf     100  3604.850880  901.21272  -1.94831  0.32940    6/79/15    0    2.3328    17.08
+v20       100  3605.138704  901.28468  -1.87636  0.39099    9/78/13    0    2.4174    17.06
+Input seed 222376919
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/reviewprior
+Validated 100 feasible witnesses with the official scorer
+run reviewprior native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 900
+work check 1 rate 2.0816 host cpu share 0.992 workers 4
+100 / 900
+work check 2 rate 2.1909 host cpu share 0.993 workers 4
+200 / 900
+work check 3 rate 2.1282 host cpu share 0.993 workers 4
+300 / 900
+work check 4 rate 2.1986 host cpu share 0.993 workers 4
+400 / 900
+work check 5 rate 2.2162 host cpu share 0.992 workers 4
+500 / 900
+work check 6 rate 2.2021 host cpu share 0.992 workers 4
+600 / 900
+work check 7 rate 2.1693 host cpu share 0.993 workers 4
+700 / 900
+work check 8 rate 2.2096 host cpu share 0.995 workers 4
+800 / 900
+work check 9 rate 2.1767 host cpu share 0.992 workers 4
+900 / 900
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3644.854463  911.21362  -4.84175  0.81809    1/88/11    0    2.1800    15.52
+v23       100  3661.177427  915.29436  -0.76101  0.16931   21/66/13    0    2.2867    27.70
+v27b      100  3664.221457  916.05536  +0.00000  0.00000    0/0/100    0    2.2882    25.83
+v22       100  3659.880348  914.97009  -1.08528  0.25606   18/69/13    0    2.3043    24.33
+v24       100  3664.133295  916.03332  -0.02204  0.11446   39/47/14    0    2.2901    25.58
+v21       100  3660.424956  915.10624  -0.94913  0.25369   21/66/13    0    2.2988    29.83
+v14       100  3648.472098  912.11802  -3.93734  0.75141    4/86/10    0    2.2070    14.73
+v20cf     100  3656.032268  914.00807  -2.04730  0.31223    6/81/13    0    2.2064    16.92
+v20       100  3656.472838  914.11821  -1.93715  0.26997    7/82/11    0    2.3221    17.02
+/Users/ameya/Downloads/files/bin/cf_local/runs/reviewprior/scores.csv
+Verified 900 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3644.854463  911.21362  -4.84175  0.81809    1/88/11    0    2.1800    15.52
+v23       100  3661.177427  915.29436  -0.76101  0.16931   21/66/13    0    2.2867    27.70
+v27b      100  3664.221457  916.05536  +0.00000  0.00000    0/0/100    0    2.2882    25.83
+v22       100  3659.880348  914.97009  -1.08528  0.25606   18/69/13    0    2.3043    24.33
+v24       100  3664.133295  916.03332  -0.02204  0.11446   39/47/14    0    2.2901    25.58
+v21       100  3660.424956  915.10624  -0.94913  0.25369   21/66/13    0    2.2988    29.83
+v14       100  3648.472098  912.11802  -3.93734  0.75141    4/86/10    0    2.2070    14.73
+v20cf     100  3656.032268  914.00807  -2.04730  0.31223    6/81/13    0    2.2064    16.92
+v20       100  3656.472838  914.11821  -1.93715  0.26997    7/82/11    0    2.3221    17.02
+Input seed 222376919
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/reviewlegacy
+run reviewlegacy native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 900
+work check 1 rate 2.06 host cpu share 0.991 workers 4
+100 / 900
+work check 2 rate 2.0166 host cpu share 0.987 workers 4
+200 / 900
+work check 3 rate 2.183 host cpu share 0.992 workers 4
+300 / 900
+work check 4 rate 2.1906 host cpu share 0.992 workers 4
+400 / 900
+work check 5 rate 2.1787 host cpu share 0.992 workers 4
+500 / 900
+work check 6 rate 2.2131 host cpu share 0.992 workers 4
+600 / 900
+work check 7 rate 2.1741 host cpu share 0.992 workers 4
+700 / 900
+work check 8 rate 2.2126 host cpu share 0.993 workers 4
+800 / 900
+work check 9 rate 2.1853 host cpu share 0.992 workers 4
+900 / 900
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3583.038308  895.75958  -4.04888  0.68593    1/81/18    0    2.2531    16.39
+v23       100  3597.451034  899.36276  -0.44570  0.15288   25/51/24    0    2.3655    27.45
+v27b      100  3599.233818  899.80845  +0.00000  0.00000    0/0/100    0    2.3776    26.64
+v22       100  3595.470119  898.86753  -0.94092  0.29679   22/54/24    0    2.3955    25.12
+v24       100  3600.285584  900.07140  +0.26294  0.18212   40/37/23    0    2.3782    25.08
+v21       100  3596.004590  899.00115  -0.80731  0.16172   16/60/24    0    2.3748    30.66
+v14       100  3587.083560  896.77089  -3.03756  0.53971    4/75/21    0    2.2787    16.19
+v20cf     100  3593.654466  898.41362  -1.39484  0.26724    8/70/22    0    2.2777    17.69
+v20       100  3593.127712  898.28193  -1.52653  0.27568   10/68/22    0    2.3787    14.61
+/Users/ameya/Downloads/files/bin/cf_local/runs/reviewlegacy/scores.csv
+Verified 900 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v10       100  3583.038308  895.75958  -4.04888  0.68593    1/81/18    0    2.2531    16.39
+v23       100  3597.451034  899.36276  -0.44570  0.15288   25/51/24    0    2.3655    27.45
+v27b      100  3599.233818  899.80845  +0.00000  0.00000    0/0/100    0    2.3776    26.64
+v22       100  3595.470119  898.86753  -0.94092  0.29679   22/54/24    0    2.3955    25.12
+v24       100  3600.285584  900.07140  +0.26294  0.18212   40/37/23    0    2.3782    25.08
+v21       100  3596.004590  899.00115  -0.80731  0.16172   16/60/24    0    2.3748    30.66
+v14       100  3587.083560  896.77089  -3.03756  0.53971    4/75/21    0    2.2787    16.19
+v20cf     100  3593.654466  898.41362  -1.39484  0.26724    8/70/22    0    2.2777    17.69
+v20       100  3593.127712  898.28193  -1.52653  0.27568   10/68/22    0    2.3787    14.61
+reviewlock v20cf as historical v20 reviewlock 100 matched rows
+reviewprior v20cf as historical v20 reviewprior 100 matched rows
+reviewlegacy v20cf as historical v20 reviewlegacy 100 matched rows
+{
+ "choose": "lock",
+ "scores": {
+  "lock": {
+   "level": 0.8254956894443999,
+   "error_ratio": 1.0734233142002856,
+   "fail": 0
+  },
+  "prior": {
+   "level": 0.4999809916335998,
+   "error_ratio": 1.1066192454737576,
+   "fail": 0
+  },
+  "legacy": {
+   "level": 1.7313973291720004,
+   "error_ratio": 0.97476148242414,
+   "fail": 0
+  }
+ },
+ "advantage": -0.03319593127347204,
+ "interval": [
+  -0.13691163756639887,
+  0.058368900610867615
+ ],
+ "sha": "97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64"
+}

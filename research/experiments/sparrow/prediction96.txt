@@ -1,0 +1,6 @@
+2026-12-20 16:37:00.922522+00:00 hemlockW seriema grosbeak fantail
+score fantail 34.54483 34.53850 34.55353
+rank fantail 1.22000 1.50000 1.78000
+lower bill fantail -0.63702 -0.63705 -0.63658
+lower risk fantail -0.14724 -0.14721 -0.14665
+quality seriema 4.28726 4.28706 4.28646

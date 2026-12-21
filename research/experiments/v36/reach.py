@@ -1,0 +1,12 @@
+exec(open('orbit.py').read())
+exec(open('orbitfreeze.py').read())
+# Freeze low-sensitivity choices, expose four changes under test.
+rates=dict(active=4,memory=13,target=1.93,final=.043,price=.71,persist=.747,onset=.469,warm=.048,gate=2.52,hard=.982,pressure=.059,crossed=1,fan=8,beam=.788,live=.874,prior=4,gap=6,block=5,distributed=.81,width=244,degree=15,blend=.33,trust=1.29,travel=1.16,drop=-.74,credit=.84,lag=8,boost=2.18,progress=.11,lateral=1.04,period=112,life=1.43,hedge=.188,widthpool=1180,reach=.283,solver=7)
+fixorbit(rates)
+rep('drop=-0.74,heatChoice','drop=atof(envs("PAST","-.74")),heatChoice')
+rep('const double factor=1.93,','const double factor=atof(envs("RATE","1.93")),')
+rep('fade=0.043;', 'fade=atof(envs("COLD",".043"));')
+rep('blend=0.33,','blend=atof(envs("AMT",".33")),')
+rep('oldP=4;GAP=6;', 'oldP=atoi(envs("OLD","4"));GAP=6;')
+rep('const int chance=8,', 'const int chance=atoi(envs("FAN","8")),')
+rep('rare=13;activeP=4;', 'rare=13;activeP=atoi(envs("SELECT","4"));')

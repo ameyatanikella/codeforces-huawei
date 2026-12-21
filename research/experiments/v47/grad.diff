@@ -1,0 +1,193 @@
+--- solver_v38_original.cpp
++++ solver_v47.cpp
+@@ -1118,7 +1118,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1148,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1548,6 +1553,58 @@
+ static int dead[505][505];
+ 
+ static int nextK,stepK;
++struct Market46{
++ struct Entry{
++  int winner;
++  double best,other;
++  void add(int y,double a){
++   if(a>best)other=best,best=a,winner=y;
++   else if(a>other)other=a;
++  }
++  double leave(int y)const{return y==winner?other:best;}
++ };
++ Entry row[505],col[505];
++ double r[505],c[505],ar[505],ac[505];
++ // A message to y uses the best alternative other than y.
++ // The runner-up is sufficient for every exclusion in a row or column.
++ static constexpr int frequency=131072,iters=3;
++ static constexpr double blend=.64,use=.56,toll=.09;
++ void run(const State&s,double scale){
++  for(int u=0;u<N;u++)row[u]={-1,res[u],res[u]},col[u]={-1,bid[u],bid[u]};
++  static double value[505][10];
++  for(int x=0;x<N;x++){
++   int i=s.pos[x];
++   for(int k=0;k<min(PREFN[x],10);k++){
++    int y=PREF[24*x+k]&65535,j=s.pos[y];
++    int d=abs(i+1-j);
++    double q=sv(x,y)*s.invQG-.002*rv(x,y);
++    double f=min(3.,d*.021+.17*min(WindowPenalty::distance(y,i+1),WindowPenalty::distance(x,j-1)));
++    value[x][k]=q-scale*toll*f;
++   }
++  }
++  for(int t=0;t<iters;t++){
++   Entry a[505],b[505];
++   for(int x=0;x<N;x++){
++    a[x]={-1,res[x]-.4*scale,res[x]-.4*scale};
++    b[x]={-1,bid[x]-.4*scale,bid[x]-.4*scale};
++   }
++   for(int x=0;x<N;x++)for(int k=0;k<min(PREFN[x],10);k++){
++    int y=PREF[24*x+k]&65535;
++    double q=value[x][k];
++    a[x].add(y,q-col[y].leave(x));
++    b[y].add(x,q-row[x].leave(y));
++   }
++   for(int x=0;x<N;x++){
++    row[x]=a[x];col[x]=b[x];
++   }
++  }
++  for(int x=0;x<N;x++){
++   r[x]=res[x]+blend*(.5*(row[x].best+row[x].other)-res[x]);
++   c[x]=bid[x]+blend*(.5*(col[x].best+col[x].other)-bid[x]);
++   ar[x]=use*r[x];ac[x]=use*c[x];
++  }
++ }
++} market46;
+ 
+ static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
+  if(w.freeAll){applyMove(s,m);return;}
+@@ -1592,6 +1649,7 @@
+   int x=s.p[k-1],y=s.p[k];
+   uint32_t e=junction[x][y];
+   double z=(e&524287)*.001*s.invQG-.002*((e>>19)*.001);
++  z-=market46.ar[x]+market46.ac[y];
+   if(z<low)g=k,low=z;
+  }
+ 
+@@ -1657,7 +1715,7 @@
+    {
+     auto weak=[&](int x,int y){
+      if(x==N||y==N)return 0.;
+-     double q=res[x]+bid[y];
++     double q=market46.r[x]+market46.c[y];
+      uint32_t e=junction[x][y];
+      return q-(e&524287)*.001*s.invQG+.002*((e>>19)*.001);
+     };
+@@ -1933,6 +1991,33 @@
+  }
+ };
+ 
++struct Response47{
++ // Estimate the local relation between priced score and normalized cost.
++ // This proposal price never enters the score of a legal incumbent.
++ static constexpr double weight=.35;
++ static constexpr int mode=0;
++ double h=0,c=0,w=0,f=0,v=0,share=0;
++ int count=0;
++ double update(const State&s,double price,double pressure,int total,double frac,double invT){
++  if(!count)h=s.F(),c=s.cost*INV_B;
++  double rate=1./min(++count,96);
++  double q=s.F()-pressure*total,x=s.cost*INV_B;
++  double df=q-h,dc=x-c;
++  h+=rate*df;c+=rate*dc;
++  w+=(df*(x-c)-w)*rate;
++  f+=(df*(q-h)-f)*rate;
++  v+=(dc*(x-c)-v)*rate;
++  if(count>=96&&!(count&31)){
++   double noise=1./(invT*invT);
++   double slope=clamp(-w/(v+noise),-1.,1.);
++   double align=-w/sqrt((v+noise)*(f+noise));
++   double decision=mode==1?align:mode==2?clamp(-w/(f+noise),-1.,1.):slope;
++   share+=.24*(decision-share);
++  }
++  double u=clamp(min(8.*(frac-.1),8.*(.93-frac)),0.,1.);
++  return price*clamp(1.+weight*share*u,.65,1.5);
++ }
++} response47;
+ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+ 
+  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+@@ -2053,6 +2138,7 @@
+      BESTV[a]=-1e9;
+      for(int c:preferred[a])BESTV[a]=max(BESTV[a],sv(a,c)*s.invQG-0.002*rv(a,c)-gammaX*bid[c]);
+     }
++     if(mainPass&&shortlist&&!(iters&(market46.frequency-1)))market46.run(s,scale);
+     refreshBad(s);
+    }
+    if(shortlist){
+@@ -2090,6 +2176,7 @@
+      pressure=scale*.075*.25*control*pow(2.0/.075,u*u);
+     }
+    }
++   if(soft)price=response47.update(s,price,pressure,win.total,frac,invT);
+    if(adapt&&iters&&(iters&8191)==0){
+     double rate=(accepted-last)/8192.0;
+     double decay=shortlist&&mainPass?fade:0.01;
+@@ -2139,7 +2226,7 @@
+      auto loss=[&](int a,int b){
+       if(a<0||b>=N)return 0.;
+       int x=s.p[a],y=s.p[b];uint32_t e=junction[x][y];
+-      return res[x]+bid[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
++      return market46.r[x]+market46.c[y]-(e&524287)*.001*s.invQG+(e>>19)*.000002;
+      };
+      double opt=max({loss(m.a-1,m.b),loss(m.c,m.a),loss(m.b-1,m.c+1)});
+      grant=gateW*grant+grantW*opt;
+@@ -2821,7 +2908,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v47. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

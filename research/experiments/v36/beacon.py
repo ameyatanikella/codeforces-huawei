@@ -1,0 +1,6 @@
+exec(open('adjusted.py').read())
+exec(open("breadth.py").read().split('\n',1)[1])
+exec(open('feedback.py').read().split('\n',1)[1])
+rep('envs("KEY","0")','envs("KEY","3")')
+rep('envs("A","1.0")','envs("A","4.2")')
+rep('envs("B","1.0")','envs("B","1.57")')

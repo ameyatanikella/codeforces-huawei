@@ -1,0 +1,8 @@
+aggr       n 12 avg -0.15469 SE 0.02475 wins 0 overlap 0.616 avg passes 0.0
+hungry     n 12 avg -0.10992 SE 0.02572 wins 2 overlap 0.636 avg passes 0.0
+normal     n 12 avg -0.07104 SE 0.02117 wins 2 overlap 0.623 avg passes 0.0
+repeat     n 12 avg +0.00412 SE 0.01361 wins 6 overlap 0.650 avg passes 0.0
+small      n 12 avg -0.03048 SE 0.03328 wins 6 overlap 0.642 avg passes 0.0
+stale      n 12 avg -0.03399 SE 0.02739 wins 5 overlap 0.639 avg passes 0.0
+v36d       n 12 avg -0.05179 SE 0.01121 wins 1 overlap 0.635 avg passes 0.0
+v38        n 12 avg -0.00412 SE 0.01361 wins 6 overlap 1.000 avg passes 0.0

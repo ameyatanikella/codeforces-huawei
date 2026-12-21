@@ -1,0 +1,1 @@
+Train a generic route edge classifier on a separate generator seed, without profile or agent identifiers. Test whether the first 5 outgoing suggestions and incoming alternatives cover more v38 solution links and whether that transfers to final objective.

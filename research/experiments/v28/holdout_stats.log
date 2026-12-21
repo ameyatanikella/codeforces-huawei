@@ -1,0 +1,9 @@
+100 holdout orders checked
+v27b total 907.85017028 delta 0.000000 se 0.000000 WLT 0 0 25 95% interval 0.00000 0.00000
+max wall 4.865429 max cpu 4.711092 max RSS 27.9219
+v28 total 907.65554252 delta -0.194628 se 0.120746 WLT 6 12 7 95% interval -0.43092 0.03109
+max wall 4.855578 max cpu 4.712694 max RSS 28.0
+v28b total 907.63467042 delta -0.215500 se 0.128905 WLT 6 13 6 95% interval -0.48417 0.01016
+max wall 4.871937 max cpu 4.712159 max RSS 27.9375
+v28c total 907.51242656 delta -0.337744 se 0.357689 WLT 6 12 7 95% interval -1.04830 0.33861
+max wall 4.841425 max cpu 4.713686 max RSS 28.0781

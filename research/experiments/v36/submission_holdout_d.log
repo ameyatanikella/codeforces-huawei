@@ -1,0 +1,42 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, newlines, CRLF, local names, macros 64427 104 64531 83 52
+rotary 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+v36d 64427 104 64531 34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372
+run shh36d project-arm64-cxx20 release rate 1.0 workers 2 jobs 150
+100 / 150
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v27b       25   913.060819  913.06082  +0.00000  0.00000     0/0/25    0    4.7701    25.09
+v20        25   911.618299  911.61830  -1.44252  0.37774     2/16/7    0    4.7952    15.11
+v36        25   913.251385  913.25138  +0.19057  0.16056     14/5/6    0    4.7250    31.59
+v36d       25   880.410218  880.41022 -32.65060 33.09887     14/4/7    1    5.0056    40.03
+v36b       25   913.481045  913.48105  +0.42023  0.24068     15/4/6    0    4.6804    34.86
+v36c       25   913.738768  913.73877  +0.67795  0.18901     16/3/6    0    4.9317    39.83
+/Users/ameya/Downloads/files/bin/cf_local/runs/shh36d/scores.csv
+Verified 150 saved attempts including 1 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v27b       25   913.060819  913.06082  +0.00000  0.00000     0/0/25    0    4.7701    25.09
+v20        25   911.618299  911.61830  -1.44252  0.37774     2/16/7    0    4.7952    15.11
+v36        25   913.251385  913.25138  +0.19057  0.16056     14/5/6    0    4.7250    31.59
+v36d       25   880.410218  880.41022 -32.65060 33.09887     14/4/7    1    5.0056    40.03
+v36b       25   913.481045  913.48105  +0.42023  0.24068     15/4/6    0    4.6804    34.86
+v36c       25   913.738768  913.73877  +0.67795  0.18901     16/3/6    0    4.9317    39.83
+per 25 vs v20 shh36d
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v36d -31.2081 -97.9128 2.5647 0.693 0.3294 0.8783 18/1/6 -32.8074 1.0 0/1
+per 25 vs v27b shh36d
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v36d -32.6506 -99.0012 0.7188 -1.0393 0.864 0.6052 14/4/7 -34.1322 0.98825 0/1
+per 25 vs v36 shh36d
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v36d -32.8412 -99.163 0.4827 -1.3664 1.4819 0.125 8/9/8 -34.3037 0.9288 0/1
+per 25 vs v36b shh36d
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v36d -33.0708 -99.5738 0.3282 -0.5417 0.268 0.4005 7/11/7 -34.5251 0.82733 0/1
+per 25 vs v36c shh36d
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v36d -33.3285 -99.7392 -0.0461 -0.148 0.3424 -0.3473 6/11/8 -34.7447 0.03543 0/1
+v36d vs v27b 25 -32.6506 fixed families mix -99.0012 0.7188 positive panels 0 / 1
+v36d vs v36c 25 -33.3285 fixed families mix -99.7392 -0.0461 positive panels 0 / 1
+v36d vs v36 25 -32.8412 fixed families mix -99.163 0.4827 positive panels 0 / 1
+v36d vs v36b 25 -33.0708 fixed families mix -99.5738 0.3282 positive panels 0 / 1
+v36d vs v20 25 -31.2081 fixed families mix -97.9128 2.5647 positive panels 0 / 1

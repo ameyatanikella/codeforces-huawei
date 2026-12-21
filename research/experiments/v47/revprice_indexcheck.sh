@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+D=research/experiments/v47
+B=bin/v47_study
+g++ -std=c++23 -O1 -DPACKED_FIELDS -DTESTING36 -DSOLVER="\"$PWD/$B/revprice_readable.cpp\"" -fsanitize=address,undefined -fno-sanitize-recover=all "$D/indexcheck.cpp" -o "$B/indexcheck"
+"$B/indexcheck"

@@ -1,0 +1,16 @@
+Reference v38_original
+run weave100 native-arm64-cxx23 sim rate 1.9578 workers 9 jobs 500
+work check 1 rate 1.3434 host cpu share 0.944 workers 9
+100 / 500
+200 / 500
+work check 2 rate 1.3625 host cpu share 0.942 workers 9
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3601.672544  900.41814  +0.12407  0.07328   44/30/26    0    4.2787    42.19
+v36d      100  3600.973275  900.24332  -0.05075  0.10072   36/41/23    0    4.2489    41.91
+relay     100  3600.406478  900.10162  -0.19245  0.17092   39/37/24    0    4.3045    58.06
+v38_original 100  3601.176277  900.29407  +0.00000  0.00000    0/0/100    0    4.2731    41.62
+solver_weave_short 100  3599.905564  899.97639  -0.31768  0.20520   33/46/21    0    4.3637    58.22
+/Users/ameya/Downloads/files/bin/cf_local/runs/weave100/scores.csv

@@ -1,0 +1,22 @@
+Confirmed exact v36d source, automatic reference, duplicate suppression, fallback, override, matching and 200 paired cases
+Reference v36d
+run primary37smoke native-arm64-cxx20 release rate 1.0 workers 1 jobs 8
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.3011     5.88
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.2153     5.92
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0064     5.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0062     5.56
+/Users/ameya/Downloads/files/bin/cf_local/runs/primary37smoke/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.3011     5.88
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.2153     5.92
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0064     5.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0062     5.56
+Reference v36d
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.3011     5.88
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.2153     5.92
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0064     5.70
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0062     5.56
+Reference and secondary controls verified

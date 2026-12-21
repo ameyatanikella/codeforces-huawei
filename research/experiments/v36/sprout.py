@@ -1,0 +1,5 @@
+exec(open("post36base.py").read())
+rep('  int n=min({N,126,span/2+rng.range(span)});','  int n=min({N,63,span/2+rng.range(span)});')
+cut(' void scan(State&s,RNG&rng,int l,int r,bool rev,double stop){',' void apply(State&s,RNG&rng,double stop){',inc('sprout'))
+rep('w.calls,w.objects,w.length,w.joined,w.won','w.calls,w.roots,w.expansions,w.closures,w.won')
+rep('int ids[2*S],a=S,b=S;ids[b++]=item<0?-item-1:item;\n bool was=item<0;', 'int ids[2*S],a,b;')

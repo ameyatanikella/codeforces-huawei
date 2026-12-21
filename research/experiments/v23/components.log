@@ -1,0 +1,16 @@
+v15 v16 observed, raw, component fit -0.3358 0.4406 0.0 QG/C/E -0.184 0.0863 0.5382
+v16 v17 observed, raw, component fit 0.6811 0.8694 0.0101 QG/C/E 1.192 -0.8133 0.4907
+v17 dg observed, raw, component fit 1.0635 0.8449 0.2207 QG/C/E 1.4295 0.0556 -0.6402
+dg v20 observed, raw, component fit 1.0993 0.3956 -0.4881 QG/C/E -2.2118 2.5667 0.0408
+v20 v21 observed, raw, component fit -0.6874 0.8036 -0.2177 QG/C/E 1.4812 -2.085 1.4075
+v21 v22 observed, raw, component fit 0.3619 0.1564 0.3152 QG/C/E -0.8001 1.6979 -0.7414
+MAE flat, raw, component fit 0.0778 0.0838 0.07793
+Final slopes 0.1546 0.2599 -0.0181
+v15 v16 observed, raw, component fit -0.3358 -0.3231 0.0 QG/C/E -0.1479 -0.0656 -0.1096
+v16 v17 observed, raw, component fit 0.6811 0.739 -0.0504 QG/C/E 2.1858 -1.0189 -0.4278
+v17 dg observed, raw, component fit 1.0635 1.2613 0.0425 QG/C/E 0.1833 0.5994 0.4785
+dg v20 observed, raw, component fit 1.0993 0.793 0.1117 QG/C/E -2.4047 2.9081 0.2897
+v20 v21 observed, raw, component fit -0.6874 1.306 -0.0368 QG/C/E 3.2438 -2.5478 0.61
+v21 v22 observed, raw, component fit 0.3619 0.1383 0.3406 QG/C/E -1.0789 2.1115 -0.8942
+MAE flat, raw, component fit 0.0778 0.09538 0.07784
+Final slopes 0.1553 0.2962 0.0893

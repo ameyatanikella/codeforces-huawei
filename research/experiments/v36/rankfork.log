@@ -1,0 +1,25 @@
+learn=577725/208749 hold=177622/64874 actions/groups
+train_actual  n=83719 multi=29310 possible=18655 multi+ 7462/10584 old=15533 new=15533 +0 -0 >0=7306 | score -253.1 cost 10.9 risk 136.7 penalties -57770 raw -5533.5
+train_best    n=83719 multi=29310 possible=18655 multi+ 10584/10584 old=15533 new=18655 +3122 -0 >0=9242 | score 166.2 cost 5.4 risk 49.9 penalties -59496 raw -7232.9
+actual        n=26195 multi=8776 possible=5528 multi+ 2226/3161 old=4593 new=4593 +0 -0 >0=2042 | score -45.4 cost -24.6 risk 87.5 penalties -19934 raw -1656.7
+best          n=26195 multi=8776 possible=5528 multi+ 3161/3161 old=4593 new=5528 +935 -0 >0=2631 | score 85.8 cost -16.1 risk 62.0 penalties -20360 raw -2175.7
+best+new      n=64874 multi=41603 possible=10588 multi+ 8739/8739 old=4593 new=10588 +5995 -0 >0=5208 | score 365.6 cost 2.5 risk 9.0 penalties -40662 raw -6290.4
+raw           n=26195 multi=8776 possible=5528 multi+ 2228/3161 old=4593 new=4595 +290 -288 >0=2014 | score -64.2 cost -12.1 risk 108.0 penalties -20136 raw -1489.5
+oldnt         n=26195 multi=8776 possible=5528 multi+ 2279/3161 old=4593 new=4646 +209 -156 >0=2045 | score -51.1 cost -12.3 risk 108.1 penalties -20149 raw -1535.8
+relu          n=26195 multi=8776 possible=5528 multi+ 2269/3161 old=4593 new=4636 +170 -127 >0=2071 | score -59.8 cost -30.5 risk 99.4 penalties -20337 raw -1749.3
+raw+dead      n=26195 multi=8776 possible=5528 multi+ 2172/3161 old=4593 new=4539 +107 -161 >0=2000 | score -60.7 cost -23.0 risk 88.9 penalties -19921 raw -1604.4
+old−token   n=26195 multi=8776 possible=5528 multi+ 2221/3161 old=4593 new=4588 +29 -34 >0=2035 | score -46.7 cost -38.0 risk 93.8 penalties -19871 raw -1651.7
+17581 pairs: gain=1.5371 credit=1.9814
+fit2          n=26195 multi=8776 possible=5528 multi+ 2282/3161 old=4593 new=4649 +239 -183 >0=2051 | score -49.8 cost -12.9 risk 113.0 penalties -20148 raw -1553.3
+17581 pairs: gain=1.8635 credit=2.2169 dead=-0.3867
+fit3          n=26195 multi=8776 possible=5528 multi+ 2284/3161 old=4593 new=4651 +168 -110 >0=2063 | score -45.4 cost -13.9 risk 86.5 penalties -20096 raw -1567.6
+17581 pairs: gain=2.1128 opt=1.5615 dead=-0.3736 cost=0.0422
+fit4          n=26195 multi=8776 possible=5528 multi+ 2322/3161 old=4593 new=4689 +273 -177 >0=2082 | score -64.0 cost -15.2 risk 101.8 penalties -20462 raw -1632.3
+17581 pairs: gain=2.1048 credit=-0.1237 opt=1.5924 dead=-0.3690 cost=0.0413
+fit5          n=26195 multi=8776 possible=5528 multi+ 2325/3161 old=4593 new=4692 +277 -178 >0=2084 | score -64.0 cost -14.5 risk 101.1 penalties -20461 raw -1633.1
+17581 pairs: gain=2.1243 credit=-0.1095 opt=1.6455 dead=-0.3616 rank=-0.0180 cost=0.0935 window=0.2400 span=-0.9505 backward=-0.0968 gap=0.0329 shift=-0.0461 sentinel=0.1766
+fitgeometry   n=26195 multi=8776 possible=5528 multi+ 2316/3161 old=4593 new=4683 +298 -208 >0=2083 | score -54.6 cost -13.3 risk 95.7 penalties -20361 raw -1643.7
+17581 pairs: gain=2.0090 credit=-0.0503 opt=1.9023 dead=-0.3885 rank=-0.0168 cost=-0.0372 window=0.1215 weak0=-0.3496 weak1=-0.3231 weak2=-0.2737 shift=-0.1073 sentinel=0.0538
+fitweak       n=26195 multi=8776 possible=5528 multi+ 2329/3161 old=4593 new=4696 +299 -196 >0=2100 | score -43.8 cost -15.9 risk 93.7 penalties -20350 raw -1651.6
+17581 pairs: gain=1.3159 credit=-0.1516 opt=1.5873 dead=-0.3391 rank=0.0220 cost=-0.3269 E=0.0439 window=-0.4661 logprod=-0.0922 logmin=-0.1124 span=0.1082 backward=-0.0976 side=0.0412 request=-0.0883 gap=0.1481 weak0=-0.2515 weak1=-0.3960 weak2=-0.3680 fee=0.3188 inFreq=0.8030 outFreq=-0.5590 wantFreq=-0.1387 trust=0.0535 shift=0.0262 sentinel=0.0182
+full          n=26195 multi=8776 possible=5528 multi+ 2360/3161 old=4593 new=4727 +394 -260 >0=2113 | score -27.7 cost -20.3 risk 114.0 penalties -20106 raw -1694.5

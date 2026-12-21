@@ -1,0 +1,6 @@
+# Extreme time starvation on configurations whose score level matches the official largest tier
+base        500 2
+slack1.1    500 2 slack=1.1
+minc1.05    500 2 bmode=1 slack=1.05
+anti8s11    500 2 chain=8 anti=1 slack=1.1
+gexp8s105   500 2 gexp=8 slack=1.05

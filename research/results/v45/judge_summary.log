@@ -1,0 +1,7 @@
+https://codeforces.com/contest/2291/submission/402635588
+v45_g23 displayed 912.668 raw 912.6683474783 mean_ms 4534.6 max_ms 4703 max_mb 53
+vs v38_original_g23 -0.206 W/L/T 10 13 2 raw 95% -0.595 0.151
+vs v36d_g20 -0.058 W/L/T 12 11 2 raw 95% -0.747 0.519
+vs v36d_g23 +0.598 W/L/T 15 8 2 raw 95% 0.066 1.269
+vs v43_g23 +0.677 W/L/T 19 5 1 raw 95% 0.201 1.245
+appended 25

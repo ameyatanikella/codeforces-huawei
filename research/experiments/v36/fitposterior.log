@@ -1,0 +1,43 @@
+In file included from /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/teachposterior.cpp:2752:
+./epochread.cpp:122:1: warning: non-void function does not return a value [-Wreturn-type]
+  122 | }
+      | ^
+1 warning generated.
+88 231776296 bytes 72 nonzero
+train 36769/1565813 heldout 10737/495135
+static r-1 t-1 n 10737 coverage 0.9894 CE 3.45389 rank 7.767 top 0.2392 top5 0.5893 top12 0.8014
+freq r-1 t-1 n 10737 coverage 0.9894 CE 2.10666 rank 4.038 top 0.4532 top5 0.8181 top12 0.9246
+base r0 join=0.425 reg=5.098 plus=0.001 tax=-2.107 cu=-0.410 cv=-0.359 min=0.621 win=-1.016 lu=-0.646 lv=-0.530 dist=-0.816 span=-0.809 short=0.058 back=-0.166 prev=0.000 succ=-0.000 static=0.311 staticIn=0.511
+base r0 t-1 n 5382 coverage 0.9879 CE 2.53349 rank 6.034 top 0.3021 top5 0.6773 top12 0.8560
+short r0 join=-0.143 reg=1.575 plus=-1.366 tax=-0.701 freq=0.980 arr=0.038 age=-0.353 never=-0.189 dist=-0.426 span=-0.025 static=0.590 staticIn=0.337
+short r0 t-1 n 5382 coverage 0.9879 CE 1.79550 rank 3.500 top 0.4677 top5 0.8346 top12 0.9398
+positions r0 join=-0.125 reg=1.594 plus=-1.374 tax=-0.679 freq=0.970 arr=0.026 age=-0.350 never=-0.152 mx=0.030 mn=-0.029 vol=0.024 dist=-0.333 span=0.084 static=0.594 staticIn=0.340
+positions r0 t-1 n 5382 coverage 0.9879 CE 1.79548 rank 3.490 top 0.4677 top5 0.8350 top12 0.9402
+full r0 join=0.046 reg=1.488 plus=-1.319 tax=-0.370 freq=0.931 arr=0.055 age=-0.320 never=-0.127 mx=0.024 mn=-0.022 bal=-0.001 vol=0.009 cu=-0.117 cv=-0.084 min=0.020 win=-0.242 lu=-0.133 lv=-0.084 dist=-0.113 span=-0.028 short=-0.075 back=-0.068 prev=0.000 succ=-0.000 fr0=-0.000 fr1=-0.111 static=0.578 staticIn=0.371
+full r0 t-1 n 5382 coverage 0.9879 CE 1.79026 rank 3.458 top 0.4654 top5 0.8354 top12 0.9407
+full r0 t13 n 1453 coverage 0.9814 CE 1.82704 rank 3.838 top 0.4529 top5 0.8190 top12 0.9243
+full r0 t30 n 1181 coverage 0.9890 CE 1.77514 rank 3.461 top 0.4682 top5 0.8349 top12 0.9416
+full r0 t50 n 962 coverage 0.9906 CE 1.73218 rank 3.175 top 0.4865 top5 0.8493 top12 0.9522
+full r0 t70 n 913 coverage 0.9901 CE 1.77525 rank 3.239 top 0.4600 top5 0.8510 top12 0.9474
+full r0 t90 n 873 coverage 0.9920 CE 1.82964 rank 3.368 top 0.4651 top5 0.8316 top12 0.9473
+early r0 join=-0.194 reg=1.860 plus=-1.249 tax=-0.593 freq=0.920 arr=-0.012 age=-0.310 never=0.442 mx=0.086 mn=-0.018 bal=-0.004 vol=0.040 cu=-0.081 cv=-0.158 min=-0.013 win=-0.174 lu=-0.140 lv=-0.142 dist=-0.011 span=0.083 short=-0.064 back=-0.040 prev=0.000 succ=0.000 fr0=0.000 fr1=-0.136 static=0.722 staticIn=0.485
+early r0 t-1 n 5382 coverage 0.9879 CE 1.80587 rank 3.444 top 0.4638 top5 0.8339 top12 0.9400
+late r0 join=0.265 reg=1.128 plus=-1.312 tax=-0.124 freq=0.874 arr=0.231 age=-0.360 never=-0.839 mx=-0.054 mn=-0.028 bal=0.003 vol=-0.016 cu=-0.133 cv=0.001 min=0.028 win=-0.281 lu=-0.102 lv=-0.011 dist=-0.139 span=-0.127 short=-0.053 back=-0.088 prev=-0.000 succ=-0.000 fr0=-0.000 fr1=-0.076 static=0.438 staticIn=0.247
+late r0 t-1 n 5382 coverage 0.9879 CE 1.79145 rank 3.531 top 0.4682 top5 0.8393 top12 0.9404
+base r1 join=0.644 reg=4.976 plus=0.017 tax=-1.975 cu=-0.350 cv=-0.464 min=0.614 win=-1.033 lu=-0.502 lv=-0.682 dist=-0.713 span=-0.856 short=0.095 back=-0.152 prev=-0.000 succ=0.000 static=0.220 staticIn=0.521
+base r1 t-1 n 5355 coverage 0.9908 CE 2.52324 rank 6.203 top 0.3092 top5 0.6803 top12 0.8570
+short r1 join=-0.143 reg=1.703 plus=-1.520 tax=-0.544 freq=0.944 arr=0.087 age=-0.338 never=-0.341 dist=-0.303 span=-0.107 static=0.566 staticIn=0.272
+short r1 t-1 n 5355 coverage 0.9908 CE 1.81964 rank 3.590 top 0.4556 top5 0.8336 top12 0.9404
+positions r1 join=-0.114 reg=1.731 plus=-1.524 tax=-0.509 freq=0.930 arr=0.069 age=-0.334 never=-0.290 mx=0.040 mn=-0.039 vol=0.038 dist=-0.160 span=0.074 static=0.569 staticIn=0.280
+positions r1 t-1 n 5355 coverage 0.9908 CE 1.81946 rank 3.585 top 0.4568 top5 0.8314 top12 0.9417
+full r1 join=0.048 reg=1.633 plus=-1.454 tax=-0.195 freq=0.896 arr=0.094 age=-0.305 never=-0.267 mx=0.033 mn=-0.046 bal=-0.003 vol=0.028 cu=-0.130 cv=-0.149 min=0.009 win=-0.163 lu=-0.104 lv=-0.151 dist=0.050 span=0.009 short=-0.009 back=-0.056 prev=-0.000 succ=0.000 fr0=-0.106 fr1=0.000 static=0.593 staticIn=0.279
+full r1 t-1 n 5355 coverage 0.9908 CE 1.81588 rank 3.538 top 0.4596 top5 0.8336 top12 0.9415
+full r1 t13 n 1438 coverage 0.9812 CE 1.94388 rank 4.178 top 0.4298 top5 0.7900 top12 0.9145
+full r1 t30 n 1169 coverage 0.9914 CE 1.77202 rank 3.369 top 0.4765 top5 0.8460 top12 0.9487
+full r1 t50 n 993 coverage 0.9950 CE 1.77322 rank 3.204 top 0.4592 top5 0.8499 top12 0.9537
+full r1 t70 n 864 coverage 0.9942 CE 1.71052 rank 3.329 top 0.4907 top5 0.8565 top12 0.9537
+full r1 t90 n 891 coverage 0.9978 CE 1.81910 rank 3.313 top 0.4557 top5 0.8474 top12 0.9506
+early r1 join=-0.003 reg=1.745 plus=-1.637 tax=-0.340 freq=0.899 arr=-0.019 age=-0.337 never=0.277 mx=0.120 mn=-0.035 bal=0.009 vol=0.043 cu=-0.121 cv=-0.187 min=0.011 win=-0.183 lu=-0.071 lv=-0.152 dist=0.009 span=0.072 short=-0.032 back=-0.070 prev=-0.000 succ=0.000 fr0=-0.129 fr1=0.000 static=0.683 staticIn=0.406
+early r1 t-1 n 5355 coverage 0.9908 CE 1.82734 rank 3.541 top 0.4603 top5 0.8323 top12 0.9401
+late r1 join=0.078 reg=1.525 plus=-1.334 tax=-0.036 freq=0.857 arr=0.258 age=-0.307 never=-0.922 mx=-0.060 mn=-0.054 bal=-0.010 vol=0.015 cu=-0.145 cv=-0.107 min=-0.007 win=-0.125 lu=-0.118 lv=-0.138 dist=0.158 span=-0.031 short=0.046 back=-0.041 prev=-0.000 succ=-0.401 fr0=-0.027 fr1=-0.000 static=0.502 staticIn=0.163
+late r1 t-1 n 5355 coverage 0.9908 CE 1.81733 rank 3.590 top 0.4581 top5 0.8345 top12 0.9434

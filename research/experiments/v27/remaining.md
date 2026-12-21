@@ -1,0 +1,1 @@
+Group 16 used the dual prices from an additional exact assignment to rank transitions. Its best setting gained 0.336 per 25 on a 35-case development subset, while plain v27 gained 0.433 in that same comparison. I kept all three shared-prefix variations in the research archive and left them out of the submission.

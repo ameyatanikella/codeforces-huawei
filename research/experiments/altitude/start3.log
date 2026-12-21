@@ -1,0 +1,9 @@
+firm       n 25 avg +0.01008 SE 0.00695 wins 11 overlap 0.782 avg passes 0.0
+flash      n 25 avg +0.00305 SE 0.00652 wins 14 overlap 0.793 avg passes 0.0
+gap2       n 25 avg +0.00639 SE 0.00539 wins 13 overlap 0.786 avg passes 0.0
+old        n 25 avg -0.00320 SE 0.00830 wins 12 overlap 0.801 avg passes 0.0
+packet     n 25 avg +0.00340 SE 0.00537 wins 9 overlap 0.794 avg passes 0.0
+ref        n 25 avg +0.00078 SE 0.00695 wins 14 overlap 0.783 avg passes 0.0
+repeat     n 25 avg +0.00045 SE 0.00309 wins 10 overlap 0.806 avg passes 0.0
+v36d       n 25 avg -0.00310 SE 0.00949 wins 9 overlap 0.786 avg passes 0.0
+v38        n 25 avg -0.00045 SE 0.00309 wins 10 overlap 1.000 avg passes 0.0

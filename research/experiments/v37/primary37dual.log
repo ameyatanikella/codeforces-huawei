@@ -1,0 +1,68 @@
+Reference v36d
+x86_64
+13.2.0
+x86_64-linux-gnu
+Python 3.11.2
+x86_64
+14.2.0
+x86_64-linux-gnu
+Python 3.11.2
+Reference v36d
+run primary37dual gnu-x86_64-cxx20 release rate 1.0 workers 1 jobs 8
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0252    49.59
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0209    51.78
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.00
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0136    25.04
+/output/runs/primary37dual/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0252    49.59
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0209    51.78
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.00
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0136    25.04
+Reference v36d
+run primary37dual gnu-x86_64-cxx23 release rate 1.0 workers 1 jobs 8
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0261    49.57
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0225    51.70
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.47
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0138    25.51
+/output/runs/primary37dual/scores.csv
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0261    49.57
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0225    51.70
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.47
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0138    25.51
+/Users/ameya/Downloads/files/bin/cf_local/portable 40 source and example files
+Rescoring g++ (GCC) 13.2.0 on this host
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0252    49.59
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0209    51.78
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.00
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0136    25.04
+Paired against v36d. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+v20        2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+v27b       2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+v37        2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+Rescoring g++ (GCC) 14.2.0 on this host
+Verified 8 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v36d        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0261    49.57
+v37         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0225    51.70
+v27b        2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0156    25.47
+v20         2    14.255118  178.18897  +0.00000  0.00000      0/0/2    0    0.0138    25.51
+Paired against v36d. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+v20        2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+v27b       2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+v37        2   +0.0000    [+0.000,+0.000]  +0.0000  +0.0000  +0.0000  +0.0000      0/0/2 0/1
+Matched panel results per 25
+arm     G++20    G++23    average    mean delta     same orders
+v20     178.1890 178.1890  178.1890     +0.0000        2/2
+v27b    178.1890 178.1890  178.1890     +0.0000        2/2
+v37     178.1890 178.1890  178.1890     +0.0000        2/2
+Report /Users/ameya/Downloads/files/bin/cf_local/reports/primary37dual/summary.json

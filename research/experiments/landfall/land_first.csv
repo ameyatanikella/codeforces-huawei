@@ -1,0 +1,2 @@
+variant,expt,reference,delta25,delta_worst25,12345,87643,236639,731509,lo95,hi95,min_drop_one_family,max_drop_one_family,wins,losses
+land,land_A,tempo,-0.101515,-0.107348,-0.205319,-0.023202,-0.149575,-0.027964,-0.219026,0.015996,-0.121952,-0.059337,6,15

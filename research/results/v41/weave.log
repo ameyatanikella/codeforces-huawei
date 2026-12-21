@@ -1,0 +1,7 @@
+Case 0, before 5.7416348110, best single swap or block relocation 5.9166856229, joint 5.9453772966. Log objective.
+0 2 4 1 6 3 5 8 7 
+0 1 2 4 3 5 6 8 7 
+Cases 1250, complete interleavings 85061, precedence and window checks passed 50959, over-distance limit 15, charged starts 714, no fixed jobs 344.
+Accepted 864, improving 863, changed more than three successors 418.
+Legal improvements beyond every single swap and block relocation from a legal start 49.
+Large routes, 50 through 500 agents. 1800 calls, 1245 accepted.

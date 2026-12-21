@@ -1,0 +1,5 @@
+2 38 selector, arcs extra, both extra 0.254826 0.003515 0.003515 trials, feasible 7406 56 14362 8582
+4 38 selector, arcs extra, both extra 0.430545 0.006044 0.006083 trials, feasible 47486 365 86936 51359
+8 38 selector, arcs extra, both extra 0.732593 0.016324 0.018463 trials, feasible 226112 1361 404600 240503
+16 38 selector, arcs extra, both extra 0.816519 0.022673 0.02342 trials, feasible 944948 5130 1673810 997750
+32 38 selector, arcs extra, both extra 0.94087 0.022525 0.022525 trials, feasible 3527546 16640 6080234 3530250

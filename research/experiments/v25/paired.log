@@ -1,0 +1,6 @@
+profiles v20 100 QG cost risk total 1.8769 -0.9355 0.6912 1.6326 95% bootstrap 1.0731 2.2523
+unplanted v20 40 QG cost risk total 2.6281 -1.3498 1.5393 2.8176 95% bootstrap 2.135 3.6183
+controlled v20 30 QG cost risk total 1.171 -0.1243 0.9421 1.9888 95% bootstrap 1.3584 2.685
+profiles v24 100 QG cost risk total 0.1402 0.0393 -0.0747 0.1048 95% bootstrap -0.0766 0.2986
+unplanted v24 40 QG cost risk total -0.4094 0.2762 0.1999 0.0667 95% bootstrap -0.3755 0.5573
+controlled v24 30 QG cost risk total -0.3434 -0.0209 0.3093 -0.055 95% bootstrap -0.6269 0.5134

@@ -1,0 +1,16 @@
+versions 27 from falcon to teal 250 cases 26 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.001 +0.027  184/351  52.4  +0.124 / 55.3
+score   higher     +0.001 +0.022  178/351  50.7  +0.140 / 56.2
+score   lower      +0.002 +0.031  179/351  51.0  +0.055 / 53.5
+rank   plain      -0.151 -0.008  178/351  50.7  +0.237 / 59.1
+rank   higher     -0.160 -0.058  171/351  48.7  +0.205 / 56.3
+rank   lower      -0.132 -0.042  174/351  49.6  +0.257 / 59.8
+versions 12 from pochard to robin 100 cases 1 splits with equal sizes
+method   weight      CF r  rho    pairs    %      halves r / agreement
+score   plain      +0.533 +0.476    43/66  65.2  +0.676 / 77.3
+score   higher     +0.523 +0.531    44/66  66.7  +0.774 / 80.3
+score   lower      +0.501 +0.559    46/66  69.7  +0.470 / 59.1
+rank   plain      +0.413 +0.287    37/66  56.1  +0.687 / 74.2
+rank   higher     +0.388 +0.329    40/66  60.6  +0.786 / 81.8
+rank   lower      +0.421 +0.259    39/66  59.1  +0.536 / 63.6

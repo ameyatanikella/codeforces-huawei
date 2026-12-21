@@ -1,0 +1,5 @@
+exec(open('trellis.py').read())
+rep('M=2048,H=8192,K=6400;', 'M=4096,H=16384,K=13600;')
+rep('(64-13)', '(64-14)')
+add(' void solve(State&s,double stop){',inc('combinations'))
+rep('  copy_n(s.p.data(),N,p[n]);int r=n+1;', '  RNG rand(999383401);grow(s,rand);copy_n(s.p.data(),N,p[n]);int r=n+1;')

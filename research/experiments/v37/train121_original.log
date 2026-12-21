@@ -1,0 +1,62 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2799:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2799 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:301:13: warning: unused function 'edfFrom' [-Wunused-function]
+  301 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:476:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  476 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:547:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  547 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:619:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  619 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:1094:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1094 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:1841:13: warning: unused function 'anneal' [-Wunused-function]
+ 1841 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2329:13: warning: unused function 'polish' [-Wunused-function]
+ 2329 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2397:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2397 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2465:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2465 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2567:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2567 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2601:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2601 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/labels121.cpp:2680:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2680 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+13 warnings generated.
+train121.cpp:130:39: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  130 |   (t.group<=14?train:check).push_back(move(t));
+      |                                       ^
+      |                                       std::
+1 warning generated.
+Verified 300 chains, 103194 outcomes and 4800 derivatives
+training 5 loss 0.291644182 grad 1.1363e-08
+training 14 loss 0.284247207 grad 0.0007967
+Assertion failed: (dot(g,g,n)<3.e-9), function fit, file train121.cpp, line 90.
+paths training heldout, links 104 64 278240
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v36/train121.py", line 62, in <module>
+    if '--read' not in sys.argv:collect()
+                                ~~~~~~~^^
+  File "/Users/ameya/Downloads/files/research/experiments/v36/train121.py", line 36, in collect
+    sp.run([D/'train121',D/'seq121.bin','cfstat/chain121_weights.csv'],stdout=out,check=True,timeout=120)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '[PosixPath('/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/train121'), PosixPath('/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/seq121.bin'), 'cfstat/chain121_weights.csv']' died with <Signals.SIGABRT: 6>.

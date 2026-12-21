@@ -1,0 +1,1 @@
+bash run.sh 5 'lab:FAC=.68:COOL=.75,lab:FAC=1.8:COOL=1.15,lab:TURN=.72:FAC=2.4:COOL=1.32,lab:PR=.12:BIAS=-.12,lab:PR=.89:BIAS=.28,lab:FAC=1:TURN=1.45:COOL=1.4,lab:START=.27:END=.038:FAC=.75:PR=.36'

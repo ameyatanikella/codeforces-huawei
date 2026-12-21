@@ -1,0 +1,58 @@
+ex1.in
+points: 14.0714859355
+ex2.in
+points: 0.1836316438
+p03_s00_N497.in
+initial 21.8456564 cost 0.71743 unit 1760.7846
+level 497 part 0.00372 samples 657 reached 13580 pairs 0 labels 13580 improvement 0.000000000
+level 497 part 0.00341 samples 735 reached 42746 pairs 0 labels 42746 improvement 0.104067202
+level 497 part 0.00364 samples 814 reached 82968 pairs 0 labels 82968 improvement 0.122617495
+level 497 part 0.00360 samples 907 reached 126482 pairs 0 labels 126482 improvement 0.046106122
+swaps 108 resets 3 iters 556544 tried 22076 closed 7912 deep 1959 temp 0.0711 walk 34.83391887
+level 497 dp 0.00454 samples 1029 reached 174649 pairs 0 labels 174649 improvement 0.047589522
+points: 34.8815083910
+p05_s00_N434.in
+initial 20.7878618 cost 0.78510 unit 1866.8528
+level 434 part 0.00436 samples 388 reached 53690 pairs 0 labels 53690 improvement 8.887945720
+level 434 part 0.00387 samples 427 reached 112169 pairs 0 labels 112169 improvement 0.187184325
+level 434 part 0.00404 samples 470 reached 173971 pairs 0 labels 173971 improvement 0.113262874
+level 434 part 0.00415 samples 510 reached 237035 pairs 0 labels 237035 improvement 0.000225172
+swaps 67 resets 4 iters 307712 tried 14749 closed 7845 deep 2123 temp 0.1709 walk 29.97647993
+level 434 dp 0.00431 samples 562 reached 302252 pairs 0 labels 302252 improvement 0.040082557
+points: 30.0165624827
+p10_s00_N497.in
+initial 29.0271397 cost 0.90649 unit 1597.8680
+level 497 part 0.00409 samples 948 reached 40244 pairs 0 labels 40244 improvement 6.078939445
+level 497 part 0.00284 samples 1114 reached 74454 pairs 0 labels 74454 improvement 0.000000000
+level 497 part 0.00199 samples 1281 reached 86504 pairs 0 labels 86504 improvement 0.000000000
+level 497 part 0.00219 samples 1453 reached 112518 pairs 0 labels 112518 improvement 0.032799758
+swaps 74 resets 1 iters 803584 tried 29215 closed 8224 deep 1777 temp 0.1151 walk 36.54567936
+level 497 dp 0.00617 samples 1660 reached 191895 pairs 0 labels 191895 improvement 0.090546074
+points: 36.6362254296
+p13_s00_N497.in
+initial 15.4000172 cost 0.98390 unit 1985.1023
+level 497 part 0.00184 samples 438 reached 3753 pairs 0 labels 3753 improvement 10.377746453
+level 497 part 0.00117 samples 512 reached 7330 pairs 0 labels 7330 improvement 0.009209569
+level 497 part 0.00123 samples 591 reached 10970 pairs 0 labels 10970 improvement 0.001321981
+level 497 part 0.00127 samples 675 reached 14654 pairs 0 labels 14654 improvement 0.000000000
+swaps 82 resets 1 iters 414976 tried 20831 closed 9016 deep 2508 temp 0.3322 walk 25.81259858
+level 497 dp 0.00142 samples 789 reached 18356 pairs 0 labels 18356 improvement 0.000000000
+points: 25.8125985784
+p15_s00_N493.in
+initial 31.3715838 cost 0.29707 unit 1678.0312
+level 493 part 0.00362 samples 289 reached 31492 pairs 0 labels 31492 improvement 3.362827138
+level 493 part 0.00336 samples 310 reached 69774 pairs 0 labels 69774 improvement 0.566392194
+level 493 part 0.00328 samples 331 reached 114265 pairs 0 labels 114265 improvement 0.122363751
+level 493 part 0.00402 samples 350 reached 163818 pairs 0 labels 163818 improvement 0.213536315
+swaps 233 resets 4 iters 199168 tried 15508 closed 10363 deep 3738 temp 0.1193 walk 35.66300814
+level 493 dp 0.00398 samples 377 reached 218278 pairs 0 labels 218278 improvement 0.081230195
+points: 35.7442383365
+p23_s00_N497.in
+initial 26.9015424 cost 0.85486 unit 1596.4544
+level 472 part 0.00493 samples 724 reached 57560 pairs 0 labels 57560 improvement 0.073740122
+level 497 part 0.00433 samples 825 reached 128473 pairs 0 labels 128473 improvement 0.155206976
+level 497 part 0.00440 samples 937 reached 206000 pairs 0 labels 206000 improvement 0.047890558
+level 497 part 0.00434 samples 1058 reached 289086 pairs 0 labels 289086 improvement 0.054636945
+swaps 60 resets 4 iters 541952 tried 19964 closed 6860 deep 1471 temp 0.0726 walk 34.66289138
+level 497 dp 0.00594 samples 1218 reached 380070 pairs 0 labels 380070 improvement 0.017033045
+points: 34.6799244212

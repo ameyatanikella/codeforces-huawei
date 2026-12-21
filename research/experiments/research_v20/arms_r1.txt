@@ -1,0 +1,13 @@
+ctrl v17dg
+ctrl2 v20_lab
+dag v20_lab V20_DAG=1
+pool v20_lab V20_DAG=1 V20_POOL=1
+geopar1 v20_lab V20_GEOPAR=1
+geopar2 v20_lab V20_GEOPAR=2
+cho_ch1 v20_lab V20_CHO_CHAIN=1
+cho_mac v20_lab V20_CHO_MACRO=1
+maom_c1 v20_lab V20_MAOM_COOL=1
+maom_a1 v20_lab V20_MAOM_AOS=1
+maom_a2 v20_lab V20_MAOM_AOS=2
+ifac v20_lab V20_IFAC=1
+eqblk v20_lab V20_EQBLK=1

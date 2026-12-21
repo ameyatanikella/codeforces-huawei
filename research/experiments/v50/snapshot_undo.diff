@@ -1,0 +1,62 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v50.cpp	2026-12-17 19:15:59
+@@ -1578,6 +1578,40 @@
+  }
+  s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
+ }
++// Saved slots of one forward rotation. Restoring them is exact and
++// replaces the inverse rotation on a failed continuation.
++struct Snap{int p[505],D[505],pre[505];ll PO[505],PP[505];int16_t L[505],H[505],W[505];};
++static Snap snaps[24];
++static inline void save(const State&s,const WindowPenalty&w,int a,int c,Snap&z){
++ int n=c-a+1;
++ memcpy(z.p,&s.p[a],4*n);memcpy(z.PO,&s.PO[a+1],8*n);memcpy(z.PP,&s.PP[a+1],8*n);
++ if(w.freeAll)return;
++ memcpy(z.L,w.LOK+a,2*n);memcpy(z.H,w.HIK+a,2*n);memcpy(z.W,w.weight+a,2*n);
++ memcpy(z.D,w.D+a,4*n);memcpy(z.pre,w.prefix+a+1,4*n);
++}
++static inline void restore(State&s,WindowPenalty&w,const Move&m,int diff,int was,const Snap&z){
++ int a=m.a,c=m.c,n=c-a+1;
++ memcpy(&s.p[a],z.p,4*n);memcpy(&s.PO[a+1],z.PO,8*n);memcpy(&s.PP[a+1],z.PP,8*n);
++ for(int k=a;k<=c;k++)s.pos[s.p[k]]=k;
++ s.cost-=m.dC;s.Gi-=m.dGi;s.Ei-=m.dEi;s.syncGE();
++ if(w.freeAll)return;
++ memcpy(w.LOK+a,z.L,2*n);memcpy(w.HIK+a,z.H,2*n);memcpy(w.weight+a,z.W,2*n);memcpy(w.D+a,z.D,4*n);
++ // The prefix is read only while total is nonzero. A zero total is
++ // rebuilt in full by the next charge. If the rotation cleared the
++ // charge, deeper steps may have rebuilt the prefix, so rebuild it here.
++ if(was){
++  if(!w.total){
++   fill(w.prefix+1,w.prefix+a+1,0);
++   int st=w.prefix[a];
++   for(int k=a;k<=c;k++)w.prefix[k+1]=st+=w.D[k];
++   fill(w.prefix+c+2,w.prefix+N+1,st);
++  }else{
++   memcpy(w.prefix+a+1,z.pre,4*n);
++   if(diff)for(int k=c+2;k<=N;k++)w.prefix[k]-=diff;
++  }
++ }
++ w.total=was;
++}
+ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
+  int old=w.before(m);
+  oldKey[depth]={s.cost,s.Gi,s.Ei};
+@@ -1585,6 +1619,8 @@
+  auto no=[](int){return false;};
+  int v=w.delta(s,m,old,no);
+  if(v==w.forbidden)return false;
++ const int was=w.total;
++ save(s,w,m.a,m.c,snaps[depth]);
+  turn(s,w,m,v);room-=v*pressure;
+  int cuts[3]={m.a,m.a+m.c+1-m.b,m.c+1};
+  int g=-1;double low=1e5;
+@@ -1678,8 +1714,7 @@
+    dead[arg1][arg2]=tick;
+   }
+  }
+- Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
+- turn(s,w,inv,-v);return false;
++ restore(s,w,m,v,was,snaps[depth]);return false;
+ }
+ 
+ // Track connections that persist across evenly spaced snapshots.

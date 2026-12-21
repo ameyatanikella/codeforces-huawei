@@ -1,0 +1,64 @@
+ex1.in
+points: 14.0714859355
+ex2.in
+points: 0.1836316438
+p03_s00_N497.in
+initial 21.8456564 cost 0.71743 unit 1760.7846
+level 488 part 0.00464 samples 701 reached 35268 pairs 0 labels 35268 improvement 1.161990108
+level 497 part 0.00377 samples 802 reached 79217 pairs 0 labels 79217 improvement 0.928252348
+level 497 part 0.00437 samples 915 reached 125341 pairs 0 labels 125341 improvement 0.108205062
+level 497 part 0.00352 samples 1018 reached 174227 pairs 0 labels 174227 improvement 0.063496964
+projects 2 legal 2 jumps 421 swaps 104 resets 3 iters 512256 tried 13827 closed 4662 deep 1584 temp 0.0639 walk 34.71477377
+level 497 dp 0.00497 samples 1170 reached 232532 pairs 0 labels 232532 improvement 0.025894348
+groupCalls 27 wins 13 groupGain 0.16530811
+points: 34.9059762271
+p05_s00_N434.in
+initial 20.7878618 cost 0.78510 unit 1866.8528
+level 434 part 0.00446 samples 468 reached 47532 pairs 0 labels 47532 improvement 2.853416963
+level 434 part 0.00415 samples 521 reached 100246 pairs 0 labels 100246 improvement 0.254119977
+level 434 part 0.00403 samples 576 reached 155765 pairs 0 labels 155765 improvement 0.063749899
+level 434 part 0.00443 samples 640 reached 212448 pairs 0 labels 212448 improvement 0.085942460
+projects 1 legal 1 jumps 219 swaps 64 resets 4 iters 335872 tried 9991 closed 4825 deep 1482 temp 0.1497 walk 30.02656889
+level 434 dp 0.00451 samples 722 reached 270266 pairs 0 labels 270266 improvement 0.005765169
+groupCalls 36 wins 7 groupGain 0.15059184
+points: 30.1829258962
+p10_s00_N497.in
+initial 29.0271397 cost 0.90649 unit 1597.8680
+level 497 part 0.00394 samples 1032 reached 28929 pairs 0 labels 28929 improvement 0.115473387
+level 497 part 0.00270 samples 1225 reached 50490 pairs 0 labels 50490 improvement 0.000000000
+level 497 part 0.00306 samples 1453 reached 78474 pairs 0 labels 78474 improvement 0.135951149
+level 497 part 0.00230 samples 1680 reached 108639 pairs 0 labels 108639 improvement 0.022308850
+projects 6 legal 6 jumps 301 swaps 42 resets 2 iters 769280 tried 18185 closed 4753 deep 1489 temp 0.1046 walk 36.85846199
+level 497 dp 0.00673 samples 1962 reached 176123 pairs 0 labels 176123 improvement 0.000000000
+groupCalls 22 wins 0 groupGain 0.00000000
+points: 36.8584619941
+p13_s00_N497.in
+initial 15.4000172 cost 0.98390 unit 1985.1023
+level 497 part 0.00207 samples 530 reached 3783 pairs 0 labels 3783 improvement 2.342188958
+level 497 part 0.00143 samples 619 reached 7684 pairs 0 labels 7684 improvement 0.000000000
+level 497 part 0.00158 samples 726 reached 11523 pairs 0 labels 11523 improvement 0.025625391
+level 497 part 0.00143 samples 834 reached 15079 pairs 0 labels 15079 improvement 0.000000000
+projects 4 legal 4 jumps 155 swaps 79 resets 1 iters 465408 tried 13897 closed 5760 deep 1794 temp 0.3432 walk 25.81259858
+level 497 dp 0.00177 samples 986 reached 19278 pairs 0 labels 19278 improvement 0.000000000
+groupCalls 260 wins 0 groupGain 0.00000000
+points: 25.8125985784
+p15_s00_N493.in
+initial 31.3715838 cost 0.29707 unit 1678.0312
+level 493 part 0.00418 samples 343 reached 44385 pairs 0 labels 44385 improvement 3.592025014
+level 493 part 0.00403 samples 375 reached 99801 pairs 0 labels 99801 improvement 0.372573896
+level 493 part 0.00421 samples 405 reached 161914 pairs 0 labels 161914 improvement 0.190404026
+level 493 part 0.00456 samples 434 reached 228648 pairs 0 labels 228648 improvement 0.073308965
+projects 1 legal 1 jumps 339 swaps 210 resets 4 iters 203008 tried 10820 closed 7217 deep 3047 temp 0.1083 walk 35.61071956
+level 493 dp 0.00473 samples 472 reached 300148 pairs 0 labels 300148 improvement 0.086264420
+groupCalls 24 wins 14 groupGain 0.26654772
+points: 35.9635316986
+p23_s00_N497.in
+initial 26.9015424 cost 0.85486 unit 1596.4544
+level 464 part 0.00467 samples 816 reached 60457 pairs 0 labels 60457 improvement 0.109343091
+level 497 part 0.00435 samples 958 reached 130987 pairs 0 labels 130987 improvement 0.259195412
+level 497 part 0.00390 samples 1126 reached 199163 pairs 0 labels 199163 improvement 0.032038616
+level 497 part 0.00363 samples 1297 reached 262760 pairs 0 labels 262760 improvement 0.041593658
+projects 2 legal 2 jumps 364 swaps 46 resets 4 iters 573696 tried 13307 closed 4126 deep 1113 temp 0.0844 walk 35.06264901
+level 497 dp 0.00667 samples 1503 reached 361509 pairs 0 labels 361509 improvement 0.019783175
+groupCalls 23 wins 3 groupGain 0.04061207
+points: 35.1230442531

@@ -1,0 +1,1 @@
+Change the shape of the window penalty for the whole search. A fixed fee per displaced agent followed by a small distance charge may let a few agents move across congested boundaries instead of displacing many. Compare on the difficult family. Require +0.014 vs the reference and positive vs matched original v38.

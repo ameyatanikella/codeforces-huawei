@@ -1,0 +1,305 @@
+Tempo follow-up on Codeforces 2291A
+===================================
+
+Source     Submission  Score    Peak ms  Peak MB
+tempo_g23  402752446   913.070  4734     53
+eddy_g23   402761932   913.029  4718     53
+rime_g23   402762088   912.939  4781     53
+fjord_g23  402762565   912.940  4781     53
+canal_g23  402763139   912.832  4734     53
+tidal_g23  402763712   912.984  4750     53
+
+Displayed totals sum the 25 individually rounded case scores.
+The account's other submissions are outside this experiment.
+
+Independent validation after submission
+---------------------------------------
+Tempo, Eddy and Tidal were frozen after the first five submissions
+for a separate four-seed check on 100 fresh
+instances. The four instances in each family use the same modeled size.
+All three versions received 2.0 process CPU seconds per input with
+seeds different from development. Figures are paired changes from
+Tempo on the equivalent 25-case scale. Worst compares each solver's
+minimum per instance. The final columns count family wins and losses.
+
+Source  Mean      Worst     91711     160823    425699    931423    Low       High      W / L
+eddy    +0.10394  +0.13076  +0.14379  -0.07877  +0.21123  +0.13952  +0.00029  +0.20759  17 / 4
+tidal   +0.08535  +0.11219  +0.09484  +0.09498  -0.00117  +0.15276  +0.00336  +0.16734  13 / 8
+
+The independent validator checked all 1,200 outputs, including their
+token bill and objective. The model approximates hidden families and
+cannot predict the actual final standings. See bay_stats.csv and
+bay_deltas.csv. The recorded runs in coverage.csv include these held-out
+checks. They total 18,408 legal outputs. See releases.csv for exact
+submitted sources, file hashes, scores and links.
+
+Method
+------
+The control uses the source of submission 402752446, frozen in
+tempo_402752446.cpp. All research variants start at solver_tempo.cpp.
+The development groups each have two independent draws from each of 25
+modeled families. The public judge does not expose the original inputs.
+These are synthetic approximations. See coast50.json, frost50.json and
+delta50.json for seeds, input hashes, counts, sizes and budget properties.
+The development comparisons below pair every instance across four solver
+seeds using an equal 1.7 process CPU seconds. The default submission timer is unchanged.
+The early A groups use coast50, snow_B and rime_B use frost50.
+delta_A uses delta50. fjord_A and fjord_B use fjord50 and ice50
+respectively, with their own JSON manifests. Slots A and B use delta50
+and cut50 respectively. The repeat arm is a second copy of Tempo.
+Taxes A uses ice50 and taxes B uses a fresh draw named price50.
+Salt A uses salt50 for the repair cost reuse test.
+The numerical scale sums mean differences over the 25 families. Worst
+uses each solver's minimum over the four seeds on each instance. Low and
+High are approximate 95% intervals from 25 paired family means. The
+intervals do not correct for testing several variants.
+
+Arm       Cohort                 Control       Mean     Worst    12345    87643    236639   731509   Low      High
+land      land_A                 tempo         -0.1015  -0.1073  -0.2053  -0.0232  -0.1496  -0.0280  -0.2190  +0.0160
+tack      tri_A                  tempo         -0.1164  -0.0739  +0.0395  -0.3581  -0.1804  +0.0333  -0.2298  -0.0031
+gimbal    tri_A                  tempo         -0.1468  -0.0872  +0.0441  -0.3719  -0.2036  -0.0558  -0.3549  +0.0613
+buoy      beam_A                 tempo         -0.1025  -0.0647  -0.1498  -0.0464  +0.0416  -0.2552  -0.2318  +0.0269
+back      beam_A                 tempo         -0.0732  -0.1150  +0.1746  -0.0108  -0.2311  -0.2256  -0.2063  +0.0598
+azi       rank_A                 tempo         -0.0044  -0.0019  +0.0423  +0.0008  +0.1151  -0.1757  -0.1288  +0.1200
+radar     rank_A                 tempo         -0.0140  +0.0341  -0.0956  +0.0765  -0.0333  -0.0034  -0.1809  +0.1530
+wake      flow_A                 tempo         +0.0122  +0.0049  +0.0365  +0.1548  -0.1914  +0.0488  -0.1409  +0.1652
+eddy      flow_A                 tempo         +0.0162  +0.1344  +0.0454  +0.2367  -0.1299  -0.0873  -0.1216  +0.1541
+frost     snow_A                 tempo         -0.1071  -0.1341  +0.0400  -0.2443  +0.0187  -0.2429  -0.2169  +0.0026
+frost     snow_B                 tempo         +0.0486  +0.0758  +0.0452  -0.0918  +0.0917  +0.1495  -0.1163  +0.2136
+frost     snow_A+snow_B          tempo         -0.0292  -0.0291  +0.0426  -0.1681  +0.0552  -0.0467  -0.1324  +0.0739
+wake      snow_B                 tempo         +0.0990  +0.1050  +0.2808  +0.1588  -0.0565  +0.0130  -0.1489  +0.3469
+eddy      snow_B                 tempo         +0.1572  +0.2093  +0.1941  +0.1490  -0.0057  +0.2915  -0.0758  +0.3902
+wake      flow_A+snow_B          tempo         +0.0556  +0.0550  +0.1587  +0.1568  -0.1240  +0.0309  -0.1187  +0.2299
+eddy      flow_A+snow_B          tempo         +0.0867  +0.1718  +0.1197  +0.1928  -0.0678  +0.1021  -0.0639  +0.2373
+rime      rime_A                 tempo         +0.0002  +0.0268  +0.1433  +0.0259  -0.2308  +0.0623  -0.1386  +0.1389
+rime      rime_B                 tempo         +0.1268  +0.1164  -0.0587  +0.3653  +0.1571  +0.0437  -0.0421  +0.2957
+rime      rime_A+rime_B          tempo         +0.0635  +0.0716  +0.0423  +0.1956  -0.0368  +0.0530  -0.0606  +0.1876
+eddy      delta_A                tempo         +0.0357  -0.0074  -0.0473  +0.1859  +0.1521  -0.1479  -0.1582  +0.2295
+eddy      flow_A+snow_B+delta_A  tempo         +0.0697  +0.1121  +0.0640  +0.1905  +0.0055  +0.0188  -0.0656  +0.2050
+meter     delta_A                tempo         +0.0317  -0.1254  -0.0142  +0.1811  +0.1022  -0.1425  -0.0979  +0.1612
+shoal     delta_A                tempo         -0.0374  -0.1248  -0.0182  -0.0266  +0.0980  -0.2027  -0.1923  +0.1176
+shoal     delta_A                eddy          -0.0731  -0.1174  +0.0291  -0.2125  -0.0541  -0.0548  -0.2792  +0.1331
+fjord     fjord_A                tempo         +0.0453  +0.0144  +0.0215  +0.1169  -0.0689  +0.1115  -0.1337  +0.2243
+fjord     fjord_B                tempo         +0.1433  +0.3409  +0.1651  +0.0927  +0.2161  +0.0993  +0.0192  +0.2674
+fjord     fjord_A+fjord_B        tempo         +0.0943  +0.1776  +0.0933  +0.1048  +0.0736  +0.1054  +0.0058  +0.1828
+strait    slots_A                tempo         +0.0699  +0.2336  +0.1528  +0.0619  +0.0174  +0.0477  -0.1186  +0.2585
+channel   slots_A                tempo         +0.1568  +0.3487  +0.0505  +0.0357  +0.0447  +0.4962  -0.0945  +0.4080
+strait    slots_A                eddy          -0.1332  -0.0840  -0.0563  -0.1751  -0.2255  -0.0758  -0.3598  +0.0935
+channel   slots_A                eddy          -0.0463  +0.0311  -0.1586  -0.2013  -0.1982  +0.3728  -0.2498  +0.1572
+strait    slots_B                tempo+repeat  +0.0570  +0.0058  -0.1846  +0.2925  +0.1525  -0.0326  -0.0734  +0.1874
+channel   slots_B                tempo+repeat  +0.1908  +0.1759  +0.0728  +0.2485  +0.2295  +0.2122  +0.0734  +0.3082
+eddy      slots_B                tempo+repeat  +0.1447  +0.1025  +0.1806  +0.0985  +0.0982  +0.2014  +0.0569  +0.2324
+strait    slots_B                eddy          -0.0877  -0.0967  -0.3652  +0.1940  +0.0543  -0.2340  -0.2120  +0.0365
+channel   slots_B                eddy          +0.0461  +0.0734  -0.1078  +0.1500  +0.1313  +0.0108  -0.0644  +0.1565
+repeat    slots_B                tempo         +0.0066  -0.0795  +0.0887  -0.0384  -0.0159  -0.0079  -0.1543  +0.1676
+tollway   taxes_B                tempo         +0.0002  +0.1226  -0.0568  -0.2221  +0.1993  +0.0802  -0.1274  +0.1278
+tidal     taxes_B                tempo         +0.1036  +0.1153  +0.1358  +0.0404  +0.2352  +0.0030  -0.0120  +0.2191
+quaybill  taxes_B                tempo         +0.0691  +0.1130  +0.0271  -0.0082  +0.1989  +0.0587  -0.0497  +0.1880
+tollway   taxes_A+taxes_B        tempo         +0.0117  +0.1228  -0.0453  -0.0828  +0.0818  +0.0931  -0.0733  +0.0967
+tidal     taxes_A+taxes_B        tempo         +0.0717  +0.0763  +0.1090  +0.0152  +0.1070  +0.0555  -0.0216  +0.1649
+wash      salt_A                 tempo         +0.0040  -0.0553  +0.0679  +0.1360  -0.1642  -0.0239  -0.1149  +0.1228
+eddy      salt_A                 tempo         +0.0554  +0.0229  +0.0629  -0.0392  +0.0310  +0.1668  -0.0411  +0.1519
+wash      salt_A                 eddy          -0.0514  -0.0782  +0.0050  +0.1752  -0.1952  -0.1907  -0.1917  +0.0888
+
+Findings
+--------
+Land saves the last distinct legal route just before the final Trellis.
+Neither reseeding nor a price reset was introduced. It lost on four
+seeds in the timed test. With a fixed archive, only two of 200 paired
+Trellis solves benefited, both on one seed. See direct_endpoint.csv.
+The stage recordings in stage.csv found final polish gains once in
+192 eligible trials. The first Trellis and Band improved 78 and 77.
+The three modeled cases corresponding to 18, 22 and 25 had remaining
+budget of at least 12%, 45% and 34% respectively in that replay, with
+no polish gains. This cannot diagnose the real preliminary inputs.
+
+Tack and Gimbal change how the third cut is selected. Buoy and Back
+change beam retention and direction. Azi and Radar reprice the incoming
+edge list or remove its occupied predecessor. Wake and Eddy revisit
+window-rejected rotations. Eddy computes a lower bound from the two
+moved endpoints and uses the existing repair chain with the original
+acceptance draw. It changes no time limit, family gate or fitted weight.
+No code branches on an input identity, preliminary score or test number.
+
+Frost (snow) uses spare time for multi-step exchanges after both polish
+calls. Rime also prunes impossible longer moves, avoids an exhausted
+second pass and varies the breadth and length of the extra exchanges.
+Shoal tries a stable partition that moves window-blocked jobs with
+their dependent jobs. It lost on three of four seeds. Fjord combines
+Eddy with Rime without any new numerical search parameters.
+The following comparisons use the same search trajectory, saving
+the legal order immediately before the additional exchanges. The
+independent C++ scorer evaluates both orders. These within-run estimates
+isolate the extra step from the timing noise in the full comparisons.
+
+Build    Runs  Better  Worse  Mean
+snow_A   200   2       0      +0.001662
+snow_B   200   4       0      +0.004346
+rime_A   200   7       0      +0.002971
+rime_B   200   8       0      +0.008294
+fjord_A  200   8       0      +0.003293
+
+Safety
+------
+Guard runs cut seven budgets by 2% and 5% and use ROUTE_TL=4.0.
+Cliffs and density check both sides of size, edge count and mobility
+thresholds across four seeds. See *_limits.csv for signed changes.
+All times below include process launch. Legal means the independent
+scorer checked the complete permutation, DAG, windows and token bill.
+
+Suite            Runs  Legal  Max wall s
+canalguard       56    56     4.0183
+canal_cliffs     80    80     1.7309
+canal_density    64    64     1.6499
+eddyguard        56    56     4.0197
+eddy_cliffs      80    80     1.7352
+eddy_density     64    64     1.6429
+estuaryguard     56    56     4.0124
+estuary_cliffs   80    80     1.7203
+estuary_density  64    64     1.6463
+fjordguard       56    56     4.068
+fjord_cliffs     80    80     1.767
+fjord_density    64    64     1.6608
+frostguard       56    56     4.0631
+frost_cliffs     80    80     1.7635
+frost_density    64    64     1.6698
+rimeguard        56    56     4.0708
+rime_cliffs      80    80     1.7865
+rime_density     64    64     1.6576
+tidalguard       56    56     4.0181
+tidal_cliffs     80    80     1.7727
+tidal_density    64    64     1.6416
+eddy 64980 bytes with CRLF bcdb5e7ffea8c5e548eb3d5e6280741cc0a8205dc9d1a395e0dccfe48eff6e77
+frost 64979 bytes with CRLF 7ecad220d0bb297bf6ac50c42ca08967dd6a2fa939d2cabc42df5b50a9da4c10
+rime 65018 bytes with CRLF 4513e76c5244fa1564347531f9548b87d199b707d68dd8141c4f990d43f5f45f
+fjord 65163 bytes with CRLF 34e085eb8e58d18c2c221e7bf29730b2fe4f47761a9a54d68ca8f738bc92985e
+canal 64979 bytes with CRLF f184df9d624859a0a7ee54a2fbc53f14fa54e8a273264af0a1751347f0491f7a
+tidal 64975 bytes with CRLF b78252bbd5ed3e70ba07f54af5d61f3ef60a1c7357f1474f2bca53bd52aaf2ef
+estuary 64979 bytes with CRLF 0a8b96973bb325c57f78b12f2d1d1c8a6d0a3a42f8ad0c8a46526c91b15a3a92
+
+Additional checks
+-----------------
+The packed versions of Eddy and Rime compiled successfully with GNU
+C++23 14.2 in an offline Linux container. The local CPU tests use
+Clang on a Mac and are approximations of the Windows judge. The
+packing step preserved the executable instruction stream locally.
+Each source passed 50 additional example, hard and floating-point
+cases at a short cutoff. The first large-input timing for Eddy
+under concurrent load was 5.08 wall seconds with 4.68 CPU seconds.
+With no concurrent benchmarks, its two large inputs ran in 4.70
+and 4.74 wall seconds with at most 47,710,208 resident bytes.
+Rime took 4.86 and 4.84 wall seconds, at most 49,872,896 bytes.
+
+Eddy was also tested after packing on an independent 50 cases.
+Across all 150 cases and four seeds the mean and worst-seed changes
+were +0.070 and +0.112. All four pooled seed differences were positive.
+An instrumented build recorded a new legal best from this move in 159
+of 200 runs. Earlier gains can be overtaken later in the same walk.
+The analysis of boundary neighborhoods in eddy_limits.csv and
+rime_limits.csv includes negative changes, especially near the
+shortlist threshold. There is no guarantee of a score increase on
+the unseen finals. No personal final-submission choice was made.
+
+Rebuild this report with python3 research/experiments/landfall/readout.py.
+audit.py provides a second independent scorer. Run it with the trial
+names from the table, separated by spaces, from the workspace root.
+
+Fjord combined both changes and passed the same 50 release examples
+and 200 stress checks. On the held-out 50-case comparison, it gained
++0.1433 on the mean and +0.3409 on the average of the cases' worst seeds.
+Together the two independent draws gave +0.0943 and +0.1776. The
+four pooled seed changes range from +0.0736 to +0.1054. The first
+group by itself lost on seed 236639. The intervals and wins in
+tidehold.csv are estimates under the model. On the real preliminary
+tests its judge score was 0.130 below Tempo despite winning 13 cases.
+Large-case CPU times under load were 4.74 and 4.75 seconds with wall
+times of 5.25 and 5.75 seconds. The isolated repeats used 4.75 and
+4.76 wall seconds, at most 47,677,440 resident bytes. It passed the GNU
+C++23 14.2 compile test. See official_comparison.csv for a case breakdown.
+
+Strait intersects the two endpoint windows with the possible third
+cuts in fan(). Channel applies the same endpoint check to backward
+arcs in quick(). Both start from Eddy. verify_slot.py agreed with
+explicit rotations for 560,705 choices, including partially infeasible
+walks with displacements bounded by eight. The check covers the selected
+endpoints. Full precedence, window and budget tests still apply.
+
+The release name for the Channel arm is Canal. The older file named
+solver_channel.cpp is unrelated. Use solver_canal.cpp and versions/canal.cpp.
+The compact and readable builds had the same local instructions.
+In slots_A, the two Tempo measurements were taken in separate runs
+on the same cases. In slots_B, they were randomized in a single batch.
+Averaging the two controls per case gives +0.131915 on the mean and
++0.181048 on the worst-seed statistic across 100 instances. The seed
+changes were -0.0024, +0.1293, +0.1144 and +0.2864. The mean change
+against Eddy was -0.000122. See twocontrol.csv for the balanced result,
+slotcheck.csv for the held-out comparison and pooled.csv for sensitivity
+to each of the two possible first-round controls. One of those controls
+swung by 0.087 points on the combined scale. These are noisy comparisons.
+
+The 0.72-second diagnostic runs are separate from the score comparisons.
+Canal accepted 31,883 direct fan moves per million calls vs 31,797
+for Eddy. It also proposed more moves that were later ruled out by the
+full window calculation. The endpoint check alone cannot ensure that
+interior agents or their precedence relations remain feasible.
+
+Canal passed the 50 example and 200 stress runs. The isolated large
+cases measured 4.69 and 4.68 wall seconds, at most 47,792,128 bytes.
+The same source ran successfully with GNU C++23 14.2. On Codeforces
+it won 12 cases against Tempo but ended 0.238 points below it.
+
+Split-time experiment
+---------------------
+halves_paired.csv considers every pair of different seeds at 0.85 CPU
+seconds apiece and keeps the higher score. Reference values average
+two full Tempo runs per case at 1.7 seconds. Even the strongest of the
+six pairings lost 0.377 on the 25-case scale. Two half-length Tempo
+walks lost 0.557. Independent restarts were therefore left out.
+
+Budget pricing
+--------------
+Tollway ranks links at the search's current token price. Tidal instead
+scales Tempo's temporary surcharge by the current fraction of the budget
+spent, capped at one. Quaybill tries both together. The true objective
+and hard budget remain unchanged. Tidal was positive on the fresh 50
+cases on all four seeds. Its pooled difference from Tempo was +0.0717
+on average and +0.0763 for the case minima across 100 cases. Its
+approximate 95% interval ran from -0.0216 to +0.1649. Its first group
+alone improved on two seeds. See taxgains.csv and taxcheck.csv.
+
+Tidal compiled under GNU C++23 14.2 and passed all 50 examples and
+200 stress checks. Its two large inputs finished in 4.67 and 4.69
+wall seconds with a maximum of 47,775,744 resident bytes. All 125
+judge tests across the five submissions received a positive score.
+
+Window penalty reuse
+--------------------
+The Wash variant carries the exact penalty from ranking to the child
+move, where the parent order is the same. It also avoids repeating a
+window scan in the new rescue branch. On paired virtual-clock replays
+every route was byte-identical to Eddy in both cohorts of 200, with CPU
+time ratios 0.9921 and 0.9904. On fresh 1.7-second trials the score
+difference from Eddy was -0.0514 on average, -0.0782 for the minima.
+There was no reliable score increase. This variant was not submitted.
+See timing.csv, washresults.csv, prechecked.py and wash.sh.
+
+
+Combined budget and repair trial
+--------------------------------
+Estuary combines the two changes to Tempo made in Eddy and Tidal.
+They differ from the original at two places in anneal(). No weights
+or thresholds were changed. This test uses another 100 cases of four
+independent draws per family and four fresh solver seeds. Each solver
+received 1.7 seconds of process CPU. The changes below are relative
+to Tempo. See coast_stats.csv, coast_deltas.csv and coast100.json.
+
+Source   Mean      Worst     53431     267851    510817    836357    Low       High      W / L
+eddy     +0.06511  +0.13677  +0.04687  -0.08133  +0.16541  +0.12947  -0.00080  +0.13102  14 / 8
+estuary  -0.00440  +0.02827  -0.00926  +0.04298  -0.02525  -0.02607  -0.08261  +0.07381  12 / 10
+
+The combination averaged -0.0044 against Tempo and lost on three seeds.
+It was excluded from submission. Eddy gained +0.0651 on the same cases.
+The earlier 100-case validation used a different CPU budget, so its
+results are kept separate. Across these experiments the change most
+consistently supported by fresh data is Eddy's window repair.
+

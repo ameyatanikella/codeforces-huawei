@@ -1,0 +1,213 @@
+--- solver_v38_original.cpp
++++ solver_v48.cpp
+@@ -879,6 +879,52 @@
+ static int trust[505],active[505],na;
+ static int rare,activeP;
+ static double conf,prior;
++struct Parts48{
++ // A block has only one displacement. Estimate the cost of giving up
++ // independent shifts within the same neighborhood.
++ static constexpr double rate=.48,heat=.115,join=.11,win=.06;
++ static constexpr int width=10;
++ double dp[506];
++ int cut[506];
++ void solve(const State&s,const double*ev,double threshold,RNG&rng){
++  double scale=.001+40*s.invQG;
++  dp[0]=0;
++  for(int i=0;i<N;i++){
++   int x=s.p[i];
++   int a=max(0,i-width),b=min(N,i+width+1);
++   double drift=((s.PO[b]-s.PO[a])*PIN[x]-(s.PP[b]-s.PP[a])*O[x])*(double(width)*INV_B/(b-a));
++   int left=min(width,max(0,i-lo[x])),right=min(width,max(0,hi[x]-i));
++   for(int y:pred[x])left=min(left,i-s.pos[y]-1);
++   for(int y:succ[x])right=min(right,s.pos[y]-i-1);
++   force[i]=clamp(drift/scale,-2.,2.);
++   slack[i]=left+right;
++   noise[i]=heat*(rng.range(65536)*(.00006103515625)-2.);
++  }
++  for(int i=0;i<N;i++){
++   double cost=0,sum=0,absSum=0,best=-1e20;
++   int l=width,r=width,free=0;
++   for(int j=i;j>=max(0,i-15);j--){
++    if(j<i)cost+=(ev[j]-threshold)/scale+join;
++    int x=s.p[j];
++    l=min(l,max(0,j-lo[x]));
++    r=min(r,max(0,hi[x]-j));
++    sum+=force[j];absSum+=abs(force[j]);free+=slack[j];
++    double loss=.5*(absSum-abs(sum));
++    double spread=double(max(0,free-(l+r)*(i-j+1)))/width;
++    double z=dp[j]+cost-rate*loss-win*spread+noise[j];
++    if(z>best)best=z,cut[i+1]=j;
++   }
++   dp[i+1]=best;
++  }
++  for(int i=N;i>0;){
++   int j=cut[i];
++   for(int k=j;k<i;k++)coalFwd[s.p[k]]=i-k,coalBwd[s.p[k]]=k-j+1;
++   i=j;
++  }
++ }
++ double force[505],noise[505];
++ int slack[505];
++} parts48;
+ static void updateCoalitions(const State&s,RNG&rng){
+  if(N<4)return;
+  static double ev[505],tmp[505];
+@@ -896,16 +942,7 @@
+  int qidx=((N-1)*58)/100;
+  nth_element(tmp,tmp+qidx,tmp+(N-1));
+  double thr=tmp[qidx];
+- int start=0;
+- for(int i=0;i<N;++i){
+-  if(i+1==N||ev[i]<thr||i-start+1>=16||!rng.range(16)){
+-   for(int k=start;k<=i;++k){
+-    coalFwd[s.p[k]]=i-k+1;
+-    coalBwd[s.p[k]]=k-start+1;
+-   }
+-   start=i+1;
+-  }
+- }
++ parts48.solve(s,ev,thr,rng);
+ }
+ static int BADA[505],BADN=0;
+ static double BESTV[505];
+@@ -1118,7 +1155,7 @@
+  int total=0,prefix[505]={
+  }
+  ,D[505],multiplier[505];
+- alignas(32) int16_t LOK[528],HIK[528],weight[528];
++ alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+  void adjust(const State&s){
+   for(int k=0;k<N;++k){
+    int&w=multiplier[s.p[k]];
+@@ -1148,19 +1185,24 @@
+   return total?prefix[m.c+1]-prefix[m.a]:0;
+  }
+  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+-  for(int j0=from;j0<=to;j0+=16){
+-   int mx=0,sum=0;
+-   if(j0+15<=to){
+-    for(int j=j0;j<j0+16;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }else{
+-    for(int j=j0;j<=to;j++){
+-     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+-    }
+-   }
+-   if(mx>8)return false;
+-   diff+=sum;
++  typedef int16_t V __attribute__((vector_size(16)));
++  const V lanes={0,1,2,3,4,5,6,7};
++  const V zeros={};
++  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
++  if(from==to){
++   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
++   diff+=z*weight[from];
++   return z<=8&&!reject(diff);
++  }
++  for(int j=from;j<=to;j+=8){
++   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
++   V u=(l>h?l:h);
++   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
++   V large=u>short(8);
++   uint64_t bits[2];memcpy(bits,&large,16);
++   if(bits[0]|bits[1])return false;
++   V a=u*load(weight+j);
++   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+    if(reject(diff))return false;
+   }
+   return true;
+@@ -1283,6 +1325,46 @@
+  }
+ }
+ static int oldP=2,GAP=6,coalP=3;
++struct Plan48{
++ static constexpr int pct=5,len=9,rows=6;
++ static constexpr double fee=.17,protect=.22;
++ int choose(const State&s,int u,int v,double price){
++  int i=s.pos[u]+1,j=s.pos[v];
++  if(i==j||i==j+1)return 0;
++  int x=i<N?s.p[i]:N,y=j?s.p[j-1]:N;
++  double best=-1e15,scale=.001+38*s.invQG;
++  ll o=s.PO[j]-s.PO[i],p=s.PP[j]-s.PP[i];
++  int hint=0;
++  for(int side=0;side<2;side++){
++   int l=i<j?(side?N-j:i):i-j-1;
++   int kept=side?coalFwd[v]:coalBwd[u],miss=0;
++   for(int a=1;a<=min(l,len);a++){
++    int k=side?j+a:i-a;
++    int f=k?s.p[k-1]:N,t=k<N?s.p[k]:N;
++    int z=side?f:t;
++    int target=side?(i<j?i+a-1:i-1):(i<j?j-a:j);
++    int b=WindowPenalty::distance(z,target);
++    if(i<j&&b>8)break;
++    miss=max(miss,b);
++    int c=side?(i<j?i:i-a):(i<j?j-1:j+a-1);
++    int w=WindowPenalty::distance(side?v:u,c);
++    if(w>8)continue;
++    uint32_t q=junction[y][t]+junction[f][x],lost=junction[f][t];
++    int dg=int(q&524287)-int(lost&524287),de=int(q>>19)-int(lost>>19);
++    ll bill=(s.PO[k]-s.PO[i])*p-(s.PP[k]-s.PP[i])*o;
++    double gain=dg*.001*s.invQG-de*.000002-bill*INV_B*price;
++    gain+=scale*(protect*(kept==a)-fee*min(10,max(w,miss)));
++    if(gain>best)best=gain,hint=2*a+side;
++   }
++  }
++  return hint;
++ }
++ void update(const State&s,int u,unsigned sh,double price){
++  int h[25]={},n=min(int(sh),PREFN[u]);
++  for(int a=0;a<min(rows,n);a++)h[a]=choose(s,u,PREF[24*u+a]&65535,price);
++  for(int i=0;i<32;i++)tableQ[u][i]|=h[slotsQ[n][i]]<<18;
++ }
++} plan48;
+ static inline bool quick(const State&s,RNG&rng,Move&m){
+  uint64_t r=rng.next();
+  int u=int((uint64_t(uint32_t(r))*N)>>32);
+@@ -1297,9 +1379,10 @@
+  int y=s.pos[v];
+  if(y==x||y==x+1)return false;
+  bool left=x<y;
+- bool side=((e>>16)&&((r>>40)&3))?bool(e>>17):bool(r>>42&1);
++ bool side=((e>>16)&&((r>>40)&3))?bool(e>>17&1):bool(r>>42&1);
++ int hint=int(r>>32&7)<plan48.pct?e>>18:0;if(hint)side=hint&1;
+  int gap=1+int(((r>>50&65535)*GAP)>>14);
+- if(int((r>>43)&7)<coalP)gap=side?coalFwd[v]:coalBwd[u];
++ if(hint)gap=hint>>1;else if(int((r>>43)&7)<coalP)gap=side?coalFwd[v]:coalBwd[u];
+  {
+   if(side?(x+int(left)<lo[v]-8||x+int(left)>hi[v]+8):(y-int(left)<lo[u]-8||y-int(left)>hi[u]+8))return false;
+  }
+@@ -1385,12 +1468,13 @@
+   e=v;
+  }
+  int j=s.pos[v];if(i==j||i-1==j)return false;
+- bool side=e>>16&&(a>>40&3)?bool(e>>17):bool(a>>42&1);
++ bool side=e>>16&&(a>>40&3)?bool(e>>17&1):bool(a>>42&1);
++ int hint=int(a>>32&7)<plan48.pct?e>>18:0;if(hint)side=hint&1;
+  if(side?WindowPenalty::distance(v,i-(i>j))>8:WindowPenalty::distance(u,j-(i<=j))>8)return false;
+  int x=i==N?N:s.p[i],y=!j?N:s.p[j-1];
+  ll q=s.PO[j]-s.PO[i],p=s.PP[j]-s.PP[i];
+  double P=INV_B*price*p,Q=INV_B*price*q;
+- int gap=int(a>>43&7)<coalP?(side?coalFwd[v]:coalBwd[u]):1+int(((a>>50)*nShift)>>14);
++ int gap=hint?hint>>1:int(a>>43&7)<coalP?(side?coalFwd[v]:coalBwd[u]):1+int(((a>>50)*nShift)>>14);
+  int mn=i<j?(side?j+1:0):j+1,mx=i<j?(side?N:i-1):i-1;
+  if(mn>mx)return false;
+  int k=side?min(mx,j+gap):max(mn,i-gap);
+@@ -2073,6 +2157,7 @@
+      int u=int((iters>>8)%N);
+      rerank(s,u);
+      rerank(s,(u+1)%N);pairCuts(s,u);pairCuts(s,(u+1)%N);fillQ(u,shortlist);fillQ((u+1)%N,shortlist);
++     plan48.update(s,u,shortlist,price);plan48.update(s,(u+1)%N,shortlist,price);
+     }
+     if(mainPass)price=1.0+initprice*extra*max(0.0,1.0-frac/pEnd);
+     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
+@@ -2821,7 +2906,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v48. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

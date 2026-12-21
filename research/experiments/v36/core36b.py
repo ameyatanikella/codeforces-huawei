@@ -1,0 +1,6 @@
+exec(open('v0release.py').read())
+exec('def fuse()'+open("coreflow.py").read().split("def fuse()",1)[1].replace("static long long cc=0,ci=0,hit=0;","static bool chainStep("))
+fuse()
+common()
+info()
+rep("Multi-Agent Collaboration Routing v36.","Multi-Agent Collaboration Routing v36b.")

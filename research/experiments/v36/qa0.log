@@ -1,0 +1,13 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+LF, lines, CRLF, aliases 64869 123 64992 11
+LF, lines, CRLF, aliases 64869 123 64992 11
+    2798   82553 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/cleartest.cpp
+     123   64869 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/trialpack.cpp
+    2921  147422 total
+cleartest native 1520099 30e092acbccfcd875ebe1112b1a0a9d8d5050dc1e2afa215c630863c03b64272
+trialpack native 1520099 83c80c26946793bd7ac34acb773407ea42a77cd421530a379cb86405683cc1e9
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/v36/assembly.py", line 11, in <module>
+    assert all(q==results[0]for q in results),'Investigate machine-code differences'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Investigate machine-code differences

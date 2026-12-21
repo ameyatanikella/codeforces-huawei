@@ -1,0 +1,5 @@
+/Users/ameya/Downloads/files/research/evidence/v36_evidence.zip 3489 80376897 c7b80038b0ede22f3b86fbcb00304a2713931172ef2df36282e2f7dcea7f115c
+vsim per25 954.240767117 max wall, cpu, RSS 1.863077 1.837269 32.7812
+vsky per25 954.216094564 max wall, cpu, RSS 1.86916 1.838646 33.6562
+vstar per25 954.231482678 max wall, cpu, RSS 1.865254 1.838948 33.8594
+vwave per25 953.930748991 max wall, cpu, RSS 1.875035 1.839908 42.5625

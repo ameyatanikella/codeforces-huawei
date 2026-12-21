@@ -1,0 +1,8 @@
+# Same instances as sweep1, run with shrunken budgets to emulate a slower judge
+base        500 2
+slack1.1    500 2 slack=1.1
+gexp4       500 2 gexp=4
+plant0.5    500 2 plant=0.5
+costheavy   500 2 L0=100000 omu=7.5 osig=1.6 omax=50000 pin=10000 pout=10000
+rcorr0.9    500 2 rcorr=0.9
+edges8span25 500 2 edges=8 span=25

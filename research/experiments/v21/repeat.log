@@ -1,0 +1,23 @@
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355
+valid: yes
+cost: 301 / 302
+gain: 0.000000
+risk: 0.000000
+points: 0.1836316438
+64897 112 65009
+672 ordered pairs passed exhaustive forced-adjacency comparisons
+1200 small DP comparisons, 84727 quick rotations (39315 feasible), 102922 separated exchanges (30597 feasible)

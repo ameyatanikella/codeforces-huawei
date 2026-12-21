@@ -1,0 +1,5 @@
+dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa  ../../../versions/v20.cpp
+66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d  ../../../versions/v27b.cpp
+3ee083b8161ea0194ecee1806eaa60430ae6755d652ccd366bfa12ee210028d0  ../../../versions/v35b.cpp
+d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948  ../../sources/solver_v27b.cpp
+32d003e0949c78b08621ae534d0cca5140af0dccde626d3666443a41f06b4191  ../../sources/solver_v35b.cpp

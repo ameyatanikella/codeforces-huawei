@@ -1,0 +1,105 @@
+Additional checks
+-----------------
+The packed versions of Eddy and Rime compiled successfully with GNU
+C++23 14.2 in an offline Linux container. The local CPU tests use
+Clang on a Mac and are approximations of the Windows judge. The
+packing step preserved the executable instruction stream locally.
+Each source passed 50 additional example, hard and floating-point
+cases at a short cutoff. The first large-input timing for Eddy
+under concurrent load was 5.08 wall seconds with 4.68 CPU seconds.
+With no concurrent benchmarks, its two large inputs ran in 4.70
+and 4.74 wall seconds with at most 47,710,208 resident bytes.
+Rime took 4.86 and 4.84 wall seconds, at most 49,872,896 bytes.
+
+Eddy was also tested after packing on an independent 50 cases.
+Across all 150 cases and four seeds the mean and worst-seed changes
+were +0.070 and +0.112. All four pooled seed differences were positive.
+An instrumented build recorded a new legal best from this move in 159
+of 200 runs. Earlier gains can be overtaken later in the same walk.
+The analysis of boundary neighborhoods in eddy_limits.csv and
+rime_limits.csv includes negative changes, especially near the
+shortlist threshold. There is no guarantee of a score increase on
+the unseen finals. No personal final-submission choice was made.
+
+Rebuild this report with python3 research/experiments/landfall/readout.py.
+audit.py provides a second independent scorer. Run it with the trial
+names from the table, separated by spaces, from the workspace root.
+
+Fjord combined both changes and passed the same 50 release examples
+and 200 stress checks. On the held-out 50-case comparison, it gained
++0.1433 on the mean and +0.3409 on the average of the cases' worst seeds.
+Together the two independent draws gave +0.0943 and +0.1776. The
+four pooled seed changes range from +0.0736 to +0.1054. The first
+group by itself lost on seed 236639. The intervals and wins in
+tidehold.csv are estimates under the model. On the real preliminary
+tests its judge score was 0.130 below Tempo despite winning 13 cases.
+Large-case CPU times under load were 4.74 and 4.75 seconds with wall
+times of 5.25 and 5.75 seconds. The isolated repeats used 4.75 and
+4.76 wall seconds, at most 47,677,440 resident bytes. It passed the GNU
+C++23 14.2 compile test. See official_comparison.csv for a case breakdown.
+
+Strait intersects the two endpoint windows with the possible third
+cuts in fan(). Channel applies the same endpoint check to backward
+arcs in quick(). Both start from Eddy. verify_slot.py agreed with
+explicit rotations for 560,705 choices, including partially infeasible
+walks with displacements bounded by eight. The check covers the selected
+endpoints. Full precedence, window and budget tests still apply.
+
+The release name for the Channel arm is Canal. The older file named
+solver_channel.cpp is unrelated. Use solver_canal.cpp and versions/canal.cpp.
+The compact and readable builds had the same local instructions.
+In slots_A, the two Tempo measurements were taken in separate runs
+on the same cases. In slots_B, they were randomized in a single batch.
+Averaging the two controls per case gives +0.131915 on the mean and
++0.181048 on the worst-seed statistic across 100 instances. The seed
+changes were -0.0024, +0.1293, +0.1144 and +0.2864. The mean change
+against Eddy was -0.000122. See twocontrol.csv for the balanced result,
+slotcheck.csv for the held-out comparison and pooled.csv for sensitivity
+to each of the two possible first-round controls. One of those controls
+swung by 0.087 points on the combined scale. These are noisy comparisons.
+
+The 0.72-second diagnostic runs are separate from the score comparisons.
+Canal accepted 31,883 direct fan moves per million calls vs 31,797
+for Eddy. It also proposed more moves that were later ruled out by the
+full window calculation. The endpoint check alone cannot ensure that
+interior agents or their precedence relations remain feasible.
+
+Canal passed the 50 example and 200 stress runs. The isolated large
+cases measured 4.69 and 4.68 wall seconds, at most 47,792,128 bytes.
+The same source ran successfully with GNU C++23 14.2. On Codeforces
+it won 12 cases against Tempo but ended 0.238 points below it.
+
+Split-time experiment
+---------------------
+halves_paired.csv considers every pair of different seeds at 0.85 CPU
+seconds apiece and keeps the higher score. Reference values average
+two full Tempo runs per case at 1.7 seconds. Even the strongest of the
+six pairings lost 0.377 on the 25-case scale. Two half-length Tempo
+walks lost 0.557. Independent restarts were therefore left out.
+
+Budget pricing
+--------------
+Tollway ranks links at the search's current token price. Tidal instead
+scales Tempo's temporary surcharge by the current fraction of the budget
+spent, capped at one. Quaybill tries both together. The true objective
+and hard budget remain unchanged. Tidal was positive on the fresh 50
+cases on all four seeds. Its pooled difference from Tempo was +0.0717
+on average and +0.0763 for the case minima across 100 cases. Its
+approximate 95% interval ran from -0.0216 to +0.1649. Its first group
+alone improved on two seeds. See taxgains.csv and taxcheck.csv.
+
+Tidal compiled under GNU C++23 14.2 and passed all 50 examples and
+200 stress checks. Its two large inputs finished in 4.67 and 4.69
+wall seconds with a maximum of 47,775,744 resident bytes. All 125
+judge tests across the five submissions received a positive score.
+
+Window penalty reuse
+--------------------
+The Wash variant carries the exact penalty from ranking to the child
+move, where the parent order is the same. It also avoids repeating a
+window scan in the new rescue branch. On paired virtual-clock replays
+every route was byte-identical to Eddy in both cohorts of 200, with CPU
+time ratios 0.9921 and 0.9904. On fresh 1.7-second trials the score
+difference from Eddy was -0.0514 on average, -0.0782 for the minima.
+There was no reliable score increase. This variant was not submitted.
+See timing.csv, washresults.csv, prechecked.py and wash.sh.

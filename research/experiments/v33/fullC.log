@@ -1,0 +1,45 @@
+Mon Dec 14 21:56:50 PST 2026
+LF/lines/CRLF/aliases 64847 180 65027 62
+In file included from verifyC.cpp:148:
+./configure.inc:7:7: warning: unused variable 'refreshed' [-Wunused-variable]
+    7 |  bool refreshed=false;
+      |       ^~~~~~~~~
+1 warning generated.
+conflict tests 689850 feasible 36823, attempts 67319 repaired 0
+geometry 18586
+paired 73121, rejected 105140
+level 0 entries 110942 accepts 60120
+level 1 entries 29227 accepts 3672
+level 2 entries 25347 accepts 2234
+level 3 entries 22995 accepts 1835
+level 4 entries 21105 accepts 1536
+level 5 entries 19512 accepts 1353
+level 6 entries 18111 accepts 1245
+level 7 entries 16824 accepts 1126
+lifted 6685, gap checks 43097
+1200 small DP comparisons and 858 nested rearrangement checks
+type 0 checked 46195 (20238 feasible)
+type 1 checked 51844 (15594 feasible)
+type 2 checked 46276 (18877 feasible)
+type 3 checked 50753 (18384 feasible)
+smoke 60 60 valid
+240/240 small outputs valid and optimal to tolerance, scorer matched independent formula
+Mon Dec 14 21:57:32 PST 2026
+v20 dd0817e911cbde11a5d22b4128b6409b4ebb57b1c42edb8cc129f20ae88495fa
+v27b 66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d
+v33c 01b1e1c2fdd2d03aac50483e7f574a3420286c3aa1c95f441f2cb74c6264e1aa
+15 runs completed
+30 runs completed
+45 runs completed
+60 runs completed
+75 runs completed
+v20 25 valid 25 under 5s 25 total 911.1980639056 mean/max wall, max CPU, peak MiB 4.81698 4.917448 4.753708 15.1094
+v27b 25 valid 25 under 5s 25 total 912.5235132548 mean/max wall, max CPU, peak MiB 4.77094 4.876193 4.738957 26.0625
+v33c 25 valid 25 under 5s 25 total 912.5874674498 mean/max wall, max CPU, peak MiB 4.77308 4.874998 4.735777 26.1875
+All 75 outputs independently rescored.
+v20 total 911.1980639056 wall min mean max 4.755923 4.816983 4.917448 slowest shh_12_N450.in CPU max 4.753708 peak MiB 15.1094 shh_06_N497.in under 5s 25
+v27b total 912.5235132548 wall min mean max 4.705927 4.770941 4.876193 slowest shh_12_N450.in CPU max 4.738957 peak MiB 26.0625 shh_06_N497.in under 5s 25
+v33c total 912.5874674498 wall min mean max 4.711735 4.773075 4.874998 slowest shh_12_N450.in CPU max 4.735777 peak MiB 26.1875 shh_13_N497.in under 5s 25
+v33c vs v20 1.3894035442 W/L/T 18 1 6
+v33c vs v27b 0.0639541950 W/L/T 9 10 6
+Mon Dec 14 21:58:38 PST 2026

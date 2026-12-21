@@ -1,0 +1,6 @@
+exec(open('studyc.py').read())
+add('static void anneal(State&s,RNG&rng,double deadline',inc('assignment_slots'))
+add(' for(;;iters++){',' static Scatter scatter;RNG dropRng(rng.s^0x1358ab4412ULL);')
+add('   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);','''   if(soft&&scatter.amount&&frac>=scatter.start&&frac<scatter.finish&&!(iters&(scatter.every-1))
+       &&scatter.drive(s,win,dropRng,price,pressure,invT))++accepted;''')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"SCATTER %lld %lld %lld %lld %lld %lld\n",scatter.calls,scatter.built,scatter.won,scatter.triple,scatter.cross,scatter.record);''')

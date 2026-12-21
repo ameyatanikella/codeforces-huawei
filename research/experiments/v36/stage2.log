@@ -1,0 +1,20 @@
+v0release native 1520041 5951d7a82f5dbcba9f29418fea46dc0dae76f88fe1565d2d60e7b0437ea8cf89
+v0assembly native 1520041 5951d7a82f5dbcba9f29418fea46dc0dae76f88fe1565d2d60e7b0437ea8cf89
+v0release .mock 1557791 06c88de67d0012b423ac1b7afdceb9c23d7755309776d5be3f45022b6c36334a
+v0assembly .mock 1557791 06c88de67d0012b423ac1b7afdceb9c23d7755309776d5be3f45022b6c36334a
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 48198 17013 14958, feasible with slack 31360 9712 4925.
+Chain checks 7915, deep 6892, accepted 7709. Band orders 2697, units 136532.
+Sanitizer checks: 70 valid of 70
+50 / 75
+stagecheck1.csv 25 arm score/25 delta SE gain cost risk W/L/T N>=450 delta (sum / siblings) maxT RSS invalid
+v0assembly +913.2373 +0.3490 +0.1250 -0.6694 -0.0998 +1.1182 14/4/7 +0.180 4.931 31.547 0
+v20 +911.3335 -1.5548 +0.5610 -2.9756 +1.5389 -0.1181 3/16/6 -0.741 4.787 15.156 0
+v27b +912.8883 +0.0000 +0.0000 +0.0000 +0.0000 +0.0000 0/0/25 +0.000 4.744 27.078 0
+stagecheck1 25 cases, 3 arms, 75 hashes and scores checked, 75 feasible, 75 timely and feasible.
+v0assembly per25 913.237296689 max wall, cpu, RSS 4.930693 4.675078 31.5469
+v20 per25 911.333531597 max wall, cpu, RSS 4.786584 4.743418 15.1562
+v27b per25 912.888302934 max wall, cpu, RSS 4.744349 4.698625 27.0781

@@ -1,0 +1,22 @@
+The best reported run is **v36c G++23 at 912.5341691074**. That leaves 1.4658308926 points to reach 914, or 0.05863 per case.
+## Official results for v36c
+
+All 25 cases passed in each recorded run. The comparisons use the 25 matched case IDs. The standard error measures sensitivity to variation across cases. It cannot measure run-to-run timing noise on these fixed inputs.
+
+| Compiler | Score | Reference | Change | Paired SE | W / L / T | Cases 4, 10, 23 | Other 22 |
+|---|---:|---|---:|---:|---:|---:|---:|
+| G++20 | 912.3249723912 | v27b | +0.59733 | 0.3726 | 19 / 6 / 0 | -0.24742 | +0.84475 |
+| G++20 | 912.3249723912 | v36 G++20 | +0.49056 | 0.4284 | 13 / 10 / 2 | +0.31766 | +0.17289 |
+| G++20 | 912.3249723912 | v36b G++20 | +0.64771 | 0.3744 | 15 / 7 / 3 | +0.25749 | +0.39022 |
+| G++23 | 912.5341691074 | v27b | +0.80653 | 0.2497 | 20 / 5 / 0 | -0.20663 | +1.01316 |
+| G++23 | 912.5341691074 | v36 G++23 | +0.51284 | 0.1919 | 17 / 6 / 2 | +0.26291 | +0.24993 |
+| G++23 | 912.5341691074 | v36b G++23 | +0.60317 | 0.3747 | 13 / 10 / 2 | +0.30899 | +0.29419 |
+| G++23 | 912.5341691074 | v36c G++20 | +0.20920 | 0.2361 | 15 / 7 / 3 | +0.04079 | +0.16841 |
+
+Cases 4, 10 and 23 were selected from the previous v36b comparison before this release.
+
+[Per-case totals and differences](v36c/judge_by_case.csv) and [full comparisons](v36c/judge_summary.csv).
+
+v36c G++20 peaked at 4703 ms and 44 MB. The three smallest changes from v27b were #23 (-0.14843), #3 (-0.06611), #4 (-0.05837).
+
+v36c G++23 peaked at 4718 ms and 44 MB. The three smallest changes from v27b were #4 (-0.09544), #10 (-0.05825), #23 (-0.05295).

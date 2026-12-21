@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+mkdir -p /tmp/ic23
+python3 freeze.py
+g++ -O1 -std=c++20 -march=native -Wall -fsanitize=address,undefined -fno-sanitize-recover=all verify_final.cpp -o /tmp/ic23/verify
+/tmp/ic23/verify 2>&1 |tee frozen.log
+grep -q '1200 small' frozen.log || exit 1
+for f in release ready;do
+ g++ -std=c++20 -O3 -march=native -Wall -S "$f.cpp" -o /tmp/ic23/"$f".s
+ sed -E '/^[[:space:]]*\.file/d;s/_sub_I_(release|ready)\.cpp/_sub_I_solver.cpp/g;s/[[:space:]]+;/ ;/g' /tmp/ic23/"$f".s > /tmp/ic23/"$f".body
+done
+cmp /tmp/ic23/release.body /tmp/ic23/ready.body
+echo 'assembly identical' > same.log
+g++ -std=c++20 -O3 -march=native -Wall ready.cpp -o /tmp/ic23/v23
+g++ -std=c++20 -Wall -DMOCK_WIN -fsyntax-only ready.cpp
+sed -e '/^using namespace std/i\
+#define _WIN32 1
+' ready.cpp >/tmp/ic23/win.cpp
+g++ -std=c++20 -fms-extensions -fdeclspec -Wno-ignored-attributes -Wno-ignored-pragmas -fsyntax-only /tmp/ic23/win.cpp
+g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all ready.cpp -o /tmp/ic23/sani
+mkdir -p /tmp/ic23/special
+printf '1 1 1\n0 0 1 1\n0\n0\n0\n1 1\n' > /tmp/ic23/special/one.in
+printf '2 1 2000000000000\n100.000 50000 10000 10000\n100 50000 10000 10000\n0 100 100 0\n0 1 1 0\n1\n2 1\n1 2\n1 2\n' > /tmp/ic23/special/two.in
+python3 bench.py smoke2.csv .14 v20,sani 12345 ../../tests/ex/*.in /tmp/ic23/special/*.in ../../tests/tests/{prec,plant,cost,rand,risk}_{010,060,500}.in ../research_v20/improvement_holdout_inputs/dr/dr_0[12].in
+python3 - <<'PY'
+import csv
+x=list(csv.DictReader(open('smoke2.csv')))
+print('smoke',len(x),sum(r['valid']=='1' for r in x),'valid')
+assert all(r['valid']=='1' and not r['log'] for r in x)
+PY
+python3 oracle.py | tee oracle.log

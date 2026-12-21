@@ -1,0 +1,7 @@
+new        n 36 avg +0.01097 SE 0.01131 wins 22 overlap 0.638 avg passes 0.0
+newShort   n 36 avg -0.12375 SE 0.01526 wins 1 overlap 0.623 avg passes 0.0
+ref        n 36 avg -0.00050 SE 0.01551 wins 18 overlap 0.639 avg passes 0.0
+refShort   n 36 avg -0.11500 SE 0.01885 wins 4 overlap 0.618 avg passes 0.0
+repeat     n 36 avg -0.00466 SE 0.01046 wins 19 overlap 0.635 avg passes 0.0
+v36d       n 36 avg +0.02162 SE 0.01137 wins 22 overlap 0.637 avg passes 0.0
+v38        n 36 avg +0.00466 SE 0.01046 wins 17 overlap 1.000 avg passes 0.0

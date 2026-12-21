@@ -1,0 +1,22 @@
+# Round A: one dense-path setting at a time from V17-without-gate. Two controls measure noise.
+ctrl      knobs
+ctrl2     knobs
+submit    densegate          # the verified submit build; should match ctrl
+legacy    knobs DK_SL=0      # V17 with the gate (old dense path)
+sl5       knobs DK_SL=5
+sl24      knobs DK_SL=24
+nosoft    knobs DK_SOFT=0
+mult2     knobs DK_MULT=2
+mult8     knobs DK_MULT=8
+noextra   knobs DK_EXTRA=0
+nohist    knobs DK_HIST=0
+hist50    knobs DK_HISTF=0.5
+tgt10     knobs DK_TGT=1.0
+tgt15     knobs DK_TGT=1.5
+decay01   knobs DK_DECAY=0.01
+decay10   knobs DK_DECAY=0.1
+dir65     knobs DK_DIR=0.65
+dir95     knobs DK_DIR=0.95
+glim0     knobs DK_GLIM=0
+loose     knobs DK_TIGHT=0
+v18       v18_nogate

@@ -1,0 +1,22 @@
+Wed Dec 16 17:37:57 UTC 2026
+intervalcheck
+1
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/forward_list:1574:1: note: candidate template ignored: could not match 'forward_list<_Tp, _Allocator>' against 'Trellis'
+ 1574 | operator<=>(const forward_list<_Tp, _Allocator>& __x, const forward_list<_Tp, _Allocator>& __y) {
+      | ^
+1 warning and 3 errors generated.
+Wed Dec 16 17:38:01 UTC 2026
+motion_audit
+0
+0.63 28 168 0.3704 0.8953 1.0422 1.067 0.75 0.2143 1.0 1.0602 -0.2772 0.0681 0.2396 1.0257 20.7679 4.244 3.4524
+0.83 8 168 0.1515 0.2339 0.2634 0.2649 0.256 0.0298 0.869 0.2633 -0.1479 -0.0055 0.1293 0.2874 7.1845 1.744 1.1488
+0.83 16 168 0.2213 0.3826 0.4496 0.4565 0.4762 0.0952 0.9702 0.4546 -0.1928 -0.0014 0.2197 0.4291 11.2857 2.75 1.8214
+0.83 28 168 0.2388 0.4288 0.517 0.5332 0.5774 0.1369 0.994 0.5312 -0.1338 0.0181 0.1923 0.4546 13.0952 3.3214 2.1131
+Wed Dec 16 17:38:04 UTC 2026
+structure
+127
+r2 901.8395 0.7217 0.0988 11.9209 3.2561 886.6029 145.3856 0.1621 0.0 3840.0 0.0 0.2023
+r3 902.016 0.5311 0.1542 11.8617 3.2402 883.1715 145.3585 0.1625 0.0 3840.0 0.0 0.2013
+studyc 902.0327 0.5542 0.1895 11.9583 3.2673 891.7443 145.6574 0.1612 0.0 3840.0 0.0 0.2023
+structure.sh: line 14: on: command not found
+Wed Dec 16 17:46:58 UTC 2026

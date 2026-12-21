@@ -1,0 +1,6 @@
+exec(open('build1.py').read().split("put('lab.cpp')")[0])
+pre(' const double lose=', ''' const double slack=atof(envs("SL",".0")),back=atof(envs("BA","0"));''')
+rep('d+coin*lose>0','d+coin*lose+slack*scale>0')
+rep('m,d+coin,price,pressure,rng','m,d+coin*(1+back),price,pressure,rng')
+s=s.replace('envs("NK","12")','envs("NK","36")').replace('envs("BR","3")','envs("BR","9")').replace('envs("X","1.6")','envs("X","1.95")')
+put('lab.cpp')

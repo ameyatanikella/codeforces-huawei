@@ -1,0 +1,10 @@
+150 independently verified external outputs
+v27b max wall 4.893534 max CPU 4.713136 max MiB 28.0312 exceeded 0
+proxy4 904.784366 0.0
+proxy5 907.966168 0.0
+v33b max wall 4.881563 max CPU 4.713146 max MiB 28.0312 exceeded 0
+proxy4 904.717749 -0.066617
+proxy5 908.086323 0.120154
+v33c max wall 4.883727 max CPU 4.716956 max MiB 28.1094 exceeded 0
+proxy4 904.888549 0.104182
+proxy5 908.039086 0.072918

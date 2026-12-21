@@ -1,0 +1,2 @@
+Shuttle: 1200 exact comparisons, 454283 complete orders, 264951 feasible, 643 charged starts, 829 accepted, 424 changed run and remainder.
+Large routes: 1200 proposals, 814 accepted, including tight-budget and timeout checks.

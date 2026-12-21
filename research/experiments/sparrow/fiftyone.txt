@@ -1,0 +1,11 @@
+wakeF wakeD 50 local cases 51 versions sparrow to stilt
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     -0.406 -0.422 -0.144 -0.45 -0.39 469/1275  36.8 0.0025 0.0110
+score          +0.658 +0.754 +0.175 +0.64 +0.68 975/1275  76.5 0.0005 0.0005
+lower risk     +0.397 +0.342 +0.236 +0.37 +0.44 785/1274  61.6 0.0030 0.0130
+quality        +0.262 +0.257 -0.072 +0.23 +0.31 748/1275  58.7 0.0710 0.2245
+rank           +0.650 +0.757 +0.142 +0.63 +0.68 980/1275  76.9 0.0005 0.0005
+omitting a single test lower bill range -0.440 to -0.356
+omitting a single test score range 0.634 to 0.684
+bill r minus mean r -1.064 with exploratory percentile interval -1.316, -0.820
+cost-risk r -0.422 score-controlled r -0.241

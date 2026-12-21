@@ -1,0 +1,36 @@
+LF, newlines, CRLF, local names, macros 64369 127 64496 180 75
+match37 64496 567e5bf9409ff5f1dad324e171825e2e30d1ba93cfee034ae0bda885dca5cd0b
+Generated 25 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/start37
+Validated 25 feasible witnesses with the official scorer and checked every input field
+run start37 native-arm64-cxx20 sim rate 2.2199 workers 4 jobs 125
+work check 1 rate 1.7449 host cpu share 0.979 workers 4
+100 / 125
+work check 2 rate 2.2068 host cpu share 0.992 workers 4
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+match37    25   912.136946  912.13695  +0.72359  0.25351     18/4/3    0    2.9774    42.16
+v36d       25   912.364234  912.36423  +0.95088  0.25598     20/2/3    0    3.1708    40.19
+v20        25   909.453467  909.45347  -1.95989  0.47077     1/20/4    0    2.8366    16.55
+v27b       25   911.413356  911.41336  +0.00000  0.00000     0/0/25    0    2.7941    27.02
+v36c       25   912.281954  912.28195  +0.86860  0.26341     20/2/3    0    2.7940    40.17
+Verified 125 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+match37    25   912.136946  912.13695  +0.72359  0.25351     18/4/3    0    2.9774    42.16
+v36d       25   912.364234  912.36423  +0.95088  0.25598     20/2/3    0    3.1708    40.19
+v20        25   909.453467  909.45347  -1.95989  0.47077     1/20/4    0    2.8366    16.55
+v27b       25   911.413356  911.41336  +0.00000  0.00000     0/0/25    0    2.7941    27.02
+v36c       25   912.281954  912.28195  +0.86860  0.26341     20/2/3    0    2.7940    40.17
+per 25 vs v27b start37
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+match37 0.7236 0.2143 1.1971 0.9254 0.1806 -0.3824 18/4/3 0.641 0.0092 1/1
+per 25 vs v36c start37
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+match37 -0.145 -0.56 0.2135 0.3016 -0.2351 -0.2115 10/10/5 -0.2141 0.51392 0/1
+per 25 vs v36d start37
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+match37 -0.2273 -0.4038 -0.0744 -0.3765 0.3746 -0.2255 4/16/5 -0.2585 0.00877 0/1
+Paired against v27b. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+match37   25   +0.7236    [+0.214,+1.197]  +0.9254  +0.1806  -0.3824  +0.0000     18/4/3 1/1
+v20       25   -1.9599    [-2.952,-1.158]  -2.2213  +1.9157  -1.6543  +0.0000     1/20/4 0/1
+v36c      25   +0.8686    [+0.363,+1.372]  +0.6235  +0.4153  -0.1702  +0.0000     20/2/3 1/1
+v36d      25   +0.9509    [+0.429,+1.441]  +1.3019  -0.1944  -0.1566  +0.0000     20/2/3 1/1

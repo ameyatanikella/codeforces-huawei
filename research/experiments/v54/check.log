@@ -1,0 +1,10 @@
+packed.cpp: 68855 bytes LF, 68884 CRLF
+packed CRLF 64346
+../cf_local/cases/s1217a/p03_s00_N497.in matched
+../cf_local/cases/s1217a/p07_s00_N87.in matched
+../cf_local/cases/s1217a/p10_s00_N497.in matched
+../cf_local/cases/s1217a/p13_s00_N497.in matched
+../cf_local/cases/s1217a/p23_s00_N497.in matched
+../../research/experiments/v54/browser.in matched
+        2.18 real         1.93 user         0.02 sys
+time: sysctl kern.clockrate: Operation not permitted

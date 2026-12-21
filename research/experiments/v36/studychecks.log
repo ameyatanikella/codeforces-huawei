@@ -1,0 +1,42 @@
+fresh1 100 cases, 8 arms, 800 hashes and scores checked, 800 feasible, 800 timely and feasible.
+v20 per25 905.438074803 max wall, cpu, RSS 1.971669 1.960544 18.9688
+v27b per25 906.829412452 max wall, cpu, RSS 1.968731 1.9561 26.5938
+v27b:ROUTE_RNG=214157 per25 906.731729682 max wall, cpu, RSS 1.963318 1.952803 26.5
+vnext per25 907.425989792 max wall, cpu, RSS 2.19035 1.941299 33.375
+vsim per25 907.357930866 max wall, cpu, RSS 2.401856 1.941623 32.625
+vsky per25 907.360549346 max wall, cpu, RSS 2.844385 1.955753 33.7969
+vstar per25 907.526515341 max wall, cpu, RSS 2.61324 1.941495 34.3281
+vwave per25 907.421509961 max wall, cpu, RSS 2.182842 1.944486 41.6094
+alter1 70 cases, 7 arms, 490 hashes and scores checked, 490 feasible, 490 timely and feasible.
+v20 per25 949.969308053 max wall, cpu, RSS 1.87411 1.840688 17.1875
+v27b per25 953.225438771 max wall, cpu, RSS 1.872708 1.839043 26.4688
+vnext per25 953.856719228 max wall, cpu, RSS 1.866086 1.837666 33.375
+vsim per25 954.240767117 max wall, cpu, RSS 1.863077 1.837269 32.7812
+vsky per25 954.216094564 max wall, cpu, RSS 1.86916 1.838646 33.6562
+vstar per25 954.231482678 max wall, cpu, RSS 1.865254 1.838948 33.8594
+vwave per25 953.930748991 max wall, cpu, RSS 1.875035 1.839908 42.5625
+coast1 100 cases, 8 arms, 800 hashes and scores checked, 800 feasible, 800 timely and feasible.
+stages per25 909.610612213 max wall, cpu, RSS 1.939209 1.932061 25.4219
+v20 per25 907.873318935 max wall, cpu, RSS 1.949079 1.943686 15.1406
+v27b per25 909.680958459 max wall, cpu, RSS 1.943044 1.934985 26.5469
+vcurr per25 910.383414926 max wall, cpu, RSS 2.528978 1.928636 33.625
+vemit per25 910.271110988 max wall, cpu, RSS 2.718099 1.92284 33.25
+vreef per25 910.345628856 max wall, cpu, RSS 2.335924 1.921487 32.7969
+vrow per25 910.113878136 max wall, cpu, RSS 2.129355 1.929063 32.5156
+vstar per25 910.159861330 max wall, cpu, RSS 1.938733 1.928764 32.2969
+standard1 25 cases, 7 arms, 175 hashes and scores checked, 175 feasible, 175 timely and feasible.
+v20 per25 911.165002677 max wall, cpu, RSS 4.918588 4.755266 17.1406
+v27b per25 912.409768108 max wall, cpu, RSS 4.889547 4.729841 26.6562
+vnext per25 912.825666654 max wall, cpu, RSS 4.834583 4.703849 33.0312
+vsim per25 912.922297210 max wall, cpu, RSS 4.867645 4.702837 32.6406
+vsky per25 912.979450291 max wall, cpu, RSS 4.825038 4.710115 33.4844
+vstar per25 913.027048186 max wall, cpu, RSS 4.843249 4.705962 34.375
+vwave per25 912.487015935 max wall, cpu, RSS 4.832562 4.703738 41.5625
+standard2 25 cases, 7 arms, 175 hashes and scores checked, 175 feasible, 175 timely and feasible.
+v20 per25 911.424135669 max wall, cpu, RSS 4.799408 4.741067 13.2344
+v27b per25 912.663812418 max wall, cpu, RSS 4.740086 4.697686 25.4531
+vcurr per25 913.105063631 max wall, cpu, RSS 4.724557 4.674085 32.3125
+vemit per25 912.900351948 max wall, cpu, RSS 4.725095 4.6737 31.5312
+vreef per25 913.084794759 max wall, cpu, RSS 4.717261 4.673354 31.25
+vrow per25 912.840920691 max wall, cpu, RSS 4.691575 4.673308 31.2656
+vstar per25 912.971409378 max wall, cpu, RSS 4.724295 4.67332 32.4062

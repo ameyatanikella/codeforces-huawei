@@ -1,0 +1,1 @@
+Reverse a single live search in place, transposing edges and precedence, reflecting windows, and exchanging PIN and O. Preserve the objective exactly with a constant cost correction. Test on matched controls.

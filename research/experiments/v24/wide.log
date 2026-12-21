@@ -1,0 +1,5 @@
+wide. bridge:WIDE=10 75 1.773 0.518 0.184 0.055 38 22
+wide. v24 75 1.952 0.696 0.187 0.419 45 17
+v24 vs bridge:WIDE=10 75 delta per 25 0.1787 SE 0.1664 W L T 39 23 13
+v24 vs v20 75 delta per 25 1.952 SE 0.2773 W L T 59 4 12
+v24 vs v23 75 delta per 25 0.6964 SE 0.1869 W L T 45 17 13

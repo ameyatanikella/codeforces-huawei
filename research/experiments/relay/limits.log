@@ -1,0 +1,10 @@
+relay delta25 -0.2545 SE cases 0.1039 SE grouped by profile 0.1627
+solver_weave_short delta25 -0.3797 SE cases 0.1185 SE grouped by profile 0.1913
+perfect choice of the 2 new routes delta25 -0.0425 SE cases 0.0876 SE grouped by profile 0.1218
+perfect choice of the 2 baseline routes delta25 +0.2231 SE cases 0.0295 SE grouped by profile 0.0430
+perfect choice of all 5 routes delta25 +0.4224 SE cases 0.0517 SE grouped by profile 0.0817
+new vs new delta25 -0.1252 SE cases 0.1025 SE grouped by profile 0.1193
+changed links v38_original repeat38 mean 18.0% median 18.7% identical 26
+changed links relay solver_weave_short mean 19.2% median 20.3% identical 24
+changed links v38_original relay mean 19.6% median 20.2% identical 24
+changed links v38_original solver_weave_short mean 19.8% median 20.8% identical 21

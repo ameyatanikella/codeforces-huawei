@@ -1,0 +1,8 @@
+exec(open('counter.py').read())
+rep(' int next[505][16];',' int next[505][16];\n int16_t rank[505][16];')
+rep('next[s.p[i]][slot]=s.at(i+1);','next[s.p[i]][slot]=s.at(i+1),rank[s.p[i]][slot]=i;')
+add('static void anneal(State&s,RNG&rng,double deadline',inc('splitbeam'))
+add(' for(;;iters++){',' static SplitBeam branch;RNG groupRng(rng.s^0x634ad723a1ULL);')
+add('   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);','''   if(soft&&branch.mode&&frac>=branch.begin&&frac<.982&&!(iters&(branch.stride-1))
+       &&branch.drive(s,win,groupRng,invT,price,pressure))++accepted;''')
+add(' if(mainPass&&shortlist)fprintf(stderr,"LOOP ',r''' if(mainPass&&shortlist)fprintf(stderr,"DIVIDE %lld %lld %lld %lld %lld %lld %lld %lld %lld %lld\n",branch.calls,branch.opened,branch.trials,branch.completed,branch.won,branch.simple,branch.quartet,branch.multiple,branch.feasible,branch.charge);''')

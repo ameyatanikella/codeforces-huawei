@@ -1,0 +1,3 @@
+Trellis 175 exact neighborhood comparisons, 93 improved. Small beam comparisons 252. Feasible permutations 151337.
+Move deltas 49667 16989 14880, feasible with slack 30743 9660 4874.
+Chain checks 7665, deep 6729, accepted 7422. Band orders 2697, units 136942.

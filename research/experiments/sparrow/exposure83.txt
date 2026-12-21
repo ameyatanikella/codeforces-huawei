@@ -1,0 +1,30 @@
+22 23-51 varShare +0.684 sd 0.109 0.082 0.120 r -0.236 6->19 dunlin +0.062 19->6 redpoll -0.638
+22 52-75 varShare +0.695 sd 0.140 0.083 0.181 r +0.258 6->19 kagu +0.168 19->6 fulmar +0.116
+29 52-75 varShare +0.531 sd 0.113 0.104 0.181 r +0.382 6->19 kagu +0.330 19->6 kagu +1.059
+22 76-83 varShare +0.618 sd 0.174 0.118 0.262 r +0.605 6->19 spoonbill +0.148 19->6 ibisbill -0.436
+29 76-83 varShare +0.614 sd 0.173 0.120 0.262 r +0.583 6->19 manakin +0.058 19->6 ibisbill -0.465
+22 23-83 varShare +0.659 sd 0.131 0.088 0.170 r +0.178 6->19 kagu +0.134 19->6 ibisbill -0.367
+22 52-83 varShare +0.662 sd 0.147 0.092 0.202 r +0.391 6->19 kagu +0.156 19->6 ibisbill -0.303
+29 52-83 varShare +0.565 sd 0.129 0.107 0.202 r +0.458 6->19 manakin +0.086 19->6 kagu +1.008
+local 150 52 63 reference programs 29
+22 52-63 varShare +0.465 sd 0.093 0.100 0.146 r +0.146 6->19 razorbill +0.117 19->6 fulmar +0.138
+  score  +0.197 +0.418 -0.099 28/66
+  rank   +0.287 +0.640 -0.172 34/66
+  lower bill -0.496 -0.542 -0.222 22/66
+29 52-63 varShare +0.592 sd 0.106 0.086 0.146 r +0.152 6->19 razorbill +0.132 19->6 pochard +0.192
+  score  +0.197 +0.473 -0.249 28/66
+  rank   +0.287 +0.639 -0.302 34/66
+  lower bill -0.496 -0.737 +0.067 22/66
+ high spread score +0.171 28/66 rank +0.018 25/65 lower bill -0.498 23/66
+ low spread  score +0.190 30/66 rank +0.357 38/66 lower bill -0.474 26/66
+local 50 52 75 reference programs 29
+22 52-75 varShare +0.695 sd 0.140 0.083 0.181 r +0.258 6->19 kagu +0.168 19->6 fulmar +0.116
+  score  +0.136 +0.200 -0.042 157/276
+  rank   +0.175 +0.202 +0.038 169/276
+  lower bill -0.158 -0.127 -0.128 148/276
+29 52-75 varShare +0.531 sd 0.113 0.104 0.181 r +0.382 6->19 kagu +0.330 19->6 kagu +1.059
+  score  +0.136 +0.100 +0.127 157/276
+  rank   +0.175 +0.249 +0.033 169/276
+  lower bill -0.158 -0.310 +0.063 148/276
+ high spread score -0.044 135/275 rank -0.047 133/272 lower bill +0.058 138/275
+ low spread  score +0.327 189/275 rank +0.223 175/273 lower bill -0.210 132/275

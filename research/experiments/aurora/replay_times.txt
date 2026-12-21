@@ -1,0 +1,6 @@
+samework lanes different 0 relative time mean med overall 1.0042 0.9956 0.9817
+samework short different 0 relative time mean med overall 0.9962 0.9976 0.9624
+samework base different 0 relative time mean med overall 1.0 1.0 1.0
+fixedcpu lanes different 0 relative time mean med overall 0.9922 0.9911 0.9906
+fixedcpu short different 0 relative time mean med overall 1.0032 1.0011 1.0021
+fixedcpu base different 0 relative time mean med overall 1.0 1.0 1.0

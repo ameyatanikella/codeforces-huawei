@@ -1,0 +1,7 @@
+bondC bondL
+resinA resinH
+orchardC orchardT
+bowV bowM
+briarI briarV
+hingeT hingeF
+lindenP lindenD

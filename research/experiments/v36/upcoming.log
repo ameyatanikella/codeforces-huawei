@@ -1,0 +1,8 @@
+Wed Dec 16 03:12:36 UTC 2026
+clearing
+1
+checkclearing.cpp:13:43: error: subscripted value is not an array, pointer, or vector
+   13 |     if(g<lo[u]||g>hi[u]||g+1<lo[v]||g+1>hi[v])continue;
+      |                                         ~~^~
+2 errors generated.
+Wed Dec 16 03:12:40 UTC 2026

@@ -1,0 +1,101 @@
+--- release.cpp	2026-12-14 17:02:35
++++ release_b.cpp	2026-12-14 17:11:51
+@@ -741,7 +741,12 @@
+  return precedenceBlock(s,m);
+ }
+ static inline void applyBlock(State&s,const Move&m){
+- rotate(s.p.begin()+m.a,s.p.begin()+m.b,s.p.begin()+m.c+1);
++ int *p=s.p.data()+m.a,x=m.b-m.a,y=m.c+1-m.b,t[505];
++ if(x<y){
++  memcpy(t,p,sizeof(int)*x);memmove(p,p+x,sizeof(int)*y);memcpy(p+y,t,sizeof(int)*x);
++ }else{
++  memcpy(t,p+x,sizeof(int)*y);memmove(p+y,p,sizeof(int)*x);memcpy(p,t,sizeof(int)*y);
++ }
+  s.rebuild(m.a,m.c);
+ }
+ static inline void deltaSwap(const State&s,Move&m){
+@@ -1107,6 +1112,7 @@
+ }
+ struct WindowPenalty{
+  static constexpr int forbidden=1000000;
++ bool freeAll=false;
+  int total=0,prefix[505]={
+  }
+  ,LOK[505],HIK[505],D[505],weight[505],multiplier[505];
+@@ -1154,6 +1160,7 @@
+   return true;
+  }
+  template<class Reject>int delta(const State&s,const Move&m,int old,Reject reject)const{
++  if(freeAll)return 0;
+   const int a=m.a,b=m.b,c=m.c;
+   if(m.type==2){
+    int j=m.j,d=c+1,z=-old;
+@@ -1170,6 +1177,7 @@
+   return diff;
+  }
+  void update(const State&s,const Move&m,int diff){
++  if(freeAll)return;
+   const int was=total;
+   total+=diff;
+   const int a=m.a,c=m.c;
+@@ -1178,7 +1186,12 @@
+    refresh(s,c);
+   }
+   else for(int k=a;k<=c;++k)refresh(s,k);
+-  if(total)for(int k=was?a:0;k<N;++k)prefix[k+1]=prefix[k]+D[k];
++  // Only the changed interval requires a serial prefix calculation.
++  // Every later prefix differs from its old value by exactly diff.
++  if(total){
++   for(int k=was?a:0;k<=(was?c:N-1);++k)prefix[k+1]=prefix[k]+D[k];
++   if(was&&diff)for(int k=c+2;k<=N;k++)prefix[k]+=diff;
++  }
+  }
+ }
+ ;
+@@ -1529,7 +1542,8 @@
+  int g=-1;double low=1e5;
+  for(int k:cuts)if(k&&k<N){
+   int x=s.p[k-1],y=s.p[k];
+-  double z=sv(x,y)*s.invQG-.002*rv(x,y);
++  uint32_t e=junction[x][y];
++  double z=(e&524287)*.001*s.invQG-.002*((e>>19)*.001);
+   if(z<low)g=k,low=z;
+  }
+ 
+@@ -1595,7 +1609,8 @@
+     auto weak=[&](int x,int y){
+      if(x==N||y==N)return 0.;
+      double q=res[x]+bid[y];
+-     return q-sv(x,y)*s.invQG+.002*rv(x,y);
++     uint32_t e=junction[x][y];
++     return q-(e&524287)*.001*s.invQG+.002*((e>>19)*.001);
+     };
+     double opt=max({weak(i1,j2),weak(i2,j3),weak(i3,j1)});
+     gain+=min(ceiling,weightR*opt);
+@@ -1690,6 +1705,8 @@
+  if(soft){
+   fill_n(win.multiplier,N,4);
+   win.init(s);
++  win.freeAll=true;
++  for(int u=0;u<N;u++)if(lo[u]||hi[u]!=N-1)win.freeAll=false;
+  }
+  double control=1.0;
+  int feasibleSamples=0;
+@@ -1748,7 +1765,7 @@
+      if(iters&&(iters&8191)==0){
+       control=clamp(control*exp(.10*(CH*.18-feasibleSamples/32.0)),.04,4.0);
+       feasibleSamples=0;
+-      if((iters&65535)==0)win.adjust(s);
++      if(!win.freeAll&&(iters&65535)==0)win.adjust(s);
+      }
+      pressure=scale*.075*.25*control*pow(2.0/.075,u*u);
+     }
+@@ -2734,7 +2751,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27. One instance per process.
++// Multi-Agent Collaboration Routing v27b. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

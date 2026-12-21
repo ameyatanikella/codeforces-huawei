@@ -1,0 +1,6 @@
+exec(open("pulse.py").read())
+exec(open("seal.py").read())
+clean()
+s=re.sub(r'^.*fprintf\(stderr,"PULSE[^\n]*\n','',s,flags=re.M)
+preset("1111111111111111111111",{},dict(ROOM=20,DRAW=1.6,HOPS=16,LENP=326))
+tmp=measure()

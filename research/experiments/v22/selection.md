@@ -1,0 +1,5 @@
+## Additional matching experiment
+
+After freezing v22, I tested a global assignment for ranking arcs. Adding a dummy endpoint converts a path to a cycle. Dropping connectivity allows disjoint cycles, so an optimal assignment supplies lower bounds on replacement costs in this relaxed problem. The expensive version estimates the return path using shortest paths on matched rows. The faster version charges the nonnegative reduced cost of an edge, capped at 0.004. The ranking remains heuristic for a real route.
+
+The fast version gained 1.366 points per 25 over v20 in the selected 40-case development screen. It gained 0.650 over v20 in the separate 97-case confirmation, compared with 0.437 for v22 and 0.723 for v21. A fresh check used a second seed set of 75 primary proxies, 25 alternate profiles and 25 broader shifts. The promotion threshold was a gain of at least 0.25 point per 25 and two paired standard errors over the frozen candidate, with a positive result on the primary proxies, as well as passing the build and validation checks. The threshold is a development decision meant to limit selection noise. It has no official significance.

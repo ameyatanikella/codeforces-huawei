@@ -1,0 +1,17 @@
+altitude   vs v38mean    n=100 899.6875 delta +0.1446 SE 0.1053 grouped SE 0.1485 W/L/T 45/41/14
+altitude   vs v39b       n=100 899.6875 delta +0.0653 SE 0.1217 grouped SE 0.1045 W/L/T 41/40/19
+altitude   vs sundial    n=100 899.6875 delta +0.0644 SE 0.1300 grouped SE 0.1649 W/L/T 39/41/20
+altitude   vs v36d       n=100 899.6875 delta +0.0454 SE 0.1247 grouped SE 0.0892 W/L/T 43/41/16
+sundial    vs v38mean    n=100 899.6232 delta +0.0802 SE 0.1115 grouped SE 0.1047 W/L/T 44/38/18
+sundial    vs v39b       n=100 899.6232 delta +0.0009 SE 0.1199 grouped SE 0.1038 W/L/T 43/38/19
+sundial    vs v36d       n=100 899.6232 delta -0.0190 SE 0.1281 grouped SE 0.1587 W/L/T 44/34/22
+updraft    vs v38mean    n=100 899.7543 delta +0.2113 SE 0.1469 grouped SE 0.1892 W/L/T 49/37/14
+updraft    vs v39b       n=100 899.7543 delta +0.1321 SE 0.1550 grouped SE 0.2095 W/L/T 50/32/18
+updraft    vs sundial    n=100 899.7543 delta +0.1311 SE 0.1612 grouped SE 0.1834 W/L/T 45/35/20
+updraft    vs v36d       n=100 899.7543 delta +0.1121 SE 0.1791 grouped SE 0.1901 W/L/T 49/33/18
+v36d       vs v38mean    n=100 899.6422 delta +0.0992 SE 0.1320 grouped SE 0.1167 W/L/T 40/42/18
+v36d       vs v39b       n=100 899.6422 delta +0.0199 SE 0.1402 grouped SE 0.0976 W/L/T 39/41/20
+v36d       vs sundial    n=100 899.6422 delta +0.0190 SE 0.1281 grouped SE 0.1587 W/L/T 34/44/22
+v39b       vs v38mean    n=100 899.6222 delta +0.0793 SE 0.0859 grouped SE 0.0738 W/L/T 42/39/19
+v39b       vs sundial    n=100 899.6222 delta -0.0009 SE 0.1199 grouped SE 0.1038 W/L/T 38/43/19
+v39b       vs v36d       n=100 899.6222 delta -0.0199 SE 0.1402 grouped SE 0.0976 W/L/T 41/39/20

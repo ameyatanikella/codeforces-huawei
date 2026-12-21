@@ -1,0 +1,2746 @@
+Contest 2291 A   |   Search experiments begun 20 December 2026 UTC
+==================================================================
+
+Use runs.tsv for the exact Codeforces receipts. The displayed total rounds
+each of the 25 individual scores to 0.001 before adding them. Each submission
+has a matching CSV in this folder, a single-file C++23 entry under versions/,
+and a readable solver under research/sources/. The files in versions/ were
+checked with the extra CRLF bytes included.
+
+The reference is the contestant's 913.059 Spinnaker run, submission 402766482.
+Two additional reference runs, 402866368 and 402875153, use the same code apart
+from whitespace and scored 913.222 and 912.915. See history.csv and the source
+routing_915_aggressive.cpp. No original solver was overwritten.
+
+Local measurement
+-----------------
+To reproduce a run, read its b*.sh file and use a fresh output tag in bench.py.
+Benchmarks alternate solver versions in a fixed shuffle. Each candidate sees the
+same inputs and time budget. Score each returned order using bin/scorer. A run
+which checks legality can be shorter than a ranking run. Probe experiments
+start with saved complete routes and measure the extra benefit of a single
+method, so those gains do not imply a change at fixed total time.
+
+For paired.py, the BASE environment variable selects the control. Columns show
+the change scaled to a 25-case set, standard error across generator families,
+median family change, positive families and number of paired inputs. Script
+league.py computes standardized differences from the group median in each
+case, caps them at 2.5 in either direction and averages over related seeds.
+These exploratory statistics share inputs. Only a new panel provides an
+independent evaluation after selecting the best among many candidates.
+
+Panel                 Scope
+crestR3_100           Existing models. Many routes can be solved exactly.
+broad                 High search difficulty, large spread in score.
+mixed                 Varied sizes, precedence and placement restrictions.
+atlas                 Fresh evaluation cases. Distinct seeds and parameter mix.
+
+Methods tried
+-------------
+Sparrow repairs a moving gap between two jobs during a short end phase.
+Jackdaw adds repair moves copied from strong routes seen earlier.
+Rook keeps short, medium and long histories when jobs can move far.
+Martin combines the history with the extra repair phase.
+Swift adjusts endpoint prices and discourages short cycles.
+Finch moves groups selected by the current edge values and their persistence.
+Lark measures recent and longer-run use of each adjacency, and scans several
+possible rotations that include an edge from a previous route.
+
+Through the first seven new entries, Lark led at 913.126. The earlier best
+of 913.222 is higher. The gap to 915 is larger than a single-run comparison
+can plausibly explain. Independent searches often differ in 40% of their links.
+On 50 difficult cases the differences usually coupled nearly all the displaced
+jobs into one component, limiting recombination. A post-run split at the
+longest common subsequence rarely helped. Interleaving this change during
+search made the score worse when done frequently.
+
+Relay simultaneously relocates X to a new slot and Y to the opening vacated
+by X. Its prefix formula passed 18,012 enumerated cost and link comparisons in
+swapcheck.py. The early diagnostic used a hard window check even on proposed
+temporary moves. relayB2.csv reruns all 600 cases with both the score check
+and the corrected hard check when window debt is zero. The final order always
+goes through the original scorer. This move rarely helps after convergence.
+
+Mosaic temporarily contracts persistent runs. Each block retains its true
+duration, input and output totals, available positions and projected DAG.
+The observed benefit was too small to replace the main search.
+
+Custom Invocation used generated 465-agent cases, without submitting the
+benchmark program as a contest entry. The earlier control and repeat varied
+more than the gain from vector instructions or loop unrolling. Raw counts
+and timings are in cf-timing2.tsv. The released entries use GNU G++23.
+
+Further structural tests
+------------------------
+Talon keeps unfinished links from previous repair steps eligible for further
+repair and extends the maximum sequence from 7 to 12 rotations. Crossbill
+uses an extra penalty on frequently seen links to encourage exploration.
+Nightjar gives a continuation a lower priority if it recreates a removed
+link. Raven temporarily discounts unusually weak links in the search score.
+Each stored answer is compared with the unmodified official objective.
+
+differences.py compares saved legal permutations. On broad1, raising the
+reference time from 2 s to 8 s changes 41.7% of successors. The average
+position change is 3.6% of N. The largest alternating cycle accounts for
+57.8% of changed links on average. The 25-case scaled benefit is +1.701.
+
+b13.sh compared price and cooling variants on 2 x 25 new seeds. In heatB
+and heatX, the best standardized change relative to the median was +0.09
+with SE 0.12. None demonstrated a reliable improvement. This screen tested
+many choices, so the best raw difference is especially prone to optimism.
+
+The split neighborhood forms two adjacent ordered blocks X Y. The intervening
+jobs are partitioned into a stable left group and a stable right group. Each
+beam state specifies which agents went to the right and how many slots the
+left group may occupy. Every crossing pair has its token cost updated once.
+Mode 32768 compares that incremental calculation with a full recomputation.
+
+Longer matched comparison
+-------------------------
+In b14.sh, atlasA and fixedB compare 15 arms including the repeated controls.
+The independent panel atlasA contains 50 inputs with a new combination of
+sizes, gain models, risks, windows and precedence graphs. The 50 fixedB
+cases include an overlapping development panel. Both use a 2.5 second
+local budget, calibrated by Custom Invocation. Paired gains over the mean
+of two Spinnaker trials are scaled to 25 cases. SE uses family means.
+
+Method                       atlasA    fixedB    combined       SE
+Early multi-step repairs       .368      .890        .629     .185
+Raven                          .320      .937        .628     .191
+Talon                          .276      .868        .572     .185
+Lark                           .307      .679        .493     .187
+Rook                           .145      .670        .407     .174
+Previous aggressive solver    -.065     -.133       -.099     .100
+
+These values measure local, fixed-budget quality. They do not forecast the
+absolute Codeforces gain. impact.py shows that most measured benefits are
+concentrated on larger inputs with relatively few explicit precedence edges.
+Use paired.py for statistics and differences.py for a cost, gain and risk
+decomposition of two solutions to the same generated instance.
+
+splitB validated 3,578,574 completed partitions against exact cost, score
+change and legality. The strongest configuration added only .0163 per 25
+cases relative to saved Spinnaker routes, with two improvements in 50 cases.
+
+Ranking experiments
+-------------------
+survey.py asks which successor a different search would select when it
+disagrees with an incumbent. Generated references are a longer 8 s search on
+broad and Jackdaw on mixed. choose.cpp fits conditional logit models using
+alternative candidate sets determined without the target successor. It trains
+on one group and measures on the other, then reverses them. For alternatives
+that were available, the full model ranked the realized transfer first on
+36.75% of broad and 33.59% of mixed. The dynamic shortlist ranked it first
+on 21.15% and 19.97%. The two initial candidate lists differ in size. This
+comparison serves as a diagnostic. Confirm improvements with the full solver.
+See choose.dat for held-out results, and radar.py for compact formulas.
+
+teacher.py instruments a randomized sample of failed first rotations.
+When skipped by the existing screening rule, it attempts the repair on a
+copy. For a successful repair in the real trajectory it measures how many
+links survived 32,768 steps later. The generated corpora contain 206,227
+and 215,713 trials. fit.cpp estimates success, immediate improvement and
+retention. The raw observations live under bin/sparrow/trainB and trainX.
+Use gate.py with fitB.dat and fitX.dat to generate the corresponding filters.
+No features from the Codeforces test index or protocol enter these models.
+
+Combining longer repair chains with a temporary cap on link losses
+-----------------------------------------------------------------
+Talon revisits earlier seams in chains of up to twelve repairs. Hawk uses
+these chains from 12% of the main search onward. Raven gives a temporary
+discount to poor links. Kestrel combines these changes. In submission
+402883570 the GNU G++23 build of Kestrel reached 913.363. That is .304
+above Spinnaker and .141 above the separate prior 913.222 run. Kestrel
+and Hawk have comparable standardized results, so these numbers do not
+establish that the entire advantage will hold on unseen cases.
+
+In 100 longer local trials on fixedB and atlasA, the estimated components
+of the early-repair variant's +.629 over Spinnaker were +.048 gain, -.160
+risk and +.741 bill. Raven's +.628 included +1.354 from the bill. Bill and
+risk use a mid-point approximation with the remainder assigned to gain.
+
+diveB and diveX varied the depth and onset of the search on generated
+cases. radarB and radarX converted the prediction model into a priority
+for incoming and outgoing arcs. Better isolated rankings were not enough
+to get consistent gains in the end-to-end experiment.
+
+Further trials
+--------------
+b15 used two short panels for the repair depth and predictive rankings.
+Merlin combines Hawk and Lark. It scored 912.845 in submission 402884514.
+Osprey combines those changes with the discount from Raven and a shorter
+early recursion depth. Control rankings vary materially across seeds.
+shared.py counts siblings and reruns as one family for the uncertainty.
+
+b16 compares logistic screening for repair chains, penalties for recurring
+bad links, precedence-aware proposal selection, and online pressure on the
+token bill. The first 21 jobs of gateB included a timing interruption. Seven
+jobs finished in about 0.55 to 0.62 seconds for a requested 1.25. Do not use
+the raw gateB scores for selection. restore.py in b17 explicitly reruns those
+21 jobs plus the controls on those cases to produce gateB2. health.py checks
+the measured duration of all runs, legality and the hard budget.
+
+Shrike uses a compact logistic model to predict repair success from the
+temperature, time fraction, draw, cost change and two weakest new joins.
+A feedback rule adjusts the threshold to aim for 56% of the previous
+number of expensive evaluations. Its model uses only generated instances.
+Sieve applies the same idea to Hawk, Gauze to Kestrel and Snare to varying
+the maximum repair depth. Twin alternates two trajectories with migration.
+Reply stores successful continuations of an open join and previous failures.
+
+Cirrus decomposes two successor permutations into alternating cycles. It
+can exchange entire cycles or close a fragment with one new transition.
+Dart extends repair chains to two separated pieces with four broken links.
+Both have diagnostic modes which reconstruct the bill and objective.
+The new generated Indigo panel uses independently drawn constraint density,
+windows, gain and risk distributions. Use separate seeds for validation.
+
+The gateB2 rerun replaced 123 timings and retained the other measured
+orders. In the 50 corrected comparisons for gateB2 and gateX, gate:196608
+earned .952 more per 25 than the repeated Spinnaker control, SE .288, with
+36/50 wins. The standardized comparison in league.py had 34 of 48 groups
+above the median. These are discovery results with multiple alternatives.
+
+firstCD exercised Dart and Cirrus with full internal checks. It validated
+1,244,954 swap states and 881,618 whole/partial crossover states. The first
+short exercise indicates that excessive recombination can reduce quality
+even when accepted transitions are frequent. health.py prints durations
+and validity. Prefix it with LOG=1 to also aggregate diagnostic fields.
+
+Osprey and Shrike, results
+---------------------------
+Osprey (402885689) combines the Lark archive, early multi-step repairs,
+relief on poor joins and depths of 5 then 13. It reached 913.443 at 4718 ms
+and 58,200 KB. It beats Spinnaker on 16 of 25, loses on 7, ties on 2.
+Shrike (402885772) scored 912.825. Its local advantage in the gate screen
+did not transfer to this submission.
+
+sieveB and sieveX compare 44 versions on 50 cases at 1.4 s. The basic
+screen applied to Hawk, sieve:0, averaged +1.404 with SE .296 and 38/50
+positive. Goshawk implements this model. Peregrine instead combines the
+screen with Osprey and increases the fraction of proposals inspected as
+the search proceeds. Indigo1 tests both on 50 fresh cases at 2.48 s.
+
+Graft.py continues the Cirrus partial crossover from the one new seam
+with a whole repair chain. Veil gives provisional openings a price based
+on the number of weak edges. It then targets these edges for repair.
+Only actual legal orders are eligible to update the best score.
+
+twinB and twinX give little support to interleaving two separate routes
+on a shared time budget. Single-search Merlin averages +.945 with SE .234
+and 37/50 positive. The highest raw mean among 32 interleaving settings
+was +.656 with SE .263 and 30/50 positive. In replyB, 25 trials of mode
+270 skipped an average 85,454 of 481,473 calls by checking a repeated
+failure. Saved successful moves finished an average 14,643 of 60,782
+repairs. Mode 270 is the basis of Harrier.
+
+The compiler driver now runs each new binary on ex1 before starting timed
+tests. It measures neither time nor score in that step, beyond passing the
+scorer. accounts uses instrumented copies to identify costs at each chain
+level. Use accounting.py accounts to get an average breakdown. The timing
+itself adds overhead. Downstream rankings use the uninstrumented copies.
+Grit measures the value and cost of the mid-search and final dynamic
+programs, beam search, and polishing. Eddy estimates transition likelihoods
+by a soft assignment. Perch learns which previously requested transitions
+are productive. Cairn predicts the error of the open-join price from the
+return of a deeper search, and uses it for future repair prioritization.
+
+replyB + replyX (1,650 scored, 0 invalid) rank the combined filter and
+stored moves first, +1.034 over Spinnaker, SE .311, 31/50 positive. The
+filter alone (all levels) was +.700. Kestrel averaged +.842 over the
+repeated controls. Use pooled.py to split these changes into quality, risk,
+bill, and differences between the actual agent orders. For example, run
+python3 research/experiments/sparrow/pooled.py sieveB,sieveX spinnaker,spinnaker:r sieve:0 osprey_min
+to see that Goshawk gained about 1.115 from quality on this panel while
+Osprey gained about 1.590 from bill savings, partly offset by risk.
+
+Peregrine, 402886868, 913.177 and Goshawk, 402886923, 912.913. Both
+passed 64 local smoke cases and a default-time run, and lexcmp.py confirmed
+token equivalence after reversal of the compact identifier maps.
+Run receipts.py to verify that the local ledgers reproduce the displayed
+Codeforces numbers. The two methods improved less on the judge than on
+the initial development cases. The strongest result remains Osprey.
+
+The first 25 accounts cases included Grit and Grit2, using Goshawk and
+Osprey. The five intermediate prefix optimizations raised the incumbent
+at the time by a cumulative 2.975 and 3.110 respectively. The last pass
+added .082 and .030. These are immediate gains only. To measure the final
+effect, compare with a matched version which spends those milliseconds
+continuing the stochastic search. Weft reuses the prefix sets in a second
+DP which tracks the current token price and placement penalties, with all
+hard constraints checked on the answer. panel.py groups measured results
+by precedence density, placement freedom, instance size and fixed jobs.
+
+indigo1 has 850 valid orders in 17 arms at 2.48 s. The measured time
+range was 2.450 to 2.501 s. Averaging paired siblings of the 25 independent
+families, Peregrine scored +.456 with family SE .193 (19/25 families up).
+Goshawk scored +.432 with family SE .155 (18/25 up). Osprey scored +.351
+with family SE .184. The denser subgroup is 20 samples with at least two
+explicit arcs per agent. Its three respective gains are .085, .141, .113.
+These scores are 25-instance equivalents, local comparisons only.
+
+Island extends the prefix graph with copies placing independent vertices
+at their earliest and latest topological slots. Other modes add prefix
+unions, intersections and adjacent swaps. The moving vertex expansion
+has a useful property. Wherever a vertex can be inserted in a fixed order
+of all remaining jobs, the two adjacent prefix sets are now in the graph.
+A single DP can consider every such insertion. The mask expansion exposes
+further combinations when the selected vertices are incomparable.
+
+Estuary samples alternative routes by propagating Boltzmann weights in
+the prefix graph. Spark prioritizes agents near changed edges. Its active
+set is inspired by the local search discussion at
+https://arxiv.org/abs/1705.01076. Current measures displacement against
+earlier ranks and adds an optional quadratic penalty or encouragement for
+moving far. Prefix sums give the same change without rescoring all jobs,
+and 6,000 random rotations and swaps agreed with direct recomputations.
+
+Latitude measures interactions among scheduling decisions, cooling and
+the repair criteria using antithetic random signs for each generated
+case and trial pair. The experimental random conditions are never used
+to choose a configuration in a contest submission. Outlook records 40
+features at 5% intervals. The two names Accepted and Steps were missing
+from the list of column names in the original analysis script. Added
+them before fitting, checked the 40-feature count on sample records, and
+added the tournament calculation used to assess early selection.
+
+Follow-up tests at the start of Dec 20 UTC
+-------------------------------------------
+In gritB/X, removing the intermediate prefix solves cost .026 with SE .113
+against the unmodified Goshawk control. Dropping both prefix and final
+beam steps, with a later cutoff on the main walk, cost .397 with SE .123.
+The corresponding loss for Osprey was .373. All 1,350 orders passed the
+scorer. On cirrusB/X even the best of the alternative crossover schedules
+lagged the paired sieve:0 control by .144 with SE .146. Keep the standard
+prefix search. Neither the selection effect nor a small positive or negative
+result on the development screens should determine the final decision.
+
+roster.py accounts for repeated use of the same family. On the 250
+comparisons of recent releases through cirrusX, all on 75 distinct families,
+Peregrine was +.942 with SE .180 vs the mean Spinnaker. Its estimated gains
+were +1.83 for empty DAGs and +.09 for 2.8 or more arcs per vertex. Fixed
+Peregrine performed at least as well as tested switching rules based on
+window widths and precedence density, when evaluated on held-out panels.
+
+The Outlook score histories include rare outliers due to the old placeholder
+for the price of an absent endpoint. A forced first vertex has no admissible
+incoming arc. With relaxed intermediate windows, its temporary predecessor
+exposes the placeholder in the residual loss statistics. The same happens
+at the opposite end. Use outlook2.fit with all trajectories and the three
+unbounded negative-loss features excluded. The original outlook.fit is
+retained separately. Candidate seal() gives that absent side a zero price.
+Strand additionally tries a fictitious source and sink in the assignment
+model and lets repair chains continue across the two ends of the path.
+
+Triangle chooses two links of a three-cut move independently from preferred
+arcs. In Hop the stored ideal sizes increase by two. Two incremental integer
+moments identify the extra pair and an independent key checks it. Either
+allowed ordering is considered, even if the intervening ideal was never
+visited. Pedigree labels first discovery and last reinstatement of every
+successor in a final answer. Blink is an eight-lane placement test with
+differential checks against the standard procedure. None of the diagnostics
+are included in contest builds.
+
+The b11 Loom scratch generator was reconstructed from its original loom.inc
+and Swift when the new Cirrus extension was given the name Graft. The b11
+executable, results and original move implementation remained intact.
+
+b18 ended with 9,369 processed routes. All 1,900 routes for the Dart
+experiment were valid. The best Dart arm in the exploratory ordering,
+dart:4, improved by 1.108 with SE .234 relative to Spinnaker. In the same
+comparison the best simple controls were Peregrine at +1.209 and Goshawk
+at +1.115. No clear added benefit of extra cuts was evident.
+
+The corrected race analysis includes all 100 cases and 1,600 trajectories.
+At one-fifth of the time, estimated benefit for screening two trajectories
+was .03 for live score and .03 for the linear fit, with a .22 estimated
+cost for splitting the time. Even perfect prediction gave .38 on average.
+At halfway, best feasible score gave .09 and the fit .12 vs cost .49.
+
+b19 first required a local identifier change in the new Graft experiment.
+The build script now checks the exit status for each job individually.
+Following the change, all 240 short seamCheck trials passed. One run of
+triangle:418817 took .698 s instead of the median .638 s. Use these only
+as validity tests. Loom from b11 used the interval from 31% to 96.7% of
+the anneal. This was recovered from the retained binary.
+
+Ladder and stairs.cpp compare up to seven possible continuations of one
+partly completed chain, recording the original decision and shadow outcomes.
+Training and testing swap the two generated parameter panels. These
+counterfactual experiments never use official score feedback as labels.
+
+Harrier, Oriole and the first 750 paired randomizations
+------------------------------------------------------
+Harrier (402889070) adds a small negative cache of unsuccessful repairs
+and remembers two successful continuations per weak join. It extends
+Kestrel and preserves the four-cut move. On GNU G++23 it reached 913.489,
+4750 ms and 60,500 KB. It gained .430 over the requested Spinnaker reference,
+with 17 higher, 5 lower, and 3 tied test scores. Its sources are kept in
+versions/harrier.cpp and research/sources/solver_harrier.cpp. Oriole
+(402889297) scored 912.508. This was a reversal of their local ordering.
+
+For horizon1, 850 valid routes on 50 cases from 25 independent profiles,
+the mean gain of Harrier over Spinnaker was .345 +/- .20 on a 25-case
+scale. The decomposition of its first repetition against both Spinnaker
+repetitions attributed +.759 to a cheaper bill, -.280 to risk and -.088
+to gains. The local score gap does not predict the exact judge result.
+
+latB/latX use 15 pairs on each of 50 generated inputs at 1.54 s per run.
+Each pair changes 36 quantities by equal and opposite perturbations.
+lat_effect.py, response.py, contextual.py and lat_breakdown.py report
+the slopes, approximate curvature, held-out prediction and cost breakdown.
+A higher fraction of starts copied from the archive cost .197 +/- .051
+points per unit perturbation. A larger initial penalty on cost paid 1.090
+in savings, but gave up .814 from gains and .412 from risk. The net was
+-.137 +/- .040. Delaying the start of longer repairs cost .117 +/- .035.
+All three signs persisted on both groups. A linear predictor trained on
+the other group chose the better member of 54 to 58 percent of pairs for
+the strongest features. These are local estimates under simultaneous
+changes, not predictions of absolute contest scores.
+The combined test of 2200 outputs in weftB/X had no invalid results.
+The most promising setting of Weft had +1.067 over Spinnaker on the
+25-case scale. The Goshawk control on which it is based had +1.074.
+
+New searches and checks
+-----------------------
+In aim.py bits 1 2 4 8 16 32 64 128 change history, extra bill weight,
+repair start, extension allowance, loose boundary, future credit,
+failure expiry and early depth. Bit 256 varies the history fraction
+with time. Bit 512 scales the bill penalty with remaining slack.
+Aim uses Linnet and aimH uses Harrier with capped endpoint prices.
+Beacon separately varies history-based proposals and repair lookups.
+
+Zipper aligns two routes on a longest common subsequence of fragments.
+Each fragment on which they disagree has two possible placements.
+The frontier mask distinguishes the early placements already taken
+from those deferred to the other parent's ordering. Readiness and
+window checks enforce precedence and positions. The objective uses
+the exact charge per order inversion, exact accumulated gain and risk,
+and a linearized ranking for pruning. The output check uses the full
+objective. On 150 generated pairs in horizon1 (crosswidth.py), the median
+number of binary choices was 123 and median peak frontier width 18.
+zindigo tests the incremental charge against full reconstruction and
+independently scores all outputs. Its control is the best in the whole
+local archive for each case, an upper limit on simple route selection.
+
+Heath samples tight but witnessed budgets. Escrow permits unpaid
+intermediate rotations in a chain, and can complete the sequence only
+when the actual bill is at or below the hard limit. Alpine varies the
+interaction between clustered gains, planted links and token prices.
+Tollgate separates the strength of the early price adjustment from
+the overall variability in job costs. Facet linearizes the pair-order
+term around the mean job, applying a temporary rank potential. In
+facet_check.py, all 7200 incremental calculations matched recomputation.
+Zone adjusts the thermal budget at individual vertices or small regions
+according to displacement and costs of the current adjacencies.
+
+Additional screens
+------------------
+signal_check.py applies a shared random sign per family to the paired
+contrasts and ranks the largest standardized improvement from any
+configuration. It is a diagnostic for multiple comparisons and assumes
+symmetric deviations. Island's best variant, 1048576, rerandomizes the
+choice of projected vertices. It gained .231 with SE .116 over Goshawk
+in islandB/X (2400 valid routes), but led on 26/50 families and had an
+adjusted p of .296. Keep it in studyAlpine and studyIndigo for retesting.
+paired_bits.py examines one feature at a time, holding every other bit
+constant. It first averages the matching contrasts within families.
+
+Incline uses paired comparisons of admissible continuation choices from
+Ladder to guide the ranking in a repair chain. It limits how far a model
+can change a priority. It keeps the original allowance to test closure.
+Freeport removes several separated pieces of different sizes. It uses a
+rectangular assignment to insert them into gaps between the remaining
+agents, with every assigned gap used at most once. It verifies both the
+full assignment and components connected by shared gaps. Mode 32768
+checks reduced costs for all assignment edges and verifies tightness of
+all matched pairs against the dual variables. Any change is rescored
+under the actual order-dependent bill and must respect precedence.
+
+front.py refreshes scores.txt only after checking every ledger row,
+the readable and compact copies and the source digest against runs.tsv.
+light.py makes optional use of single-character macro aliases. Run
+lexcmp.py on each publication to check all expanded C++ tokens.
+
+Veil tries to repair the high-loss joins that received search credit.
+All 2200 outputs in veilB/X were valid. The best raw setting gained
+1.094 over Spinnaker with 41 of 50 families positive, against 1.230
+for Peregrine. Relative to its parent Goshawk, the best standardized
+change from 30 Veil variants was +.110 with SE .146 and adjusted p=.806.
+No basis here to select that variant for a new submission.
+
+Change of primary comparison
+----------------------------
+From 04:59 UTC use the highest official result as the active control.
+Harrier at 913.489 is the current high. Siskin (402891823) scored 913.028
+and finished 6 higher, 15 lower and 4 tied compared to Harrier. Linnet
+(402892042) scored 913.270 and finished 8 higher, 14 lower and 3 tied.
+The displayed differences are -.461 and -.219. The current scores.txt
+and vs_best.csv include the full comparisons. The original ledger keeps
+the vs_spinnaker column for historical consistency. Use promote.py on
+unstarted scripts after a new record. paired.py now chooses the highest
+scoring official control included in all its named panels by default.
+
+In originB/X, all 850 runs were valid. Linnet led Harrier by .311 +/-
+.109 (31/50 cases) locally. Siskin gained .190 +/- .132 (25/50). The
+difference between these estimates and the official ranking is another
+reason to validate improvements under multiple input distributions.
+The first 20% of the main search found 20149 of 20172 final connections.
+The two methods arch and dual discovered none of those first connections
+and were the most recent source for only 9 of them. This does not prove
+that they can be removed. Plover tests removing them separately and
+together. Ember compares early samples with a different trajectory.
+
+Zipper reconstructed all 5258 checked paths exactly in zindigo. Of 900
+oracle tests, no result was below the stronger parent. Width 96 improved
+9 of 50 cases with .0167 +/- .0066 extra per 25 in 7.95 ms average.
+Width 384 gave the same average improvement at much greater expense.
+
+Counterfactual continuations
+----------------------------
+Ladder sampled 91459 and 95970 decisions on two sets, with several
+continuations that passed the same local checks. The existing first
+choice succeeded 33.67% and 31.54% of the time. With the short linear
+model fit 8 learned on the other set, the first choice succeeded
+36.37% and 33.95% of the time. The corresponding fractions with at
+least one success among all options were 51.22% and 48.36%. The first
+two original choices found a completion 42.96% and 40.37% of the time.
+That implies about one quarter of failed first choices had an alternative,
+and the second choice recovered about half of those specific misses.
+Incline and Crux test effects on the complete search. Some attempted
+moves may be intentionally redundant because they restore valuable links.
+
+Comparisons with Harrier and further route searches
+---------------------------------------------------
+Harrier is the comparison point for subsequent candidates. See scores.txt
+for current rankings and vs_best.csv for per-case differences. The local
+paired.py and roster.py report differences from the highest submitted
+control that participated in the selected panels. The current control is
+also included twice in new full-solver panels. The historical source of
+913.059 remains available for checking the cumulative change.
+
+Across latB, latX, and latI there were 1,125 antithetic pairs from 75
+families. Increases in archive share, starting cost multiplier, and delay
+before long repairs had standardized coefficients of -.206 (+/- .032),
+-.131 (+/- .028), and -.102 (+/- .026). These regressions explore a large
+region of the Peregrine search, with multiple parameters changed at once.
+Aim and AimH isolate changes on two different cores that cache earlier
+successful and failed repairs. Re-estimate after making a structural
+change. An apparent effect in one range can reverse near the optimum.
+
+Nest draws on the idea of nested exchanges in
+https://arxiv.org/abs/2107.05189. It avoids flipping internal directed
+links. Each step peels a short ordered piece from either end of the input
+interval. It may place that piece at either end of the target interval.
+The inner solution keeps both exposed endpoints and an integer offset.
+Charge a crossing of two sets A then B, changed to B then A, using
+out(B) * pin(A) - out(A) * pin(B). Prune alternative endpoints by a
+small beam. Enforce windows for every piece at the resulting offset,
+and forbid crossing a predecessor. Mode 32768 checks a sample of partial
+solutions against their full costs, edges and feasible placement.
+
+Ford works on arbitrary directed pieces. After placing k pieces, allow
+the current prefix to omit at most one original piece x and to include
+at most one later piece y. The original set of k pieces with this change
+determines the output volume, agent count and available transitions.
+If y is beyond the frontier k, either place k itself or recover x. When
+y reaches k, either recover x or bring a later piece forward. The same
+cases with x = k apply to an unchanged set. Retaining the last piece
+makes the search exact for the linearization of log quality at one price
+within this neighborhood and reach. Every chosen solution is checked
+against the original objective and budget. FORDTEST=1 runs independent
+small-case enumeration, including permutations of nonuniform pieces.
+
+AimB and AimX compared 62 alternatives on each of 50 cases, with no
+invalid orders. The repair limit reduction had the clearest effect
+averaged over otherwise matched options, +.235 with family SE .072.
+The simple reduction of the archive share fell .170 with SE .070.
+This disagrees with the broader signed perturbation experiment on a
+different program. The average includes several distinct configurations.
+Falcon (AimH 63) gained .210, SE .122 with 31 wins. Eagle (Aim 1023)
+gained .428, SE .124 with 33 wins. Both comparisons use Harrier. Eagle
+gained about 2.293 from quality and .834 from risk at a bill penalty of
+2.699. Its improvement over the closer reference Linnet is uncertain.
+
+Beacon scored the actual routes but omitted the final diagnostic counts
+due to a whitespace-sensitive edit. The glowB and glowX diagnostic repeats
+use the same solver with the reporting statement restored. The generation
+script asserts byte equality to the original before that statement is added.
+
+As of 22 new submissions on Dec 20, transfer.py found 106 distinct
+release comparisons with at least 20 shared test families. On the local
+panels of 1.22 s or longer, using matched versions inside a test run,
+48.1% agreed in sign with the displayed official difference. Restricting
+to local gaps above two estimated standard errors gave 16 of 35. These
+comparisons overlap heavily. Neither figure is an independent success
+rate estimate. Keep evaluating structural alternatives on Codeforces.
+
+Of 2700 Beacon trials, all scored successfully. Policy 53 asks for
+archive moves in 5/8 of direct proposals and 1/8 of scanned proposals.
+It was +.443 across 50 cases vs Harrier, but +.450 on the difficult set
+and -.106 on the mixed set vs a fixed 2/8 share. The combined change
+versus that fixed policy was .172 with SE .137. The best adjusted p
+value for any alternative vs 2/8 was .594. Test the effect over a change
+of core solver and across fresh families before drawing a conclusion.
+
+On the saved Harrier routes from originB/X, no option in the 900 Nest
+and 800 Ford evaluations yielded a strict improvement. The direct checks
+included 144,308 sampled partial Nest reconstructions and 88,666 complete
+Ford passes. The independent small-case Ford verification evaluated
+10,671,150 permutations, of which 111,768 were both in the neighborhood
+and admissible. All 740 tests agreed, including nonuniform piece lengths.
+These probes use extra time after the original solve. Do not add them
+as final steps on the strength of these results.
+
+Falcon and Eagle were compacted with single-letter aliases. Their raw
+assembly listings differ from the readable sources. Preprocessing and
+restoring local names left all 46,446 and 44,891 body tokens respectively
+identical. Full local runs were legal on both and 64 smoke trials passed
+per version. The measured maximum resident sets on the 500-agent timing
+input were 43,909,120 and 44,384,256 bytes.
+
+New high, 05:32 UTC
+-------------------
+Falcon reached 913.786 on submission 402894336, 4718 ms and 60400 KB.
+It beat Harrier by .297 with 12/9/4 wins/losses/ties, and Spinnaker
+by .727. It is 1.214 short of 915. The implementation is the sealed
+Harrier repair cache with an earlier onset of deep repair, less tolerance
+of an outstanding loss in the chain, a lower opening cost multiplier and
+a lower rate of archive sampling. The same submitted source is preserved
+as versions/falcon.cpp. For new submissions, each scorecard includes
+the version, submission ID and score of the preceding official high.
+New unstarted manifests now include Falcon twice and Harrier once.
+The 100 inputs for studyAlpine and studyIndigo already include repeats
+of both Falcon and Harrier in the active b19c run.
+
+Eagle reached 913.544 on 402894461, .242 below Falcon with 10/13/2.
+The ember panels compared 20 solver settings on 25 broad and 25 mixed
+inputs. All 1,000 runs were legal, with Eagle at +.012 (SE .150) and
+Harrier at -.112 (SE .169) over Falcon. In the independent early trajectory
+probe, almost all the links that Falcon returned had been used very early
+in a different search. The six most frequent successors in that early
+sample already covered about 91% of the final arcs. This motivates
+changing which links get searched later, based on data from the same input.
+
+Custom Invocation, 05:47 UTC
+----------------------------
+meter.py generated fixed synthetic 465-agent instances in G++23 and
+profiled the annealing part of Falcon on the contest machine. No case data
+was sent or read. Mode 8 is the old scalar loop, mode 0 uses 8 short lanes
+and checks the penalty after each group, mode 4 delays that check until
+the whole interval is priced. The free input skips the test altogether.
+The change in iterations from mode 8 to 4 on mixed, tight and free inputs
+was +10.9%, +6.8% and -3.1%. No repeated runs here. The last figure
+reflects run variability. All eight answers were legal, see meter.tsv.
+Timer fields are samples, with considerable noise from scheduling and cache
+state. The compiler rejected the first benchmark because identifiers from
+chrono and the vector attribute were shortened. The corrected version
+passed a syntax check, the preprocessed token check, and Codeforces compilation.
+
+studyAlpine and studyIndigo
+---------------------------
+All 4,100 runs finished normally across the two new panels (100 inputs,
+50 family groups). Against two Falcon runs per input, family means and
+standard errors on the 25-test scale were -.298 (.081) for Harrier,
+-.373 (.085) for Spinnaker and -.037 (.054) for Eagle. The average
+signed difference of the identical Falcon repetitions, first minus second,
+was -.178. Use the mean of both repetitions in comparisons. The earlier
+positive result for Island mode 1048576 failed to replicate on these panels,
+with -.043 (.120) vs Goshawk. No clear advantage for split archive sampling
+or the turnover schedules. Dynamic aimH:511 ranked near the top by
+standardized scores in both panels at +.22 and +.24 vs group median,
+but the raw difference vs Falcon was only .057 (.061). Its early depth
+depends on the search fraction and it increases reuse later.
+
+Improved timer, 06:06 UTC
+-------------------------
+meter2.py uses 8 implementations in random order on consecutive blocks of
+2,048 proposals within the same run. It measures the whole search loop and
+caps the log ratios of paired times at 29 percent to limit the effects of
+interrupts and periodic reconstruction. There were 2,501 groups on four
+constrained inputs and 706 on the free control. All legal. Individual
+groups explain variation inside the benchmark, not generalization error.
+The first estimate of +10.9% for method 4 was high. The four better
+controlled estimates averaged +.895% for method 4 and +3.09% for method 7.
+The control gave +.46% with SE .60% for method 7. Local blinkA on a
+different backbone gave -.2% with SE 1.7% across 25 inputs for that method.
+Use method 7 in Ibis and Kite. It handles small ranges with a masked
+last vector, tests the maximum allowable debt, sums once per interval,
+and leaves the existing freeAll exclusion in place. The main use of
+the optimization is to give later search methods additional time.
+
+Validation update at 06:14 UTC
+-------------------------------
+Across 127 solver pairs with 20 or more shared family groups, the sign
+of the local difference agreed with the order on Codeforces 56.7 percent
+of the time. In the narrower set of 13 public results available on both
+study panels, the raw family contrast agreed for 62.8% of pairs, compared
+with 53.8% when scaled by each case's standard deviation and 51.3% for
+a rank comparison. These are descriptive figures. The solver pairs are
+correlated. Neither weighting formula guarantees a better submission.
+See transfer.py and portability.py. Exercise the new code on Codeforces
+as well as on synthetic families.
+
+In the hopTest check for the eight-lane evaluator, mode 32775 used
+the selected mask and compared its answers against the original 16-job
+loop. In 40,979,363 calls over 12 inputs there were no differences
+in rejection, or in penalty for a non-rejected candidate.
+
+New order and assignment methods
+--------------------------------
+Fringe allows either ordering to supply the first unused job. A legal
+prefix in a precedence graph is a set containing every prerequisite of
+each of its members. The union of two such sets has this property. The
+two pointers to the first unused job in each order identify the union
+uniquely. They determine the count and output-token sum already used,
+so the next job's token charge is fixed at this state. Each of the two
+possible next jobs needs one continuation value before the incoming edge
+is added. This gives an exact maximum at fixed marginal quality value and
+token price over this family, with strict or relaxed position limits.
+Reverse passes take the union of suffixes and exchange output and input
+roles. The true logarithmic quality term and the hard budget still require
+a separate check. This is not a global optimality certificate. The small
+enumeration independently decides membership by scanning the full two
+lists at every step of each candidate permutation.
+
+Basin splits the route into twelve overlapping rank ranges. It starts from
+sparse utility weights and rank preferences derived from the placement
+limits, direct prerequisites and the current token profile. Alternating
+diagonal scaling draws the incoming and outgoing marginals at each job
+toward their geometric mean, with one unit overall per job and equal
+capacity per band. A diffuse background prevents empty rows. At a finite
+number of iterations the projected masses are only proxies for good
+connections. The diagnostic fixes the current list of proposed successors
+and scores a target arc only when an independent saved route changed it.
+Ranking credit is zero for missed candidates. Predictions are computed
+before the target order is read. The submission solver uses no target data.
+
+Validation of these methods
+---------------------------
+fringe_test.cpp agreed on all 1,984 tests, including 98 with no feasible
+completion. It checked 11,465,784 permutations. Of 27,739 admitted by the
+two-head restriction, 15,837 met the placement requirement as well.
+For 8,018 distinct route pairs in studyAlpine and studyIndigo, testing
+both directions improved on the better input 591 times. A portfolio of
+14 saved orders on each of the 100 cases improved on 17 cases after
+adding these combinations. The average scaled extra was only .02867 for
+25 cases, with the cost of producing all those starting orders excluded.
+A single solve took about .204 ms locally. Test during the main search.
+
+With Basin, on studyIndigo, Spinnaker differed from Falcon on 8,728
+successors other than the terminal one. The original ranking put the
+changed successor first 26.4% of the time. Model 7 of the default Basin
+setting achieved 32.8%. After selecting six settings on Alpine, the same
+model with lower entropy weight (mode 1) reached 34.5% on Indigo. The
+mean reciprocal rank moved from 45.3% to 51.9%. Each incoming target
+outside the existing outgoing list received no credit. The untuned
+setting took 1.7 ms per run locally. This measures predictability, not
+whether the observed changes improve the score. Check the complete solver.
+
+Ibis and Kite
+-------------
+Each passed 64 smoke cases and a 500-job full-budget check. The compact
+bodies matched 46,527 and 46,549 preprocessed C++ tokens after reversing
+the identifier map. Ibis has a CRLF size of 63,440 bytes and Kite 63,434.
+Peak resident sets were 41,795,584 and 41,844,736 bytes respectively.
+Each took 4.68 s wall in the Mac full-budget run. Ibis changes the window
+check in Falcon. Kite additionally changes the failed-repair expiry,
+limits early depth to seven before raising it to thirteen, and increases
+the share of archive-informed proposals in two stages.
+
+In 3,100 paired discovery runs on broad and mixed, Incline 11 led with
++.393 (.169) over Falcon, +.446 and +.339 by panel. A common sign-flip
+test for all 41 configurations put the adjusted one-sided p at .128.
+The training sets share seeds with these panels. Use inclineA on Alpine
+and inclineH on Heath as independent replication. No training is done on
+Codeforces data. The ranking affects which unfinished branch is tried.
+The solver still checks the true objective when it closes the chain.
+
+Measured against Falcon on Codeforces, Ibis 402898004 reached 913.568,
+-.218 with 10 wins, 11 losses and 4 ties. Kite 402898225 reached 913.692,
+-.094 with 12 wins, 12 losses and one tie. The fastest rule on the
+controlled kernel benchmark has yet to establish a higher total score.
+
+For 1,400 runs on Alpine and Heath, every solution passed. Incline 11
+did not replicate the discovery result. The mean was -.118 (.105) on
+the fresh panel and +.138 (.102) overall. Restricting an alternative
+ranking to later repairs (2048) gave +.026 (.077) on the fresh panel.
+Crane tries the original formula on a different solver core, using
+Falcon and its vectorized window evaluator. Treat this as exploratory.
+Ruff uses the low-entropy assignment and the logarithmic estimate
+evaluated on Indigo. The complete search, including eligibility for
+repairs, still uses scores and constraints from the input.
+
+During development the experimental generator for b26 reused the name
+of b19's latitude.py. It is now called inclination.py, with a distinct
+C++ filename and distinct result tags. The archived executable under
+bin/sparrow/latitude and all logs and scores from b19 are preserved.
+The development generator for that executable is no longer present.
+Reconstructed labels in latitude.py let lat_effect.py analyze the stored
+data. Use index 33 for its unverified effect. The three strongest terms
+in latB, latX, latI match the results above. No change to user versions.
+
+Index of paired tests
+---------------------
+matched.py updates matched.csv using the current leader as the reference
+on both Codeforces and local inputs. Keep cases with successful scores
+in a matched benchmark at least 1.22 s long, within 120 ms of the selected
+time. Average multiple replicates in that experiment, compare within
+the same input and experiment, then weight each generator profile once.
+The last four columns give the estimated difference on the 25-case scale,
+the standard error across profile means, and their counts by sign. A
+report can include completed results of a running experiment. Different
+rows compare on different subsets. Local families may not have the same
+distribution as Codeforces, and their standard errors do not cover this.
+The standalone reporting commands in aggregate.py and paired.py both
+default to the highest verified official solver present on every panel.
+
+Spectrum holdout
+----------------
+All 5,100 scored runs were legal, split across four panels. Of those,
+1,600 opposite pairs varied 28 algorithm choices on one shared core.
+Before the last two panels, Vireo's schedule changes were fixed to
+learned screening of repair attempts, scanning several neighboring
+cuts more often and expiring the discouraged continuations after six
+timer ticks. On the 25-case scale the sum of these three main effects
+was +.322 (.071) on Broad and Mixed. On Indigo and Alpine it was +.202
+(.077). Their summed log-throughput contrast was .359 on the last two
+panels, equivalent to +43 percent. This contrast excludes interactions
+and cannot substitute for testing the four program combinations.
+The fitted coefficients from the first two panels predicted the better
+choice among 725 non-tied holdout pairs with 55.94 percent mean accuracy
+across groups. spectrum_summary.py reproduces spectrumReport.txt.
+
+For the fixed configurations alongside Spectrum, averaged over 100
+cases, Kite scored +.114 (.073), Ibis +.083 (.073) and Spinnaker -.627
+(.132) over Falcon. Judge scores remain the test of the 915 objective.
+
+Prism and release checks
+------------------------
+Ruff and Crane both passed 64 smoke checks, an independent full-budget
+run, and a lexical equality comparison for the two representations.
+Ruff used 64,682 bytes CRLF and matched 47,938 preprocessed tokens.
+Crane used 63,457 and matched 46,779 tokens. Peak resident sets in the
+timed check were 43,319,296 and 43,384,832 bytes at 4.69 s wall.
+
+The three-order dynamic program agrees with independent enumeration on
+1,984 small instances including 98 infeasible ones. The test covered
+11,465,784 permutations. Against a stored portfolio, Prism beat the best
+of the three pairwise recombinations on just 27 of 6,469 triples. Across
+100 cases it improved on the best pair in the entire pool on two cases.
+The combined gain over the best saved order went from +.02867 to +.03003
+per 25 cases. Runtime averaged 3.21 ms per sweep compared to .204 ms for
+two orders. Of 12,938 sweeps, 181 hit the 146,000-state limit. No clear
+case for a large runtime allocation at the end. See prismAudit.csv.
+
+Updated primary comparator
+--------------------------
+Ruff, submission 402900709, reached 913.806 after rounding the 25 test
+values. Peak official time was 4,718 ms and memory 61,700 KB. Against
+Falcon it gained .020 with 13 wins, seven losses and five ties. That is
+smaller than the existing timing variation. The original Spinnaker trial
+scored .747 less with 18 wins for Ruff, three for Spinnaker and four ties.
+Starting with b27r, use two runs of Ruff and retain Falcon. Screens that
+have already started keep their original controls. The reporting scripts
+select Ruff where present.
+Crane, submission 402900829, reached 913.621 in 4718 ms with 60400 KB.
+Against Ruff the difference was -.185, with seven wins, 14 losses and
+four ties. Ruff was rank 163 at 06:55 UTC.
+
+After Crane, ceiling.py found 161 ledger versions with exactly one
+score for each test. Adding the best rounded score in each column
+would give 914.521. Restricting to the 69 entries above 912.68 gave
+914.511. This comparison uses only past outcomes, sets no bound on
+new runs of the same algorithms and provides no rule to choose a solver.
+
+Glen searches with reference pieces. Appending the unused pieces in
+reference order leaves a legal topological order. Every remaining
+contiguous run shifts in the same direction by the same offset. One
+minimum upper slack per run then suffices to validate its placement.
+When sweeping backward, exchange the price factors and reverse the
+placement windows. All inversions have already been billed by the beam
+when the later piece went ahead of a skipped earlier one. Charge only
+the newly joined endpoints to finish the linearization. Compare the
+best observed completion to the reference route with scoreF and fullCost.
+
+Quill samples about one in 128 possible roots after the eligibility
+test. It explores that root on a copied route even if it would not pass
+screening. Restore the historical cache, failure table and sampling
+cursor immediately. If selected, run the real repair on the original
+and assert that it agrees. For candidate model comparisons, training and
+validation exchange the Canyon and Lagoon groups. Within each input and
+quarter of the run, rank hypothetical roots and integrate up to the work
+observed for Vireo. Work uses the measured time clipped to 25 microseconds
+plus 0.11 microseconds for call overhead. This is only a diagnostic.
+
+Across 3,200 legal Harbor runs with 50 different uses of estimated
+transition probabilities, mode 67125248 led by .151 on Broad but finished
+-.025 (.162) below Ruff overall. The largest standardized raw-score
+contrast versus Ruff was Harbor 1024, +.116 (.146) with p=.770 from
+joint sign flips across the 50 alternatives. Exempting the current
+successor from the usual penalty gave +.116 (.060) averaged over six
+matched policy pairs, +.207 on Broad but +.025 on Mixed. Retaining a
+stale model after reversing the search lost .117 (.091) on average.
+
+During verification for Vireo the text-only check in check.py restored
+the local alias e6 inside the number 1.e6. lexcmp.py had already confirmed
+token equality for both programs. The checker now parses full preprocessed
+tokens with the same lexer, reverses only entire identifier tokens and
+asserts that the alias mapping is one-to-one.
+
+Direct trials
+-------------
+The Ibis, Ruff, Vireo and Auk solvers form a 2 by 2 comparison. Only
+the latter two use all three scheduling changes from Spectrum. Ruff
+and Auk add the position-constrained arc ranking. For Vireo and Auk
+respectively, 46,949 and 48,360 tokens matched, CRLF sizes were 64,398
+and 64,695 bytes, and both passed 64 local short cases plus a 500-job
+full-budget case. The additional timed runs took 4.70 s each, with
+44,662,784 and 44,384,256 bytes of peak resident memory. The holdout
+tests for those four versions use Canyon and Lagoon, seed zero.
+
+07:12 UTC. The fifty Canyon and Lagoon groups, twenty arms on each,
+finished 1000 runs without an invalid result. Vireo versus Ruff averaged
++.3362 (.0916) and Auk +.2717 (.1534). Averaging over placement models,
+the revised schedule gained .2061 (.0876) but its estimated effect on
+Lagoon alone was .0092. The two individual Vireo repeats averaged
++.403 and +.269. Changes in quality and risk were positive on both and
+changes in the cost component negative on both.
+
+On Codeforces, Auk 402902364 scored 913.524 in 4734 ms and 61680 KB,
+-.282 vs Ruff with 6 wins, 16 losses and 3 ties. Submission 402902266
+(Vireo) had two compiler timeouts, the second following a requeue. The
+site rejected an unchanged retry as a duplicate. No test score exists at
+this point. Keep unscored statuses separate from the scoring ledger.
+
+glenTest verified 550394 completions. On glenAlpine plus glenIndigo,
+with 24 choices and 100 stored orders, arm 4194304 improved the reference
+by .0089 on a scale of 25 tests. Mode 2129920 gained a further .0016
+(.0028) with seven wins and six losses, mode 65600 gained .0019 (.0037).
+Prune planned live variants in favor of recovery during the main walk.
+
+Quill recorded 500106 root probes on 50 generated instances and
+matched every one of 103706 checks against the live choice. Removing
+cache hits left 192442 Canyon and 244499 Lagoon. In each direction of
+cross-validation compare the ranked top subset of probing opportunities
+at equal estimated work per input and quarter. The nine-feature rule
+with a target of positive objective improvement (model 2) gained 47.39%
+and 45.83% clipped reward with 43.11% and 45.16% more positive steps.
+It closed fewer chains overall (90.23% and 91.98%). The expensive
+model 14 gained 73.48% and 64.36% clipped reward. These are immediate
+changes. Neither estimate measures long-run quality. The specialized
+small model is the average of the two sets of coefficients and cutoffs.
+On the controls run with Quill at a different seed Vireo gained +.205
+(.091) vs Ruff over 50 cases. The instrumented solver lost time to probes.
+
+Basin and further controls, 07:31 UTC
+--------------------------------------
+Basin 1 uses a sharper distribution (temperature .065). It increases the
+existing candidate rank by .55 times log(1 + 80 times estimated mass)
+and adds .078 times the same log term times the current unit to the
+incoming rank. A projection is made once at 18.9% of the walk. Against
+Ruff it gained .488 (.146) on Broad and .182 (.148) on Mixed, overall
++.335 (.105) with 34/50 higher. Across 50 options p=.053 in the shared
+sign-flip check. Against Falcon, the direct starting point, it was only
++.137 (.159), p=.797 adjusted. Pipit on Sora applies the same policy
+using the more compact mass calculation. Compare the two against their
+own baselines on Tundra and Prairie before deployment.
+
+regime.py fits a linear choice from nine features of the input.
+On Broad, Canyon and Lagoon together it gained .356 over Ruff in leave-
+one-generator-out validation, compared with .371 from the single default.
+With Mixed added to those three the figures were .270 and .278. Keep the
+fixed choice. The generated sets have no connection with test IDs.
+
+Marsh measures local returns by remembering the last visit to a hash
+of a subset of successors. The hash is used only as a reason to decline
+an otherwise acceptable move. The audit reconstructs the entire hash
+and checks the new successor list independently after updates. Frost
+exploits the fact that a zero sum of nonnegative window charges implies
+zero contribution from each affected entry. When the old sum and the
+net change are both zero, leave the penalty array and its prefix alone.
+Validate after forward and inverse rotations. Use a shuffled sequence
+of 2048-step blocks for the performance comparison. Meter3 is for
+Custom Invocation only and constructs its own synthetic input.
+
+Fringe, Tile, and Flock
+-----------------------
+On 3050 valid outputs over two panels, Fringe mode 2 gained .132 and
+.190 vs Ruff. Combined estimate .161 (.121) with 27 of 50 higher.
+The shared sign check gives p=.709 over 45 variants. Frequent adoption
+averaged -.354 even with 1.74 direct new highs per run. Mode 2 averaged
+22.3 calls and 13.1 adoptions at 4.5 ms cost. Retest it against mode 1
+and unchanged Falcon on new Tundra and Prairie families.
+
+Tile inserts a block [c,d) at a position i<c, shifting the intervening
+stretch right by d-c. That stretch is partitioned into singletons or
+rotated pairs of nonempty intervals. Every pair [i,k),[k,j) adds only
+its internal inversion bill to the main rotation. The suffix beginning
+at j needs the identity of the tail of the last piece. The charge for
+the optimal division at k is independent of the incoming endpoint.
+This leads to O(length times width squared) transitions, with separate
+window and precedence checks. The production audit compares against
+a direct enumeration. Separately, tile_math.py compared the scoring
+identity with an enumeration using minimal closed prefixes over 1500
+random instances and 30888 arrangements. 12557 were legal.
+
+Flock explores permutations satisfying a bound on the separation of
+two inverted pieces in the reference route. Each unused suffix is
+described by its first unchosen piece and a mask of at most k-1 later
+pieces which have already been placed. The bill for skipping a piece
+can be paid immediately. At positive temperature combine uses the
+logarithm of the sum of exponentials. Sampling visits the stored
+suffixes using the corresponding conditional probabilities. At zero
+temperature the same recurrence maximizes linearized score. The audit
+compares the optimum or partition sum with an independent enumeration
+of the permutations of six or seven pieces.
+
+The index now includes three Spinnaker reference runs, with all 25
+raw score differences, and lists unscored submissions separately.
+For Ruff, the three observed total differences were +.747, +.584 and
++.891 points. Excluding each run's largest individual improvement
+left +.5614, +.4553 and +.7221 respectively, using unrounded test scores.
+
+Pinwheel searches cyclic transfers among nonadjacent equal-size slots.
+A partial transfer from block i to slot j contributes O_i times the
+change in the total input price following it, plus P_i times the change
+in preceding output. Sum those first-order terms for the closed cycle
+and add one correction per changed pair of slots, the output change in
+the earlier slot times the price change in the later slot. For 12000
+randomized cycles, pinwheel_math.py agreed with the full charge. A
+nonzero second-order contribution occurred in 11999 of these comparisons.
+
+Preparing b29 and b35, 07:55 UTC
+--------------------------------
+Before running Gradient, limited the fan width contrast to 3 vs 5.
+The original draft's sixth draw would have only four random bits after
+using five 12-bit slices from a 64-bit word. None of the official
+versions used this draft. The two early results sections and the current
+score index refer to Codeforces submissions rather than these probes.
+
+Crescent holds the first legal closure and uses its net gain as a new
+lower bound. It can scan additional options at the same depth. It may
+also probe a further extension above that score. For a saved rotation
+with penalty increase p, the recursive call receives pressure*p - extra.
+Applying the rotation sets the allowance to -extra, so the remaining
+chain has to gain more than extra on top of the saved solution, under
+the current search objective. The temperature allowance is used only
+once. After a failed extension the search restores the move it had held.
+The audit checks its stored charge, edge deltas, penalty, reduced score
+and original precedence test before the real update.
+
+Jetty, 07:56 UTC
+-----------------
+3250 legal orders in jettyB and jettyX. The best scan result, mode
+2097152, gained +.135 (.114) vs Ruff and +.024 (.171) vs Falcon,
+with p=.941 and .979 respectively adjusted across 49 arms. jetty_effect.py
+pairs 16 lower and 16 higher frequency rules. Increasing the share of
+direct sampling reduced the average by .211 on Broad and .178 (.036)
+combined. In the default mode it supplied 16.88% of all attempted steps
+and 10.32% of accepted ones. Double the frequency gave 33.5% and 19.23%.
+The fixed Vireo control was +.391 (.110) vs Ruff here. Across four panels
+with repeated family groups counted once, regime.py gave +.243 (.064)
+for Vireo and +.224 (.065) for the conditional choice with one generator
+excluded during each fit. Continue with a fixed default for generalization.
+
+New compiler checks and official scores, 08:08 UTC
+--------------------------------------------------
+Sora (402908105) twice received Compilation process timed out. Petrel
+(402908276) 913.712 in 4718 ms, 8/14/3 against Ruff. Plume (402908397)
+913.677 in 4718 ms, 12/10/3 against Ruff. The compilation failures have
+no test scores. costcc.py compare measured local GCC 16 with -ftime-report
+in the interval between trialT and trialP. Vireo 10.00 seconds, Sora
+9.26, Petrel 9.27, Plume 9.29. Retaining O3 between State and Band with
+O1 on the rest of Sora used 7.97 s. The wall figures above exclude driver
+startup. Skua uses that combination. Grebe adds the compact placement
+term from Pipit and Avocet also uses Plume's reward model. cc_checks.sh
+ran between trialP and gradientC. All three passed 64 smoke tests, full
+runs, and preprocessing checks. Maximum resident bytes from time -l
+were 43974656, 44597248 and 43778048 in that order.
+
+During b29, spray_fit.cpp initially used a variable named ranges that
+conflicted with std::ranges under C++23. Both the generator and the build
+script now use the corrected version with trainingRanges. No timed run
+had started at that point. No earlier score data was changed.
+The 300 tileAudit runs compared 4153 dynamic programs with 1884396
+enumeration leaves. The separate tileSmoke check produced 240 valid
+orders. Frost checked 7738193 updates and recomputed full cost, quality
+and risk 120869 times. Its zero-penalty shortcut was applicable to 27.97%
+of examined moves and just 11.79% of all the shifted slots. Meter3
+compared the variants in Codeforces Custom Invocation, see meter3.tsv.
+The seven alternatives averaged between -.97% and -.23% across 3531
+shuffled groups of 8 x 2048 proposals on four constrained synthetic cases.
+All five outputs, including the unconstrained control, were legal. Skip
+the update changes for now. Reproduce with meter_summary.py.
+
+Across trialT and trialP, all 1350 routes passed. Versus Ruff on the 25-
+test scale, Plume +.291 (.112), Petrel +.228 (.127), Sora +.197 (.107),
+Vireo +.189 (.103), Pipit +.157 (.110). The direct comparison to Sora
+gave +.093 (.121) for Plume and -.041 (.128) for Pipit. The effect for
+Basin 1 versus Falcon reversed to -.157 (.112), while Fringe 2 versus
+Falcon gave -.049 (.095). Comparisons were made against the mean of the
+two runs of the control whenever repeats were available.
+
+Archive experiments, 08:23 UTC
+-------------------------------
+Skua (402909374) 913.771 in 4734 ms, 10/12/3 vs Ruff. Grebe (402909498)
+913.498 in 4734 ms, 9/14/2 vs Ruff. The timing study changed the compiler
+options used outside the main search. Skua reached every test on the
+first attempt. At 08:20 UTC the best official total was 915.283, the 15th
+was 915.040 and rank 16 was 914.953. The profile showed 913.806 at 164.
+
+The snapshot experiment Ferry asks which side of a historical join to
+move. Each saved path has one rank per job. For the active pair u -> v
+let i=pos[u]+1, j=pos[v]. If u is on the left, the resulting position
+of v after transporting a single endpoint will be i or j. Otherwise the
+choices are i-1 and j+1. For larger groups this is only a predictor.
+Store all history before later inversions and mirror the ranks together
+with the adjacency relation. No position data is shared between cases.
+
+For Canopy, let H(k) be the reward for k instantiations of a particular
+successor link. With a new route temporarily inserted, the cost of
+removing a route is the sum of H(k)-H(k-1) for every link in it. This
+holds independently for a harmonic reward, square root or simple coverage.
+Test the value of preserving uncommon links as well as their penalty.
+The independent Python check covered 3264 route removals in forward and
+reverse directions. The on-line audit recomputes all 17 alternative
+objectives from scratch before any measured comparisons.
+
+Five-policy comparison and new proposals, 08:34 UTC
+----------------------------------------------------
+Avocet 402910520 reached 913.585 in 4734 ms on Codeforces, 7/15/3 vs Ruff.
+The development half of Gradient had 1,200 pairs on 75 families, no
+invalid answers. The leading choices by the predeclared rule were
+more historical proposals, a higher target fraction sent to repair, a
+lower mobility target, more relief for a bad edge, and more frequent
+use of block lengths derived from surviving links. murre.json contains
+the frozen choices. Each source was checked in the time between panels
+B and X. Murre reached 64,334 bytes CRLF and Redpoll 64,304. Both
+passed all 64 smoke tests, a full test, the preprocessed token check
+and a time -l peak resident memory check (41,795,584 bytes each).
+Murre uses the same predictor as Skua. Redpoll estimates rewards as in
+Plume. Codeforces received both sources with GNU G++23.
+
+Until all reserve runs finish, keep results sealed except for legality,
+timing and run count. Separately check the complete versions against the
+primary control on Prairie 1 and Tundra 1, and fresh families Fjord and
+Dune generated with the Heath and Alpine distributions. The smaller
+paired parameter perturbations about Skua in Salmon control separately
+for three flavors of duplicate suppression and four schedules of archive
+usage. Mode 48 measures only retention lifetime.
+
+Loon keeps the higher historical share for late search. It tempers the
+policy contrasts and changes the time at which the history is reversed.
+Dunlin changes only the ranking of repair proposals to Spray model 5,
+selected by the independent offline work comparison. Scoter tries once
+from each endpoint to install a second preferred successor from the same
+older route. scoter_math.py confirmed the installed arcs and the exact
+ordered-pair bill for 28,494 rotations, including 8,332 with an endpoint.
+For a given live permutation, relabeling the current jobs 0 through n-1
+allows testing every other relative ordering for all sizes 2 through 7.
+The later Wake trial uses previous score changes only while solving one
+input. The vote for adding a link is the negation of the vote for giving
+it up in the same sample. Compare positive preference with random choice,
+negative preference, and a treatment using just the number of returns.
+
+Independent terminal links, 08:43 UTC
+--------------------------------------
+Redpoll (402911892) 913.667 at 4765 ms with 13/8/4, and Murre
+(402911863) 913.645 at 4734 ms with 10/10/5 against Ruff. The new
+archive maximum combining the best result separately for each test
+is 914.590 among 169 scored rows. This is a descriptive bound on
+those old trials, never an input to a solver.
+
+Cedar makes a new early walk to 24.8 percent, using an independent
+random seed on each of the six local groups used in Gradient. For
+every legal candidate observed or shortlisted, regress the number
+of terminal orders containing that link out of 54 with a binomial
+logit. Every label comes from a synthetic family. Rotate training and
+evaluation over disjoint sets of three generators each. The predeclared
+primary statistic is mass captured in the first five suggestions per
+row excluding the current link. The final comparison includes coverage
+outside the observed subset in the denominator. Independent trials on
+fresh Prairie and Tundra inputs compare the heuristic effect, frequency
+alone, and the cost of building and ignoring the preference table.
+Use cedar_build.sh, cedar_results.py and the data under bin/sparrow/
+cedardata to reproduce this analysis after the initial measurements.
+
+release_pairs.py - trialP trialT compares each release with the strongest
+included submission, including v38_original and v36d in the table. The
+pieces use the logarithmic mean score on each pair of inputs to convert
+the three log differences back into points. In the first 50 comparisons
+the contribution of cost, risk and quality to Ruff over Spinnaker was
++.5120, +.2352 and -.1830 per 25 respectively. Plume gained -.6172,
++.4213, +.4864 relative to Ruff in the same screen.
+
+Cedar and the held-out treatment, 08:54 UTC
+-------------------------------------------
+All 8,100 Gradient runs were valid. The frozen five-term contrast from
+Gradient had sum +.9585 (.1674) over the tested high-low ranges. It
+remained +.5995 (.1156) on the three separate validation panels,
++.6668 (.2043), +.7559 (.1849), and +.3460 (.1619) by panel. This is a
+sum of main effects, not the expected gain against Ruff. Conditioning
+the design on job data predicted .5924 vs .5963 for the simple fixed
+rule. The signed score gained -.0149 (.0113) by conditioning over the
+72 groups that had informative pairs. Keep a common schedule. See
+gradient_report.txt. On the same 150 inputs the matched means versus
+Ruff were +.242 (.069) for Vireo, +.208 (.062) for Sora and +.170
+(.071) for Plume, while Spinnaker was -.603 (.117).
+
+Cedar study (trained on C,L,B, applied to X,I,H) and reverse respectively
+captured .74194/.71139 with the incumbent list, .85619/.84412 with
+frequency, .86732/.85440 with the first 16 features, .86385/.85164 with
+a compact 10-feature model, and .86634/.85377 with the full 24-feature
+model. The denominator is the number of different terminal successors
+given equal weight per appearance. Existing joins are excluded. These
+are diagnostics, not optimization gains. cedar.dat also has inert
+log-loss and square-error fields for the three manual ordering controls,
+which are not probability forecasts. Use only the top-k results for them.
+The compact forecast takes the average of the two development fits.
+
+Loon 402913140 reached 913.787 in 4750 ms, 12/12/1 vs Ruff.
+Scoter 402913189 reached 913.513 in 4734 ms, 11/13/1. All three b37
+sources passed checks for 64 inputs each, a full-size run, and C++ token
+equality after restoring aliases. time -l reported 41811968, 41762816,
+41795584 bytes resident for Loon, Dunlin and Scoter, respectively.
+
+Initial Salmon comparison
+-------------------------
+All 1,900 routes in salmonP passed. Loon gained .332 (.106) on the
+25-test scale, Dunlin -.057 (.162), Scoter +.142 (.170) against the
+mean of two Ruff runs. Diagnostic mode 0 using Skua's policy actually
+beat the compact Skua on that panel by .468 (.214) despite the same
+intended settings. Salmon 10 gave +.283 (.086) against Ruff but only
+-.009 (.100) against Salmon 0. signal_check.py gives an adjusted
+p of .051 vs Ruff and .990 vs mode 0. The control is critical.
+Keep the joint comparison across panels and the marginal effects.
+
+Dunlin 402914362, G++23, 913.965, 4734 ms, 60480 KB.
+The new reference combines the Gradient phase settings from Loon with
+Spray model 5, which estimates how much objective can be recovered
+for a given amount of repair effort. It beat Ruff by .159 (11/10/4),
+Spinnaker 913.059 by .906 (21/1/3), Loon by .178. Started comparing
+unstarted batches to Dunlin x2, keeping Ruff and the original controls.
+
+Salmon, Prairie 1 and Tundra 1
+-------------------------------
+3,800 legal outputs. On 50 pairs vs Dunlin, Ruff averaged -.181 (.130),
+Spinnaker -.832 (.191), v38 original -1.346 (.265), v36d -1.315 (.260).
+Loon had +.064 (.124), Scoter +.091 (.130). Best of the first 49 was
+31, +.158 (.135) over Dunlin but +.070 (.079) over mode 0. A shared
+sign test did not resolve these differences (adjusted p=.695, .783).
+Observe on two new groups. None of this is sufficient to choose mode
+31 just because it won. All future panels have a second Dunlin. The
+archive across 172 complete entries could add to 914.596 if selecting
+the best observed score in each column. The data is for analysis only.
+
+All three new sources passed the 64 smoke cases and a full-size test.
+Wigeon 64455 bytes CRLF, max resident 52527104 bytes. Guillemot 64487
+and 46809088. Curlew 64370 and 43794432. light.py restores pow before
+using single letter aliases, after a compiler error in the first attempt
+to build Guillemot. All three pairs matched after undoing aliases and
+preprocessing in both checks. Wigeon and Guillemot were submitted at
+09:05 UTC. At that time Dunlin had rank 137 and the 15th score 915.040.
+
+Wigeon 402915594, 913.743, 4750 ms and 62452 KB. Guillemot 402915680,
+913.765, 4765 ms and 65400 KB. They lost .222 (7/14/4) and .200
+(10/14/1) against Dunlin. Neither beat Loon, their direct parent.
+Judging took about six minutes for each. Curlew uses the schedule
+suggested by the lower slope and concentration of rescues earlier in
+the walk. Jacana will repeat that test with the Dunlin scoring rule.
+Lapwing interpolates from a gate emphasizing the immediate objective
+to Dunlin's mixture. Coefficients change once per cooling update.
+
+Rowan
+-----
+A sampled repair starts from the exact state at the root. The ordinary
+child ordering remains in force. Collect all distinct rotations above
+the original debt threshold. Skip nodes with fewer than two alternatives.
+In an experiment with one candidate, journal all writes and give it
+the remainder of this same chain, including its retry if still available.
+Compare success, cumulative improvements and number of links changed to
+the root, never treating the depressed intermediate score as a gain.
+Once all children are measured, the real call follows the live choice.
+The reference continuation must reproduce the score tuple, debt and
+verdict. Label file rows each contain 49 binary floats, see rowan.inc.
+
+The fit subtracts sibling means from predictors and outcome. A list of
+n siblings has total weight one, then shrink each input's contribution
+by dividing by 500 plus its number of lists. The three targets are
+binary success, a mixture of 33% binary success, 55% positive improvement
+capped at 1/4.2 scaled units and 12% link change capped at 10, and
+the same mixture with a penalty of .033 per extra step to a cap of .33.
+Transfer the averaged fits to fresh panels only after offline verification.
+
+The earlier Ladder study showed better immediate repairs on a different
+core. Its Incline live change faded on a new panel, so testing complete
+solutions remains central. Rowan also measures the rescue rate after
+the original first choice fails. Coordinates 0, 8 and 37 now describe
+common proposed joins, common cuts and matching ends of the weakest
+new join. The first-choice models do not get these fields. Use them
+only to diagnose the choice of backup following a failure. All replay
+labels give the child the same possible continuation work, even though
+a second child in the live code cannot spend yet another retry.
+
+Curlew 402917001, 913.734, 4750 ms, 60400 KB, -0.231 (8/13/4) vs Dunlin.
+The displayed Codeforces verdict was read again on the submission itself.
+A sum using only positive half-up rounding on decimal strings is .001 high.
+The protocol value 47.0095002974 lies just above the rounding boundary,
+the same number as a 32-bit float lies below. Rounding through binary32
+is consistent with all 42 displayed totals. Keep the displayed total as
+the record and validate against both versions in reported.py without
+modifying any protocol. Prior totals and raw scores are unchanged.
+Final seed policy: 25 preliminary families each have four independent final
+siblings of equal size in the same family. Details in the official statement.
+
+Salmon on four independent panels
+---------------------------------
+7,750 valid outputs in total. The fastest 1.861 s, longest 1.970 s.
+Versus Dunlin across 100 cases, Ruff -.121 (.079), Loon +.033 (.083),
+Scoter +.142 (.081), Spinnaker -.521 (.113), v38 original -.952 (.150),
+v36d -.907 (.149). Across the two new panels which also had the last
+three releases, Wigeon +.091 (.099), Guillemot +.071 (.115), Curlew
++.055 (.068). The advantage of the best tested option (15) vs Dunlin
+had adjusted p=.405. Versus the mode 0 control the best option (31) had
+adjusted p=.858. Repeating the original is important. On Fjord, scores
+of the two Dunlin runs differed by .139, even with a common seed.
+These differences use the mean of the repeats on each matched input.
+
+The next three solutions use Dunlin as the common parent of the gate.
+All passed 64 of 64 short cases, a full test, the source-size checks
+and both token comparisons. For Lapwing, Jacana and Chough in order
+the CRLF sizes were 64479, 64436, 64505 bytes. Peak resident memory on
+the Mac from time -l was 43778048, 41762816 and 46514176 bytes.
+Submitted Lapwing at 09:24:37. The two-stage rule interpolates from
+Spray 6 early to Spray 5 late. Chough uses the empirical link evidence
+on Dunlin, with a smaller preference than in Wigeon.
+
+Lapwing (402918364) scored 913.726 at 4734 ms, 11 wins and 11 losses
+versus Dunlin. Jacana (402918488) scored 913.908 on the same judge at
+4750 ms, 8/14/3. The displayed .057 gap is within run variability.
+
+On the first try at b43a, the experimental diagnostics stopped on
+p24_s01_N488 of Canyon. All other runs finished but exclude that sample
+set from learning. The first diagnostic turned off an early pruning
+bound in sampling nodes yet left it active in their shadow descendants.
+Repeating a result with a different pruning rule is not guaranteed.
+b43s keeps the identical bound throughout. It also checks each replay
+against the entire token bill, gains, risks, constraints, charges and
+failed move restoration. Preserve the original diagnostics separately.
+The earlier Ladder research does not use the same core or targets.
+
+Chough (402919851) scored 913.817 with a maximum 4765 ms, 8/13/4
+against Dunlin. There was a separate G++20 entry on the account,
+402920183. Keep the two lineages distinct until comparing its source.
+
+On Dec 20 the visible text of 402920183, length 64333 after trimming
+its final newline, gave fingerprint 165385340 matching versions/dunlin.cpp.
+This is a separate G++20 run of Dunlin. Its display was 913.631 and time
+4734 ms. On the 25 preliminary cases the unrounded difference versus G++23
+was -.335 (.157), 6/15/4. compiler.py checks the result separately. Both
+compilers have only one observation on this version so far.
+
+The next two releases compare a model using all 24 features (Gannet)
+with the frequency of observed links alone (Eider). Gannet retains the
+Dunlin gate and Eider uses Loon, as in the Cedar study. The latter pair
+of variants differ in the gate as well as their observation rule. Use
+the matched experiments to infer the effect of each separate change.
+
+Cedar on Prairie and Tundra seed 2, 4450 valid orders in 50 matched
+families at 1.86 seconds. 2750 preference tables built in 14.99 ms on
+average, maximum 69.13 ms. Empirical rule 2056 beat the two Dunlin runs
+by +.383 (.111), 32/17/1, joint sign-flip p=.017 for 56 arms. Relative
+to the identical Loon-based binary with its preference disabled it was
++.205 (.127), adjusted p=.500. The extra marks vs Dunlin consist of bill
+-.234, risk +.718 and quality -.102. Model 0 gave +.320 (.130), while
+32768 fell to +.147 (.084). Normal forward prediction beat its negative
+control on average by 1.116 (.221). Independent validation needed.
+The 50-family means vs Dunlin were -.143 (.117) Jacana, -.154 (.149)
+Lapwing, +.016 (.111) Chough, -.947 (.142) Spinnaker, -1.332 (.192)
+original v38, and -1.399 (.217) v36d.
+
+b43s. Canyon/Lagoon with exact replay on 38,748 lists (151,819 options).
+Both folds completed with 650 valid orders, no anomalous timings, and the
+p24 Canyon run that had failed verified 634 decisions. Immediate repeats
+were 1645 of 21499 and 1564 of 17249. Turnstone, Godwit and Teal all used
+under 64,500 bytes CRLF, had both token checks, a full run plus 64/64
+smoke tests. The peak resident sizes in time -l were 43925504, 41779200,
+and 41795584 bytes. Score differences vs Dunlin on 50 matched families
+were -.158 (.098), -.084 (.129), -.216 (.131). V38 original was -1.487
+(.297), v36d -1.489 (.325), Spinnaker -.935 (.242).
+Model 10 in rowan.dat gave 1.0798x and 1.0839x reward including link
+changes, per attempted decision, but .928 and .889 per measured time.
+For the subset of failed choices with multiple alternatives, scoring by
+model 16 gave relative reward 1.2695 and 1.2499, 1.143 and 1.174 per
+microsecond in replay. This does not give the hypothetical policy the
+same continuation state after a failure. It may lose a retry and see
+newly written memos. Check live with the same clock and all controls.
+
+Gannet and Eider passed 64/64, full runs, checks for the preprocessor
+and restored C++ tokens, with CRLF sizes 64732 and 64480 bytes. Peak
+resident bytes measured locally were 46858240, 48332800.
+Turnstone 402922126 scored 913.570, 6/15/4 vs Dunlin. Godwit 402922191
+scored 913.668, 6/16/3 on the same comparison. Each took up to 4750 ms.
+
+With the local windTest all 15,718,779 window scans and 366,480 stored
+continuation charges matched the original exactly. All 88 outputs were
+valid. For 11 Mac trials, average effect by bit in log percentage points
+was +.521 (.294), +1.869 (.259), +.569 (.356) and -.198 (.442).
+
+The Windows Custom Invocation run (meter4, 465 jobs) covered five synthetic
+families, 1711 randomized complete timing groups, all outputs valid.
+The four average changes in log throughput percent were +.240 (.110)
+for stored charges, +.308 (.160) for singleton calculations, -.265
+(.265) for one-sided scans, +.223 (.152) to skip the horizontal sum.
+Their magnitudes were small. Discard the one-sided shortcut. See
+meter4_raw.txt and wind_results.py judge. The best of all sixteen
+combinations was 11 at +.824%, subject to selection bias. These are
+intervals within the same binary, not standalone compiles.
+
+Eider 402923508 gave 913.553 with a 4750 ms maximum and 9/14/2 versus
+Dunlin. Gannet 402923570 gave 913.714, 4750 ms, 8/14/3. Both below
+the local comparison. Use concordance.py to assess how well pairs of
+different programs on independent generated profiles agree with the
+Codeforces totals. These are descriptive comparisons only. The numbers
+do not enter the solver. Because the scores of nearby versions can be
+very close, compare changes at a group level and also measure the
+specific mechanism that motivates each one.
+
+Rowan b43 (Dec 20, 10:10 UTC). 3950 of 3950 valid. The compact two
+models (2, 11) averaged -.179 (.098) vs no new code and +.006 (.103)
+vs zero coefficient controls. Best signal vs Dunlin among the 41 options
+was +.183 (.098), multiplicity-adjusted p=.519. Over the 50 tests, the
+change vs Dunlin was +.130 (.104) Eider, +.034 (.096) Gannet, +.097
+(.111) Teal, +.048 (.086) Turnstone and +.015 (.104) Godwit. Original
+v38 -1.261 (.179), v36d -1.083 (.145), Spinnaker -.850 (.166).
+
+The final concordance check after full rowanT covered 510 pairs of 49
+G++23 entries. Agreement was 285/510 and just 152/300 for the latest
+25 versions. Partial results earlier gave 147/300. For contrasts over
+three family standard errors, agreement was 44/58 in the full series but
+3/7 in that later group. Distinct pairs share versions and instance
+families, so these fractions do not count independent experiments.
+
+Juniper, backup choices, Dec 20 10:18 UTC
+------------------------------------------
+Dunlin can see the same move from two directions. The float additions in
+the temporary rebates need not be grouped in the same order. The b47a
+experiment discarded duplicate triples, then assumed the backup was a
+different move. This stopped several diagnostic runs at an assertion.
+The first samples are excluded. b47b checks for an alias of the primary
+and uses the real backup credit including any rounding difference. It
+also resets the root retry flag before deciding whether to sample. A
+duplicate of the primary is retained as-is in the live implementation.
+The two independent submissions Stilt and Pochard use the previously
+validated Rowan data. At 10:17 the published 913.965 was rank 138,
+915.286 was first and 915.040 was 15th.
+50/50 runs passed on b47b. 37 duplicates of the primary were counted
+separately. 33 retries required exact credit restoration. The backup
+shadow agreed with the live attempt on 16885/16885 and the comparison
+used 60138 alternatives. Individual base wins were 1653 and 1543. In
+the two directions of held-out testing, option 4 achieved 1.285 and
+1.236 times this rate at the price of 1.177 and 1.197 times the measured
+microseconds. Option 10 reached 1.269 and 1.220. Compare the complete
+solver on Vale and Mesa. Sanderling uses 4 blended with the prior and
+Puffin uses 10. Both matched after restoring aliases, passed 64 smoke
+cases and both had max RSS 41943040. Stilt 41779200 and Pochard
+42090496 also passed these tests. Released entries and verdicts are
+indexed in scores.txt. Stilt 913.508 (-.457) and Teal 913.713 (-.252)
+were below Dunlin, even though Teal won 12 and lost only 9 comparisons.
+
+What predicts the 25-case score? Dec 20 10:32 UTC
+----------------------------------------------------
+Compare ranked versions, using each solver once. A large part of the
+difference over time is between generations. For 800 random partitions
+into 12 and 13 tests, consistency.py gave mean cross-version Pearson r
+of .763 over all 51, .500 over the 22 before Falcon, and .000 over the
+29 thereafter. The last group's observed total SD .120 is similar to
+.122 if the individual case results are permuted independently across
+programs. A version leading on the 12 cases beat their group mean by
+.353 on those 12 but only .012 on the remaining 13 (25-case units). The
+partitions share data. This is a stability check and does not measure
+the stochastic timing variance of any specific version.
+
+The 28 entries Falcon through Teal share every local case of rowanP,T.
+The negative fraction of the token budget spent had r=+.525 with the
+displayed total. With a linear trend in submission order removed the
+partial correlation was +.502. Omitting one version gave .44 to .60.
+This feature correctly ordered 247/378, the local score 192/378. Of 15
+screened measures, the max-absolute-r adjusted p-value was .037 for cost
+and .047 for risk with sign reversed. Related versions and panels have
+shared information, and even adjusted exploratory p-values are optimistic.
+The estimate is descriptive. In particular, cost and risk anticorrelate
+(-.744). Do not deliberately raise risk, and continue to score every
+answer with the unaltered formula. See prediction_plan.txt, predict28.txt,
+consistency51.txt and discovery data discover28.csv.
+
+In the first 25 independent cases (Vale), r for lower bill was .211, raw
+score -.133. This smaller difference is uncertain. Vale is a deliberately
+tight-budget family. Use the prespecified mean over both Vale and Mesa as
+the first concurrent replication, and new versions for temporal testing.
+Do not use a partially written shuffled panel for a matched comparison.
+Pochard #402926476 scored 913.759 and Sanderling #402926570 scored
+913.722. Each beat Dunlin in eight, lost thirteen and tied four.
+
+Puffin 402927767 scored 913.423, 6/18/1 vs Dunlin. Dec 20 10:40 UTC
+standings 138th at 913.965, first 915.287, 15th 915.040. See signals.html
+for the version-level local vs official scatterplot. Rebuild with signals.py.
+The offline page uses complete local panels. Choosing a different group or
+variable makes no network requests.
+
+Additional tests in preparation
+--------------------------------
+Expense estimates how far each single or connected pair can move in the
+incumbent and the reduction of the bill it would enjoy. Predecessors
+and successors limit the destination in the current order. The difference
+between single-agent savings and savings if kept together can select a
+connection to reconsider. These estimates do not modify the answer score.
+Bound checks use a full rotation and recalculate costs and precedences.
+Egret uses this priority, Drongo adjusts the early price if conflicts
+are common and Kiwi combines the early surcharge and a fading priority.
+
+Bond measures the cost of requiring u followed by v in the problem without
+precedence and position restrictions. The relaxed optimal order sorts by
+output length divided by input price. Let F(o,p) sum min(o*P[x],p*O[x])
+over all x. The excess is F(u+v)-F(u)-F(v) plus the positive part of
+O[u]*P[v]-O[v]*P[u]. In the three F terms the contributions of u and v
+themselves cancel. Prefix sums allow each pair to be priced with one binary
+search. bond_math.py agreed on all 5712 directed pairs on 376 small cases,
+143424 enumerated permutations. Starling uses this signal in the existing
+penalty, Dipper changes only the anchor choice, and Robin prices temporary
+links on the live walk.
+
+Bow extends the existing forward join neighborhood to include the reverse
+case. For L X Y R it constructs X R L Y. This needs two rotations and an
+exchange of the two moving pieces, with an extra crossing bill for R and L.
+The inversion check includes L to R. Each arc total replaces five seams.
+The first comparison separates directional choice from choosing lengths by
+the estimated value of the connections left after each removal.
+
+Planned replication
+-------------------
+All 5178 runs of b47 completed with valid answers. On 50 cases,
+4,781,623 alternatives were audited during the main test plus 2,582,659
+in the shorter instrumented check. Live retry success rose from 18.27%
+to 21.27% and 21.51% for the two models. Their combined end score was
++.017 (.087) relative to the unmodified logic in the same executable
+and -.017 (.068) vs Dunlin. Sanderling and Puffin scored +.062 (.064)
+and -.090 (.081) locally vs Dunlin. v38 original -.459 (.120), v36d
+-.629 (.140), original Spinnaker -.274 (.096). All estimates per 25.
+The 50 new cases did not confirm that low bill predicted better results.
+For the same 28 G++23 versions, r=-.015 with 183/378 pairs correct. Mean
+local score r=-.316 with 146/378. The paired bootstrap interval for the
+difference in correlations was [-.106,+.694]. Including entries through
+Puffin, lower bill r=.084 and mean score r=-.110 over 32 versions. These
+estimates don't justify choosing a submission on token cost alone.
+
+Fulmar, Razorbill and Coot were checked at 64554, 64391 and 64428 bytes
+with CRLF and maximum resident byte counts 42008576, 41844736, 43827200.
+Their readable and minified programs matched after preprocessing and
+restoring identifiers. 64/64 legal in each quick check, one full legal
+run per program. The source diff confirms the only change in Coot from
+Dunlin is initprice=.68 in place of .35.
+
+Cross-version evidence on search policy
+---------------------------------------
+architectures.py uses the first 51 publications and tags the two broad
+generations by the repair policy. Early values were recovery 2.18, loose
+bound .50 and credit weight .90. Falcon moved those to 1.63, .34 and
+.82 along with shorter initial delay, lower initial price and an archive
+change. The later 29 versions used that family with further variations.
+A generation flag correlates +.862 with the official total. The mean
+difference +.684 was positive on 22 official cases, negative on two,
+tied on one. The 22 programs in the earlier group cover more than one
+algorithm. The difference between Falcon and Harrier was +.296, and
+Eagle and Linnet +.276. The average of the two direct differences was
++.286 with SE .235 across cases. These associations do not isolate a
+single switch. See architecture51.txt. Narrower continuation screening
+on the earlier core had the same sign in four local comparisons, yet
+the later randomized Gradient screen favored the broader option.
+
+Coot 402929057 (913.477) and Fulmar 402929176 (913.763) were 9/15/1
+and 11/11/3 against Dunlin. Changing only the extra startup token price
+was insufficient to reproduce a judge gain in Coot. See also the fresh
+bill replication on Vale/Mesa in replication28.txt.
+
+Resin and the next controls
+---------------------------
+Kagu changes solely the initial allowance on the continuation search
+from .34 to .50 in Dunlin. Myna chooses between .235 and .50. Macaw adds
+coordination with the depth limit, extension allowance, and partial edge
+credit. Policy choices use two statistics per group of roots from this
+instance. Work is approximated by a constant per root plus a charge for
+each visited state and length of its rotation. The reward is whether a
+chain closed, with an optional adjustment for the change of score and
+window penalty. Exploration probabilities are updated every 256 calls.
+The exploratory trial includes a random policy, one with the learned
+decisions reversed, and fixed quick and broad alternatives.
+
+Resources on Codeforces
+-----------------------
+machine.py compares a version's mean time or memory with its displayed
+total. For individual runs it also removes per-case and per-version means
+from both the resource and the raw points. On the 850 test verdicts
+between Falcon and Fulmar inclusive, the two correlations were .019 for
+milliseconds and .011 for memory after removing means. The 14 runs with
+reported time below 4500 ms averaged -.00274 points (SE .00605) against
+the other runs on those tests. This comparison does not measure the value
+of accelerating the algorithm at a fixed time limit. See machine56.txt.
+
+The new Briar test changes the distribution of the acceptable loss. Each
+proposal retains its own random draw, with the mean draw held constant.
+An optional extra allowance is earned after an improvement and spent on
+the next downhill steps. Its mirror reverses the effect. Neither the
+allowance nor the draw distribution is used for the reported score.
+
+Official and local update through 10:58 UTC
+-------------------------------------------
+On the first independent shared 25 local cases wakeF, score had r=.500
+and ordered 835/1275 pairs correctly for 51 solvers. Mean rank had r=.548
+and ordered 905/1275 correctly. For the 29 from Falcon onward, score had
+r=-.243 with 164/406 correct. Rank had r=.101 and 235/404. See also
+twentynineF.txt. The completed panel scored 2775/2775 legal solutions,
+with 73,735,090 checks of link histories in the earlier quick run.
+
+Razorbill 402930405 G++23 913.827, 10/12/3 against Dunlin and 0.138 below.
+Egret, Drongo and Kiwi came to 64482, 64523 and 64523 bytes after CRLF.
+Each passed 64 smoke runs, a preprocessing match, one full timed trial and
+a resident memory test at 41762816, 41795584 and 41730048 bytes. In the
+quick diagnostic, 147267 sampled movement-price estimates were checked
+against the full permutation. All 996 orders were legal.
+
+Hinge maintains one extra directed arc. Moving either of the two extra
+endpoints frees one vertex to connect to a new gap. The search checks if
+the detached parts can be reconnected into a single path and prices all
+inversions by differences of prefix sums. Every selected change is
+checked against the full constraints. The performance test compares
+candidate width and depth, the treatment of the unresolved arc and the
+share of time spent on the new move.
+
+Ranking robustly on the judge
+------------------------------
+halves.py assessed each method on 400 shared random partitions into 12
+and 13 tests. On the 29 solvers Falcon through Stilt, choosing the best
+sum gives +.009 on the other half, using mean rank -.009, median wins
+-.032, sum of log scores +.008 and capped standardized score -.004.
+These are 25-test equivalents versus the cohort mean, averaged over all
+partitions. The correlations ranged from -.020 to +.008. Extending the
+cohort to 35 through Razorbill gave -.005, -.027, -.040, -.011, -.021,
+with r from .022 to .052. The 400 splits are strongly dependent. The
+hypothetical sum of best outcomes across 191 complete historical entries
+was 914.685. This is not a functional solver or an upper bound on new work.
+
+Upcoming methods
+----------------
+Orchard follows alternating arcs of a reference route and inverses of
+links in the current route. Each resulting cycle has equal sets of
+destinations before and after an exchange. The new transition bias is
+local to one cycle for a limited number of proposals. The annealer
+checks every real move, allowing the cycle to be broken up to respect
+precedences and placement. orchard_math.py found 15575 balanced exchanges
+across 7512 checks of permutation pairs. Test attraction, repulsion, no
+change, and a bias toward the entire reference rather than one cycle.
+
+Pace study. Judge time has little spread and no reliable association with
+the final score within generations. To measure the value of extra search,
+try the same seed and case at local limits .47, 1.88 and 7.52 seconds. The
+last of these serves only as a diagnostic on local generated inputs.
+Use Dunlin, Spinnaker, v38 x2, plus v36d and Falcon. The 56 inputs were
+drawn in advance from eight generators. This estimates local elasticity,
+and cannot turn a particular Mac throughput ratio into an official total.
+
+At 11:12 UTC the experimental name Pipit inadvertently reused an earlier
+Python generator filename. Reconstructed pipit.py with ruff0 plus the
+preserved solver changes. Verified exact byte identity to the archived
+Pipit (114497), Skua (111703), Grebe (114655), Avocet (114715) and Dunlin
+(111968) C++ sources before restarting builds. The original generator
+wording was not recovered. Renamed the pace experiment Redstart. All
+published files and official scores remain unchanged. Use new files
+opened with exclusive creation for further experiment generators.
+
+Redstart estimates how many trials per agent the machine can complete
+and adjusts the target number of changed links. Scaup compares against
+its measured turnover over 131072 trials. Cuckoo adjusts the target on
+intervals without new records. The side-by-side study also runs 63
+instrumented local copies against the same high score and controls.
+
+New judged variants through 11:13 UTC
+------------------------------------
+Egret #402931082 913.572 (7/16/2 against Dunlin), Drongo #402931658
+913.667 (6/17/2) and Kiwi #402932314 913.525 (3/20/2). Average 913.588.
+The mean unrounded difference from the 29 fixed reference entries
+(Falcon to Stilt, displayed mean 913.682) was -.094 (.059), favorable
+on eight tests, behind on 16 and tied on one. Fulmar and Razorbill
+averaged 913.795 with a difference +.111 (.097) on the same comparison.
+Shared solvers and related changes limit the evidence for either strategy.
+As of Dec 20 11:02 UTC the account ranked 139 with Dunlin. First place
+was 915.287. Scores in places 15 and 16 were 915.040 and 914.976.
+
+Matched 51-version comparison, 11:15 UTC
+---------------------------------------
+Across two fresh local panels of 25 each, the version-level correlation
+of local score with Codeforces was +.658. Removing the two group means
+(22 before Falcon, 29 from Falcon) from each variable reduced it to
++.009. The contribution of the two means to the original correlation
+was +.655. The local score ordered 613/638 between-generation pairs
+correctly. The two groups' internal numbers were 103/231 and 259/406.
+Within the 29 versions, mean rank on these 50 cases gave 279/404 and
+r=.434 (two-sided permutation .0215, .0855 after trying five measures).
+The same versions showed negative correlations across the two panels
+for both overall score and rank. Predictor trained on the first 22 had
+r=.291 on the 29, vs .348 for plain score. See projection_results.txt,
+strata51.txt, fiftyone.txt, first22.txt and twentynine.txt. When ranks
+are computed relative to a larger comparison group they can differ.
+
+Across the 100 follow-up cases for the 28 versions from Falcon through
+Teal, lower bill had r=.210 with 213/378 pairs correctly ordered and
+score r=-.012 with 190/378. The raw correlation gap was .221, with
+exploratory 95 percent version resampling endpoints -.239 and +.710.
+See replication100.txt. These observations do not support selecting a
+public submission just for reducing the token bill.
+
+In the Wake evaluation the frequency rule made more requests successful,
+4.194 versus 3.534 percent, and had a +.037 (.030) local score change.
+The reward rule had +.014 (.035). On 50 matched cases, Razorbill scored
+-.039 (.056), Fulmar -.083 (.062), Coot +.030 (.088), v38 -.563 (.112),
+v36d -.522 (.111), original Spinnaker -.275 (.083) vs Dunlin. In the
+second panel only, Drongo dropped .225 (.166) and Kiwi .141 (.175),
+despite the latter's .885 gain due to lower token charges.
+
+Starling, Dipper and Robin passed 64 smoke checks and a full run apiece,
+with 64505, 64436 and 64465 bytes after CRLF. The peak resident sets
+were 41762816, 44318720 and 43778048 bytes. Each source matched after
+preprocessing, undoing identifier shortening and expanding macros.
+
+Ginkgo experimental design, 11:25 UTC
+-------------------------------------
+Across each of 100 local instances, use 32 runs formed from an orthogonal
+16-column Hadamard matrix, a new random permutation and sign for each
+column, and all 16 negatives. Centered main effects are orthogonal to
+all other main effects and to each two-way interaction. The 16 contrasts
+on an instance are computed in paired opposite settings. An additional
+17 runs per instance supply 16 one-at-a-time direct removal effects in
+the final Dunlin context. Compare net points, logarithmic-mean changes
+in components, log proposals and acceptances. Report SE across instances.
+Check all-on vs separately compiled Dunlin for overhead. Disabling a
+choice can leave some maintenance work in place. Feature costs differ
+when compiled away. Positive effects mean the active version is better.
+These are local randomized estimates and do not establish a judge gain.
+
+Starling 402933404, 913.642 and Dipper 402933683, 913.499, both below
+Dunlin. Standings 139th at 11:24 UTC. First place 915.287, 15th 915.040.
+
+Density and held-out comparisons, 11:32 UTC
+-------------------------------------------
+Robin 402934683 913.380, under Dunlin by .585 on 8/15/2. The oracle
+selection per input over 197 complete past runs would have given
+914.696. It is neither a practical solver nor a bound on new algorithms.
+Across 41 related submissions since Falcon, average correlation
+of raw points on random halves was .071. Selecting the best on 12 had
+a +.394 score lead on those 12 but only +.005 on the remaining 13
+after scaling each to 25 tests. Among the most recent 25, correlation
+improved to .231, with held-out +.080 points. See consistency63.txt.
+The split statistics use Pearson correlation on unrounded totals.
+
+On 100 matched inputs from Wake and Juniper with 28 recent G++23
+versions, Dunlin beat Spinnaker by .376 (SE .105) across 51 sparse
+DAGs, .169 (SE .066) on 49 dense. On sparse it beat v38 original
+by .716 (.131) and v36d by .809 (.148), on dense by .298 (.088) and
+.333 (.086). The dense inputs correctly ranked 218/378 version pairs,
+sparse 182/378. The two local rankings showed r=-.143. degrees.py uses
+the manifest only for the count of precedence edges and agents.
+
+Complete repair sequences
+-------------------------
+The existing Reply cache learns how it first tried to fix the weakest
+connection in a successful repair. Gull also learns where both endpoints
+of each of the three initial cuts ended up after the whole sequence.
+Barbet records changed endpoints at every level. Munia records all levels
+and the original pairings restored after aborting an initial rotation.
+For a rotated sequence L B A R the old partner of an end just before
+a moved cut is the head of the next cut, cycling through three cuts.
+gull_math.py enumerated 102410 triples, including first and last positions.
+All 517522 constructible shortcuts installed both desired adjacencies and
+the 269990 inverse rotations restored the input exactly.
+
+Timing incident, recorded shortly after 12:05 UTC
+------------------------------------------------
+The Mac clock advanced about 16 minutes twice during bondL. The seven
+jobs between lines 999 and 1005 and those on 1170 through 1176 were active
+at the two events. All seven jobs in both contiguous groups, regardless
+of observed points or measured duration, will be repeated with identical
+inputs and seeds. resume_lagoon.py retains the original CSV, logs and
+outputs for these jobs and reports the original and replacement data.
+This is before the first 12-submission forward test. A host sleep guard
+in bench.py checks the difference between wall and monotonic time on
+future runs and keeps affected files in a separate folder. Long batches
+use a temporary idle-sleep assertion only while running. The benchmark
+uses seven solver workers as before. No permanent power setting changed.
+
+First prospective block, 12:10 UTC
+-----------------------------------
+All 14 reruns on bondL passed audit_lagoon.py, including checks of the
+original and repeated outputs, with the other 2211 records identical.
+The raw interruption data are in bondL_interrupted.csv and bondL_retries.tsv.
+A variable name in the resumption script was fixed before the new runs.
+The recovered set ranges from 1.879 to 1.947 seconds. Both matched sets
+contained 2225 legal rows. Use the two current CSV files for analysis.
+
+The 12 new G++23 entries Pochard through Robin on Canyon and Lagoon are
+a forward test of a fixed predictor. The negative bill fraction had
+r=-.465 (26/66), mean score r=.369 (35/66) and mean rank r=.396 (37/65).
+The bill effect is opposite the discovery set. The difference in r
+between the first two has version-resampling interval [-1.479,+.435].
+Lower risk had r=.440 (44/66) and quality .386 (41/66). No adjusted p
+below .36. Risk was +.592 and -.052 on the individual local panels.
+Omitting Robin took the score correlation to -.169, the bill correlation
+to -.354, and risk to +.218. In degrees63.txt, sparse inputs were 38/66
+vs dense 34/66. The earlier dense advantage did not persist. Dunlin beat
+Spinnaker by .810 (SE .220), v38 by 1.364 (.259) and v36d by 1.523 (.356).
+Robin lost .509 (.146) due to +.820 from the bill offset by -.594 from
+risk and -.735 from quality. Its Codeforces deficit was .585. Compare
+next12.txt and signals.html. Interactive controls verified on Chrome.
+
+Redstart, Scaup, Cuckoo were 64455, 64488, 64491 bytes after CRLF. Mapped
+preprocessed sources agreed, 64/64 smoke checks and legal full runs. Peak
+resident bytes were 41631744, 43761664, 41877504. Redstart #402939908
+scored 913.699 (8/13/4), Scaup #402939931 913.423 (5/18/2) vs Dunlin.
+
+Exact sensitivity under the assignment relaxation
+--------------------------------------------------
+Quarry reuses a maximum assignment each row of which owns one column.
+The length of arc i to j is the reduction in score when row i takes
+the column from row j. Since no alternating cycle can improve the maximum,
+there are no negative cycles and Floyd-Warshall distances are defined.
+To force one edge pay that reduction plus the shortest distance back.
+To forbid a matched edge take the minimum penalty of the other options
+in that row. Return negative deletion penalty for a matched edge. The
+calculation concerns an assignment, not the full routing objective.
+quarry_math.py checked 3894 forcing or deletion decisions on 231 small
+integer examples, including ties and forbidden links. quarry_audit.py
+checks the actual C++ implementation against enumeration separately.
+Thrush changes the temporary loss discount. Jay changes the choice of
+open connection and the credit for its future repair. Bittern uses an
+assignment with a placement cost to guide sampling and the filter.
+
+A DP over two deferred segments, 12:20 UTC
+------------------------------------------
+Treat a legal route as ordered contiguous blocks. Before introducing block
+i, the jobs already emitted form the prefix of i blocks except for a and
+b, two earlier blocks still waiting. The next output may be a, b, or i.
+The number of occupied places and output tokens can both be derived from
+this state. Store the best suffix value conditioned on that first choice.
+For every block permutation whose change of block index is between -2 and
+R-2, both endpoints included, the DP is exact for a fixed coefficient of
+quality. A backwards scan with price and length exchanged gives the other
+direction. Windows and all precedence edges are enforced. The total token
+budget is checked at the end. stow_math.py matched all 1306892 permutations
+in 362 small problems, 106 improving over the original order.
+
+Measurement on 3150 instrumented local runs, Dec 20 12:30 UTC
+------------------------------------------------------------
+Each of the first 63 programs has an instrumented local copy measured
+on the same 25 Lagoon and 25 Mesa inputs for 1.89 seconds. The current
+sources have no added counters. All traces matched their rescored outputs.
+In the first 22 releases log attempted moves per agent had the largest
+absolute correlation with the judge among the nine measures specified
+beforehand. Correlations were -.499 in 22, -.307 in 29, and -.264 in
+the final 12. Fewer proposals correctly ordered 249/406 and then 38/66.
+Compared across all later 41, the raw association was -.214 (omitting a
+version -.276 to -.175). Local panel agreement was .537, but only .073
+for the last 12. See observeResult.txt, stability63.txt, progress63.csv
+and the new measurements section of signals.html.
+
+The rate of new bests per interval r=.232 and the share of sampled
+window-feasible positions r=.205 on those 41 had correlations of -.809
+and -.920 with log work. After controlling for work the correlations fell
+to .101 and .021. Mean local points r=.054 rose to partial r=.247.
+The extra data are exploratory. A stronger operator costs more per
+proposal, so this does not support deliberately limiting speed. Cuckoo
+#402941042 scored 913.412 (7/15/3). Redstart -.088 (.119), Scaup +.011
+(.140), Cuckoo +.000 (.129) locally vs two Dunlin repeats. Spinnaker
+-.120 (.105), v38 original -.428 (.140), v36d -.530 (.150).
+
+Deferred placement and new judge leader, 12:37 UTC
+--------------------------------------------------
+With Dunlin outputs from Canyon and Lagoon, 600 follow-up calls of .14
+seconds each completed 192396 applications of the deferred-block dynamic
+program. It found zero better solutions. Starting instead from temporarily
+infeasible routes inside the walk on 25 Lagoon cases (budget .79 s), we
+saw 1690 calls across eight options, 1147 legal repairs, and 327 new
+incumbents. Only one improved the record beyond 80% elapsed. Width 12,
+mode 82433 with diagnostics removed in the release, gained +.093 (.153)
+and averaged 3.13 milliseconds per run. Keep only this one as Bushtit in
+the regular comparisons. The larger b58 study is superseded.
+
+Kagu, Myna and Macaw passed 64 short cases each and the long check. Source
+bytes including CRLF 64428, 64506, 64508. Peak memory 41828352, 41730048,
+41779200 bytes. The small Resin audit made 12705321 root comparisons
+with full recalculation, all successful. The local quick comparison on
+13 cases at .67s ranked Macaw higher than Myna, then Dunlin, then Kagu.
+Codeforces Kagu #402942182 914.101 (+.136, 13/9/3 vs Dunlin) raised
+the displayed best to rank 121. Leader 915.287 and 16th 915.003 at
+12:36 UTC. Vs Spinnaker +1.042, 20/3/2 with paired case SE .315. Vs
+Dunlin the SE was .144 and the unrounded lead falls to +.056 excluding
+the largest win, -.014 excluding the two largest. No cases are removed
+from the decisions or any solver. Myna #402942204 913.392 (7/15/3 vs
+Kagu). Against Kagu, each new experiment will include Dunlin in addition
+to the earlier controls. Equal proposals will have separate binaries.
+
+Pitta tests the full .70 credit allowance. Potoo starts with Kagu's .50,
+phases down to .17 on the first branch, and uses .64 on the retry. This
+allows a wider search for an alternative when the first option failed.
+
+After Kagu, split68.txt repeats halves.trial for 400 random splits
+of judge tests (12 to rank, 13 to evaluate). A selection by sum of
+points gained .209 on the holdout rescaled to 25 tests for Falcon to
+Myna (+.216 correlation between halves). With Kagu omitted it gained
+.027 (correlation +.132). Selecting by rank yielded .019 and -.006.
+The time of this rerun was 12:40 UTC. See signals.html.
+
+Cross-panel measurements, Dec 20 12:44 UTC
+--------------------------------------------
+resample.py tests local comparisons under repetition and transfer.
+Use the whole 25-input group as a unit for every split. Keep two
+seeds of a common generator in the same group. Include the local
+observation copies only for observeL and observeM. Across 250 inputs
+for 28 versions, the 26 balanced splits correlated +.074 between
+halves for mean points, +.225 for rank and +.876 for negative bill.
+Their correlations with the judge were -.038, -.113 and +.460.
+In the 100 input subset shared by 41 versions (bondC/L, observeL/M),
+lower cost correlated +.498 for the original 28 and -.406 for the
+next 12 after Stilt. The corresponding score correlations were -.089
+and +.533. See split_local250.txt. The 100-case analysis reuses inputs
+from the first prospective comparison and includes further same-family
+seeds. Keep the scheduled comparison on the six original panels.
+On the same 100 cases, measure contributions by the logarithmic mean.
+For the latest 12 in this analysis, the three with the lowest cost vs
+the three with the highest cost gained .916 from the bill but lost
+.334 from risk and .759 from quality. Judge difference -.174. See
+coupling100.txt. Over all 41, one point gained from the bill was
+associated with .338 and .759 lost to the other two components.
+Repeated copies at the same budget and seed on 250 inputs indicate
+Dunlin's uncertainty due to timing alone at 25 inputs is .183 SE.
+See precision250.txt for an iid approximation assuming similar cases.
+
+Macaw #402943311 reached 913.741 (6/17/2 versus Kagu). On the full
+25 Alpine inputs, Myna and Macaw scored -.063 (.186) and -.168 (.115)
+relative to Kagu. Kagu exceeded two Dunlin runs by .010 (.175). The
+whole 50 cases include Heath. Aggregate after both panels complete.
+
+Two-block dependency repair
+---------------------------
+When an opening rotation AB -> BA is blocked by dependencies, every
+inverted arc has its source in A and target in B. In the new permutation
+put all targets in an interval [i,j) and all sources in [j,k). Swapping
+these intervals repairs every inverted arc. Reject a second rotation that
+inverts any other edge. The same fast scan for precedence applies even
+though the intermediate route is illegal. Crossing arc ranges follow from
+the shorter block of the opening. Use the original draw to check the two
+moves together or try to complete the resulting legal rotation as a repair
+chain. Rejecting the whole chain undoes the opening at once. Test on saved
+synthetic inputs with both individual and combined searches. The Python
+check in barrier_math.py matched 255482 attempted two-rotation exchanges,
+11510 legal outcomes, of which 8066 changed the original route.
+
+Orthogonal experiments around Kagu
+-----------------------------------
+Hemlock uses 32 programs per case with randomized sign and order across
+pairs. Each has its opposite, with orthogonal main effects. Run also the
+same binary at the current Kagu settings. Freeze observations after 50
+inputs, then check on the new Spruce and Birch cases. The designated
+contrast combines increases in historical link requests in quick and fan
+proposals, more root continuations, a lower motion target, more discount
+for a single poor link and greater use of coherent blocks. Also select
+the four largest absolute standardized effects on the first 50 and keep
+their signs. The sum across factors is a diagnostic. Interactions matter.
+No official data enter the design or the proposed coefficients. New
+candidates Seriema (deeper and earlier continuations), Grosbeak (increase
+historical links on the quick path, reduce on fan) and Fantail (on hitting
+an already-present edge, continue along the path to a disagreement).
+
+Alternative weighting, Dec 20 12:57 UTC
+----------------------------------------
+The cases on which Dunlin beat older programs most decisively got up
+to three times the weight of the cases with the smallest improvements.
+On the first 27 programs from Falcon through Teal excluding Dunlin,
+this scored 178/351 pairs on 250 generated cases with correlation .001.
+Plain points had 184/351 and .001. Reversed weights 179/351 and .002.
+For the 12 versions after Stilt on 100 generated cases, corresponding
+values were 44/66 r=.523, 43/66 r=.533 and 46/66 r=.501. Increasing the
+weight of cases with high lift raised the agreement of the two local
+halves from .676 to .774, but gave little change in the judge result.
+See lift_weight250.txt and the before-analysis plan. signals.html is
+updated through Macaw. The live links to 28 and 12 entries retrieved
+the correct case counts and cost correlations in a local browser check.
+
+Resin complete at 12:58 UTC
+----------------------------
+All 6147 tasks returned valid solutions including the small audit. Paired
+over 50 generated cases against Kagu were Dunlin -.0265 (.0912), Myna
+-.0927 (.1002), Macaw -.1304 (.0672), v38 original -.4598 (.1223),
+v36d -.3906 (.1755) and Spinnaker -.1551 (.1232). The rate of successful
+recoveries correlated only +.081 with score over 46 experimental arms.
+Success per unit work +.320, proposals +.300, number of successful
+recoveries +.329. Alpine vs Heath correlation of program scores +.317.
+Cross-panel rate of successful recovery per unit work to score +.382
+and +.186 vs +.153 and -.110 for success rate. See resinSurrogate.txt.
+The 14 adaptive methods on average gained .0066 (.0301) vs random,
+.0353 (.0239) vs inverted, but lost .0719 (.0766) vs the control
+within the same binary. High-effort variant 512 scored -.2225 (.0980)
+versus control arm 8192 even though the corresponding official release
+Kagu beat Dunlin. The local fixed-control variants keep extra counters.
+Do not treat the official lead alone as evidence in favor of that change.
+The interim 100-case score analysis (Bond and Resin) ranked 49/66 pairs
+using quality alone, unadjusted permutation p=.036, adjusted p=.101
+for the five monitored measures. This is an intermediate finding on
+the same 12. The original plan calls for the extra two Quarry panels.
+
+Assignment audit, Dec 20 12:59 UTC
+-----------------------------------
+The separate Python check had 231 assignments and 3894 decisions.
+The actual C++ implementation had 568 cases, 12670 membership checks,
+5854 finite differences. Each compiled candidate passed 64 short cases
+and one full timed trial. Thrush, Jay, Bittern respectively 64402,
+64426 and 64541 bytes including CRLF and 48119808, 49414144 and
+51134464 bytes maximum resident. The expanded source tokens matched
+in both comparisons. Codeforces accepted Thrush #402945392 and Jay
+#402945429 for judging. The later barrierCheck pilot returned 336
+valid routes with 1806459 internal consistency checks across 16 cases.
+
+Paired move pilot and judge update, 13:06 UTC
+-----------------------------------------------
+The Barrier full-integrity audit tested state transitions and undo on
+1806459 occasions, including every successful operation in diagnostic
+mode. Slow versions hurt performance in the .65s Broad screen. In the
+separate .79s Mesa screen, configuration 260 gained .296 (.096) and
+132 gained .327 (.160) over Kagu on 25 inputs but Dunlin gained .334
+(.155) and the inert copy .116 (.145). Test Manakin (260), Lorikeet
+(132), Jacamar (388 on Dunlin), plus 17 variants on 100 other cases.
+An attempt at a repair need not be unique. The column headed 'unique'
+in the original log counts openings, regardless of prior occurrences.
+
+Thrush #402945392 913.321, Jay #402945429 913.530. Both 9/15/1 vs Kagu.
+As of 13:04 UTC Kagu was 122nd, leader 915.287, 16th 915.003. ceiling.py
+with 205 complete archives saw 914.698, confirmed both before and after
+rounding through binary32. This is a descriptive comparison of outcomes.
+There is no mapping from official test identities to decisions in the code.
+
+13:36 UTC, follow-up and observations
+--------------------------------------
+Bittern #402946558 scored 913.659 and went 7/15/3 vs Kagu. Standings
+at 13:27 UTC were Kagu 914.101 (122nd), leader 915.287, 16th 915.003.
+A 1054-second jump between monotonic and wall clocks interrupted seven
+jobs in quarryW. The guard in bench.py isolated each under
+bin/sparrow/quarryW_suspended, repeated it with the same input and
+seed and kept only the complete trial. The job list is otherwise fixed.
+
+On 2050 observations of 41 releases in observeL and observeM the mean
+increase in the saved score from 55 to 90 percent of annealing was 88.129
+and 20.709 respectively in 25-case units. Of that gain 92.97% and 84.06%
+came from observations where the best legal value at 55 percent was
+still the starting one. This can be severely misleading about when the
+best work actually takes place. Mean local rank at 76 percent gave
+r=+.226 and 493/816 untied pairs, final rank +.055 and 389/817, but the
+two panels had correlation -.033 at 76 percent and +.270 at the end.
+See checkpoints63.txt. Repeat checkpoints.py fixed at equal attempts.
+Cove tests learned charges for repeated violations by the same agent,
+global feedback from feasibility and a combination of the two policies.
+Dovekie, Grackle and Warbler are modes 0,1120 and 65 with counters removed.
+Maturity estimates the count of actual new successors preserved for
+several batches. Compare live counts to expected survival given changes
+at installation. Control temperature with the discrepancy in opposite
+directions in Bunting and Redwing, and repair effort alone in Brant.
+
+13:44 UTC. First replication with 150 matched inputs
+----------------------------------------------------
+Quarry completed all 4500 solves and 1500 sensitivity traces. The seven
+replacements verified against the scorer with durations 1.8931-1.9078
+seconds. Against Kagu on 50 inputs Thrush -.137 (.111), Jay +.093
+(.167) and Bittern -.018 (.134) in points per 25. Dunlin -.0019 (.0710)
+against Kagu on all 100 Resin and Quarry cases. On the same 100 cases
+Spinnaker -.4626 (.1030), v38 original -.7845 (.1291), v36d -.8225 (.1780).
+Across 150 matched inputs (Bond, Resin and Quarry) in 29 prior and 12
+later programs, correlations to official score were lower bill +.474
+then -.492, lower risk -.273 then +.193, quality -.423 then +.558,
+local score +.151 then +.194, and rank +.080 then +.284. In the 12,
+the permutation check for quality gave p=.0685 and max-p=.150. In
+all 41 averaged together rank ordered 473/819 and score ordered 451/819.
+This new slice is in signals.html and was verified in Chrome. No reliable
+single component of the objective to optimize in isolation has emerged.
+The next 12 and combined 24 are still pending.
+
+In the same groups removing Dunlin as control, relative edge agreement
+with Dunlin vs Spinnaker, v38 original and v36d gave r=-.012 then +.733
+with 198/378 and 52/66. Omitting one of the 12 kept the result positive
++.678 to +.782. This correlation reversed when tested on 50 other cases
+and separate instrumented builds of the same programs. Values there
+were +.072 for the 28 and -.364 (20/66) for the 12. No releases are
+selected by edge agreement. See geometry150.txt and geometry50check.txt.
+
+Gull, Barbet and Munia checked at 64507, 64520 and 64497 bytes including
+CRLF and peak resident counts 41828352, 41795584 and 41779200. All
+three had matching preprocessed tokens, 64 successful short tests and
+one full run apiece. Gull #402950171 and Barbet #402950218 queued.
+swingTest has 300 valid answers including 100 instrumented walks.
+The analysis originally imported v36/predict.py through an edited path
+and compared scaled and unscaled running bests. After correcting both,
+all 129 snapshots per walk validated against the original score files.
+
+Verified results through Munia, Dec 20 14:07 UTC
+------------------------------------------------
+Gull #402950171 reached 913.617, Barbet #402950218 913.428 and Munia
+#402951298 913.709. Against Kagu the counts were 6/18/1, 7/14/4 and
+7/14/4. Kagu still leads at 914.101. At 14:01 UTC the standings showed
+rank 122 and first place 915.287. Among 53 post-change versions from
+Falcon the observed SD was .155 versus .126 after shuffling the scores
+within each judge case independently. Thus .340 of the observed variance
+was left after that adjustment, with considerable uncertainty. For the
+24 most recent versions without Kagu, selecting on 12 random tests gave
+little improvement over the cohort mean on the 13 held aside. Exact
+recalculation in all_splits.cpp scheduled for the start of b60.
+The difference between halves is evaluated on the same preliminary set
+and cannot estimate any shift of the input distribution in the final set.
+
+Brass stores the discount for a weak link in the high half of the table
+of link values. The discount is used only for search. The score, gain,
+risk and cost still use the original numbers. The diagnostic compares
+the temporary price and the real deltas against the prior functions.
+Swallow uses this price in the preliminary pass. Merganser uses the same
+lookup in the chain only, and Rosella drops the rough bound in the chain.
+
+Olive estimates opportunity prices for each origin and destination
+using a scalar variance on each side. Given a link with unexpected value
+e and estimated variances a and b, adjust the two endpoints in proportion
+to a*e/(a+b+R) and b*e/(a+b+R). R is larger when the link repeats or
+the error is very large, depending on the treatment. Shrink both estimates
+towards the source model. During a reversal Woodcock exchanges the price
+offsets and uncertainties of the two directions. Waxbill discounts
+repeated sightings and Darter reacts faster to new partners.
+
+Final Ginkgo comparison, Dec 20 14:09 UTC
+------------------------------------------
+6100/6100 complete results, with 3200 randomized masks and 1700 full
+or single-omission runs. In the mixed masks the gain per 25 tests from
+the cut archive, reversal, temporary relief on weak links, endpoint
+pricing and scanning four possible gaps was +.257, +.204, +.191, +.112
+and +.106. Each effect remained positive but smaller in a second group
+of 50. Removing each from the full solver estimated only -.005, +.044,
++.210, +.141 and +.130 for the same five gains. The first 50 signatures
+identified the five strongest interactions by magnitude of their t ratios.
+In the second 50 their mean gain in the direction predicted was -.008
+(.019). The prespecified joint effect of temporary relief and adaptive
+prices was +.079 (.102) and +.080 (.040). For complete results and
+pairwise effects see ginkgo100.txt, ginkgoRepeat.txt, partInteractions100.txt
+and interactions100.csv. Ignoring program timing could give the wrong
+choice. Gull, Barbet and Munia averaged +.087, +.104, +.117 vs Kagu on
+these 100 inputs but lost .484, .673, .392 on the preliminary judge.
+
+Dec 20 14:11 UTC. All 5,200,300 ways of choosing 12 judge tests led to
+the same winner on both halves 65.79% of the time among runs 52-75,
+but only 0.19% without Kagu. The respective mean gains on the other 13
+were +.365 and +.023, scaled to 25 tests. All 8 comparison pools had
+zero ties on the selection side (splits75.txt). This measure describes
+the 25 preliminary cases. It cannot establish a causal effect for the
+.50 continuation threshold. Manakin, Lorikeet and Jacamar passed 64
+short checks and a full run each, 64570, 64586, 64586 bytes with CRLF,
+41730048, 41762816, 41746432 bytes resident. On the 15-input Brass check,
+267218050 packed charge calculations matched. At normal strength the
+price changed rejected candidates into passing candidates on 1.9470%
+of all inspected gaps versus .0885% going the other direction. The
+Cove pilot returned 475 valid outputs and 153581 full recalculations.
+
+Dec 20 14:16 UTC. Updated the historical local comparisons in matched.csv.
+A fixed list of input folders in transfer.py excluded Willow and Aspen.
+Now include all generated folders with a manifest. No individual study
+used that list and no official scores changed. On 200 profiles (225 local
+cases) Kagu minus Dunlin was -.024 SE .045, 90/89/21, but the Kagu lead
+over Spinnaker was +.522. See leads225.txt. The same difference vs Dunlin
+on sparse graphs was -.099 (.065) and dense +.058 (.059), exploratory.
+The mean and spread of old control scores and their relative advantages
+can be used to give more weight to similar validation cases. But moving
+the distribution closer to the historical controls changed the accuracy
+of pair comparisons among 41 programs on 150 inputs from 451 to 457 out
+of 819. Average rank was 473/819 before adjustment. See mixweight63.txt.
+
+Upcoming structural changes, Dec 20 14:19 UTC
+---------------------------------------------
+The temporary loss model credits a costly link while a better match is
+still being sought. Talus compares using this price across move types
+in the same search. Ibisbill is the experiment that skips the simultaneous
+inward move. Spoonbill corrects both endpoints in that move and also uses
+the same prices for the two-cut exchange, four-cut exchange, propagation
+of dependencies, independent rotations on each side of a pivot and the
+optional transition to an improved path found by the prefix merge.
+Hawfinch removes both the simultaneous inward move and the intermediate
+prefix merge, retaining the corrected prices for all other moves.
+Sorrel avoids granting a second continuation credit for a link whose
+loss is already partly offset. Compare the amount already offset, half
+of it and the opposite sign. Observe how often the change affects the
+pruning test and whether the number of moves that ultimately close a
+chain improves per proposed root. The user goal is a score gain, so the
+primary outcome remains points after the full timed run.
+
+14:25 UTC Dec 20. Paired repair results
+---------------------------------------
+Manakin #402953437 scored 913.935, 9/13/3 vs Kagu. Lorikeet #402953501
+scored 913.813, 7/16/2. Jacamar #402954364 was queued at 14:20:32.
+The standalone mean differences versus Kagu across 100 cases were +.0147
+(.0692), -.0205 (.0729), +.0221 (.0896), respectively. All 3000
+measurements returned valid routes. The first 50 ranked Jacamar first
+and Manakin last, the other 50 ranked Manakin first. Within 16 active
+experimental settings record count correlated .984 across the two
+panels of 50 and wins per proposal .996. Their correlation with the next
+panel's score was -.560 and -.566. Switching which panel was first gave
++.145 and +.114. The active variants' actual local scores correlated
+-.132 over the two halves. No selection on these counters. Full data
+in barrier100.txt, barrierTwo.txt and barrierProxy.txt.
+
+The next active test changes a whole cycle of links. Complete the
+incumbent and a historical route with a dummy node. Follow the second
+route's successor then the first route's inverse until returning to the
+starting node. This is a permutation cycle. Its changed destinations
+balance exactly, even when installing only a part of the full set of
+differences between the two paths. The new prices affect proposals
+only. Actual routes must still pass the ordinary tests for windows,
+dependencies and budget. The construction passed checks on 7512 paths
+and 15575 balanced exchanges.
+
+Dec 20 14:28 UTC. Whimbrel, Swan and Goldcrest use 64548, 64551 and
+64551 bytes including CRLF. All had matching preprocessed tokens, 64
+correct smoke tests and legal long outputs. Maximum resident memory
+was 41730048, 44056576 and 41828352 bytes. Whimbrel #402955006 queued
+at 14:27 UTC. The standings at 14:28 UTC show Kagu at 123 and a lead
+score of 915.287. Among the 17 inputs for the price consistency check
+there were 435 complete validations of four move types. None of the
+swaps landed in the one-in-37 sample, so the next run covers every
+accepted change of these five kinds during the active adjustment.
+Repeated local Kagu runs on 250 matched cases estimate a standard
+error of .177 at 25 independent cases from timing alone. Dunlin
+estimated .171 on 400 matched cases (precision550.txt). A difference
+under .1 would take about 600 independent cases for 80% power at .05
+under an approximate normal model even before any method interactions.
+
+Dec 20 14:36 UTC. Whimbrel #402955006 scored 913.497, 6/18/1 vs
+Kagu. Swan #402955582 entered the queue at 14:32 UTC.
+On the six common panels for 41 recent programs, the first half's
+higher mean identified the higher official total on 437/819 untied
+pairs. If both halves favored the same entry by at least one paired
+SE, 93/130 were correct, with mean +.108 to the predicted winner. But
+39 successes were from comparisons involving Robin. Remove it for
+54/91, +.031. Removing Auk as well leaves 38/75, -.001. These omissions
+are the most adverse among all pairs, not a prospective restriction.
+The version-label permutation p-value was .066 for the observed .108,
+.147 when checking three metrics. Confirm63 and strength63 (lower
+case filenames). A replicated lead on lower normalized bill gave
+215/413 correct with +.002, 142/202 earlier and 8/30 most recently.
+The mean rank rule got 123/180 across the two groups combined.
+
+14:39 UTC. Goldcrest #402956069 submitted at 14:37 UTC. For additional
+tests of dynamic reordering, Brolga replaces the two sided rotations
+with a dynamic program moving five fragments of one or two positions.
+Francolin lays out three mobile pieces with a possible join at every
+position, and Kiskadee uses up to seven pieces of length at most four.
+The fixed subsequence stays in order. Retain cost and feasibility
+fallbacks. Compare all three against the no-replacement Kagu build,
+linden0, as well as the full Kagu. The original experimental Linden modes
+keep those two moves around the Dunlin walk, a distinct experiment.
+
+14:44 UTC. Swan #402955582 reached 913.229, 3/19/3 against Kagu, a loss
+of .872. The negative short-screen prediction was correct in direction.
+At 14:39 UTC the standings still put Kagu in 123rd place, leader 915.287.
+The first 25 Canyon cases gave Swan -.778 (.220) and Dunlin +.524 (.157)
+against the average of two Kagu runs. Averaging the 16 changes, rewarding
+archived cycles lost .295 (.032) vs the placebo. Of the 41 from Falcon to
+Robin, the top eight by mean local rank had mean +.091 (.040) vs the
+middle 25. The winner, Eider, was .106 below the 41-entry mean. Splitting
+into the first 29 and last 12 and reranking each cohort gives +.029 and
+-.178 vs each middle group. The 41-program result can mix groups with
+different local response and different official averages. See choices63,
+choices29 and choices12. Keep descriptive use only.
+
+15:01 UTC. Goldcrest #402956069 reached 913.431 (5/17/3 vs Kagu).
+The 14-input short screen identified the order of all three. Seven
+orchardT runs interrupted by 945 seconds of host sleep at 14:45 UTC
+were archived and rerun with the same seeds. Validation of all seven by
+audit_suspended.py orchardT tundra matched the scorer, 1.8756 to 1.8877 s.
+The 81 scored versions are unchanged by disruptions to local benchmarks.
+
+15:09 UTC. The upper envelope over all 215 complete groups of judge
+scores remains 914.698. One historical partial group was omitted. It
+uses the best recorded result separately on each test, with no need to
+pay search time or know how to choose a solver. Among the 81 current
+G++23 releases the envelope is 914.669. None of the last 12 releases
+raised the full envelope. These are measured outcomes only. See
+envelope81.txt. For the earlier series, the common remainder in each
+row includes all historical controls and the separate Dunlin G++20
+receipt, so rows do not represent chronological leader scores.
+
+Equinox is prepared on Kagu. Shelduck trades a hotter route according
+to the difference in the two objective values, Bufflehead periodically
+copies the better of the two and Phalarope shares time equally. These
+last two also include the current weak-link rebates in the valuation.
+The Latch controls Firecrest, Flycatcher and Wagtail differ in how
+often they open a broken dependency and how they try to restore it.
+The Alder group (Caracara, Parula, Silvereye) chooses a backup depth
+before spending its one retry. Hazel (Cormorant, Ouzel, Skylark) uses
+the observed movement rate of each endpoint to adjust short- and
+long-term movement goals. Yellowhammer, Monal and Flicker change
+the value of maintaining an archive of distinct adjacencies. Babbler,
+Bushchat and Motmot change how much a temporary position violation
+is charged according to the fraction of legal samples, the extent
+of the violations, or both.
+
+15:11 UTC. For the 59 submissions from Falcon to Goldcrest, mean judge
+runtime correlates -.084 with the published total. Memory correlates
+-.086. Centering both the judge case and program for the 1475 individual
+results, the correlations within these groups were +.025 and +.007.
+Performance relative to the same case and program on the 19 tests with
+time below 4500 ms was -.0043 (.0055). See resource81.txt. These
+correlations cover time used, not the amount of useful work per second.
+Agreement (one minus the sum of individual test variances divided by
+variance in the total, unrounded) was .400 and dropped to .272 after
+removing Kagu and Swan. See reliability81.txt. Swan, Goldcrest and
+Whimbrel trailed Kagu by .668, .492 and .386 even after omitting each
+solver's own largest loss, computed before rounding.
+
+Dec 20 15:19 UTC. Prospective transfer through Munia
+----------------------------------------------------
+Orchard had 7062 valid outputs after host suspension recovery. Attraction
+to archived cycles vs inactive averaged -.2362 (.0680), only 12/50
+improved. Restricting the target to the best solution vs broader history
+gave -.6354 (.2674). Whimbrel, Goldcrest, Swan vs Dunlin were +.080,
+-.110 and -1.333 locally at 25-case scale. Order agreed with the judge.
+
+For entries 52 to 75 on the same 50 local inputs, the five correlations
+with Codeforces are +.135 for score (156/275 correct pairs), +.173 for
+rank (168), -.156 for lower bill (147), +.242 for lower risk (168) and
++.116 for quality (141). None passed the family adjustment. Inside the
+eight related triples, mean rank got 17/24 pairs, selected 4/8 winners,
+and gained .0798 per selection relative to their official group means.
+The within-triple r was .327, family-adjusted p=.615. See next24,
+siblings75, choices75, confirm75 and strength75. Requiring the score to
+be ahead by one SE in each half picked 32/45, but no comparison within
+a triple passed, the mean gain was only .0434 and removing one version
+could change its sign. Lower bill passed this filter for 71 pairs but
+succeeded on only 23, mean gain -.1045. No confident selection rule.
+
+Dense cases had 187/275 correct orderings vs 138/275 sparse. Previous
+Bond test of 12 entries went in the other direction. For 64 to 75,
+edge preference for Dunlin gave r=-.000 on the new data, failing to
+replicate the earlier association. geometry75 uses one copy as planned.
+The difference in score r between geometry75 and next24latter comes
+entirely from Kagu. Using its first, second or average result on each
+of the same 50 cases gives respectively -.101, +.246 or +.067, with
+36, 40 or 39 of 66 correct. Version and case sets were unchanged.
+
+Talus strict checks over 17 generated cases directly verified 69 swaps,
+1889 four-cut exchanges, 2569 dependency repairs, 386 pivot moves and
+118 simultaneous inward moves. These include 34, 662, 1009, 151 and 37
+adjusted transitions respectively. Ibisbill #402960305 and Spoonbill
+#402960347 submitted. Kagu still 123rd and leader 915.287 at 15:19 UTC.
+
+Dec 20 15:32 UTC. Ibisbill and Spoonbill
+-----------------------------------------
+Ibisbill scored 913.718 (9/13/3 vs Kagu) and Spoonbill 913.981
+(11/11/3), which at that point put Spoonbill second in this series,
+.016 ahead of Dunlin. Hawfinch submitted #402961368. New comparison
+groups generally include both Spoonbill and Kagu as well as the
+existing controls. Instrumenting the live route in b59 will add five
+independent periods in the same trial as the equal-proposal test.
+No new search steps or draws are made by these measurements.
+
+The 14/150 local cases that saturated the budget for Dunlin (threshold
+.995 of the bill) were all in the same generator family. Removing that
+control, the scores of the other 40 versions on those 14 cases correctly
+ordered 468/779 untied judge pairs against 419/779 using the remaining
+136 cases and 427/779 overall. Among the 50 orchard inputs no case met
+the threshold for Kagu, so a contrast was impossible. See binding75.txt.
+Compare later test groups against the same definition.
+
+Six judge cases selected by greatest spread using only the first 22
+solvers contributed .659 of total variance across versions 23–83,
+using the covariance of their sum with the full total. Their combined
+score correlated +.178 with the sum for the remaining 19. Among
+versions 52 to 75, the same fraction was .695 (.531 with the next
+29 solvers used to define high variation). Local trials on the 12
+highest-variation Orchard cases, classified with the preceding 29
+releases, correctly predicted 135/275 pairs vs 189/275 for the
+remaining 38 inputs. On the 150 local cases for versions 52 to 63,
+28/66 vs 30/66. A harder generator alone need not predict better.
+Cove will include all 29 historical controls for replication. See
+exposure83.txt for the complete results. No case groups enter solvers.
+
+Talus 100 and Census validation, Dec 20 15:34 UTC
+-------------------------------------------------
+All 3300 timed Talus routes were legal. In the standalone programs,
+means per 25 cases vs two Kagu runs per case were -.0064 (.2281)
+Ibisbill, -.2629 (.1815) Spoonbill and -.0988 (.1300) Hawfinch. The
+instrumented versions minus the instrumented baseline averaged -.0790
+(.2221), +.2542 (.2202) and +.2553 (.1892) with different ordering.
+The first two panels for mode 62 averaged -.1835 (.1472) and the next
+two +.692 per 25. The high spread on Canyon drove much of the overall
+change. Kagu vs Spoonbill on Codeforces +.118 with case SE .183,
+mean with each extreme omitted from the sum +.120. Selecting the best
+of Kagu and Spoonbill on each preliminary judge case separately would
+score 914.365. Among all 217 complete groups, the best results on each
+preliminary case still total only 914.698. See envelope83.txt.
+
+The separate Census validation driver required an explicit cassert
+header with the local compiler. Added it and checked the archive query
+against 8668538 old candidate moves and 6387077 new ones. The control
+preserved the earlier ordering and the index in the history, including
+replacement positions. Waxwing requests two complementary links from
+different snapshots. Tinamou also requires an archived third link in this
+case and thins out proposals in constrained routes. Auklet updates the
+archive more frequently.
+
+Dec 20 15:37 UTC. Additional pilots
+------------------------------------
+ReservoirCheck used 272 solver executions on 17 inputs, eight meeting
+the tight criterion. Checked 50874 full states and bills. Relative to
+the inactive version, mode 1 gained .2474 (.1945) and was ahead in 13,
+behind in 3. Tight +.431 (.301) and others +.084 (.256). Price on all
+cost (1024) +.164 (.075). The latter is secondary and has no matched
+full comparison yet. Fulvetta, Pintail, Roller remain modes 1,74,148.
+Budget testing moved up to follow equal work. A limit on the potential
+scope is available from the formula. If the bill is .995 of budget or
+greater, a perfect-risk, perfect-quality upper bound is 100 exp(-.995)
+or 36.97235 points. The highest recorded score on 12 of 25 judge cases
+already exceeds this level. No claim that the cap binds in the rest.
+
+Basalt verified 104402885 candidate moves. The joint option was ahead
+11/6, +.507 (.307) compared with inactive, and the version allowing the
+second scan as well was +.124 (.466). The Confluence test checked full
+reconstruction of all 112840 compatible triples across sizes 2 to 31
+and sampled 1333832 candidate gap effects during complete runs. Requests
+for a second promising adjacency were weaker than trying the opposite
+side. The latter with exact endpoint checks gave +.466 (.565) in 17
+inputs, while the main screen was -.616 (.423). Await confirmation.
+
+Dec 20 15:44 UTC. First panels
+------------------------------
+Hawfinch scored 913.638, 7/16/2 vs Kagu. Among the first 11 related
+trios, selecting by mean within-case ranks on the first 25 generated
+inputs where all three releases were tested at 1.75s or more yielded
++.0803 (.0246) official points relative to uniform selection, then
++.0709 (.0378) on the next complete 25 and +.0829 (.0388) with both.
+First panel wins when the local rank tied are divided equally among
+the tied options. Total official wins 6/11, 5.5/11, 5/11 respectively.
+Shuffling labels within trios 19999 times, p=.0094 on the first 25
+or .3345 against the maximum across all 15 measurements. Using both
+panels p=.029 or .2952. P-values are one-sided and descriptive. See
+firstlook84.txt and firstnull84.txt. The comparison earlier in
+siblings75.txt instead uses the same common cases for all 24 entries.
+
+Before seeing the official results for Waxwing through Auklet, censusT
+favored Waxwing for average points, average rank, lower bill and quality.
+Lower risk picked Tinamou. Differences with the mean of two Kagu runs
+were +.253 (.127) Waxwing, +.011 (.125) Tinamou and +.050 (.132) Auklet.
+The first of these is still below Dunlin's +.281 (.106). Only use the
+next trios for an independent check of this procedure.
+
+Dec 20 15:55 UTC. First forward ranking
+----------------------------------------
+Codeforces order from the actual receipts was Auklet 913.863 (10/13/2
+against Kagu), Tinamou 913.717 (9/15/1), Waxwing 913.701 (7/14/4).
+Auklet led by 0.146 over Tinamou. It is 0.238 below Kagu. The first
+local panel ranked all three in reverse order, picking Waxwing for
+a loss of 0.0593 vs uniform selection. The second got all three right.
+Both panels by average points chose Auklet, by average rank Tinamou.
+The four panels by average points gave +.1120 (.0708), +.0163 (.0530)
+and +.0573 (.0576) over the average Kagu copy, in official order.
+All three saved on cost and gained in quality but lost ground in risk
+locally. Dunlin led Kagu by .1076 (.0505) in the same 100 inputs.
+See firstlook87.txt, census100.txt, selection_test.py, signals.html.
+The exact null calculation for first-panel average rank on groups 1
+through 11 has 1664 selections at least as good out of 177147 possible.
+It is exploratory. Leave the test on groups 12 through 22 unchanged.
+
+Census validated 72363541 options on 231 scored runs. The pure indexing
+contrast 1/0 was -.074 (.082), or -.054 restricting to the 52 inputs
+where it applied. Scanning all options together with a compatibility
+change (5/4) gave +.015 (.070). Replacing the full historical list
+with an endpoint shortcut (1029/5) was -.079 (.064). No substantial
+evidence for adopting this feature generally. Keep Kagu.
+The independent Latch pilot tested deferred precedence repairs on 17
+inputs with 192542 verification checks. Mode 2 vs off scored +.729
+(.420) with ten wins and seven losses. The inactive instrumented
+build also lost .538 to the normal version on these inputs. The gain
+relative to standalone Kagu was .192. Require comparison with both.
+
+Dec 20 16:05 UTC. Focus on the earlier progression
+---------------------------------------------------
+Kestrel added a temporary discount to weak connections left in extended
+repairs. Harrier included remembered successful replies and recent failures.
+Falcon reduced early reuse and bill pressure, started chains earlier
+and reduced recovery and continuation credit. Loon phased the archive
+use and the other choices from the orthogonal Gradient screen. Dunlin
+replaced the entry filter with Spray model 5, which rewards success,
+the amount recovered and the links changed per unit of work.
+Kagu changed only the raw loss bound from .34 to .50. We will advance
+Hemlock after Reservoir so the next configurations can be chosen using
+the same balanced comparisons around Kagu. Preserve all submission
+and benchmark orders in firstlook.py and record changes to the schedule.
+Marina's main intervention scored -.424 (.312) and the opposite -1.224
+(.510) in a 17-case check. Pendulum's primary -.207 (.580), reverse
+-.432 (.392). Defer both full tests to prioritize repair selection.
+In equalL the first complete 25 cases for Pitta, Potoo and Bushtit
+picked Potoo by average rank, points and lower risk. Pitta led for
+quality, Bushtit for cost. Recorded before opening any judged totals
+for this group. The 63 special equal-work runs per case are separate
+from the standard timed runs corresponding to the actual submissions.
+
+Dec 20 16:30 UTC. User's Band proposals
+-------------------------------------
+First official results Fulvetta 402966277 913.385, down .716 on 6/18/1
+vs Kagu. Pintail 402966298 913.812 down .289 on 10/13/2. Peak times
+4859 and 4796 ms. Roller in queue. Baseline setting LX is an O1
+pragma. The actual Kagu last merge can use .012*TL even though the
+separate maximum is .015*TL. Fulvetta makes Band HX only and changes
+the default timing as suggested. Pintail adds a width of 320, archive
+feedback with a reserved scratch row, and moves the end of Band to
+.967 and of merging to .992. Roller uses 360 plus length 8 and a
+deterministic zero-coin chain pass, and activates these stages on
+medium cases by leaving the anneal at .905 for N in [25,49].
+
+100 new instance/budget comparisons, 1800 legal runs. Mac 1.89 to
+1.934 seconds corresponds to 4.75 to 4.86. Increasing Kagu's time
+alone gave -.011 (.074) per 25. The proposals with their time increase
+versus Kagu at baseline were -.026 (.079), +.076 (.084) and -.091
+(.095). The first 25 cases chose Roller by average rank and Pintail
+by points before any result. The 50 isolated final searches fixed the
+same starting Kagu routes and seed across seven settings for .38 s.
+Geometric mean O3/O1 scans per second were 1.016, 1.039 and 1.010 at
+widths 244, 320 and 360 respectively, with zero score changes within
+any width. O3 width 380 led O1 width 244 by .006 (.014) points per 25.
+The 75 separate cases for medium sizes gave 675 valid outputs. Roller
+ahead 9/1, +.290 (.133) in .35s runs. Soft annealing is off at N<50
+and Roller starts the random shock table there, changing the random
+stream. Isolate actual component effects from the very same route in
+Lapidary, including the archive, both block lengths and sealGaps.
+band_medium generator had to add the multiprocessing guard, using a
+separate bandMedium2 directory. No failed outputs were included.
+
+Ripple used matched feasibility checks for 63241 sampled selected
+repairs out of 227283 candidates over Willow and Mesa. A shadowed
+field caused the text log to print zero actual closes. ripple_count.py
+uses the actual pairs of flags in the saved data, checks the other
+two counters and gives 6376/21956 and 12421/41285 successes, see
+rippleCount.txt. The estimator used the original saved flags directly,
+not that summary. Corrected the counter shadow in the generator, first
+source kept as ripple_first.cpp. The models with largest weaker panel
+weighted improvements from each larger set were 4, 7, 10, all the
+second objective. The work-controlled estimator reflects immediate
+effects. Test real solver score separately.
+
+Dec 20 16:41 UTC. Forward results and follow-up
+----------------------------------------------
+Roller #402967231 scored 913.784 points with a peak of 4859 ms and
+59 MB. Its 7 wins, 16 losses, 2 ties against Kagu put it .317 behind.
+Roller and Pintail each contributed one best-in-history case across
+all 227 complete results, raising the per-test envelope to 914.738.
+The first-panel local vote by
+mean rank picked Roller. Three new sets of predictions, 0/3 winners,
+4/9 pairs, +.023 (.054) versus the trio average. Combining both panels
+by points gave +.087 (.043) but was not the primary predeclared rule.
+Through these 93 receipts see firstlook93.txt, envelope93.txt.
+
+Hemlock on Willow, 1175/1175 valid, favored increasing late activity
+and reducing raw continuation loss. The first panel for Seriema,
+Grosbeak, Fantail picked Fantail by average rank as well as by average
+points. See prediction96.txt. Reserve Spruce and Birch for replication.
+hemlock_joint.py measures pairs of the 16 factors on the same 32
+balanced directions. Products alias inside an individual block due to
+the limited design. Use recovery of preselected signs out of sample
+as the check, never the development ranking alone.
+
+Tidal replaces a previously installed requested link with a different
+predecessor for the same destination. It uses the existing incoming
+lists and validates all normal move, budget and precedence conditions.
+HighWater compares the best legal route with the current search state,
+at the current prices and with penalties and temporary rebates. Measure
+the difference in temperature units divided by 1+sqrt(N). Try changing
+the desired motion, clipping the allowance for losses or both. Neither
+proposal changes how points are evaluated. Both pilots follow summitD.
+
+Dec 20 16:52 UTC. Codeforces Custom Invocation
+--------------------------------------------
+beam_meter.py extracted the exact Band procedure twice with O1 and O3
+pragmas. GNU G++23 14.2 64-bit msys2. One 465-agent instance created by
+the same generator as the prior speed study, first input mode 1, mixed
+windows and one random DAG edge attempt per vertex. All trials start both
+implementations from the same route and seed and randomize which executes
+first. A timed pair consists of two searches in each direction of the
+comparison. Exclude the first six pairs for warm-up. Both copies had the
+same inputs, no archived global transitions, and the same edge prices.
+No contest inputs were used. Data in beamMeter.tsv. Elapsed 3.750, CPU
+3187 ms, 12432 KB, 116 pairs after warm-up. No different or invalid routes.
+Medians of pair speedup 1.0418/1.0315/1.0235. Ratios of elapsed totals
+1.0059/1.0335/0.9972. Small gains on a synthetic instance. Cannot infer
+a change in end-to-end throughput or judge points from them alone.
+
+Hemlock fixed the four directions after the first 50 development cases:
+increase fade, decrease allowance, rebate and third-cut trials. They were
+fixed in summit_choices.json before the Spruce and Birch results. In Spruce
+the first two replicated with +.140 and +.140 each. First three results
+were used to design nene (Dunlin, fade=.088526), kea and puffbird. Their
+independent test is Conifer. It will also estimate which phase of a walk
+benefits most from extra exploration. Random complementary treatments vary
+target motion, continuation allowance, trials, rescue rate and the edge
+rebate separately in each of three parts of the search, plus one global
+cooling factor. Start from Dunlin. Confirm discovery on Ascent and Arroyo
+using independently generated Crater and Clearing.
+
+Dec 20 16:56 UTC. Hemlock and independent checks of Band
+---------------------------------------------------------
+Seriema #402967663 914.003, 8/14/3 against Kagu, second in this series.
+Local differences -.105 (.089), -.132 (.075), +.022 (.070) for Seriema,
+Grosbeak and Fantail versus Kagu. 4700 legal checks in the full experiment.
+Paired high versus low contrast sums for the four directions decided on
+W/A were +.502 (.088) on W/A, +.227 (.094) on S/B. These are sums of
+effects across different combinations, not a single release's gain.
+Larger fade, smaller allowance and lower temporary rebates had consistent
+signs in all four groups. Cutting the number of trials had mixed signs.
+Dunlin +.198 (.065) against Kagu across these 100 cases. The first pair
+interaction check was less consistent. The four most marked pairs by
+standardized contrast on W/A gave just +.0055 (.0124) in S/B. See
+hemlockFinish.txt, hemlock_main100.txt and hemlockJoint100.txt.
+
+The 1000 new Lapidary runs checked the same final starting route for every
+polishing method. On 75 medium instances at .67 s, the first merge did
+nothing, Band improved 11 cases by .266 points per 25 instances on average
+over all 75, the second merge never helped, and no tested polish found
+a gain. On the 50 large cases, totals on the same scale were .037 (.015)
+for the first merge, .087 (.034) for the beam and .006 (.006) for the
+second merge, corresponding to 13, 13 and 1 winner(s). No additional
+improvement from shifts through 4 or 8 at 18 or 60 ms, or zero-draw
+chains at 15 ms. Timers apply to local isolated experiments. See
+lapidary125.txt. Use smallband.py to carry only the N=25..49 change
+into Summit and Meridian. It preserves the ordinary annealing budget
+and beam settings on N>=50. Include a separate scorer audit for Summit.
+
+Meridian (after Summit) freezes all eight contrasts with the same sign
+in all four groups and at least .05 points of absolute difference. Try
+half and whole steps and the whole step with Spoonbill's consistent
+rebates. The additional diagnostic compares each omission to the full
+combination. New generated families are Inlet, Foothill, Islet and Meadow.
+First local trio votes remain in chronological order. The initial generator
+check expected one changed line per option, adjusted the archive switch
+to check both the oldP and oldFan changes before producing the source.
+
+Dec 20 17:08 UTC. Continuing direct solver experiments
+-----------------------------------------------------
+Summit first 25 choice by rank is Kinglet and points Sunbird, fixed in
+prediction99.txt before judging. First fifty scores vs Kagu on the /25
+scale, Courser +.137(.106), Sunbird +.318(.112), Kinglet +.220(.094).
+As of 17:08, four in queue, with 293:38:05, 293:42:12, 293:58:32 and
+293:58:57 elapsed. The rate limit and the number of pending entries
+are different. Rank 124, leading score 915.287, margin to 915 .899.
+
+The new three probes use independent input seeds, with seventeen broad
+families each at short budgets. In Tidal, a repeated outgoing draw may
+propose an incoming connection to the same vertex (mode 131), or to its
+successor (1 for quick only, 35 on both paths excluding archive offers).
+Mode 131 won 12/17, +.560 (.388) in a screen over ten modes, with 9%
+less attempted work. Checked 1,480,260 displaced connections. Rove b83
+extends the study to 100 new profiles. Highwater b84 measures a deficit
+relative to the best legal route under the current prices. Try positive
+or negative targets for turnover while maintaining the true score for
+accepting a record. Screen 6145 +.392(.397), 10/17 vs 6144 +.462(.585)
+9/17, no clear difference. Spillway's early bands found 1108 verified
+intermediate improvements. All ten modes scored below the inactive
+control in mean final points. Skipping direct publication of these.
+Viaduct before Meridian probes both ways of building an adjacency,
+including the connections newly exposed at the removal site. Check both
+cost and endpoint gain against a separate deltaBlock for two rotations.
+
+Dec 20, 17:17 UTC. Fixed gains versus case-specific gains
+-------------------------------------------------------
+Summit, 100 cases, 2300 answers plus 750 medium checks all valid.
+Full scores vs Kagu were Courser +.114 (.065), Sunbird +.205 (.062),
+Kinglet +.133 (.053). On just the last two groups the three numbers were
++.091 (.076), +.093 (.048) and +.046 (.046). No official feedback yet.
+Meridian sizes after CRLF 64416, 64418, 64431. 64/64 each, matching
+preprocessed tokens, maximum resident sizes 44449792/44875776/45056000.
+The Palmchat POST view was slow, verified exactly one receipt 402971304
+on My Submissions at 294:13:35. Skipped retry. Viaduct pilot checked
+252846 independent rotations with zero mismatches. All cases valid,
+no original mode convincingly beat inactive, 9/10 behind on average.
+
+Timberline uses the 100 generated cases with paired random main effects
+from Hemlock. Fit a coefficient vector for each factor with the response
+clipped to .55 in both directions. Leave out each entire group of 25 in
+turn. Model error uses raw contrasts on new cases. An approximate policy
+score uses a continuous choice from -1 to 1, saturating at .07. Sum of
+effects comparisons assume additivity, and represent a high-minus-low
+contrast, so halve before interpreting as a predicted difference from
+the midpoint. N gave small improvements in all four folds (+.0364 with
+SE .0129 overall on the difference in contrasts), all five predictors
+together gave a bigger apparent effect but failed the third fold.
+Evaluate three fixed policies on 100 independent profiles. Shriketit
+takes all 16 signs, Gerygone shrinks small effects, Topknot adds job count.
+Check the same model supports similar conclusions on the phase contrasts
+from Conifer when available. No use of individual judge outcomes.
+
+Dec 20 17:22 UTC. Test predictions recorded before results
+----------------------------------------------------------
+Grosbeak 402968260 913.623 (10/11/4) and Fantail 402968671 913.591
+(8/16/1) vs Kagu. The first shared set of 25 picked Fantail for both
+points and ranks, and the second picked Seriema, which won. Forward
+check through 96: 0/4 winners for first-set rank, pair concordance
+4/12 and lift -.019 (.057) over the average sibling. Pooled quality
+has 9/12 but agrees on just 2/12 across early and later local cases.
+There are many comparisons. Continue through the planned 117 releases.
+The infeasible upper envelope across 230 archived complete solutions
+improved by .022 to 914.761, still .239 short of 915 before rounding.
+
+Meridian I after 25: Gallinule highest mean, average rank tied between
+it and Sapsucker. Record prediction102 before either evaluated by judge.
+Locked the three omissions per omit102.txt using just 50 profiles before
+analyzing the held-out results. In discovery the difference between the
+selected and remaining omissions is .144 (.064), selection-biased.
+Saffron checks the effect of combining the omissions, then adds Tidal
+or common pricing. Test 100 new generated cases. Also testing timing of
+the exploration controller using Cadence in b79.
+
+Custom Invocation p2, Dec 20 17:28:39 UTC. The tighter graph
+-----------------------------------------------------------
+99 mixed-order pairs, all routes identical, valid, wall 3.742 seconds
+with judge CPU 1781 ms (12452 KB). Median paired O1/O3 wall time ratios
+for widths 244, 320 and 360 were 1.0872, 1.0412 and 1.0447. Pooled
+time ratios varied from 0.784 to 1.397, likely scheduling effects.
+There is no support for a twofold improvement on this trial. Started
+p0 separately at 17:28:42. Results from custom testing do not count as
+competition entries.
+
+Dec 20 17:32 UTC. Exact anchor-gap moves
+----------------------------------------
+Skylift fixes the relative order of a subsequence. Contiguous free groups
+have intervals of admissible gaps between anchors. Reuse a bit only after
+the previous group's last admissible gap. At each gap and subset the
+already emitted length and token count do not depend on how we got there.
+Keep the best predecessor for each possible last group and update the
+anchors only after every group that expires at this gap is included.
+The cross-group bill and the opportunity at every boundary are exact.
+Internal links and token interactions are constants. The logarithm is
+linearized at the starting order. Check the true score and hard budget
+before replacing the incumbent. Previous work on reinserted chains
+used a fixed small set of free groups; here the total is not limited
+by the number of bits. The two limits are local overlap and deadline.
+
+8,000 generated exact comparisons on 3..10 jobs matched the best linearized
+route in direct enumeration. 23,418,359 orders checked, 3,779,363 legal,
+3400 strict improvements, 1218 reuses of slots. These checks cover order
+and the linearized score; the full solver applies its budget separately.
+The normal compile helper tried scoring the diagnostic stdout as a route
+in a warmup, so it exited early after the successful check. The summary is
+in bin/sparrow/skylift_audit.warm. Split audit compilation from the
+ordinary solver, rerun before the matched-start timing comparison.
+
+After 3300 valid Meridian results, main releases Palmchat +.172 (.082),
+Gallinule +.216 (.078), Sapsucker +.217 (.079) vs Kagu on /25 scale.
+The three selected omissions did not replicate. Three minus the other
+five was +.005 (.064) on the two held-out groups, and vs the unmodified
+full combination -.097 (.090). The additional Saffron trial is a separate
+test of joint changes. The omission rule alone gets little weight.

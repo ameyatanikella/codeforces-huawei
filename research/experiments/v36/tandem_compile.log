@@ -1,0 +1,7 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/tandem.cpp:2041:66: error: duplicate member 'wide'
+ 2041 | int batch=atoi(envs("BATCH","4")),policy=atoi(envs("ORDER","0")),wide=atoi(envs("BOTH","0"));
+      |                                                                  ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/tandem.cpp:1920:76: note: previous declaration is here
+ 1920 |  double breadth=atof(envs("BREADTH",".73")),capRange=atof(envs("XR",".6")),wide=atof(envs("GLOBE","1.4"));
+      |                                                                            ^
+1 error generated.

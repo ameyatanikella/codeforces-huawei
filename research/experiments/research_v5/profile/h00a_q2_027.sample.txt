@@ -1,0 +1,1129 @@
+Analysis of sampling v5g (pid 18731) every 1 millisecond
+Process:         v5g [18731]
+Path:            /private/tmp/*/v5g
+Load Address:    0x1004ec000
+Identifier:      v5g
+Version:         ???
+Code Type:       ARM64
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-10 01:23:05.015 -0800
+Launch Time:     2026-12-10 01:23:04.888 -0800
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         13.0M
+Physical footprint (peak):  13.0M
+Idle exit:                  untracked
+----
+
+Call graph:
+    73 Thread_8962611: Main Thread
+    + 68 _dyld_start  (in dyld) + 0  [0x1008e49c0]
+    + 3 start  (in dyld) + 6904  [0x18d73c48c]
+    + ! 3 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x18d73cb30]
+    + !   3 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 3996  [0x18d73dae8]
+    + !     3 dyld4::RuntimeState::notifyDebuggerLoad(std::span<dyld4::Loader const*, 18446744073709551615ul> const&)  (in dyld) + 528  [0x18d74cc8c]
+    + !       3 dyld4::ExternallyViewableState::addImages(lsl::Allocator&, lsl::Allocator&, std::span<dyld4::ExternallyViewableState::ImageInfo, 18446744073709551615ul> const&)  (in dyld) + 1084  [0x18d757c80]
+    + !         3 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x18d757524]
+    + !           3 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x18d79dc90]
+    + !             3 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x18d79d904]
+    + !               3 mach_msg_overwrite  (in dyld) + 244  [0x18d7b718c]
+    + !                 3 mach_msg2_internal  (in dyld) + 76  [0x18d7b6fe4]
+    + !                   3 mach_msg2_trap  (in dyld) + 8  [0x18d71d72c]
+    + 1 start  (in dyld) + 6008  [0x10090010c]
+    + ! 1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x10091ac54]
+    + !   1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x10091b524]
+    + !     1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x100961c90]
+    + !       1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x100961904]
+    + !         1 mach_msg_overwrite  (in dyld) + 244  [0x10097b18c]
+    + !           1 mach_msg2_internal  (in dyld) + 76  [0x10097afe4]
+    + !             1 mach_msg2_trap  (in dyld) + 8  [0x1008e172c]
+    + 1 start  (in dyld) + 4028  [0x18d73b950]
+    +   1 dyld4::ExternallyViewableState::createMinimalInfo(lsl::Allocator&, unsigned long long, char const*, unsigned long long, char const*, DyldSharedCache const*)  (in dyld) + 2116  [0x18d756c54]
+    +     1 dyld4::ExternallyViewableState::triggerNotifications(dyld_image_mode, unsigned int, dyld_image_info const*)  (in dyld) + 296  [0x18d757524]
+    +       1 dyld4::RemoteNotificationResponder::blockOnSynchronousEvent(unsigned int)  (in dyld) + 48  [0x18d79dc90]
+    +         1 dyld4::RemoteNotificationResponder::sendMessage(int, unsigned int, mach_msg_header_t*)  (in dyld) + 244  [0x18d79d904]
+    +           1 mach_msg_overwrite  (in dyld) + 244  [0x18d7b718c]
+    +             1 mach_msg2_internal  (in dyld) + 76  [0x18d7b6fe4]
+    +               1 mach_msg2_trap  (in dyld) + 8  [0x18d71d72c]
+    2436 Thread_8962611   DispatchQueue_1: com.apple.main-thread  (serial)
+      2435 start  (in dyld) + 6992  [0x18d73c4e4]
+      ! 1564 main  (in v5g) + 25984  [0x1004f2e4c]  solver_v5.cpp:1749
+      ! : 1435 anneal(State&, RNG&, double, double)  (in v5g) + 952  [0x1004fa108]  solver_v5.cpp:852
+      ! : | 226 propose(State const&, RNG&, Move&)  (in v5g) + 60,500,...  [0x1004ff04c,0x1004ff204,...]  solver_v5.cpp:0
+      ! : | 144 propose(State const&, RNG&, Move&)  (in v5g) + 772,848,...  [0x1004ff314,0x1004ff360,...]  solver_v5.cpp:744
+      ! : | 134 propose(State const&, RNG&, Move&)  (in v5g) + 112  [0x1004ff080]  solver_v5.cpp:723
+      ! : | 111 anneal(State&, RNG&, double, double)  (in v5g) + 1400  [0x1004fa2c8]  solver_v5.cpp:855
+      ! : | 111 propose(State const&, RNG&, Move&)  (in v5g) + 888  [0x1004ff388]  solver_v5.cpp:745
+      ! : | + 47 deltaBlock(State const&, Move&)  (in v5g) + 20,96,...  [0x1004ff7c0,0x1004ff80c,...]  solver_v5.cpp:635
+      ! : | + 19 deltaBlock(State const&, Move&)  (in v5g) + 152,176,...  [0x1004ff844,0x1004ff85c,...]  solver_v5.cpp:636
+      ! : | + 14 deltaBlock(State const&, Move&)  (in v5g) + 436,400,...  [0x1004ff960,0x1004ff93c,...]  solver_v5.cpp:641
+      ! : | + 12 deltaBlock(State const&, Move&)  (in v5g) + 452  [0x1004ff970]  solver_v5.cpp:642
+      ! : | + 10 deltaBlock(State const&, Move&)  (in v5g) + 200,180,...  [0x1004ff874,0x1004ff860,...]  solver_v5.cpp:637
+      ! : | + 5 deltaBlock(State const&, Move&)  (in v5g) + 8,0  [0x1004ff7b4,0x1004ff7ac]  solver_v5.cpp:634
+      ! : | + 2 deltaBlock(State const&, Move&)  (in v5g) + 348,392  [0x1004ff908,0x1004ff934]  solver_v5.cpp:639
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 256  [0x1004ff8ac]  solver_v5.cpp:0
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 376  [0x1004ff924]  solver_v5.cpp:640
+      ! : | 97 propose(State const&, RNG&, Move&)  (in v5g) + 464  [0x1004ff1e0]  solver_v5.cpp:739
+      ! : | 94 anneal(State&, RNG&, double, double)  (in v5g) + 1384,1332,...  [0x1004fa2b8,0x1004fa284,...]  solver_v5.cpp:854
+      ! : | 87 anneal(State&, RNG&, double, double)  (in v5g) + 1276,1060,...  [0x1004fa24c,0x1004fa174,...]  solver_v5.cpp:853
+      ! : | 64 propose(State const&, RNG&, Move&)  (in v5g) + 200,244,...  [0x1004ff0d8,0x1004ff104,...]  solver_v5.cpp:749
+      ! : | 50 propose(State const&, RNG&, Move&)  (in v5g) + 188  [0x1004ff0cc]  solver_v5.cpp:727
+      ! : | 49 propose(State const&, RNG&, Move&)  (in v5g) + 916  [0x1004ff3a4]  solver_v5.cpp:772
+      ! : | + 17 deltaBlock(State const&, Move&)  (in v5g) + 20,96,...  [0x1004ff7c0,0x1004ff80c,...]  solver_v5.cpp:635
+      ! : | + 11 deltaBlock(State const&, Move&)  (in v5g) + 452  [0x1004ff970]  solver_v5.cpp:642
+      ! : | + 7 deltaBlock(State const&, Move&)  (in v5g) + 224,200  [0x1004ff88c,0x1004ff874]  solver_v5.cpp:637
+      ! : | + 6 deltaBlock(State const&, Move&)  (in v5g) + 152,176,...  [0x1004ff844,0x1004ff85c,...]  solver_v5.cpp:636
+      ! : | + 4 deltaBlock(State const&, Move&)  (in v5g) + 376  [0x1004ff924]  solver_v5.cpp:640
+      ! : | + 3 deltaBlock(State const&, Move&)  (in v5g) + 428,396  [0x1004ff958,0x1004ff938]  solver_v5.cpp:641
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 256  [0x1004ff8ac]  solver_v5.cpp:0
+      ! : | 49 propose(State const&, RNG&, Move&)  (in v5g) + 888  [0x1004ff388]  solver_v5.cpp:774
+      ! : | 30 propose(State const&, RNG&, Move&)  (in v5g) + 36,40  [0x1004ff034,0x1004ff038]  solver_v5.cpp:722
+      ! : | 28 anneal(State&, RNG&, double, double)  (in v5g) + 792  [0x1004fa068]  solver_v5.cpp:843
+      ! : | 24 propose(State const&, RNG&, Move&)  (in v5g) + 312  [0x1004ff148]  solver_v5.cpp:755
+      ! : | + 5 deltaSwap(State const&, Move&)  (in v5g) + 180,204,...  [0x1004ffa2c,0x1004ffa44,...]  solver_v5.cpp:673
+      ! : | + 5 deltaSwap(State const&, Move&)  (in v5g) + 276,256  [0x1004ffa8c,0x1004ffa78]  solver_v5.cpp:674
+      ! : | + 5 deltaSwap(State const&, Move&)  (in v5g) + 600,604  [0x1004ffbd0,0x1004ffbd4]  solver_v5.cpp:681
+      ! : | + 3 deltaSwap(State const&, Move&)  (in v5g) + 72,96  [0x1004ff9c0,0x1004ff9d8]  solver_v5.cpp:672
+      ! : | + 3 deltaSwap(State const&, Move&)  (in v5g) + 568  [0x1004ffbb0]  solver_v5.cpp:680
+      ! : | + 2 deltaSwap(State const&, Move&)  (in v5g) + 492  [0x1004ffb64]  solver_v5.cpp:677
+      ! : | + 1 deltaSwap(State const&, Move&)  (in v5g) + 156  [0x1004ffa14]  solver_v5.cpp:0
+      ! : | 24 propose(State const&, RNG&, Move&)  (in v5g) + 612,644,...  [0x1004ff274,0x1004ff294,...]  solver_v5.cpp:760
+      ! : | 21 propose(State const&, RNG&, Move&)  (in v5g) + 820  [0x1004ff344]  solver_v5.cpp:740
+      ! : | 19 propose(State const&, RNG&, Move&)  (in v5g) + 164,184  [0x1004ff0b4,0x1004ff0c8]  solver_v5.cpp:726
+      ! : | 17 propose(State const&, RNG&, Move&)  (in v5g) + 468  [0x1004ff1e4]  solver_v5.cpp:743
+      ! : | 15 propose(State const&, RNG&, Move&)  (in v5g) + 368,344,...  [0x1004ff180,0x1004ff168,...]  solver_v5.cpp:731
+      ! : | 10 propose(State const&, RNG&, Move&)  (in v5g) + 452  [0x1004ff1d4]  solver_v5.cpp:737
+      ! : | 7 propose(State const&, RNG&, Move&)  (in v5g) + 744,752  [0x1004ff2f8,0x1004ff300]  solver_v5.cpp:771
+      ! : | 5 propose(State const&, RNG&, Move&)  (in v5g) + 136  [0x1004ff098]  solver_v5.cpp:724
+      ! : | 5 propose(State const&, RNG&, Move&)  (in v5g) + 556,528  [0x1004ff23c,0x1004ff220]  solver_v5.cpp:759
+      ! : | 4 propose(State const&, RNG&, Move&)  (in v5g) + 372,388  [0x1004ff184,0x1004ff194]  solver_v5.cpp:733
+      ! : | 2 anneal(State&, RNG&, double, double)  (in v5g) + 952  [0x1004fa108]  solver_v5.cpp:852
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 316  [0x1004ff14c]  solver_v5.cpp:729
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 880  [0x1004ff380]  solver_v5.cpp:745
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 76  [0x1004ff05c]  solver_v5.cpp:748
+      ! : | 1 propose(State const&, RNG&, Move&)  (in v5g) + 392  [0x1004ff198]  solver_v5.cpp:734
+      ! : | 1 propose(State const&, RNG&, Move&)  (in v5g) + 420  [0x1004ff1b4]  solver_v5.cpp:735
+      ! : 77 anneal(State&, RNG&, double, double)  (in v5g) + 1412  [0x1004fa2d4]  solver_v5.cpp:855
+      ! : | 53 feasibleMove(State const&, Move const&)  (in v5g) + 152,140,...  [0x1004ff444,0x1004ff438,...]  solver_v5.cpp:776
+      ! : | 23 feasibleMove(State const&, Move const&)  (in v5g) + 68  [0x1004ff3f0]  solver_v5.cpp:0
+      ! : | 1 anneal(State&, RNG&, double, double)  (in v5g) + 792  [0x1004fa068]  solver_v5.cpp:843
+      ! : 24 anneal(State&, RNG&, double, double)  (in v5g) + 1428  [0x1004fa2e4]  solver_v5.cpp:856
+      ! : | 9 applyMove(State&, Move const&)  (in v5g) + 220  [0x1004ff6b8]  solver_v5.cpp:779
+      ! : | + 5 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5g) + 364,344,...  [0x1004ffd48,0x1004ffd34,...]  rotate.h:190
+      ! : | + 4 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5g) + 276  [0x1004ffcf0]  rotate.h:190
+      ! : | +   4 _platform_memmove  (in libsystem_platform.dylib) + 360,372,...  [0x18db114c8,0x18db114d4,...]
+      ! : | 8 applyMove(State&, Move const&)  (in v5g) + 340,336,...  [0x1004ff730,0x1004ff72c,...]  solver_v5.cpp:779
+      ! : | 3 applyMove(State&, Move const&)  (in v5g) + 160,156  [0x1004ff67c,0x1004ff678]  solver_v5.cpp:780
+      ! : | 1 anneal(State&, RNG&, double, double)  (in v5g) + 792  [0x1004fa068]  solver_v5.cpp:843
+      ! : | 1 anneal(State&, RNG&, double, double)  (in v5g) + 1440  [0x1004fa2f0]  solver_v5.cpp:858
+      ! : | 1 applyMove(State&, Move const&)  (in v5g) + 352  [0x1004ff73c]  solver_v5.cpp:781
+      ! : | 1 applyMove(State&, Move const&)  (in v5g) + 380  [0x1004ff758]  solver_v5.cpp:782
+      ! : 17 propose(State const&, RNG&, Move&)  (in v5g) + 896  [0x1004ff390]  solver_v5.cpp:774
+      ! : 7 anneal(State&, RNG&, double, double)  (in v5g) + 808  [0x1004fa078]  solver_v5.cpp:845
+      ! : | 6 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+      ! : | + 6 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+      ! : | +   6 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+      ! : | +     6 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+      ! : | 1 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 8  [0x18da1c6dc]
+      ! : 1 anneal(State&, RNG&, double, double)  (in v5g) + 920  [0x1004fa0e8]  solver_v5.cpp:848
+      ! : | 1 pow  (in libsystem_m.dylib) + 420  [0x19d8c01a4]
+      ! : 1 anneal(State&, RNG&, double, double)  (in v5g) + 1464  [0x1004fa308]  solver_v5.cpp:858
+      ! : | 1 offerBest(State const&)  (in v5g) + 112  [0x1004f80fc]  solver_v5.cpp:810
+      ! : |   1 log  (in libsystem_m.dylib) + 12  [0x19d8bc18c]
+      ! : 1 applyMove(State&, Move const&)  (in v5g) + 456  [0x1004ff7a4]  solver_v5.cpp:785
+      ! : 1 offerBest(State const&)  (in v5g) + 312  [0x1004f81c4]  solver_v5.cpp:812
+      ! 450 main  (in v5g) + 26184  [0x1004f2f14]  solver_v5.cpp:1751
+      ! : 426 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 1116  [0x1004fa7d0]  solver_v5.cpp:1104
+      ! : | 146 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 284  [0x1004fff20]  solver_v5.cpp:938
+      ! : | + 80 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 496,460  [0x1004ffff4,0x1004fffd0]  solver_v5.cpp:943
+      ! : | + 64 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 560,512,...  [0x100500034,0x100500004,...]  solver_v5.cpp:944
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 436,444  [0x1004fffb8,0x1004fffc0]  solver_v5.cpp:942
+      ! : | 9 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 112  [0x1004ffe74]  solver_v5.cpp:936
+      ! : | + 9 <deduplicated_symbol>  (in v5g) + 364  [0x1004f70d8]
+      ! : | 5 ???  (in <unknown binary>)  [0x22]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424,2436  [0x10050077c,0x100500788]  solver_v5.cpp:1008
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 4 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 628  [0x100500078]  solver_v5.cpp:947
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 860  [0x100500160]  solver_v5.cpp:950
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 916  [0x100500198]  solver_v5.cpp:951
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 936  [0x1005001ac]  solver_v5.cpp:952
+      ! : | 3 ???  (in <unknown binary>)  [0x97]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2380  [0x100500750]  solver_v5.cpp:0
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 3 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1676  [0x100500490]  solver_v5.cpp:968
+      ! : | + 2 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+      ! : | + ! 2 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+      ! : | + !   2 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+      ! : | + !     2 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1816  [0x10050051c]  solver_v5.cpp:969
+      ! : | 2 ???  (in <unknown binary>)  [0x45]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 2 ???  (in <unknown binary>)  [0x48]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2416  [0x100500774]  solver_v5.cpp:1006
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 2 ???  (in <unknown binary>)  [0x52]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 2 ???  (in <unknown binary>)  [0xe6]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 2 ???  (in <unknown binary>)  [0x142]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2380  [0x100500750]  solver_v5.cpp:0
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfc14c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfc89c]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfcad0]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfcae8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfcbcc]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd154]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2776  [0x1005008dc]  solver_v5.cpp:983
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd190]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd1f0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd2ec]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd610]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2652  [0x100500860]  solver_v5.cpp:979
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfd754]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0x25]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x28]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x2a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x2b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x31]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x34]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x38]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x3f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x47]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x4b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x4c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2348  [0x100500730]  solver_v5.cpp:1004
+      ! : | 1 ???  (in <unknown binary>)  [0x50]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0x56]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x63]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x64]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x6c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x6e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x7e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x95]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0xa0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0xa7]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0xa8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2340  [0x100500728]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0xad]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0xca]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1528  [0x1005003fc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xcf]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xd3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xd6]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2428  [0x100500780]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xdc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0xe1]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2180  [0x100500688]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xeb]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x11d]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x123]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x12f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x19f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x1ca]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x208]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x210]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x211]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x22a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x266]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2400  [0x100500764]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x2a2]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x2b8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x2cc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2264  [0x1005006dc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x2cf]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x325]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2348  [0x100500730]  solver_v5.cpp:1004
+      ! : | 1 ???  (in <unknown binary>)  [0x354]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x35e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x365]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x38a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x39a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x3c2]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x405]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x408]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x43a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x46e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x470]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2436  [0x100500788]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x490]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x49d]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x4b3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2432  [0x100500784]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x4d5]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0x4d6]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x4f7]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x513]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2152  [0x10050066c]  solver_v5.cpp:997
+      ! : | 1 ???  (in <unknown binary>)  [0x52a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x588]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x59c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x5b1]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2292  [0x1005006f8]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x5b3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x615]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x676]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x693]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2180  [0x100500688]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x6b1]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x6cb]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x6d0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x6ed]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x761]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x764]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x7b8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x7bc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x7d3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1528  [0x1005003fc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x7ef]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x817]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x882]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x89a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x89e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x8ec]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2152  [0x10050066c]  solver_v5.cpp:997
+      ! : | 1 ???  (in <unknown binary>)  [0x987]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x99e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1660  [0x100500480]  solver_v5.cpp:967
+      ! : | 1 ???  (in <unknown binary>)  [0x9db]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xa15]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1584  [0x100500434]  solver_v5.cpp:967
+      ! : | 1 ???  (in <unknown binary>)  [0xa1b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xa24]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0xa41]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0xabb]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2348  [0x100500730]  solver_v5.cpp:1004
+      ! : | 1 ???  (in <unknown binary>)  [0xabc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2152  [0x10050066c]  solver_v5.cpp:997
+      ! : | 1 ???  (in <unknown binary>)  [0xaf2]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0xbf8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0xc00]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2180  [0x100500688]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc4a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0xc4c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xc81]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xd13]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0xf9f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x1010]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2180  [0x100500688]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x113f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2220  [0x1005006b0]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x118c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x11aa]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0x121b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x1222]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x129b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x1345]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x13d1]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x1430]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x1480]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0x1499]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0x157e]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x171f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0x1756]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x1792]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x17f5]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x18e2]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x18e9]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x19ee]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x1c00]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0x1d85]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2180  [0x100500688]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x1d8f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2320  [0x100500714]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x1dfe]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x1e08]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x1fc1]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2216  [0x1005006ac]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x2057]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x2686]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x27e3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2264  [0x1005006dc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x291f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x2cbc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x3292]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x38a9]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x43c9]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x4774]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2356  [0x100500738]  solver_v5.cpp:1005
+      ! : | 1 ???  (in <unknown binary>)  [0x6ab9]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2004  [0x1005005d8]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0x7fa7]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1792  [0x100500504]  solver_v5.cpp:969
+      ! : | 1 ???  (in <unknown binary>)  [0x100a574f4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2708  [0x100500898]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc0f8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc110]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2604  [0x100500830]  solver_v5.cpp:977
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc134]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2732  [0x1005008b0]  solver_v5.cpp:982
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc158]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2660  [0x100500868]  solver_v5.cpp:979
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc164]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc1c4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2660  [0x100500868]  solver_v5.cpp:979
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc1dc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2760  [0x1005008cc]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc2a8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc2c0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc2f0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2796  [0x1005008f0]  solver_v5.cpp:984
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc3bc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc3ec]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2668  [0x100500870]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc3f8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc410]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2804  [0x1005008f8]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc440]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc4dc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc4e8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc4f4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc578]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2608  [0x100500834]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc5fc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc638]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc644]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc6d4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc74c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc7c4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2640  [0x100500854]  solver_v5.cpp:979
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc7f4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc80c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc878]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc8b4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc938]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc98c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc9bc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2656  [0x100500864]  solver_v5.cpp:979
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc9e0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2632  [0x10050084c]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfca28]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfca94]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2828  [0x100500910]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcab8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcb00]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcb78]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2632  [0x10050084c]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcb9c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcba8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2784  [0x1005008e4]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcc08]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcc98]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcce0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcd88]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcda0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2632  [0x10050084c]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfce00]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfce3c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfce9c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcf08]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2708  [0x100500898]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcf5c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcfa4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcfec]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcff8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2764  [0x1005008d0]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd010]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2804  [0x1005008f8]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd094]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2752  [0x1005008c4]  solver_v5.cpp:982
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd0a0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd0dc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2668  [0x100500870]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd10c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd118]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd130]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2740  [0x1005008b8]  solver_v5.cpp:982
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd178]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd1b4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd1e4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2796  [0x1005008f0]  solver_v5.cpp:984
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd268]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd2b0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2828  [0x100500910]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd364]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd424]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd490]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2716  [0x1005008a0]  solver_v5.cpp:981
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd4a8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2608  [0x100500834]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd4b4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd520]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2828  [0x100500910]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd58c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2708  [0x100500898]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd5bc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd5e0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd5f8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd6d0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd718]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd724]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2784  [0x1005008e4]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd730]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2608  [0x100500834]  solver_v5.cpp:978
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 3024  [0x1005009d4]  solver_v5.cpp:1022
+      ! : | + 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! : | +   1 xzm_malloc_zone_malloc_type_malloc  (in libsystem_malloc.dylib) + 0  [0x18d92f184]
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 3492  [0x100500ba8]  solver_v5.cpp:1038
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 3132  [0x100500a40]  solver_v5.cpp:1025
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 4548  [0x100500fc8]  solver_v5.cpp:1073
+      ! : | + 1 State::init(std::vector<int> const&)  (in v5g) + 236  [0x1004f7e7c]  solver_v5.cpp:614
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1020  [0x100500200]  solver_v5.cpp:956
+      ! : |   1 std::vector<double>::assign(unsigned long, double const&)  (in v5g) + 312  [0x1005016e0]  vector.h:1083
+      ! : 23 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 2680  [0x1004fadec]  solver_v5.cpp:1132
+      ! : | 23 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 2908,2792,...  [0x1004faed0,0x1004fae5c,...]  solver_v5.cpp:1132
+      ! : 1 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 412  [0x1004fa510]  solver_v5.cpp:1095
+      ! :   1 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 540  [0x1004fa590]  solver_v5.cpp:1095
+      ! 202 main  (in v5g) + 26976  [0x1004f322c]  solver_v5.cpp:1755
+      ! : 189 anneal(State&, RNG&, double, double)  (in v5g) + 952  [0x1004fa108]  solver_v5.cpp:852
+      ! : | 30 propose(State const&, RNG&, Move&)  (in v5g) + 60,500,...  [0x1004ff04c,0x1004ff204,...]  solver_v5.cpp:0
+      ! : | 23 propose(State const&, RNG&, Move&)  (in v5g) + 112  [0x1004ff080]  solver_v5.cpp:723
+      ! : | 19 propose(State const&, RNG&, Move&)  (in v5g) + 888  [0x1004ff388]  solver_v5.cpp:745
+      ! : | + 14 deltaBlock(State const&, Move&)  (in v5g) + 96,36,...  [0x1004ff80c,0x1004ff7d0,...]  solver_v5.cpp:635
+      ! : | + 2 deltaBlock(State const&, Move&)  (in v5g) + 180,224  [0x1004ff860,0x1004ff88c]  solver_v5.cpp:637
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 52  [0x1004ff7e0]  solver_v5.cpp:0
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 376  [0x1004ff924]  solver_v5.cpp:640
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 452  [0x1004ff970]  solver_v5.cpp:642
+      ! : | 12 propose(State const&, RNG&, Move&)  (in v5g) + 200,276,...  [0x1004ff0d8,0x1004ff124,...]  solver_v5.cpp:749
+      ! : | 11 anneal(State&, RNG&, double, double)  (in v5g) + 1276,1060,...  [0x1004fa24c,0x1004fa174,...]  solver_v5.cpp:853
+      ! : | 11 anneal(State&, RNG&, double, double)  (in v5g) + 1400  [0x1004fa2c8]  solver_v5.cpp:855
+      ! : | 10 propose(State const&, RNG&, Move&)  (in v5g) + 464  [0x1004ff1e0]  solver_v5.cpp:739
+      ! : | 10 propose(State const&, RNG&, Move&)  (in v5g) + 772,784,...  [0x1004ff314,0x1004ff320,...]  solver_v5.cpp:744
+      ! : | 10 propose(State const&, RNG&, Move&)  (in v5g) + 888  [0x1004ff388]  solver_v5.cpp:774
+      ! : | 8 anneal(State&, RNG&, double, double)  (in v5g) + 1332,1384,...  [0x1004fa284,0x1004fa2b8,...]  solver_v5.cpp:854
+      ! : | 7 propose(State const&, RNG&, Move&)  (in v5g) + 188  [0x1004ff0cc]  solver_v5.cpp:727
+      ! : | 6 propose(State const&, RNG&, Move&)  (in v5g) + 36  [0x1004ff034]  solver_v5.cpp:722
+      ! : | 5 propose(State const&, RNG&, Move&)  (in v5g) + 916  [0x1004ff3a4]  solver_v5.cpp:772
+      ! : | + 2 deltaBlock(State const&, Move&)  (in v5g) + 224  [0x1004ff88c]  solver_v5.cpp:637
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 176  [0x1004ff85c]  solver_v5.cpp:636
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 400  [0x1004ff93c]  solver_v5.cpp:641
+      ! : | + 1 deltaBlock(State const&, Move&)  (in v5g) + 452  [0x1004ff970]  solver_v5.cpp:642
+      ! : | 4 anneal(State&, RNG&, double, double)  (in v5g) + 792  [0x1004fa068]  solver_v5.cpp:843
+      ! : | 4 propose(State const&, RNG&, Move&)  (in v5g) + 452  [0x1004ff1d4]  solver_v5.cpp:737
+      ! : | 4 propose(State const&, RNG&, Move&)  (in v5g) + 312  [0x1004ff148]  solver_v5.cpp:755
+      ! : | + 1 deltaSwap(State const&, Move&)  (in v5g) + 12  [0x1004ff984]  solver_v5.cpp:671
+      ! : | + 1 deltaSwap(State const&, Move&)  (in v5g) + 180  [0x1004ffa2c]  solver_v5.cpp:673
+      ! : | + 1 deltaSwap(State const&, Move&)  (in v5g) + 528  [0x1004ffb88]  solver_v5.cpp:679
+      ! : | + 1 deltaSwap(State const&, Move&)  (in v5g) + 604  [0x1004ffbd4]  solver_v5.cpp:681
+      ! : | 3 propose(State const&, RNG&, Move&)  (in v5g) + 164  [0x1004ff0b4]  solver_v5.cpp:726
+      ! : | 3 propose(State const&, RNG&, Move&)  (in v5g) + 528,556  [0x1004ff220,0x1004ff23c]  solver_v5.cpp:759
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 368  [0x1004ff180]  solver_v5.cpp:731
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 820  [0x1004ff344]  solver_v5.cpp:740
+      ! : | 2 propose(State const&, RNG&, Move&)  (in v5g) + 468  [0x1004ff1e4]  solver_v5.cpp:743
+      ! : | 1 propose(State const&, RNG&, Move&)  (in v5g) + 136  [0x1004ff098]  solver_v5.cpp:724
+      ! : | 1 propose(State const&, RNG&, Move&)  (in v5g) + 644  [0x1004ff294]  solver_v5.cpp:760
+      ! : | 1 propose(State const&, RNG&, Move&)  (in v5g) + 744  [0x1004ff2f8]  solver_v5.cpp:771
+      ! : 8 anneal(State&, RNG&, double, double)  (in v5g) + 1412  [0x1004fa2d4]  solver_v5.cpp:855
+      ! : | 6 feasibleMove(State const&, Move const&)  (in v5g) + 76,128,...  [0x1004ff3f8,0x1004ff42c,...]  solver_v5.cpp:776
+      ! : | 2 feasibleMove(State const&, Move const&)  (in v5g) + 68  [0x1004ff3f0]  solver_v5.cpp:0
+      ! : 2 anneal(State&, RNG&, double, double)  (in v5g) + 1428  [0x1004fa2e4]  solver_v5.cpp:856
+      ! : | 1 anneal(State&, RNG&, double, double)  (in v5g) + 792  [0x1004fa068]  solver_v5.cpp:843
+      ! : | 1 applyMove(State&, Move const&)  (in v5g) + 220  [0x1004ff6b8]  solver_v5.cpp:779
+      ! : |   1 std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5g) + 276  [0x1004ffcf0]  rotate.h:190
+      ! : |     1 _platform_memmove  (in libsystem_platform.dylib) + 444  [0x18db1151c]
+      ! : 2 propose(State const&, RNG&, Move&)  (in v5g) + 896  [0x1004ff390]  solver_v5.cpp:774
+      ! : 1 anneal(State&, RNG&, double, double)  (in v5g) + 808  [0x1004fa078]  solver_v5.cpp:845
+      ! :   1 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+      ! :     1 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+      ! :       1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+      ! :         1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+      ! 111 main  (in v5g) + 27380  [0x1004f33c0]  solver_v5.cpp:1758
+      ! : 104 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 1116  [0x1004fa7d0]  solver_v5.cpp:1104
+      ! : | 42 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 284  [0x1004fff20]  solver_v5.cpp:938
+      ! : | + 26 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 496  [0x1004ffff4]  solver_v5.cpp:943
+      ! : | + 15 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 560,512,...  [0x100500034,0x100500004,...]  solver_v5.cpp:944
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 436  [0x1004fffb8]  solver_v5.cpp:942
+      ! : | 3 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 112  [0x1004ffe74]  solver_v5.cpp:936
+      ! : | + 3 <deduplicated_symbol>  (in v5g) + 364  [0x1004f70d8]
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfc8d8]
+      ! : | + 2 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 2 ???  (in <unknown binary>)  [0xc0acfcf08]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 ???  (in <unknown binary>)  [0x2a]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2380  [0x100500750]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x4f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x55]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x56]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2336  [0x100500724]  solver_v5.cpp:1003
+      ! : | 1 ???  (in <unknown binary>)  [0xba]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2224  [0x1005006b4]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xdc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x12d]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0x152]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2404  [0x100500768]  solver_v5.cpp:1006
+      ! : | 1 ???  (in <unknown binary>)  [0x173]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2368  [0x100500744]  solver_v5.cpp:1005
+      ! : | 1 ???  (in <unknown binary>)  [0x1de]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x23c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2264  [0x1005006dc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x2a3]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x4ab]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0x5ec]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x668]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x817]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2412  [0x100500770]  solver_v5.cpp:1007
+      ! : | 1 ???  (in <unknown binary>)  [0x8b6]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x8fa]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0xa12]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0xa29]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2220  [0x1005006b0]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x1263]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2424  [0x10050077c]  solver_v5.cpp:1008
+      ! : | 1 ???  (in <unknown binary>)  [0x15df]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0x1b3b]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0x1cea]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2104  [0x10050063c]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x1d3f]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2008  [0x1005005dc]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0x1e53]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2080  [0x100500624]  solver_v5.cpp:993
+      ! : | 1 ???  (in <unknown binary>)  [0x4c74]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2176  [0x100500684]  solver_v5.cpp:1002
+      ! : | 1 ???  (in <unknown binary>)  [0x5339]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2440  [0x10050078c]  solver_v5.cpp:1009
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc1c4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc398]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc3b0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc3d4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2748  [0x1005008c0]  solver_v5.cpp:0
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc4dc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2672  [0x100500874]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc4e8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc548]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2784  [0x1005008e4]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc578]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc5a8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2668  [0x100500870]  solver_v5.cpp:980
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc6a4]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2124  [0x100500650]  solver_v5.cpp:995
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfc7b8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfca4c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcab8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcadc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcae8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcb48]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcba8]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcc38]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfcf5c]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2732  [0x1005008b0]  solver_v5.cpp:982
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd1c0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2580  [0x100500818]  solver_v5.cpp:976
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd4cc]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2604  [0x100500830]  solver_v5.cpp:977
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd580]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2620  [0x100500840]  solver_v5.cpp:978
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd5b0]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2796  [0x1005008f0]  solver_v5.cpp:984
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd604]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2776  [0x1005008dc]  solver_v5.cpp:983
+      ! : | 1 ???  (in <unknown binary>)  [0xc0acfd664]
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 2812  [0x100500900]  solver_v5.cpp:985
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 628  [0x100500078]  solver_v5.cpp:947
+      ! : | + 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 968  [0x1005001cc]  solver_v5.cpp:952
+      ! : | 1 exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 1676  [0x100500490]  solver_v5.cpp:968
+      ! : |   1 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+      ! : |     1 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+      ! : |       1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+      ! : |         1 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+      ! : 6 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 2680  [0x1004fadec]  solver_v5.cpp:1132
+      ! : | 6 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 2908,2888,...  [0x1004faed0,0x1004faebc,...]  solver_v5.cpp:1132
+      ! : 1 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 412  [0x1004fa510]  solver_v5.cpp:1095
+      ! :   1 exchangeSearch(State&, RNG&, double, double&)  (in v5g) + 540  [0x1004fa590]  solver_v5.cpp:1095
+      ! 61 main  (in v5g) + 27812  [0x1004f3570]  solver_v5.cpp:1763
+      ! : 1 ???  (in <unknown binary>)  [0x16a]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x21c]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2364  [0x1004f8b08]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x234]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0x350]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2184  [0x1004f8a54]  solver_v5.cpp:1346
+      ! : 1 ???  (in <unknown binary>)  [0x391]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2364  [0x1004f8b08]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x496]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x50a]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x5eb]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2184  [0x1004f8a54]  solver_v5.cpp:1346
+      ! : 1 ???  (in <unknown binary>)  [0x69e]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2184  [0x1004f8a54]  solver_v5.cpp:1346
+      ! : 1 ???  (in <unknown binary>)  [0x6d8]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 1984  [0x1004f898c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0x710]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x819]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x836]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x869]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2176  [0x1004f8a4c]  solver_v5.cpp:1361
+      ! : 1 ???  (in <unknown binary>)  [0xa2a]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0xab0]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0xb07]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2068  [0x1004f89e0]  solver_v5.cpp:1341
+      ! : 1 ???  (in <unknown binary>)  [0xb2b]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0xb44]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0xc0f]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0xd10]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0xf91]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2116  [0x1004f8a10]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0xfac]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2176  [0x1004f8a4c]  solver_v5.cpp:1361
+      ! : 1 ???  (in <unknown binary>)  [0x1094]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2368  [0x1004f8b0c]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x10a2]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2368  [0x1004f8b0c]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x10b6]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0x1179]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2240  [0x1004f8a8c]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x117d]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2208  [0x1004f8a6c]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x119c]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2208  [0x1004f8a6c]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x11d6]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2184  [0x1004f8a54]  solver_v5.cpp:1346
+      ! : 1 ???  (in <unknown binary>)  [0x1286]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x12df]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x1490]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x1501]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2128  [0x1004f8a1c]  solver_v5.cpp:1345
+      ! : 1 ???  (in <unknown binary>)  [0x15c8]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2176  [0x1004f8a4c]  solver_v5.cpp:1361
+      ! : 1 ???  (in <unknown binary>)  [0x160c]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x1726]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2004  [0x1004f89a0]  solver_v5.cpp:1334
+      ! : 1 ???  (in <unknown binary>)  [0x177e]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x18f8]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x192e]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2228  [0x1004f8a80]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x1aa7]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2216  [0x1004f8a74]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x1cb3]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 1980  [0x1004f8988]  solver_v5.cpp:1333
+      ! : 1 ???  (in <unknown binary>)  [0x1d37]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x1e8b]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x1ed7]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2240  [0x1004f8a8c]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x210e]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x22b4]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x242a]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2208  [0x1004f8a6c]  solver_v5.cpp:1348
+      ! : 1 ???  (in <unknown binary>)  [0x249f]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2176  [0x1004f8a4c]  solver_v5.cpp:1361
+      ! : 1 ???  (in <unknown binary>)  [0x24c3]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2384  [0x1004f8b1c]  solver_v5.cpp:0
+      ! : 1 ???  (in <unknown binary>)  [0x2932]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2372  [0x1004f8b10]  solver_v5.cpp:1355
+      ! : 1 ???  (in <unknown binary>)  [0x29c4]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x29f5]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2364  [0x1004f8b08]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0x2be2]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2184  [0x1004f8a54]  solver_v5.cpp:1346
+      ! : 1 ???  (in <unknown binary>)  [0x3136]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2220  [0x1004f8a78]  solver_v5.cpp:1347
+      ! : 1 ???  (in <unknown binary>)  [0x3152]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 ???  (in <unknown binary>)  [0xfffffff5]
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 2352  [0x1004f8afc]  solver_v5.cpp:1354
+      ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 512  [0x1004f83cc]  solver_v5.cpp:1296
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 348  [0x1004f8328]  solver_v5.cpp:1290
+      ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 616  [0x1004f8434]  solver_v5.cpp:1304
+      ! : | 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 680  [0x1004f8474]  solver_v5.cpp:1305
+      ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 928  [0x1004f856c]  solver_v5.cpp:1317
+      ! : | 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! : |   1 _xzm_malloc_large_huge  (in libsystem_malloc.dylib) + 464  [0x18d923458]
+      ! : |     1 xzm_segment_group_alloc_chunk  (in libsystem_malloc.dylib) + 504  [0x18d90c5f4]
+      ! : |       1 _xzm_segment_group_find_and_allocate_chunk  (in libsystem_malloc.dylib) + 528  [0x18d90cc30]
+      ! : |         1 _xzm_segment_group_span_mark_smaller  (in libsystem_malloc.dylib) + 240  [0x18d90e148]
+      ! : |           1 _xzm_reclaim_mark_used_locked  (in libsystem_malloc.dylib) + 60  [0x18d90ea9c]
+      ! : |             1 mach_vm_reclaim_try_cancel  (in libsystem_kernel.dylib) + 260  [0x18dad72f8]
+      ! : |               1 mach_absolute_time  (in libsystem_kernel.dylib) + 108  [0x18dac410c]
+      ! : 1 frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 1392  [0x1004f873c]  solver_v5.cpp:1325
+      ! :   1 __bzero  (in libsystem_platform.dylib) + 68  [0x18db11074]
+      ! 8 main  (in v5g) + 19364  [0x1004f1470]  solver_v5.cpp:1711
+      ! : 8 main  (in v5g) + 19196,18844,...  [0x1004f13c8,0x1004f1268,...]  solver_v5.cpp:1711
+      ! 6 main  (in v5g) + 16780  [0x1004f0a58]  solver_v5.cpp:1710
+      ! : 2 assignment(std::vector<double> const&, int, double)  (in v5g) + 1020,1028  [0x1004fdf1c,0x1004fdf24]  solver_v5.cpp:522
+      ! : 1 assignment(std::vector<double> const&, int, double)  (in v5g) + 608  [0x1004fdd80]  solver_v5.cpp:524
+      ! : 1 assignment(std::vector<double> const&, int, double)  (in v5g) + 1152  [0x1004fdfa0]  solver_v5.cpp:525
+      ! : 1 assignment(std::vector<double> const&, int, double)  (in v5g) + 1580  [0x1004fe14c]  solver_v5.cpp:528
+      ! : 1 assignment(std::vector<double> const&, int, double)  (in v5g) + 1744  [0x1004fe1f0]  solver_v5.cpp:529
+      ! 4 main  (in v5g) + 13620  [0x1004efe00]  solver_v5.cpp:1706
+      ! : 2 main  (in v5g) + 13492,13504  [0x1004efd80,0x1004efd8c]  solver_v5.cpp:1706
+      ! : 2 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5g) + 172  [0x1004fd630]  vector.h:457
+      ! :   2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! :     1 _xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib) + 40  [0x18d928f64]
+      ! :     1 malloc_type_malloc  (in libsystem_malloc.dylib) + 16  [0x18d917040]
+      ! 3 main  (in v5g) + 14852  [0x1004f02d0]  solver_v5.cpp:1706
+      ! : 2 _free  (in libsystem_malloc.dylib) + 0  [0x18d933cd0]
+      ! : 1 _xzm_free  (in libsystem_malloc.dylib) + 352  [0x18d924278]
+      ! :   1 _platform_memset  (in libsystem_platform.dylib) + 160  [0x18db11130]
+      ! 2 main  (in v5g) + 2396  [0x1004ed228]  solver_v5.cpp:1686
+      ! : 2 main  (in v5g) + 2632  [0x1004ed314]  solver_v5.cpp:1687
+      ! 2 main  (in v5g) + 8448  [0x1004ee9cc]  solver_v5.cpp:1701
+      ! : 1 main  (in v5g) + 8396  [0x1004ee998]  solver_v5.cpp:1701
+      ! : 1 std::__sift_down[abi:nqe210106]<std::_ClassicAlgPolicy, makeCandidates()::$_0&, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, makeCandidates()::$_0&, std::iterator_traits<std::__wrap_iter<int*>>::difference_type, std::__wrap_iter<int*>)  (in v5g) + 276  [0x1004fc5b8]  sift_down.h:49
+      ! 2 main  (in v5g) + 13568  [0x1004efdcc]  solver_v5.cpp:1706
+      ! : 2 std::vector<Dinic::E>::push_back[abi:nqe210106](Dinic::E&&)  (in v5g) + 172  [0x1004fd630]  vector.h:457
+      ! :   2 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! :     1 _xzm_xzone_malloc  (in libsystem_malloc.dylib) + 336  [0x18d923aa0]
+      ! :     1 malloc_type_malloc  (in libsystem_malloc.dylib) + 44  [0x18d91705c]
+      ! 2 main  (in v5g) + 27600  [0x1004f349c]  solver_v5.cpp:1764
+      ! : 1 ???  (in <unknown binary>)  [0xc0acf8000]
+      ! : | 1 mergeChains(State&, RNG&, int, int, double)  (in v5g) + 1456  [0x1004f96e0]  solver_v5.cpp:1186
+      ! : 1 mergeChains(State&, RNG&, int, int, double)  (in v5g) + 512  [0x1004f9330]  solver_v5.cpp:1161
+      ! :   1 mergeChains(State&, RNG&, int, int, double)  (in v5g) + 524  [0x1004f933c]  solver_v5.cpp:1155
+      ! 1 ???  (in <unknown binary>)  [0x31]
+      ! : 1 main  (in v5g) + 34040  [0x1004f4dc4]  solver_v5.cpp:1766
+      ! 1 ???  (in <unknown binary>)  [0x4f]
+      ! : 1 main  (in v5g) + 34428  [0x1004f4f48]  solver_v5.cpp:1766
+      ! 1 ???  (in <unknown binary>)  [0x77]
+      ! : 1 main  (in v5g) + 34040  [0x1004f4dc4]  solver_v5.cpp:1766
+      ! 1 ???  (in <unknown binary>)  [0xb3]
+      ! : 1 main  (in v5g) + 34156  [0x1004f4e38]  solver_v5.cpp:1766
+      ! 1 main  (in v5g) + 560  [0x1004ecafc]  solver_v5.cpp:1679
+      ! : 1 fread  (in libsystem_c.dylib) + 136  [0x18d9a9c5c]
+      ! :   1 __fread  (in libsystem_c.dylib) + 336  [0x18d9a1308]
+      ! :     1 __srefill1  (in libsystem_c.dylib) + 36  [0x18d9a10f0]
+      ! :       1 _sread  (in libsystem_c.dylib) + 32  [0x18d9a115c]
+      ! :         1 __sread  (in libsystem_c.dylib) + 24  [0x18d9c3a08]
+      ! :           1 __read_nocancel  (in libsystem_kernel.dylib) + 8  [0x18dac5cac]
+      ! 1 main  (in v5g) + 3504  [0x1004ed67c]  solver_v5.cpp:1691
+      ! : 1 std::vector<int>::push_back[abi:nqe210106](int const&)  (in v5g) + 132  [0x1004f7570]  vector.h:455
+      ! :   1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! :     1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 324  [0x18d92a7e4]
+      ! :       1 _xzm_xzone_find_and_malloc_from_freelist_chunk  (in libsystem_malloc.dylib) + 168  [0x18d92b024]
+      ! :         1 _xzm_chunk_list_pop  (in libsystem_malloc.dylib) + 44  [0x18d92b914]
+      ! 1 main  (in v5g) + 8100  [0x1004ee870]  solver_v5.cpp:1701
+      ! : 1 main  (in v5g) + 8068  [0x1004ee850]  solver_v5.cpp:1701
+      ! 1 main  (in v5g) + 9260  [0x1004eecf8]  solver_v5.cpp:1703
+      ! : 1 scheduleBy(std::function<double (int, int)> const&)  (in v5g) + 464  [0x1004f779c]  solver_v5.cpp:317
+      ! 1 main  (in v5g) + 12212  [0x1004ef880]  solver_v5.cpp:1706
+      ! : 1 main  (in v5g) + 12496  [0x1004ef99c]  solver_v5.cpp:1706
+      ! 1 main  (in v5g) + 12296  [0x1004ef8d4]  solver_v5.cpp:1706
+      ! : 1 operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+      ! :   1 _xzm_xzone_malloc_freelist_outlined  (in libsystem_malloc.dylib) + 756  [0x18d92a994]
+      ! 1 main  (in v5g) + 13340  [0x1004efce8]  solver_v5.cpp:1706
+      ! : 1 main  (in v5g) + 13232  [0x1004efc7c]  solver_v5.cpp:1706
+      ! 1 main  (in v5g) + 13736  [0x1004efe74]  solver_v5.cpp:1706
+      ! : 1 Dinic::bfs(int, int)  (in v5g) + 372  [0x1004fd804]  solver_v5.cpp:350
+      ! :   1 _xzm_free  (in libsystem_malloc.dylib) + 748  [0x18d924404]
+      ! 1 main  (in v5g) + 13768  [0x1004efe94]  solver_v5.cpp:1706
+      ! : 1 Dinic::sourceSide(int)  (in v5g) + 264  [0x1004fcd40]  solver_v5.cpp:378
+      ! 1 main  (in v5g) + 15584  [0x1004f05ac]  solver_v5.cpp:1706
+      ! : 1 repairToward(std::vector<int> const&)  (in v5g) + 176  [0x1004f7ccc]  solver_v5.cpp:322
+      ! :   1 scheduleBy(std::function<double (int, int)> const&)  (in v5g) + 496  [0x1004f77bc]  solver_v5.cpp:317
+      ! 1 main  (in v5g) + 16400  [0x1004f08dc]  solver_v5.cpp:1710
+      ! : 1 _platform_memset_pattern16  (in libsystem_platform.dylib) + 84  [0x18db0f174]
+      ! 1 main  (in v5g) + 17336  [0x1004f0c84]  solver_v5.cpp:1710
+      ! : 1 main  (in v5g) + 17240  [0x1004f0c24]  solver_v5.cpp:1710
+      ! 1 main  (in v5g) + 27136  [0x1004f32cc]  solver_v5.cpp:1756
+      ! : 1 ???  (in <unknown binary>)  [0xc0acf4618]
+      ! :   1 commonIntervalCrossover(State&, std::vector<int> const&, std::vector<int> const&, double)::$_1::operator()(std::vector<int> const&, std::vector<int> const&, double) const  (in v5g) + 2108  [0x1005036f4]  solver_v5.cpp:1567
+      ! 1 main  (in v5g) + 27188  [0x1004f3300]  solver_v5.cpp:1756
+      !   1 ???  (in <unknown binary>)  [0xc0acf45f8]
+      !     1 commonIntervalCrossover(State&, std::vector<int> const&, std::vector<int> const&, double)::$_1::operator()(std::vector<int> const&, std::vector<int> const&, double) const  (in v5g) + 2180  [0x10050373c]  solver_v5.cpp:1574
+      1 start  (in dyld) + 6904  [0x18d73c48c]
+        1 dyld4::start(dyld4::KernelArgs*, void*, void*, unsigned long long)::$_1::operator()() const  (in dyld) + 320  [0x18d73cb30]
+          1 dyld4::prepare(dyld4::APIs&, mach_o::UnsafeHeader const*)  (in dyld) + 4184  [0x18d73dba4]
+            1 dyld4::Loader::runInitializersBottomUpPlusUpwardLinks(dyld4::RuntimeState&) const  (in dyld) + 716  [0x18d765d98]
+              1 dyld4::Loader::runInitializersBottomUpPlusUpwardLinks(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld) + 116  [0x18d76aac0]
+                1 dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, lsl::Vector<AuthenticatedValue<dyld4::Loader const*>>&, lsl::Vector<AuthenticatedValue<dyld4::Loader const*>>&) const  (in dyld) + 300  [0x18d7659a4]
+                  1 dyld4::Loader::runInitializersBottomUp(dyld4::RuntimeState&, lsl::Vector<AuthenticatedValue<dyld4::Loader const*>>&, lsl::Vector<AuthenticatedValue<dyld4::Loader const*>>&) const  (in dyld) + 568  [0x18d765ab0]
+                    1 dyld4::PrebuiltLoader::runInitializers(dyld4::RuntimeState&) const  (in dyld) + 44  [0x18d78fd44]
+                      1 dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const  (in dyld) + 528  [0x18d765394]
+                        1 dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 516  [0x18d775580]
+                          1 mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 124  [0x18d7b424c]
+                            1 mach_o::UnsafeHeader::forEachLoadCommand(void (load_command const*, bool&) block_pointer) const  (in dyld) + 208  [0x18d7b29a4]
+                              1 invocation function for block in mach_o::UnsafeHeader::forEachSection(void (mach_o::UnsafeHeader::SectionInfo const&, bool&) block_pointer) const  (in dyld) + 312  [0x18d7b5fac]
+                                1 invocation function for block in dyld3::MachOAnalyzer::forEachInitializer(Diagnostics&, dyld3::MachOAnalyzer::VMAddrConverter const&, void (unsigned int) block_pointer, void const*) const  (in dyld) + 320  [0x18d775a8c]
+                                  1 invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const  (in dyld) + 180  [0x18d76aa28]
+                                    1 _GLOBAL__I_000100  (in libc++.1.dylib) + 32  [0x18da50a98]
+                                      1 std::ios_base::Init::Init()  (in libc++.1.dylib) + 80  [0x18da18648]
+                                        1 std::DoIOSInit::DoIOSInit()  (in libc++.1.dylib) + 60  [0x18da4f6f0]
+                                          1 std::stream_data<std::basic_istream<char>, std::__stdinbuf<char>>::init(__sFILE*)  (in libc++.1.dylib) + 52  [0x18da4f8c4]
+                                            1 std::__stdinbuf<char>::__stdinbuf(__sFILE*, __mbstate_t*)  (in libc++.1.dylib) + 72  [0x18da186dc]
+                                              1 std::locale::locale()  (in libc++.1.dylib) + 24  [0x18da187f4]
+                                                1 std::locale::__global()  (in libc++.1.dylib) + 72  [0x18da18874]
+                                                  1 std::locale::classic()  (in libc++.1.dylib) + 84  [0x18da18918]
+                                                    1 std::locale::__imp::__imp(unsigned long)  (in libc++.1.dylib) + 76  [0x18da18994]
+                                                      1 std::vector<std::locale::facet*, std::__sso_allocator<std::locale::facet*, 30ul>>::vector[abi:nqe210106](unsigned long)  (in libc++.1.dylib) + 0  [0x18da713c8]
+
+Total number in stack (recursive counted multiple, when >=5):
+        43       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:976
+        37       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1008
+        33       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:978
+        32       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:0
+        30       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:993
+        26       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1002
+        21       frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 0  [0x1004f81cc]  solver_v5.cpp:1354
+        18       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1003
+        13       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1007
+        12       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1006
+        12       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:985
+        8       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:1009
+        8       frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 0  [0x1004f81cc]  solver_v5.cpp:0
+        7       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:980
+        7       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:983
+        7       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:995
+        7       frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 0  [0x1004f81cc]  solver_v5.cpp:1348
+        7       frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 0  [0x1004f81cc]  solver_v5.cpp:1355
+        6       operator new(unsigned long)  (in libc++abi.dylib) + 52  [0x18dabe7e8]
+        5       anneal(State&, RNG&, double, double)  (in v5g) + 0  [0x1004f9d50]  solver_v5.cpp:843
+        5       exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g) + 0  [0x1004ffe04]  solver_v5.cpp:979
+        5       frontierSearch(State&, RNG&, int, int, double, double)  (in v5g) + 0  [0x1004f81cc]  solver_v5.cpp:1346
+
+Sort by top of stack, same collapsed (when >= 5):
+        propose(State const&, RNG&, Move&)  (in v5g)        1075
+        exchangePass(State&, std::vector<double> const&, double, double, bool&, ExchScratch&)  (in v5g)        512
+        anneal(State&, RNG&, double, double)  (in v5g)        360
+        deltaBlock(State const&, Move&)  (in v5g)        184
+        feasibleMove(State const&, Move const&)  (in v5g)        84
+        _dyld_start  (in dyld)        68
+        frontierSearch(State&, RNG&, int, int, double, double)  (in v5g)        59
+        exchangeSearch(State&, RNG&, double, double&)  (in v5g)        31
+        deltaSwap(State const&, Move&)  (in v5g)        28
+        main  (in v5g)        21
+        applyMove(State&, Move const&)  (in v5g)        14
+        <deduplicated_symbol>  (in v5g)        12
+        mach_continuous_time  (in libsystem_kernel.dylib)        10
+        assignment(std::vector<double> const&, int, double)  (in v5g)        6
+        _platform_memmove  (in libsystem_platform.dylib)        5
+        mach_msg2_trap  (in dyld)        5
+        std::__rotate[abi:nqe210106]<std::_ClassicAlgPolicy, std::__wrap_iter<int*>, std::__wrap_iter<int*>>(std::__wrap_iter<int*>, std::__wrap_iter<int*>, std::__wrap_iter<int*>)  (in v5g)        5
+
+Binary images description not available
+

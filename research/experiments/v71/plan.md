@@ -1,0 +1,1 @@
+Combine soft graph optimization with exact objective reversal and evaluate on all 100 inputs alongside the single mechanisms. Compare all to duplicate original v38 plus v36d. Favor the joint method only on matched gains.

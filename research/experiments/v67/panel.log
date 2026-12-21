@@ -1,0 +1,3 @@
+10 base -0.099(0.086) repeat +0.099(0.086) ctrl -0.315(0.239) penalty -0.535(0.571) reinforce -0.135(0.151) light +0.010(0.322) contrast -0.555(0.405) 
+20 base -0.135(0.064) repeat +0.135(0.064) ctrl -0.038(0.202) penalty -0.712(0.351) reinforce -0.380(0.191) light +0.130(0.219) contrast -0.643(0.240) 
+25 base -0.101(0.061) repeat +0.101(0.061) ctrl +0.075(0.186) penalty -0.683(0.283) reinforce -0.279(0.160) light +0.138(0.177) contrast -0.627(0.217) 

@@ -1,0 +1,18 @@
+23 51 falcon stilt
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
+-0.038(0.120) -0.038(0.120) -0.038(0.120) -0.350(0.105)
+23 63 falcon robin
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
++0.123(0.131) +0.123(0.131) +0.123(0.131) -0.103(0.117)
+23 75 falcon munia
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
++0.340(0.155) +0.242(0.143) +0.242(0.143) +0.186(0.137)
+23 81 falcon goldcrest
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
++0.400(0.167) +0.336(0.157) +0.272(0.149) +0.272(0.149)
+52 75 pochard munia
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
++0.478(0.181) +0.279(0.148) +0.279(0.148) +0.213(0.141)
+52 81 pochard goldcrest
+agreement(SD) all, without Kagu, without Kagu and Swan, without top and bottom
++0.516(0.196) +0.418(0.175) +0.355(0.164) +0.355(0.164)

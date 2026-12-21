@@ -1,0 +1,10 @@
+without.cpp:1587:22: warning: unused variable 'pivot' [-Wunused-variable]
+ 1587 |  const double ramp=2,pivot=.15;
+      |                      ^~~~~
+1 warning generated.
+isola bridge:DUAL=85 50 1.701 0.707 0.229 0.214 32 12
+isola bridge:VIA=2:DUAL=60:WIDE=14 50 1.844 0.849 0.227 0.478 31 13
+isola bridge:VIA=4 50 1.532 0.537 0.244 0.415 31 13
+isola bridge:WIDE=10 50 2.143 1.148 0.279 0.678 35 9
+isola v24 50 1.79 0.796 0.292 0.164 33 10
+isola without 50 1.132 0.137 0.193 0.204 22 21

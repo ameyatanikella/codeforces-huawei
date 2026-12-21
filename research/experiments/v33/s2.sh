@@ -1,0 +1,1 @@
+bash run.sh 2 'lab,lab:WAVE=1:START=.21:HIGH=.15,lab:WAVE=2:START=.32:HIGH=.7,lab:WAVE=3:START=.34:HIGH=.8,lab:WAVE=4:START=.3:HIGH=.9' 1.4

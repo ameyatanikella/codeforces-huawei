@@ -1,0 +1,8 @@
+audit      n 12 avg +0.03382 SE 0.01717 wins 9 overlap 0.654 avg passes 0.0
+kick       n 12 avg +0.04644 SE 0.02168 wins 8 overlap 0.662 avg passes 0.0
+price      n 12 avg +0.01247 SE 0.02532 wins 6 overlap 0.639 avg passes 0.0
+ref        n 12 avg +0.04007 SE 0.01767 wins 10 overlap 0.643 avg passes 0.0
+repeat     n 12 avg -0.00550 SE 0.01124 wins 5 overlap 0.641 avg passes 0.0
+repel      n 12 avg +0.01063 SE 0.01923 wins 6 overlap 0.637 avg passes 0.0
+v36d       n 12 avg -0.00003 SE 0.01942 wins 6 overlap 0.657 avg passes 0.0
+v38        n 12 avg +0.00550 SE 0.01124 wins 7 overlap 1.000 avg passes 0.0

@@ -1,0 +1,193 @@
+Analysis of sampling v8g (pid 64944) every 1 millisecond
+Process:         v8g [64944]
+Path:            /Users/USER/Downloads/*/v8g
+Load Address:    0x102204000
+Identifier:      v8g
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-12 01:59:15.664 -0800
+Launch Time:     2026-12-12 01:59:14.043 -0800
+OS Version:      macOS 26.6.2 (25G83)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         7808K
+Physical footprint (peak):  9776K
+Idle exit:                  untracked
+----
+
+Call graph:
+    2465 Thread_10673981   DispatchQueue_1: com.apple.main-thread  (serial)
+      2465 start  (in dyld) + 6992  [0x18d73c4e4]
+        2465 main  (in v8g) + 26172  [0x10220af08]  solver_v8.cpp:1896
+          2267 anneal(State&, RNG&, double, double)  (in v8g) + 2756  [0x102212640]  solver_v8.cpp:988
+          + 352 anneal(State&, RNG&, double, double)  (in v8g) + 2716  [0x102212618]  solver_v8.cpp:955
+          + 242 anneal(State&, RNG&, double, double)  (in v8g) + 3412,3388,...  [0x1022128d0,0x1022128b8,...]  solver_v8.cpp:995
+          + 233 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 812,760  [0x102217cfc,0x102217cc8]  solver_v8.cpp:756
+          + 218 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 164,580,...  [0x102217a74,0x102217c14,...]  solver_v8.cpp:0
+          + 165 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 896  [0x102217d50]  solver_v8.cpp:762
+          + ! 53 deltaBlock(State const&, Move&)  (in v8g) + 20,96,...  [0x102218190,0x1022181dc,...]  solver_v8.cpp:635
+          + ! 33 deltaBlock(State const&, Move&)  (in v8g) + 452  [0x102218340]  solver_v8.cpp:642
+          + ! 25 deltaBlock(State const&, Move&)  (in v8g) + 224,200,...  [0x10221825c,0x102218244,...]  solver_v8.cpp:637
+          + ! 21 deltaBlock(State const&, Move&)  (in v8g) + 436,396,...  [0x102218330,0x102218308,...]  solver_v8.cpp:641
+          + ! 20 deltaBlock(State const&, Move&)  (in v8g) + 152,176,...  [0x102218214,0x10221822c,...]  solver_v8.cpp:636
+          + ! 6 deltaBlock(State const&, Move&)  (in v8g) + 376,368  [0x1022182f4,0x1022182ec]  solver_v8.cpp:640
+          + ! 3 deltaBlock(State const&, Move&)  (in v8g) + 348,392  [0x1022182d8,0x102218304]  solver_v8.cpp:639
+          + ! 2 deltaBlock(State const&, Move&)  (in v8g) + 72,256  [0x1022181c4,0x10221827c]  solver_v8.cpp:0
+          + ! 2 deltaBlock(State const&, Move&)  (in v8g) + 0,8  [0x10221817c,0x102218184]  solver_v8.cpp:634
+          + 158 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 896  [0x102217d50]  solver_v8.cpp:788
+          + 103 anneal(State&, RNG&, double, double)  (in v8g) + 3752,3760,...  [0x102212a24,0x102212a2c,...]  solver_v8.cpp:996
+          + 92 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 152  [0x102217a68]  solver_v8.cpp:744
+          + 77 anneal(State&, RNG&, double, double)  (in v8g) + 2772,2904,...  [0x102212650,0x1022126d4,...]  solver_v8.cpp:989
+          + 73 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 36,76,...  [0x1022179f4,0x102217a1c,...]  solver_v8.cpp:738
+          + 69 anneal(State&, RNG&, double, double)  (in v8g) + 3200,3176,...  [0x1022127fc,0x1022127e4,...]  solver_v8.cpp:1002
+          + 60 anneal(State&, RNG&, double, double)  (in v8g) + 3468,3472,...  [0x102212908,0x10221290c,...]  solver_v8.cpp:0
+          + 58 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 456  [0x102217b98]  solver_v8.cpp:786
+          + ! 15 deltaBlock(State const&, Move&)  (in v8g) + 96,24,...  [0x1022181dc,0x102218194,...]  solver_v8.cpp:635
+          + ! 15 deltaBlock(State const&, Move&)  (in v8g) + 200,228  [0x102218244,0x102218260]  solver_v8.cpp:637
+          + ! 12 deltaBlock(State const&, Move&)  (in v8g) + 452  [0x102218340]  solver_v8.cpp:642
+          + ! 7 deltaBlock(State const&, Move&)  (in v8g) + 152,128,...  [0x102218214,0x1022181fc,...]  solver_v8.cpp:636
+          + ! 6 deltaBlock(State const&, Move&)  (in v8g) + 400,404,...  [0x10221830c,0x102218310,...]  solver_v8.cpp:641
+          + ! 1 deltaBlock(State const&, Move&)  (in v8g) + 12  [0x102218188]  solver_v8.cpp:0
+          + ! 1 deltaBlock(State const&, Move&)  (in v8g) + 0  [0x10221817c]  solver_v8.cpp:634
+          + ! 1 deltaBlock(State const&, Move&)  (in v8g) + 376  [0x1022182f4]  solver_v8.cpp:640
+          + 49 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 668,660,...  [0x102217c6c,0x102217c64,...]  solver_v8.cpp:747
+          + 37 anneal(State&, RNG&, double, double)  (in v8g) + 3104,3108  [0x10221279c,0x1022127a0]  solver_v8.cpp:990
+          + 27 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 464,508,...  [0x102217ba0,0x102217bcc,...]  solver_v8.cpp:766
+          + 24 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 128  [0x102217a50]  solver_v8.cpp:742
+          + 21 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 84,100  [0x102217a24,0x102217a34]  solver_v8.cpp:739
+          + 20 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 692,736  [0x102217c84,0x102217cb0]  solver_v8.cpp:750
+          + 20 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 576  [0x102217c10]  solver_v8.cpp:772
+          + ! 6 deltaSwap(State const&, Move&)  (in v8g) + 604,600  [0x1022185a4,0x1022185a0]  solver_v8.cpp:685
+          + ! 5 deltaSwap(State const&, Move&)  (in v8g) + 24,72,...  [0x102218360,0x102218390,...]  solver_v8.cpp:676
+          + ! 4 deltaSwap(State const&, Move&)  (in v8g) + 204,180,...  [0x102218414,0x1022183fc,...]  solver_v8.cpp:677
+          + ! 2 deltaSwap(State const&, Move&)  (in v8g) + 528  [0x102218558]  solver_v8.cpp:683
+          + ! 1 deltaSwap(State const&, Move&)  (in v8g) + 300  [0x102218474]  solver_v8.cpp:678
+          + ! 1 deltaSwap(State const&, Move&)  (in v8g) + 492  [0x102218534]  solver_v8.cpp:681
+          + ! 1 deltaSwap(State const&, Move&)  (in v8g) + 568  [0x102218580]  solver_v8.cpp:684
+          + 19 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 424  [0x102217b78]  solver_v8.cpp:783
+          + 17 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 308,340,...  [0x102217b04,0x102217b24,...]  solver_v8.cpp:778
+          + 15 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 672,684,...  [0x102217c70,0x102217c7c,...]  solver_v8.cpp:749
+          + 15 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 744  [0x102217cb8]  solver_v8.cpp:753
+          + 14 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 716,740,...  [0x102217c9c,0x102217cb4,...]  solver_v8.cpp:752
+          + 13 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 836,792,...  [0x102217d14,0x102217ce8,...]  solver_v8.cpp:757
+          + 9 anneal(State&, RNG&, double, double)  (in v8g) + 3364  [0x1022128a0]  solver_v8.cpp:994
+          + 7 anneal(State&, RNG&, double, double)  (in v8g) + 3140,3112,...  [0x1022127c0,0x1022127a4,...]  solver_v8.cpp:993
+          + 7 anneal(State&, RNG&, double, double)  (in v8g) + 3788,3880  [0x102212a48,0x102212aa4]  solver_v8.cpp:997
+          + 7 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 16  [0x1022179e0]  solver_v8.cpp:736
+          + 7 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 604,108,...  [0x102217c2c,0x102217a3c,...]  solver_v8.cpp:741
+          + 7 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 276,248  [0x102217ae4,0x102217ac8]  solver_v8.cpp:777
+          + 6 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 884  [0x102217d44]  solver_v8.cpp:760
+          + 6 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 432  [0x102217b80]  solver_v8.cpp:785
+          + 4 anneal(State&, RNG&, double, double)  (in v8g) + 3268  [0x102212840]  solver_v8.cpp:1003
+          + 4 anneal(State&, RNG&, double, double)  (in v8g) + 2756  [0x102212640]  solver_v8.cpp:988
+          + 4 anneal(State&, RNG&, double, double)  (in v8g) + 4120,4124,...  [0x102212b94,0x102212b98,...]  solver_v8.cpp:998
+          + 2 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 0  [0x1022179d0]  solver_v8.cpp:735
+          + 2 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 48  [0x102217a00]  solver_v8.cpp:737
+          + 1 anneal(State&, RNG&, double, double)  (in v8g) + 2724  [0x102212620]  solver_v8.cpp:956
+          + 1 anneal(State&, RNG&, double, double)  (in v8g) + 2132  [0x1022123d0]  solver_v8.cpp:957
+          + 1 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 144  [0x102217a60]  solver_v8.cpp:743
+          + 1 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 220  [0x102217aac]  solver_v8.cpp:776
+          68 anneal(State&, RNG&, double, double)  (in v8g) + 2296  [0x102212474]  solver_v8.cpp:964
+          + 54 rerank(State const&, int)  (in v8g) + 756  [0x102218ac8]  solver_v8.cpp:907
+          + 5 rerank(State const&, int)  (in v8g) + 724  [0x102218aa8]  solver_v8.cpp:903
+          + 3 rerank(State const&, int)  (in v8g) + 736,732  [0x102218ab4,0x102218ab0]  solver_v8.cpp:904
+          + 2 rerank(State const&, int)  (in v8g) + 716  [0x102218aa0]  solver_v8.cpp:902
+          + 2 rerank(State const&, int)  (in v8g) + 324  [0x102218918]  solver_v8.cpp:908
+          + 1 rerank(State const&, int)  (in v8g) + 380  [0x102218950]  solver_v8.cpp:893
+          + 1 rerank(State const&, int)  (in v8g) + 440  [0x10221898c]  solver_v8.cpp:894
+          60 anneal(State&, RNG&, double, double)  (in v8g) + 2324  [0x102212490]  solver_v8.cpp:965
+          + 37 rerank(State const&, int)  (in v8g) + 756  [0x102218ac8]  solver_v8.cpp:907
+          + 9 rerank(State const&, int)  (in v8g) + 724  [0x102218aa8]  solver_v8.cpp:903
+          + 3 rerank(State const&, int)  (in v8g) + 380,352  [0x102218950,0x102218934]  solver_v8.cpp:893
+          + 2 rerank(State const&, int)  (in v8g) + 356,764  [0x102218938,0x102218ad0]  solver_v8.cpp:0
+          + 2 rerank(State const&, int)  (in v8g) + 676  [0x102218a78]  solver_v8.cpp:900
+          + 2 rerank(State const&, int)  (in v8g) + 716  [0x102218aa0]  solver_v8.cpp:902
+          + 2 rerank(State const&, int)  (in v8g) + 732,736  [0x102218ab0,0x102218ab4]  solver_v8.cpp:904
+          + 1 rerank(State const&, int)  (in v8g) + 564  [0x102218a08]  solver_v8.cpp:896
+          + 1 rerank(State const&, int)  (in v8g) + 624  [0x102218a44]  solver_v8.cpp:898
+          + 1 rerank(State const&, int)  (in v8g) + 324  [0x102218918]  solver_v8.cpp:908
+          32 propose(State const&, RNG&, Move&, unsigned int)  (in v8g) + 904  [0x102217d58]  solver_v8.cpp:788
+          21 anneal(State&, RNG&, double, double)  (in v8g) + 4272  [0x102212c2c]  solver_v8.cpp:999
+          + 18 anneal(State&, RNG&, double, double)  (in v8g) + 4376  [0x102212c94]  solver_v8.cpp:1000
+          + 2 applyMove(State&, Move const&)  (in v8g) + 328  [0x1022180f4]  solver_v8.cpp:793
+          + 1 applyMove(State&, Move const&)  (in v8g) + 448  [0x10221816c]  solver_v8.cpp:798
+          9 anneal(State&, RNG&, double, double)  (in v8g) + 2136  [0x1022123d4]  solver_v8.cpp:957
+          + 9 std::chrono::steady_clock::now()  (in libc++.1.dylib) + 28  [0x18da1c6f0]
+          +   9 clock_gettime  (in libsystem_c.dylib) + 60  [0x18d9a3d60]
+          +     8 clock_gettime_nsec_np  (in libsystem_c.dylib) + 400  [0x18d99616c]
+          +     ! 8 mach_continuous_time  (in libsystem_kernel.dylib) + 96  [0x18dac4084]
+          +     1 clock_gettime_nsec_np  (in libsystem_c.dylib) + 356  [0x18d996140]
+          2 anneal(State&, RNG&, double, double)  (in v8g) + 3280  [0x10221284c]  solver_v8.cpp:1003
+          + 1 feasibleMove(State const&, Move const&)  (in v8g) + 68  [0x102217da8]  solver_v8.cpp:0
+          + 1 feasibleMove(State const&, Move const&)  (in v8g) + 0  [0x102217d64]  solver_v8.cpp:790
+          2 anneal(State&, RNG&, double, double)  (in v8g) + 2536  [0x102212564]  solver_v8.cpp:981
+          + 2 log  (in libsystem_m.dylib) + 144,188  [0x19d8bc210,0x19d8bc23c]
+          1 anneal(State&, RNG&, double, double)  (in v8g) + 2428  [0x1022124f8]  solver_v8.cpp:974
+          + 1 pow  (in libsystem_m.dylib) + 232  [0x19d8c00e8]
+          1 anneal(State&, RNG&, double, double)  (in v8g) + 2668  [0x1022125e8]  solver_v8.cpp:985
+          + 1 pow  (in libsystem_m.dylib) + 20  [0x19d8c0014]
+          1 applyMove(State&, Move const&)  (in v8g) + 456  [0x102218174]  solver_v8.cpp:799
+          1 pow  (in libsystem_m.dylib) + 520  [0x19d8c0208]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        propose(State const&, RNG&, Move&, unsigned int)  (in v8g)        1079
+        anneal(State&, RNG&, double, double)  (in v8g)        995
+        deltaBlock(State const&, Move&)  (in v8g)        223
+        rerank(State const&, int)  (in v8g)        128
+        deltaSwap(State const&, Move&)  (in v8g)        20
+        mach_continuous_time  (in libsystem_kernel.dylib)        8
+
+Binary Images:
+       0x102204000 -        0x10221e47b +v8g (0) <F7BE62D2-7841-31CC-8786-2D2EA768DD4E> /Users/*/Downloads/*/v8g
+       0x18d694000 -        0x18d6e6b4b  libobjc.A.dylib (951.7) <03BD9E32-CF0A-37B0-898A-3CE8DE06D842> /usr/lib/libobjc.A.dylib
+       0x18d6e7000 -        0x18d71bd58  libdyld.dylib (1387) <957F93B3-8805-39C7-9C51-EDD1715F550E> /usr/lib/system/libdyld.dylib
+       0x18d71c000 -        0x18d7cf4ff  dyld (1.0.0 - 1387) <74E52480-C2BD-3C8D-812D-95FE2B74A096> /usr/lib/dyld
+       0x18d7d0000 -        0x18d7d3228  libsystem_blocks.dylib (96) <E0AC1231-27AA-3A13-8FAC-41D5802B1F3C> /usr/lib/system/libsystem_blocks.dylib
+       0x18d7d4000 -        0x18d82855f  libxpc.dylib (3102.160.5) <33E44C2D-D65E-37A6-B85F-1A4CF524A050> /usr/lib/system/libxpc.dylib
+       0x18d829000 -        0x18d8499ff  libsystem_trace.dylib (1861.160.4) <93F1DD8C-6CD9-32B9-B222-D23DA5D161B4> /usr/lib/system/libsystem_trace.dylib
+       0x18d84a000 -        0x18d8f85f7  libcorecrypto.dylib (1922.160.10) <0642DDAD-4771-3C82-805C-E7C6701C1461> /usr/lib/system/libcorecrypto.dylib
+       0x18d8f9000 -        0x18d949257  libsystem_malloc.dylib (812.160.5) <D969A907-3E43-3951-9365-8C2DB3812E9D> /usr/lib/system/libsystem_malloc.dylib
+       0x18d94a000 -        0x18d99123f  libdispatch.dylib (1542.160.2) <B2000CD5-F580-314A-A141-E036719D854E> /usr/lib/system/libdispatch.dylib
+       0x18d992000 -        0x18d994ffb  libsystem_featureflags.dylib (103) <FEE12F9C-344B-33B3-8EDD-283580EF1C67> /usr/lib/system/libsystem_featureflags.dylib
+       0x18d995000 -        0x18da161e7  libsystem_c.dylib (1752.160.4) <D77CEB62-AFF6-3CEC-BA9B-4F057FBE2EB5> /usr/lib/system/libsystem_c.dylib
+       0x18da17000 -        0x18daa7ae7  libc++.1.dylib (2100.43) <F0FD393C-15BC-3C75-A19D-897F7B225C78> /usr/lib/libc++.1.dylib
+       0x18daa8000 -        0x18dac275f  libc++abi.dylib (2100.43) <F38A9C58-22AB-3798-BBAE-8DCD9CC0CE27> /usr/lib/libc++abi.dylib
+       0x18dac3000 -        0x18db002e7  libsystem_kernel.dylib (12377.161.14) <C6A4A4CB-92E6-3BAF-AAE0-E8306259209A> /usr/lib/system/libsystem_kernel.dylib
+       0x18db01000 -        0x18db0db3b  libsystem_pthread.dylib (539.100.4) <A373F0B0-9880-326A-88B4-DD8BE4E33072> /usr/lib/system/libsystem_pthread.dylib
+       0x18db0e000 -        0x18db16963  libsystem_platform.dylib (375.120.2) <EDB83A19-EC17-32DE-9350-6145970A85D6> /usr/lib/system/libsystem_platform.dylib
+       0x18db17000 -        0x18db466eb  libsystem_info.dylib (600) <9B5FB84B-31AD-3EA7-8F89-8C700D369DC8> /usr/lib/system/libsystem_info.dylib
+       0x191ae4000 -        0x191aede5f  libsystem_darwin.dylib (1752.160.4) <8E07D22E-CE5A-38A0-B091-5B0338C326F5> /usr/lib/system/libsystem_darwin.dylib
+       0x191f4f000 -        0x191f611b6  libsystem_notify.dylib (348.160.3) <15799128-6CBD-30D6-A2BB-B9D02B4470C0> /usr/lib/system/libsystem_notify.dylib
+       0x194220000 -        0x19423af7b  libsystem_networkextension.dylib (2226.161.1) <9C7B1EEB-47BE-3791-93A9-CFC693CB9417> /usr/lib/system/libsystem_networkextension.dylib
+       0x1942bd000 -        0x1942d4fdf  libsystem_asl.dylib (406) <54439739-33EE-3273-839F-CBA67D7F5CB1> /usr/lib/system/libsystem_asl.dylib
+       0x195e76000 -        0x195e7e387  libsystem_symptoms.dylib (2169.160.3) <229122B9-B8B1-3F2F-870E-8650AE3C4FB5> /usr/lib/system/libsystem_symptoms.dylib
+       0x19a11b000 -        0x19a1535b7  libsystem_containermanager.dylib (725.160.3) <14B2A47F-19C8-392F-8FDB-FE8AE375DD41> /usr/lib/system/libsystem_containermanager.dylib
+       0x19b52d000 -        0x19b5315d7  libsystem_configuration.dylib (1405.160.3) <D8D6280B-783D-3550-BDBA-2861AE40604F> /usr/lib/system/libsystem_configuration.dylib
+       0x19b532000 -        0x19b53899f  libsystem_sandbox.dylib (2680.160.6) <54688162-B50D-3D31-A1E8-7B9766D3530D> /usr/lib/system/libsystem_sandbox.dylib
+       0x19cb8d000 -        0x19cb901fb  libquarantine.dylib (196.160.2) <EEE5AADB-52E1-3C4C-881A-70405770B1F1> /usr/lib/system/libquarantine.dylib
+       0x19d32c000 -        0x19d332d03  libsystem_coreservices.dylib (191.5.1) <D4ACD2AC-5702-3C45-85A0-300B2C2D19E1> /usr/lib/system/libsystem_coreservices.dylib
+       0x19d8bb000 -        0x19d8f8a77  libsystem_m.dylib (3312.100.1) <B54FBE99-DB0B-32C7-ABDD-C2206DF606A4> /usr/lib/system/libsystem_m.dylib
+       0x19d8fa000 -        0x19d8fd527  libmacho.dylib (1387) <949131E5-BDA2-39BA-AA50-62651BB51802> /usr/lib/system/libmacho.dylib
+       0x19d917000 -        0x19d9243a7  libcommonCrypto.dylib (600035) <3B110564-5278-3CB0-85F1-2CE8431FF935> /usr/lib/system/libcommonCrypto.dylib
+       0x19d925000 -        0x19d92eca3  libunwind.dylib (2100.2) <05FD0014-55B1-3B8A-A6BA-6C7A389C4123> /usr/lib/system/libunwind.dylib
+       0x19d937000 -        0x19d941bef  libcopyfile.dylib (240.160.2.0.1) <D0009B8A-8ECC-3D56-9206-7E1839707F93> /usr/lib/system/libcopyfile.dylib
+       0x19d942000 -        0x19d945987  libcompiler_rt.dylib (103.3) <6FB345CA-7F5C-3263-A23F-143F7539FD8A> /usr/lib/system/libcompiler_rt.dylib
+       0x19d946000 -        0x19d94a78b  libsystem_collections.dylib (1752.160.4) <C8160BD2-5941-3DC0-BB40-F8C2B8156EC4> /usr/lib/system/libsystem_collections.dylib
+       0x19d94b000 -        0x19d94e4cf  libsystem_secinit.dylib (168.100.7) <ECABC024-8F02-374A-BB7E-29437CEA2ABD> /usr/lib/system/libsystem_secinit.dylib
+       0x19d94f000 -        0x19d951bf7  libremovefile.dylib (85.100.6) <7460B5AE-469A-36A0-A7EC-6C7D69628E86> /usr/lib/system/libremovefile.dylib
+       0x19d952000 -        0x19d952f27  libkeymgr.dylib (31) <7E863FCA-F3FF-32C7-8A8C-F983E946AFC3> /usr/lib/system/libkeymgr.dylib
+       0x19d953000 -        0x19d95be37  libsystem_dnssd.dylib (2881.160.4) <305F4398-E688-3384-B351-02D865EC8A04> /usr/lib/system/libsystem_dnssd.dylib
+       0x19d95c000 -        0x19d96109b  libcache.dylib (95) <9CD7B1E1-3E47-339C-A193-2392E3E0ED23> /usr/lib/system/libcache.dylib
+       0x19d962000 -        0x19d963ce3  libSystem.B.dylib (1356) <4FED5EE2-5D3E-35B1-A170-9859C4B683BB> /usr/lib/libSystem.B.dylib
+       0x291925000 -        0x29192c349  libRosetta.dylib (367.9) <0C7397C6-D747-31F2-8BC1-4096213BDE5C> /usr/lib/libRosetta.dylib
+       0x293538000 -        0x29353ba4b  libsystem_darwindirectory.dylib (122) <971A4F65-493D-39F3-846D-0D33FA2769FD> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x29353c000 -        0x29354639b  libsystem_eligibility.dylib (319.160.17) <750CA446-92EA-3A56-9A7B-CC0841686C50> /usr/lib/system/libsystem_eligibility.dylib
+       0x293547000 -        0x29354e88b  libsystem_sanitizers.dylib (26.1) <D88EC709-9AA8-3083-B22B-D3CB39678D71> /usr/lib/system/libsystem_sanitizers.dylib
+       0x29354f000 -        0x29354fbb7  libsystem_trial.dylib (474.2.18.2) <7194FF5B-A6C5-3D67-B00A-90209F10D603> /usr/lib/system/libsystem_trial.dylib

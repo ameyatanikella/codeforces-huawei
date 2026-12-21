@@ -1,0 +1,9 @@
+law_screen 50 cases. Score per 25 versus the control with counters. Work only for cases with repairs.
+v38_original +0.2190 [-0.1149,+0.6313] chains steps accepted
+v36d +0.3362 [-0.0860,+0.8804] chains steps accepted
+law +0.0000 [+0.0000,+0.0000] chains steps accepted 1.000 1.000 1.000
+law:POWER=.15,LATE=.15 +0.1981 [-0.1465,+0.6271] chains steps accepted 0.968 1.041 1.012
+law:POWER=-.25,LATE=-.25 +0.4439 [-0.0586,+1.0231] chains steps accepted 1.042 0.954 0.989
+law:POWER=-1,LATE=-1 +0.2348 [-0.1746,+0.6848] chains steps accepted 1.084 0.889 0.960
+law:POWER=.17,LATE=-.42 -0.0711 [-0.4634,+0.3573] chains steps accepted 0.996 1.006 1.011
+law:POWER=-.42,LATE=.12 +0.2389 [-0.0305,+0.5500] chains steps accepted 1.026 0.966 0.978

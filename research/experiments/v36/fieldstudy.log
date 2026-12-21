@@ -1,0 +1,55 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2788:15: warning: unused variable 'TL' [-Wunused-variable]
+ 2788 |  const double TL=atof(envs("ROUTE_TL","4.75"));
+      |               ^~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:301:13: warning: unused function 'edfFrom' [-Wunused-function]
+  301 | static bool edfFrom(const vector<char>&placed,int start,vector<int>*out=nullptr){
+      |             ^~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:476:19: warning: unused function 'sidneyOrder' [-Wunused-function]
+  476 | static vector<int>sidneyOrder(double deadline){
+      |                   ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:547:13: warning: unused function 'jointSeeds' [-Wunused-function]
+  547 | static void jointSeeds(vector<pair<string,vector<int>>>&seeds,RNG&rng,double deadline){
+      |             ^~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:619:19: warning: unused function 'cycleCoverPath' [-Wunused-function]
+  619 | static vector<int>cycleCoverPath(double&coverBound){
+      |                   ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:1094:13: warning: unused function 'budgetPhase' [-Wunused-function]
+ 1094 | static void budgetPhase(State&s,RNG&rng,double deadline){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:1841:13: warning: unused function 'anneal' [-Wunused-function]
+ 1841 | static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2329:13: warning: unused function 'polish' [-Wunused-function]
+ 2329 | static void polish(State&s,double deadline){
+      |             ^~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2397:13: warning: unused function 'mergeChains' [-Wunused-function]
+ 2397 | static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2465:13: warning: unused function 'frontierSearch' [-Wunused-function]
+ 2465 | static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2567:13: warning: unused function 'exactBudget' [-Wunused-function]
+ 2567 | static void exactBudget(State&s){
+      |             ^~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2601:13: warning: unused function 'exactBitmaskDP' [-Wunused-function]
+ 2601 | static void exactBitmaskDP(State&s,double deadline){
+      |             ^~~~~~~~~~~~~~
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/fieldstudy.cpp:2680:13: warning: unused function 'smallSearch' [-Wunused-function]
+ 2680 | static bool smallSearch(State&s,double deadline){
+      |             ^~~~~~~~~~~
+13 warnings generated.
+epoch valid without previous legal rows ms net first4 next8 total mid16 mid32 last80
+1 168 0.0 304.56548 365.83567 0.91322 0.08191 0.1386 0.5715 0.25102 0.18464 0.13584
+0.7 168 0.07738 147.35119 34.13201 3.33041 0.33668 0.26836 0.60504 0.60504 0.0 0.0
+remaining rates 0.2706 0.33335 0.92587 0.01831 0.24227
+remaining probe 0.01077 0.05244 0.992 0.10148 0.15514
+remaining both 0.23256 0.28755 0.94101 0.0695 0.23627
+beam rates 0.36112 0.5019 1.08945 0.20687 0.65866
+beam probe 0.47049 0.52779 1.06987 0.15834 0.74241
+beam both 0.48272 0.5819 1.02548 0.14947 0.76567
+terminal rates 0.44167 0.61064 1.04345 0.28853 0.90529
+terminal probe 0.46915 0.5758 1.07638 0.23942 0.91918
+terminal both 0.53516 0.6863 0.95722 0.13912 0.99268
+0.55 168 0.375 165.33333 35.41831 10.16699 1.28605 0.75383 2.03988 2.03988 0.0 0.0
+0.8 168 0.04167 128.09524 34.24923 2.23673 0.1922 0.20946 0.40166 0.40166 0.0 0.0

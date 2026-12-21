@@ -1,0 +1,8 @@
+heavy      n 12 avg +0.00079 SE 0.01940 wins 6 overlap 0.634 avg passes 0.0
+local      n 12 avg -0.00912 SE 0.03028 wins 7 overlap 0.641 avg passes 0.0
+main       n 12 avg -0.02012 SE 0.02024 wins 5 overlap 0.636 avg passes 0.0
+repeat     n 12 avg +0.02320 SE 0.01189 wins 8 overlap 0.652 avg passes 0.0
+static     n 12 avg -0.02059 SE 0.02160 wins 5 overlap 0.630 avg passes 0.0
+track      n 12 avg -0.01701 SE 0.01929 wins 6 overlap 0.630 avg passes 0.0
+v36d       n 12 avg -0.02375 SE 0.02427 wins 5 overlap 0.653 avg passes 0.0
+v38        n 12 avg -0.02320 SE 0.01189 wins 4 overlap 1.000 avg passes 0.0

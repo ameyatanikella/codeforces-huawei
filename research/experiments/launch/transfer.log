@@ -1,0 +1,8 @@
+oracle     n 12 avg +0.03802 SE 0.01496 wins 10 overlap 0.668 avg passes 0.0
+oracleLate n 12 avg +0.03611 SE 0.01628 wins 10 overlap 0.660 avg passes 0.0
+orig       n 12 avg +0.02229 SE 0.01877 wins 7 overlap 0.663 avg passes 0.0
+repeat     n 12 avg +0.01203 SE 0.01220 wins 8 overlap 0.641 avg passes 0.0
+v36d       n 12 avg -0.01033 SE 0.01989 wins 5 overlap 0.666 avg passes 0.0
+v38        n 12 avg -0.01203 SE 0.01220 wins 4 overlap 1.000 avg passes 0.0
+warm       n 12 avg +0.01588 SE 0.01810 wins 7 overlap 0.663 avg passes 0.0
+warmLate   n 12 avg -0.05873 SE 0.02973 wins 2 overlap 0.640 avg passes 0.0

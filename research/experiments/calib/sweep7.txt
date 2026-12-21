@@ -1,0 +1,5 @@
+# Do the flat families stay flat under extreme starvation?
+rcorr0.9     500 2 rcorr=0.9
+edges8span25 500 2 edges=8 span=25
+win0.05      500 2 win=0.05
+con3s60w10   500 2 edges=3 span=60 win=0.1 slack=1.1

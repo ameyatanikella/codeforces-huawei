@@ -1,0 +1,19 @@
+    1492 checked.log
+LF, lines, CRLF, aliases 64881 166 65047 48
+LF, lines, CRLF, aliases 64885 168 65053 50
+LF, lines, CRLF, aliases 64885 168 65053 50
+../../../versions/v20.cpp: OK
+../../../versions/v27b.cpp: OK
+../../../versions/v35b.cpp: OK
+../../sources/solver_v27b.cpp: OK
+../../sources/solver_v35b.cpp: OK
+../../../versions/v20.cpp: OK
+../../../versions/v27b.cpp: OK
+../../../versions/v35.cpp: OK
+../../sources/solver_v27b.cpp: OK
+../../sources/solver_v35.cpp: OK
+valid: yes
+cost: 113 / 150
+gain: 35.000000
+risk: 0.090000
+points: 14.0714859355

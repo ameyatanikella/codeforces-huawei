@@ -1,0 +1,11 @@
+wakeF 25 local cases 29 versions falcon to stilt
+metric             r     rho detrend   omit one   pairs     %    p   max-p
+lower bill     +0.069 +0.082 +0.102 -0.01 +0.16  209/406  51.5 0.7030 0.9965
+score          -0.243 -0.286 -0.286 -0.30 -0.18  164/406  40.4 0.2305 0.6210
+lower risk     -0.011 -0.009 -0.022 -0.07 +0.06  200/406  49.3 0.9460 1.0000
+quality        -0.059 -0.057 -0.067 -0.13 +0.02  198/406  48.8 0.7535 0.9985
+rank           +0.101 +0.219 +0.098 -0.01 +0.30  235/404  58.2 0.6010 0.9750
+omitting a single test lower bill range -0.019 to 0.132
+omitting a single test score range -0.323 to -0.103
+bill r minus mean r +0.312 with exploratory percentile interval -0.145, +0.779
+cost-risk r -0.292 score-controlled r 0.041

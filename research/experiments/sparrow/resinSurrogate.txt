@@ -1,0 +1,10 @@
+46 policies on 25+25 inputs. Correlation with mean local points by policy
+property          repeatability  Alpine  Heath  A to H H to A  combined
+score             +0.317    +1.000  +1.000  +0.317 +0.317  +1.000
+log proposals     +0.776    +0.165  +0.346  +0.228 +0.251  +0.300
+accepted          +0.800    +0.201  +0.335  +0.248 +0.236  +0.302
+rescues           +0.816    +0.248  +0.353  +0.279 +0.239  +0.329
+success rate      +0.603    +0.108  +0.213  +0.153 -0.110  +0.081
+per work unit     +0.892    +0.353  +0.310  +0.382 +0.186  +0.320
+broad share       +0.798    -0.211  -0.375  -0.228 -0.271  -0.326
+starts            +0.766    +0.183  +0.338  +0.197 +0.263  +0.310

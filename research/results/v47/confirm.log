@@ -1,0 +1,8 @@
+confirm 100 instances, 400 outputs, 0 failures
+repeat vs v38_original 904.53567 +0.0460 [-0.1090,+0.1998] 46/34/20 q/c/r +0.3493 -0.1129 -0.1905 profiles3,6,10,13,23/rest +0.0144 +0.0316 omit-best +0.0117
+release vs v38_original+repeat 904.49948 -0.0132 [-0.2174,+0.1742] 45/37/18 q/c/r +0.0568 -0.0663 -0.0037 profiles3,6,10,13,23/rest -0.1310 +0.1178 omit-best -0.0532
+release vs v36d 904.49948 +0.0543 [-0.1832,+0.2939] 40/39/21 q/c/r +0.0272 +0.0084 +0.0187 profiles3,6,10,13,23/rest -0.0828 +0.1371 omit-best +0.0054
+slowest 2.017996 max MiB 34.84375 mean cpu/wall 0.9545036597510418
+release vs v38_original 904.49948 +0.0098 [-0.2233,+0.2206] 43/38/19 q/c/r +0.2315 -0.1228 -0.0990 profiles3,6,10,13,23/rest -0.1238 +0.1335 omit-best -0.0327
+release vs repeat 904.49948 -0.0362 [-0.2350,+0.1655] 41/40/19 q/c/r -0.1180 -0.0098 +0.0916 profiles3,6,10,13,23/rest -0.1382 +0.1020 omit-best -0.0893
+external CPU mean, peak (% of 1 core), min memory free (%) 474 733.5 64.0

@@ -1,0 +1,103 @@
+; static bool CPU_BUDGET = false ;   [-extern "C" __declspec ( dllimport ) int __stdcall GetProcessTimes ( void * , void * , void * , void * , void * ) ; static double processCPU ( ) { uint64_t c = 0 , e = 0 , k = 0 , u = 0 ; if ( ! GetProcessTimes ( ( void * ) ( intptr_t ) - 1 , & c , & e , & k , & u ) ) return - 1 . 0 ; return ( double ) ( k + u ) * 1e - 7 ; } static double processCPU ( ) { rusage r ; if ( getrusage ( RUSAGE_SELF , & r ) ) return - 1 . 0 ; return r . ru_utime . tv_sec + r . ru_stime . tv_sec + 1e - 6 * ( r . ru_utime . tv_usec + r . ru_stime . tv_usec ) ; } static double elapsed ( ) { double wall = chrono : : duration < double > ( chrono : : steady_clock : : now ( ) - T_START ) . count ( ) ; if ( ! CPU_BUDGET ) return wall ; static double lastWall = - 1 . 0 , lastCPU = 0 . 0 ; if ( wall - lastWall > 0 . 005 ) { double c = processCPU ( ) ; lastCPU = c > = 0 . 0 ? c : wall ; lastWall = wall ; } double cpu = lastCPU + ( wall - lastWall ) ; return max ( cpu , wall * ( 4 . 75 / 4 . 82 ) ) ; }]   [+]   static double elapsed (
+; } static vector < int >   [-repairToward]   [+W1]   ( const vector <
+< int > cycleCoverPath ( double &   [-coverBound]   [+W7]   ) { int n
+1 ] = j - 1 ;   [-coverBound]   [+W7]   = 0 ; for
+< n ; a + + )   [-coverBound]   [+W7]   + = w [
+N + 1 , 0 ) ;   [-rebuild]   [+Wv]   ( 0 , N
+; syncGE ( ) ; } void   [-rebuild]   [+Wv]   ( int a ,
+int a , int c ) {   [-]   [+ll o = PO [ a ] , q = PP [ a ] ;]   for ( int k
+c ; k + + ) {   [-pos [ p [ k ]]   [+int v = p [ k ] ; pos [ v]   ] = k ;
+PO [ k + 1 ] =   [-PO [ k ] + O [ p [ k ] ]]   [+o + = data0 [ v ] . o]   ; PP [ k
+PP [ k + 1 ] =   [-PP [ k ] + PIN [ p [ k ] ]]   [+q + = data0 [ v ] . p]   ; } } double
+* y ) ; } s .   [-rebuild]   [+Wv]   ( m . a
+y ] ; } static inline bool   [-precedenceSwap]   [+W8]   ( const State &
+> p1 ) return false ; return   [-precedenceSwap]   [+W8]   ( s , m
+. c ] ) ; s .   [-rebuild]   [+Wv]   ( m . a
+) ; } } } static void   [-makeCandidates]   [+W0]   ( ) { preferred
+p + a ) ; s .   [-rebuild]   [+Wv]   ( a , d
+1 ) ; } static inline bool   [-feasibleMove]   [+W5]   ( const State &
+) ) continue ; if ( !   [-feasibleMove]   [+W5]   ( s , m
+) + a ) ; s .   [-rebuild]   [+Wv]   ( a , c
+nr [ 505 ] ; static void   [-prepareIncoming]   [+W2]   ( ) { for
+oldKey [ 24 ] ; static int   [-prevDepth]   [+Wz]   ; static int tick
+depth ; while ( ix < =   [-prevDepth]   [+Wz]   & & oldKey [
++ ; if ( ix < =   [-prevDepth]   [+Wz]   ) continue ; if
+) : 0 . ; } }   [-memory0]   [+W3]   ; struct Trellis {
+0 . 283 , next = start   [-]   [+, step = ( . 985 - 0 . 283 ) / 3840 .]   ; Trellis ( )
++ ] ) ; next + =   [-( . 985 - start ) / size]   [+step]   ; } void solve
+& s , double stop , int   [-offset = 0]   [+W9 = 0 , double cp = 1 .]   ) { copy_n (
+int r = n + 1 -   [-offset]   [+W9]   ; fill_n ( bits
+int v = p [ j +   [-offset]   [+W9]   ] [ k ]
+w ( prior , ref ) -   [-]   [+cp *]   s . PO [
+= i ; } val - =   [-]   [+cp *]   from . tokens *
+} if ( validOrder ( ans )   [-& &]   [+) { if (]   fullCost ( ans )
+fullCost ( ans ) < = B   [-& &]   [+) { if (]   scoreF ( ans )
+, offerBest ( s ) ; }   [-]   [+else if ( cp < 3 . 5 & & scoreF ( ans ) > s . F ( ) + 1e - 12 & & elapsed ( ) < stop ) solve ( s , stop , W9 , cp * 1 . 6 ) ; }]   } } ; static
+c + 1 ) ; s .   [-rebuild]   [+Wv]   ( m . a
+end ( ) ) ; x .   [-rebuild]   [+Wv]   ( 0 , N
+) ; flip ( BEST ) ;   [-]   [+for ( int i = 0 ; i < N ; i + + ) swap ( coalFwd [ i ] , coalBwd [ i ] ) ; { int nn [ 505 ] = { } , nl [ 505 ] ; fill_n ( nl , N , - 1 ) ; for ( int u = 0 ; u < N ; u + + ) { int v = W3 . last [ u ] ; if ( W3 . n [ u ] & & v > = 0 & & v < N ) nn [ v ] = W3 . n [ u ] , nl [ v ] = u ; } copy_n ( nn , N , W3 . n ) ; copy_n ( nl , N , W3 . last ) ; }]   w . init (
+j ) / N ) ; }   [-makeCandidates]   [+W0]   ( ) ; initQ
+) ; initQ ( shortlist ) ;   [-prepareIncoming]   [+W2]   ( ) ; }
+& & N > = 50 )   [-prepareIncoming]   [+W2]   ( ) ; double
+total ) return ; auto p =   [-repairToward]   [+W1]   ( s . p
+& frac > = . 08 +   [-memory0]   [+W3]   . seen * .
+memory0 . seen * . 15 )   [-memory0]   [+W3]   . update ( s
+( s , m ) ) {   [-prevDepth]   [+Wz]   = fraction > =
++ coin , price , pressure ,   [-prevDepth]   [+Wz]   ) ) { +
+m ) : m . type ?   [-precedenceSwap]   [+W8]   ( s , m
+0 ) continue ; if ( !   [-feasibleMove]   [+W5]   ( s , m
+BADN = 0 ; } static uint16_t   [-netEdgeFreq]   [+Wx]   [ 505 ] [
+; + + i ) memset (   [-netEdgeFreq]   [+Wx]   [ i ] ,
+< N ; + + k )   [-netEdgeFreq]   [+Wx]   [ row [ k
+. n ; } static inline double   [-netStrength]   [+Ww]   ( int a ,
+( 1 . 0 , double (   [-netEdgeFreq]   [+Wx]   [ a ] [
+6 , wide = 1 . 4   [-]   [+, cp = 1 .]   ; pair < int
+unit + mix * ( netEdgeTotal ?   [-netStrength]   [+Ww]   ( a , b
+netStrength ( a , b ) :   [-memory0]   [+W3]   . strength ( a
+) { double ns = rev ?   [-netStrength]   [+Ww]   ( job [ j
+from , d . last ) :   [-netStrength]   [+Ww]   ( d . last
+( ) ; double inv = INV_B   [-]   [+* cp]   / unit ; ev
+validOrder ( p ) ) return ;   [-if ( fullCost ( p ) < = B & &]   [+ll fc = fullCost ( p ) ; if ( fc < = B ) { cp = max ( 1 . , cp * . 92 ) ; if (]   scoreF ( p )
+> s . F ( ) +   [-1 . e]   [+1e]   - 12 ) s
+, offerBest ( s ) ; }   [-]   [+else if ( scoreF ( p ) > s . F ( ) + 1e - 12 ) cp = min ( 6 . , cp * 1 . 35]   ) ; } }
+; } } } ; static void   [-]   [+windowDPPolish ( State & s , double deadline ) { static constexpr int K = 10 ; if ( N < 3 ) return ; int W = min ( K , N ) , fm = ( 1 < < W ) - 1 ; vector < double > dp ( ( 1 < < W ) * W ) ; vector < int8_t > par ( ( 1 < < W ) * W ) ; vector < ll > co ( 1 < < W ) ; for ( int ps = 0 ; ps < 2 & & elapsed ( ) < deadline ; + + ps ) { bool imp = false ; int st = max ( 1 , W / 2 ) ; for ( int l = 0 ; l + W < = N & & elapsed ( ) < deadline ; l + = st ) { int nd [ K ] , ne [ K ] = { } ; for ( int i = 0 ; i < W ; + + i ) nd [ i ] = s . p [ l + i ] ; for ( int i = 0 ; i < W ; + + i ) for ( int j = 0 ; j < W ; + + j ) if ( i ! = j & & isAnc ( nd [ j ] , nd [ i ] ) ) ne [ j ] | = 1 < < i ; ll bO = L0 + s . PO [ l ] ; co [ 0 ] = bO ; for ( int m = 1 ; m < = fm ; + + m ) co [ m ] = co [ m & ( m - 1 ) ] + O [ nd [ __builtin_ctz ( m ) ] ] ; double sl = s . invQG ; int pv = l ? s . p [ l - 1 ] : - 1 , nx = l + W < N ? s . p [ l + W ] : - 1 ; auto eW = [ & ] ( int u , int v ) - > double { return ( u < 0 | | v < 0 ) ? 0 . : sv ( u , v ) * sl - . 002 * rv ( u , v ) ; } ; const double NG = - 1e100 ; fill ( dp . begin ( ) , dp . end ( ) , NG ) ; for ( int i = 0 ; i < W ; + + i ) { int v = nd [ i ] ; if ( ! ne [ i ] & & lo [ v ] < = l & & l < = hi [ v ] ) { dp [ ( 1 < < i ) * W + i ] = eW ( pv , v ) - double ( bO * PIN [ v ] ) * INV_B ; par [ ( 1 < < i ) * W + i ] = - 1 ; } } for ( int m = 1 ; m < fm ; + + m ) { int p0 = l + __builtin_popcount ( m ) ; ll cO = co [ m ] ; int rm = fm ^ m ; while ( rm ) { int j = __builtin_ctz ( rm ) ; rm & = rm - 1 ; int v = nd [ j ] ; if ( ( ne [ j ] & ~ m ) | | p0 < lo [ v ] | | p0 > hi [ v ] ) continue ; double cT = double ( cO * PIN [ v ] ) * INV_B , bV = NG ; int bI = - 1 , mm = m ; while ( mm ) { int i = __builtin_ctz ( mm ) ; mm & = mm - 1 ; double vl = dp [ m * W + i ] ; if ( vl < = - 1e90 ) continue ; double nv = vl + eW ( nd [ i ] , v ) - cT ; if ( nv > bV ) bV = nv , bI = i ; } if ( bI > = 0 ) { int ix = ( m | ( 1 < < j ) ) * W + j ; if ( bV > dp [ ix ] ) dp [ ix ] = bV , par [ ix ] = ( int8_t ) bI ; } } } double bF = NG ; int bL = - 1 ; for ( int i = 0 ; i < W ; + + i ) { double vl = dp [ fm * W + i ] ; if ( vl < = - 1e90 ) continue ; vl + = eW ( nd [ i ] , nx ) ; if ( vl > bF ) bF = vl , bL = i ; } if ( bL < 0 ) continue ; vector < int > cd = s . p ; int m = fm , cr = bL ; for ( int k = W - 1 ; k > = 0 ; - - k ) { cd [ l + k ] = nd [ cr ] ; int pr = par [ m * W + cr ] ; m ^ = 1 < < cr ; cr = pr ; } if ( cd ! = s . p & & validOrder ( cd ) & & fullCost ( cd ) < = B & & scoreF ( cd ) > s . F ( ) + 1e - 12 ) { s . init ( cd ) ; offerBest ( s ) ; imp = true ; } } if ( ! imp ) break ; } }]   static void polish (
+) > 1e - 12 & &   [-feasibleMove]   [+W5]   ( s , m
+} static void considerRoute ( State &   [-incumbent]   [+W4]   , const vector <
+int > & order ) { State   [-candidate ; candidate]   [+W6 ; W6]   . init ( order
+( order ) ; bool improves =   [-incumbent . cost > B ? candidate . cost < incumbent . cost : candidate]   [+W4 . cost > B ? W6 . cost < W4 . cost : W6]   . cost < =
+. cost < = B & &   [-candidate . F ( ) > incumbent]   [+W6 . F ( ) > W4]   . F ( )
+& validOrder ( order ) ) {   [-incumbent]   [+W4]   = std : :
+incumbent = std : : move (   [-candidate ) ; offerBest ( incumbent]   [+W6 ) ; offerBest ( W4]   ) ; } }
+; + + j ) { int   [-offset]   [+W9]   = i * stride
++ j ; if ( dp [   [-offset]   [+W9]   ] = = impossible
+= = impossible & & dp [   [-offset]   [+W9]   + 1 ] =
+continue ; double f0 = dp [   [-offset]   [+W9]   ] + arc (
+v ) , f1 = dp [   [-offset]   [+W9]   + 1 ] +
+) ; int dest = d ?   [-offset + 3 : offset]   [+W9 + 3 : W9]   + stride ; dp
+, p ) ; } static void   [-frontierSearch]   [+Wt]   ( State & s
+> = n ) continue ; int   [-selected]   [+Wy]   = m < <
+- front < width & & (   [-selected]   [+Wy]   > > ( n
+] ; for ( int bits =   [-selected]   [+Wy]   ; bits ; bits
+) ) - 1 ) & ~   [-selected]   [+Wy]   ; for ( ;
+* width + t ] & ~   [-selected]   [+Wy]   ) | | pos
+latest ) continue ; int combined =   [-selected]   [+Wy]   | ( 1 <
+= 1 < < u ; auto   [-solveLinear]   [+Wu]   = [ & ]
+G ) ) ; auto p =   [-solveLinear]   [+Wu]   ( slope , price
+b ] ] = b ; auto   [-solveLinear]   [+Wu]   = [ & ]
+G ) ) ; auto p =   [-solveLinear]   [+Wu]   ( slope , price
+1 . 0 / QG_EST ) ;   [-makeCandidates]   [+W0]   ( ) ; vector
+seeds . push_back ( { "sidney" ,   [-repairToward]   [+W1]   ( sidneyOrder ( min
+; } ) } ) ; double   [-coverBound]   [+W7]   = 0 ; if
+seeds . push_back ( { "cc" ,   [-repairToward ( cycleCoverPath ( coverBound]   [+W1 ( cycleCoverPath ( W7]   ) ) } )
+> : : max ( ) ;   [-]   [+vector < pair < double , vector < int > > > fp]   ; for ( auto
+f = scoreF ( p ) ;   [-]   [+if ( c < = B ) fp . push_back ( { f , p }]   ) ; bool better
+cur . cost > B ) {   [-frontierSearch]   [+Wt]   ( cur , rng
+( cur . cost > B )   [-frontierSearch]   [+Wt]   ( cur , rng
+? . 91 : . 82 ;   [-]   [+if ( N < 50 ) {]   anneal ( cur ,
+( cur , rng , TL *   [-( N < 50 ? . 962 : cutoff ) , . 7 ) ;]   [+. 962 , . 7 ) ; } else { vector < vector < int > > st ; st . push_back ( cur . p ) ; sort ( fp . begin ( ) , fp . end ( ) , [ ] ( const auto a , const auto b ) { return a . first > b . first ; } ) ; for ( auto & [ sf , sp ] : fp ) { if ( ( int ) st . size ( ) > = 3 | | sf < bestSeedF - 0 . 18 ) break ; ; bool dup = false ; for ( auto & ex : st ) if ( ex = = sp ) { dup = true ; break ; ; } if ( ! dup ) st . push_back ( sp ) ; } bool seedMir = mirrored ; double t0 = elapsed ( ) , saEnd = TL * cutoff ; int nr = ( mobility > . 50 * N * N & & M < 2 * N ) ? 2 : 3 , per = 3834 / nr ; for ( int r = 0 ; r < nr & & elapsed ( ) < saEnd ; + + r ) { if ( r > 0 ) { vector < int > p0 = st [ r % ( int ) st . size ( ) ] ; if ( mirrored ! = seedMir ) reverse ( p0 . begin ( ) , p0 . end ( ) ) ; cur . init ( p0 ) ; fill_n ( res , N , 0 . 0 ) ; fill_n ( bid , N , 0 . 0 ) ; edgePrices ( 1 . 0 / max ( 1 . 0 , Qsum + cur . G ) ) ; W0 ( ) ; flow = Flow { } ; memset ( dead , 0 , sizeof ( dead ) ) ; } net . size = min ( 3834 , ( r + 1 ) * per ) ; net . step = ( . 985 - net . start ) / per ; net . next = net . start ; double rEnd = r + 1 = = nr ? saEnd : ( t0 + ( saEnd - t0 ) * ( r + 1 ) / nr ) ; anneal ( cur , rng , rEnd , . 7 ) ; if ( net . n < 3840 & & cur . cost < = B ) copy_n ( cur . p . data ( ) , N , net . p [ net . n + + ] ) ; } }]   cur = BEST .
+, tm + TL * 0 .   [-05 ) )]   [+06 ) ) ; cur = BEST]   ; buildNetEdges ( )
+cur , rng , TL * .   [-98]   [+976]   ) ; if (
+elapsed ( ) < TL * .   [-990]   [+986]   ) { cur =
+cur , min ( TL * .   [-992]   [+988]   , elapsed ( )
+( ) ? cur : BEST ;   [-]   [+windowDPPolish ( s , TL * 0 . 992 )]   ; polish ( s
+( s , TL * 0 .   [-994]   [+996]   ) ; if (

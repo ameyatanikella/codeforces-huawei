@@ -1,0 +1,44 @@
+--- research/sources/solver_v38_original.cpp	2026-12-16 16:22:09
++++ research/sources/solver_v40.cpp	2026-12-16 19:50:14
+@@ -1971,7 +1971,20 @@
+  const int liftR=7;
+  maxBlock=4;extendC=6;
+  multiK=4;nShift=GAP;
+- for(int i=0;i<4096;i++)coins[i]=-log((i+.5)/4096.);
++ // When shape is zero the threshold has the original exponential law.
++ // Negative shape bounds the loss. Positive shape produces a heavier tail.
++ // Preserve the discrete table mean to separate shape from cooling rate.
++ auto law=[&](double shape){
++  double total=0,ref=0;
++  for(int i=0;i<4096;i++){
++   double x=-log((i+.5)/4096.);
++   ref+=x;
++   total+=coins[i]=shape?expm1(shape*x)/shape:x;
++  }
++  for(double&x:coins)x*=ref/total;
++ };
++ law(-.25);
++ bool changed=false;
+  rare=13;activeP=4;oldP=4;GAP=6;coalP=5;
+  conf=1.5;prior=.06;
+  rent=.05;
+@@ -2027,6 +2040,10 @@
+    tick=1+timeoutR+int(iters>>10);
+    if(t>deadline)break;
+    double frac=(t-start)*invDur;fraction=frac;
++   if(!changed&&frac>=.65){
++    changed=true;
++    law(-.25);
++   }
+    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+        &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
+    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
+@@ -2821,7 +2838,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v38. One instance per process.
++// Multi-Agent Collaboration Routing v40. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

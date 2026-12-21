@@ -1,0 +1,9 @@
+fresh 100 signed mean per 25 -0.01326 average win and loss 0.026231 -0.034262
+   Hypothetical per-order best among both original runs 0.26884 adding v43 0.44835 adding v36d 0.52956
+   Mean change with largest outlying gain and loss removed separately (same denominator) -0.05433 0.02417
+shadow 25 signed mean per 25 0.0363 average win and loss 0.022433 -0.0184
+   Hypothetical per-order best among both original runs 0.16814 adding v43 0.274 adding v36d 0.28453
+   Mean change with largest outlying gain and loss removed separately (same denominator) -0.05284 0.09174
+slope 60 signed mean per 25 0.1734 average win and loss 0.057654 -0.03679
+   Hypothetical per-order best among both original runs 0.6696 adding v43 1.01488 adding v36d 1.205
+   Mean change with largest outlying gain and loss removed separately (same denominator) 0.07038 0.28844

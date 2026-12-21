@@ -1,0 +1,28 @@
+confirm 100 cases
+  v38_original 905.1453 max seconds 2.00532
+  v38_original:ROUTE_TL=2.0 905.1652 max seconds 2.0073
+  mean of original repeats 905.1553 
+  v36d 905.1451 max seconds 1.99806
+  v40 905.0775 max seconds 2.00826
+  release 905.2366 max seconds 2.00681
+  release vs v38_original +0.0913 [-0.1246,+0.3083] 40/38/22
+  release vs v36d +0.0914 [-0.0737,+0.2584] 45/30/25
+  release vs v38_original:ROUTE_TL=2.0 +0.0713 [-0.0612,+0.2216] 39/37/24
+  release vs v40 +0.1590 [-0.0253,+0.3527] 46/31/23
+  v38_original:ROUTE_TL=2.0 vs v38_original +0.0200 [-0.1493,+0.1677] 43/35/22
+  release vs mean of original repeats +0.0813 [-0.0752,+0.2547] 42/38/20
+  vs original mean, quality / cost / risk +0.3520 +0.0077 -0.2784
+shadow 25 cases
+  v38_original 913.4930 max seconds 4.75536
+  v38_original:ROUTE_RNG=12345 913.5440 max seconds 4.75379
+  mean of original repeats 913.5185 
+  v36d 913.6316 max seconds 4.85288
+  v40 913.5507 max seconds 4.75477
+  release 913.5560 max seconds 4.75429
+  release vs v38_original +0.0630 [-0.0770,+0.2135] 11/6/8
+  release vs v36d -0.0756 [-0.2320,+0.0896] 5/12/8
+  release vs v38_original:ROUTE_RNG=12345 +0.0120 [-0.1284,+0.1626] 7/9/9
+  release vs v40 +0.0053 [-0.1979,+0.1878] 8/10/7
+  v38_original:ROUTE_RNG=12345 vs v38_original +0.0510 [-0.1161,+0.2255] 10/8/7
+  release vs mean of original repeats +0.0375 [-0.0740,+0.1584] 8/10/7
+  vs original mean, quality / cost / risk +0.6285 +0.2975 -0.8885

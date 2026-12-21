@@ -1,0 +1,59 @@
+--- base.cpp	2026-12-14 21:31:12
++++ releaseB.cpp	2026-12-14 21:52:57
+@@ -1651,9 +1651,13 @@
+  }
+  edgeScale*=INV_B;
+  const double live=.62,kept=1.4,rho=.27,lambda=.05;
++ // Estimate typical displacement per changed link during warmup.
++ // Capping displacement stops one long jump dominating the estimate.
++ int oldpos[505];double emaM=-1,anchor=0.;
++ const double mixM=.45,spanM=.04,decayM=.5,offsetM=1;
+  double ema=-1;
+  int hist[505];
+- for(int i=0;i<N;i++)hist[s.p[i]]=s.at(i+1);
++ for(int i=0;i<N;i++)oldpos[s.p[i]]=i,hist[s.p[i]]=s.at(i+1);
+  const int chance=4, GRate=256;
+  therm=1.18;baseNoise=1;lenG=7;keepG=5;
+  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
+@@ -1774,8 +1778,10 @@
+     double rate=(accepted-last)/8192.0;
+     double decay=shortlist&&mainPass?0.03:0.01;
+     double target=factor*(shortlist?1.2:1.0)*(mainPass?0.019:0.003)*pow(decay,frac*cooldown);
++    int movement=0,cap=max(1,int(spanM*N));
+     int changes=0;
+     for(int i=0;i<N;i++){
++     int &p=oldpos[s.p[i]];movement+=min(cap,abs(p-i));p=i;
+      int &h=hist[s.p[i]],v=s.at(i+1);changes+=h!=v;h=v;
+     }
+ 
+@@ -1783,7 +1789,20 @@
+     double ratio=changes/(goal+.02);
+     if(ema<0)ema=ratio;
+     ema+=(ratio-ema)*rho;
+-    double step=clamp(-lambda*log(.025+live*ema+(1-live)*rate/(target+1e-6)),-.06,.06);
++    // Compare position movement with the target for changed links.
++    // This feedback only adjusts search temperature, never the score.
++    double distance=double(movement)/max(1.,cap*goal);
++    if(frac<.21){
++     if(frac>.08)anchor+=.06*(distance-anchor);
++    }
++    double metric=live*ema+(1-live)*rate/(target+1e-6);
++    if(frac>=.21&&anchor>.001&&mainPass&&shortlist){
++     double motion=distance/(offsetM*anchor*pow(decayM,frac-.21));
++     if(emaM<0)emaM=motion;
++     emaM+=rho*(motion-emaM);
++     metric+=mixM*(emaM-metric);
++    }
++    double step=clamp(-lambda*log(.025+metric),-.06,.06);
+     adj=clamp(adj+step,-1.8,1.0);
+     last=accepted;
+    }
+@@ -2751,7 +2770,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27b. One instance per process.
++// Multi-Agent Collaboration Routing v33b. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

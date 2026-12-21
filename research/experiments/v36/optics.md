@@ -1,0 +1,5 @@
+## 31. Is it worth skipping a repeated third cut?
+
+When the same pair is sampled several times, a short gap and an earlier direction can be selected again with appreciable probability. Try a randomized systematic scan over a short period of 16/32 possible direction and gap choices for that pair. Keep the exponential draw independent. A separate option stratifies the starting point in the 32-entry rank request list. If repeated proposals were productive because they restored a displaced edge or opened a useful second action, forcing faster exploration of longer displacements could hurt. Compare against the logged frequencies in tickets.md. Measure number of actual attempts, calls to chainStep, early and late stage improvement and paired final score. No stored cost, window effect or acceptance is used to prune any proposal.
+
+Orders1, systematic.sh. Default .686, vs .688 for zoom. The top .818 on 75 development cases lost .756 on cost. The balanced choice .753 (LIST=2:GAPW=2:INC=7) gave +.406 quality +.205 tokens +.142 risk. The gain against zoom is below the uncertainty on this sample. Do not single out the larger figure for promotion.

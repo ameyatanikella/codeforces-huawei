@@ -1,0 +1,8 @@
+LF, lines, CRLF, aliases 64862 131 64993 19
+bytes lines CRLF definitions 64785 72 64857 26
+Reproduced the exact compact source
+    2892   85821 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/shortclock.cpp
+      72   64785 /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/guardpacked.cpp
+    2964  150606 total
+6ae20e5ecd71bf4605768b4bb8bb994c4347fa380ad88ba467f1902e7dec2ad8  /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/shortclock.cpp
+b51aa052dd080419786df999c4dad194f2b1a382abbf26d52cf29421ffe9b75a  /Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/guardpacked.cpp

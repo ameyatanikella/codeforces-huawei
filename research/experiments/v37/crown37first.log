@@ -1,0 +1,49 @@
+LF, newlines, CRLF, local names, macros 64299 123 64422 116 62
+Verified crown37 64422 ff259ea54789c45448887ffa11c3274380a2f2251a0f969ba02a18c08c0759e6
+Generated 100 inputs at /Users/ameya/Downloads/files/bin/cf_local/cases/crown37first
+Validated 100 feasible witnesses with the official scorer and checked every input field
+run crown37first native-arm64-cxx20 sim rate 2.2199 workers 6 jobs 600
+work check 1 rate 2.2252 host cpu share 0.994 workers 6
+100 / 600
+work check 2 rate 2.0309 host cpu share 0.997 workers 6
+200 / 600
+300 / 600
+work check 3 rate 2.1655 host cpu share 1.0 workers 6
+400 / 600
+500 / 600
+work check 4 rate 2.2443 host cpu share 0.994 workers 6
+600 / 600
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v20       100  3591.720417  897.93010  -2.63337  0.38968    1/84/15    0    2.3590    17.34
+v27b      100  3599.308687  899.82717  -0.73631  0.16808   16/68/16    0    2.3477    25.83
+v37b      100  3601.944231  900.48606  -0.07742  0.13213   40/37/23    0    2.3321    43.30
+crown37   100  3601.914669  900.47867  -0.08481  0.04360   34/43/23    0    2.3299    40.20
+v36c      100  3601.930399  900.48260  -0.08088  0.06350   40/41/19    0    2.3292    41.80
+v36d      100  3602.253912  900.56348  +0.00000  0.00000    0/0/100    0    2.3309    40.98
+Verified 600 saved attempts including 0 zeroed failures
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+v20       100  3591.720417  897.93010  -2.63337  0.38968    1/84/15    0    2.3590    17.34
+v27b      100  3599.308687  899.82717  -0.73631  0.16808   16/68/16    0    2.3477    25.83
+v37b      100  3601.944231  900.48606  -0.07742  0.13213   40/37/23    0    2.3321    43.30
+crown37   100  3601.914669  900.47867  -0.08481  0.04360   34/43/23    0    2.3299    40.20
+v36c      100  3601.930399  900.48260  -0.08088  0.06350   40/41/19    0    2.3292    41.80
+v36d      100  3602.253912  900.56348  +0.00000  0.00000    0/0/100    0    2.3309    40.98
+per 25 vs v36d crown37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v37b -0.0774 -0.3555 0.1459 0.4062 -0.7542 0.2705 40/37/23 -0.1201 0.85329 2/4
+crown37 -0.0848 -0.171 -0.0026 0.8159 -0.1778 -0.7229 34/43/23 -0.1028 0.09518 1/4
+per 25 vs v36c crown37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v37b 0.0035 -0.2044 0.2081 0.5777 -0.4812 -0.093 37/41/22 -0.0621 0.9994 2/4
+crown37 -0.0039 -0.157 0.163 0.9871 0.0956 -1.0865 36/43/21 -0.0567 0.99893 2/4
+per 25 vs v27b crown37first
+arm | Δ [95%] | gain cost risk | W/L/T | worst LOO | p adjusted | panels up
+v37b 0.6589 0.3578 0.9716 0.2019 -0.4313 0.8882 66/18/16 0.5797 0.00049 4/4
+crown37 0.6515 0.3362 0.9667 0.6109 0.1451 -0.1045 63/21/16 0.583 0.00075 4/4
+Paired against v36d. Differences per 25. 95% interval resamples profiles.
+arm      n     delta          interval     gain     cost     risk   failed     W/L/T   panels+
+crown37  100   -0.0848    [-0.171,-0.003]  +0.8159  -0.1778  -0.7229  +0.0000   34/43/23 1/4
+v20      100   -2.6334    [-3.403,-1.926]  -1.9908  +1.2335  -1.8760  +0.0000    1/84/15 0/4
+v27b     100   -0.7363    [-1.054,-0.409]  +0.2039  -0.3229  -0.6173  +0.0000   16/68/16 0/4
+v36c     100   -0.0809    [-0.215,+0.031]  -0.1715  -0.2733  +0.3638  +0.0000   40/41/19 1/4
+v37b     100   -0.0774    [-0.355,+0.146]  +0.4062  -0.7542  +0.2705  +0.0000   40/37/23 2/4

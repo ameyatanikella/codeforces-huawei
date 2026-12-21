@@ -1,0 +1,19 @@
+; static bool CPU_BUDGET = false ;   [-extern "C" __declspec ( dllimport ) int __stdcall GetProcessTimes ( void * , void * , void * , void * , void * ) ; static double processCPU ( ) { uint64_t c = 0 , e = 0 , k = 0 , u = 0 ; if ( ! GetProcessTimes ( ( void * ) ( intptr_t ) - 1 , & c , & e , & k , & u ) ) return - 1 . 0 ; return ( double ) ( k + u ) * 1e - 7 ; } static double processCPU ( ) { rusage r ; if ( getrusage ( RUSAGE_SELF , & r ) ) return - 1 . 0 ; return r . ru_utime . tv_sec + r . ru_stime . tv_sec + 1e - 6 * ( r . ru_utime . tv_usec + r . ru_stime . tv_usec ) ; } static double elapsed ( ) { double wall = chrono : : duration < double > ( chrono : : steady_clock : : now ( ) - T_START ) . count ( ) ; if ( ! CPU_BUDGET ) return wall ; static double lastWall = - 1 . 0 , lastCPU = 0 . 0 ; if ( wall - lastWall > 0 . 005 ) { double c = processCPU ( ) ; lastCPU = c > = 0 . 0 ? c : wall ; lastWall = wall ; } double cpu = lastCPU + ( wall - lastWall ) ; return max ( cpu , wall * ( 4 . 75 / 4 . 82 ) ) ; }]   [+]   static double elapsed (
+return max ( cpu , wall *   [-( 4 . 75 / 4 . 82 )]   [+0 . 82]   ) ; } struct
+, H = 8192 , K =   [-12288]   [+20480]   , J = 4096
+double stop , int offset = 0   [-]   [+, double cp = 1 .]   ) { copy_n (
+w ( prior , ref ) -   [-]   [+cp *]   s . PO [
+= i ; } val - =   [-]   [+cp *]   from . tokens *
+} if ( validOrder ( ans )   [-& &]   [+) { if (]   fullCost ( ans )
+fullCost ( ans ) < = B   [-& &]   [+) { if (]   scoreF ( ans )
+, offerBest ( s ) ; }   [-]   [+else if ( cp < 3 . 5 & & scoreF ( ans ) > s . F ( ) + 1e - 12 & & elapsed ( ) < stop ) solve ( s , stop , offset , cp * 1 . 6 ) ; }]   } } ; static
+) ; flip ( BEST ) ;   [-]   [+for ( int i = 0 ; i < N ; i + + ) swap ( coalFwd [ i ] , coalBwd [ i ] ) ; { int nn [ 505 ] = { } , nl [ 505 ] ; fill_n ( nl , N , - 1 ) ; for ( int u = 0 ; u < N ; u + + ) { int v = memory0 . last [ u ] ; if ( memory0 . n [ u ] & & v > = 0 & & v < N ) nn [ v ] = memory0 . n [ u ] , nl [ v ] = u ; } copy_n ( nn , N , memory0 . n ) ; copy_n ( nl , N , memory0 . last ) ; }]   w . init (
+j ) / N ) ; }   [-]   [+for ( int pass = 0 ; pass < 2 ; + + pass ) { for ( int i = 0 ; i < N ; + + i ) { double best = - 1e6 , second = best ; for ( int j = 0 ; j < N ; + + j ) { double q = pass % 2 ? weight [ j ] [ i ] - res [ j ] : weight [ i ] [ j ] - bid [ j ] ; if ( q > best ) second = best , best = q ; else if ( q > second ) second = q ; } if ( second < - 10 ) second = best < - 10 ? 0 : best ; double & x = pass % 2 ? bid [ i ] : res [ i ] ; x = . 55 * x + . 45 * ( bPrice * second + ( 1 - bPrice ) * best ) ; }]   } makeCandidates ( )
+; double reflect = . 45 ;   [-]   [+bool refreshed = false]   ; static Pivot dual
+; fraction = frac ; if (   [-]   [+mainPass & & N > = 50 & & ! refreshed & & frac > = . 22 ) { refreshed = true ; edgePrices ( 1 . 0 / max ( 1 . 0 , Qsum + s . G ) ) ; makeCandidates ( ) ; if ( shortlist ) initQ ( shortlist ) ; if ( invK ) prepareIncoming ( ) ; }]   if ( soft &
+6 , wide = 1 . 4   [-]   [+, cp = 1 .]   ; pair < int
+] . late } ) ) )   [-]   [+- . 5 * clamp ( double ( ( pp [ j ] - pp [ k ] ) * job [ j ] . o - ( po [ j ] - po [ k ] ) * job [ j ] . p ) * INV_B , - 2 . * unit , 4 . * unit]   ) ; if (
+( ) ; double inv = INV_B   [-]   [+* cp]   / unit ; ev
+validOrder ( p ) ) return ;   [-if ( fullCost ( p ) < = B & &]   [+ll fc = fullCost ( p ) ; if ( fc < = B ) { cp = max ( 1 . , cp * . 92 ) ; if (]   scoreF ( p )
+> s . F ( ) +   [-1 . e]   [+1e]   - 12 ) s
+, offerBest ( s ) ; }   [-]   [+else if ( scoreF ( p ) > s . F ( ) + 1e - 12 ) cp = min ( 6 . , cp * 1 . 35]   ) ; } }

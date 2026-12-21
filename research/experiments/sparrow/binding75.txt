@@ -1,0 +1,27 @@
+score r pairs, rank r pairs, lower bill r pairs
+23 63 dunlin input counts spending at least .995 of budget {'bondC': 0, 'bondL': 0, 'resinA': 0, 'resinH': 14, 'quarryW': 0, 'quarryA': 0}
+    all 40 versions 150 inputs +0.273  427/ 779 +0.293  455/ 779 -0.025  420/ 779
+binding 40 versions  14 inputs +0.311  468/ 779 +0.193  448/ 778 -0.132  368/ 779
+  slack 40 versions 136 inputs +0.256  419/ 779 +0.271  450/ 778 -0.022  423/ 779
+    all 41 versions 150 inputs +0.273  451/ 819 +0.251  473/ 819 -0.020  439/ 819
+binding 41 versions  14 inputs +0.294  489/ 819 +0.187  471/ 816 -0.110  388/ 819
+  slack 41 versions 136 inputs +0.257  444/ 819 +0.226  464/ 819 -0.018  443/ 819
+23 51 dunlin input counts spending at least .995 of budget {'bondC': 0, 'bondL': 0, 'resinA': 0, 'resinH': 14, 'quarryW': 0, 'quarryA': 0}
+    all 28 versions 150 inputs +0.167  215/ 378 +0.166  223/ 378 +0.492  246/ 378
+binding 28 versions  14 inputs +0.314  229/ 378 -0.008  193/ 375 +0.107  202/ 378
+  slack 28 versions 136 inputs +0.134  212/ 378 +0.181  228/ 378 +0.492  247/ 378
+    all 29 versions 150 inputs +0.151  229/ 406 +0.080  230/ 406 +0.474  262/ 406
+binding 29 versions  14 inputs +0.269  241/ 406 -0.019  209/ 403 +0.138  220/ 406
+  slack 29 versions 136 inputs +0.124  227/ 406 +0.091  236/ 405 +0.473  263/ 406
+52 63 dunlin input counts spending at least .995 of budget {'bondC': 0, 'bondL': 0, 'resinA': 0, 'resinH': 14, 'quarryW': 0, 'quarryA': 0}
+    all 12 versions 150 inputs +0.194   28/  66 +0.284   34/  66 -0.492   22/  66
+binding 12 versions  14 inputs +0.130   35/  66 +0.231   38/  64 -0.378   25/  66
+  slack 12 versions 136 inputs +0.190   27/  66 +0.226   34/  66 -0.486   23/  66
+    all 12 versions 150 inputs +0.194   28/  66 +0.284   34/  66 -0.492   22/  66
+binding 12 versions  14 inputs +0.130   35/  66 +0.231   38/  64 -0.378   25/  66
+  slack 12 versions 136 inputs +0.190   27/  66 +0.226   34/  66 -0.486   23/  66
+52 75 kagu input counts spending at least .995 of budget {'orchardC': 0, 'orchardT': 0}
+    all 23 versions  50 inputs +0.312  151/ 252 +0.457  168/ 251 -0.072  143/ 252
+  slack 23 versions  50 inputs +0.312  151/ 252 +0.457  168/ 251 -0.072  143/ 252
+    all 24 versions  50 inputs +0.135  156/ 275 +0.173  168/ 275 -0.156  147/ 275
+  slack 24 versions  50 inputs +0.135  156/ 275 +0.173  168/ 275 -0.156  147/ 275

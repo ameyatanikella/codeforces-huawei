@@ -1,0 +1,83 @@
+--- base.cpp	2026-12-14 21:31:12
++++ releaseC.cpp	2026-12-14 21:56:50
+@@ -841,6 +841,47 @@
+  }
+ }
+ 
++// Allow each job to choose a landing region under the incumbent context.
++// Balance regional occupancy. Adjacent agents compete for a common region.
++// Insertion at gap k has variable bill PIN[u]*PO[k]-O[u]*PP[k]
++// up to a constant independent of k. This is a heuristic landscape
++// for the current order. The exact move delta remains unchanged.
++static void regions(const State&s,double temp,double rate){
++ constexpr int J=24;
++ double a[505][J],mass[J],b[J];fill_n(b,J,1.);
++ for(int u=0;u<N;u++){
++  double base=1e80;
++  for(int j=0;j<J;j++){
++   int l=j*N/J,h=(j+1)*N/J-1;
++   int k=clamp((l+h+1)/2,lo[u],hi[u]);
++   double f=lo[u]>h||hi[u]<l?1e70:(PIN[u]*s.PO[k]-O[u]*s.PP[k])*INV_B;
++   a[u][j]=f;base=min(base,f);
++  }
++  for(double&x:a[u])x=x-base>36*temp?0:exp((base-x)/temp);
++ }
++ for(int t=0;t<9;t++){
++  fill_n(mass,J,0.);
++  for(int u=0;u<N;u++){
++   double sum=0.;
++   for(int j=0;j<J;j++)sum+=a[u][j]*b[j];
++   double q=1/max(sum,1.e-20);
++   for(int j=0;j<J;j++){
++    double p=q*a[u][j]*b[j];
++    mass[j]+=p;
++    if(t==8)a[u][j]=sqrt(p);
++   }
++  }
++  for(int j=0;j<J;j++)b[j]=clamp(b[j]*(((j+1)*N/J-j*N/J)/max(.05,mass[j])),1.e-9,1.e9);
++ }
++ // Inner products of square-root probabilities are in [0,1].
++ for(int u=0;u<N;u++)for(int v=0;v<u;v++){
++  double joint=0.;
++  for(int j=0;j<J;j++)joint+=a[u][j]*a[v][j];
++  double penalty=rate*(1-joint);
++  weight[u][v]-=penalty;weight[v][u]-=penalty;
++ }
++}
++
+ static void makeCandidates(){
+  preferred.assign(N,{
+  }
+@@ -1665,6 +1706,7 @@
+  const int freq=8;
+ 
+  caution=.6;timeoutR=17;
++ bool refreshed=false;
+  const double lose=2.4;
+  invK=stepK;
+  if(invK&&N>=50)prepareIncoming();
+@@ -1736,6 +1778,15 @@
+     refreshBad(s);
+    }
+    if(shortlist){
++    // Re-estimate the quality slope once a good order exists.
++    // The regional penalty selects outgoing candidates only.
++    if(mainPass&&!refreshed&&frac>.34){
++     refreshed=true;
++     edgePrices(1./max(1.,s.G+Qsum));
++     regions(s,.17*scal,.17*scal);
++     makeCandidates();
++     for(int u=0;u<N;u++){rerank(s,u);fillQ(u,shortlist);}
++    }
+     if((iters&8191)==0)updateCoalitions(s,rng);
+     if(mainPass&&(iters&4095)==0){
+      double f=s.F();
+@@ -2751,7 +2802,7 @@
+  dfs(dfs,0,0,L0,0,0,0);
+  return!stopped;
+ }
+-// Multi-Agent Collaboration Routing v27b. One instance per process.
++// Multi-Agent Collaboration Routing v33c. One instance per process.
+ int main(){
+  T_START=chrono::steady_clock::now();
+  CPU_START=clock();

@@ -1,0 +1,7 @@
+Recorded successful ASan/UBSan harness outputs:
+PASS 200000 distant-block moves, including 69702 structurally feasible; order, cost, gain, risk and legality match full recomputation.
+PASS 250 cases, 5966 forced arcs, 1514852 exhaustive permutations, including zero prices/outputs.
+PASS 300 assignments, 2135620 permutations: optimal value, dual feasibility and complementary slackness.
+PASS 80 cases, 513058 routes, 3550714 forced-edge upper-bound checks.
+Timed output validation: screen.csv 100/100; dual_screen.csv 100/100; cost_screen.csv 100/100; holdout.csv 160/160.
+Baseline hash unchanged: ba40a8e9270ca02fc467da65551ee33659e3e5d6b3218b867cd4d4e55ff5752d.

@@ -1,0 +1,1 @@
+Test a history-dependent objective. Penalize edges that recur across epochs, or reward them in a separate arm. Each epoch deforms only the optimizer's internal arc prices. Rebuild true score before comparisons and before the main descent ends. Test diverse pressure schedules on fresh matched cases.

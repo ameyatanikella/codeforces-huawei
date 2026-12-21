@@ -1,0 +1,28 @@
+# One-knob sweeps around the default configuration at N=500 (official largest tier ~497)
+base        500 2
+slack1.02   500 2 slack=1.02
+slack1.1    500 2 slack=1.1
+slack1.3    500 2 slack=1.3
+slack1.6    500 2 slack=1.6
+slack3      500 2 slack=3
+hnoise0     500 2 hnoise=0
+hnoise0.5   500 2 hnoise=0.5
+hnoise1     500 2 hnoise=1
+hnoise2     500 2 hnoise=2
+gexp0.5     500 2 gexp=0.5
+gexp2       500 2 gexp=2
+gexp4       500 2 gexp=4
+gexp8       500 2 gexp=8
+rmax0.5     500 2 rmax=0.5
+rmax0.25    500 2 rmax=0.25
+rcorr0.5    500 2 rcorr=0.5
+rcorr0.9    500 2 rcorr=0.9
+plant0.5    500 2 plant=0.5
+plant1      500 2 plant=1
+edges2      500 2 edges=2
+edges8      500 2 edges=8
+edges8span25 500 2 edges=8 span=25
+win0.05     500 2 win=0.05
+win0.15     500 2 win=0.15
+win0.25     500 2 win=0.25
+costheavy   500 2 L0=100000 omu=7.5 osig=1.6 omax=50000 pin=10000 pout=10000

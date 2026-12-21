@@ -1,0 +1,20 @@
+seeds 72 span pieces freed freed-pieces width mean-width max-displacement
+0.25 33 7 7 4 6 2.94 20
+0.5 48 13 12 6 8 4.37 30
+0.75 75 17 15 9 12 5.8 53
+0.9 93 21 18 12 12 7.0 69
+short 139 span pieces freed freed-pieces width mean-width max-displacement
+0.25 32 8 6 4 6 2.75 18
+0.5 47 14 11 7 8 3.86 26
+0.75 66 20 18 11 10 5.4 45
+0.9 97 28 26 17 14 6.61 60
+snapshots 76 span pieces freed freed-pieces width mean-width max-displacement
+0.25 29 7 5 4 6 2.86 18
+0.5 49 11 11 6 8 3.86 31
+0.75 69 18 16 10 10 5.45 48
+0.9 88 23 21 13 14 7.04 65
+tiny 773 span pieces freed freed-pieces width mean-width max-displacement
+0.25 28 7 6 4 6 2.93 18
+0.5 47 12 10 7 8 3.97 30
+0.75 68 18 16 10 10 5.33 45
+0.9 91 25 24 15 14 7.21 63

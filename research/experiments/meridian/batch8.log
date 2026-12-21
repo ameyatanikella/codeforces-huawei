@@ -1,0 +1,29 @@
+bytes lines CRLF definitions 61602 55 61657 0
+time_fuse 37104 preprocessed tokens matched after restoring names
+after single-letter aliases time_fuse 61662
+compiled time_fuse_min 61767
+compiled cpu_focus 114335
+compiled cpu_pulse 113766
+compiled cpu_flex 116786
+compiled clockrun 120873
+compiled focusAud 114619
+compiled pulseAud 114050
+compiled flexAud 117566
+checked flexAud 77 / 77
+checked pulseAud 77 / 77
+checked focusAud 77 / 77
+fused p1 465 465 init 0.0213 score 19.33874 it 5962496 score 41.307957 ok 1
+0 108107 244540 33206 482693000
+1 107556 243107 33357 525872000
+
+fused p2 465 1860 init 0.0130 score 17.36822 it 5963264 score 32.370272 ok 1
+0 201149 342397 46655 394153000
+1 200004 341701 46495 419759000
+
+fused p0 465 0 init 0.0417 score 25.35676 it 3160832 score 54.404458 ok 1
+0 51986 169053 10981 475884000
+1 51614 168746 10944 512160000
+
+fixed-work trajectory checksum and order 36 36
+0.92165 0.9118 0.01686
+0.9248 0.91361 0.01697

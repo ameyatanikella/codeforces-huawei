@@ -1,0 +1,7 @@
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/closegap.cpp:2164:37: error: duplicate member 'shrink'
+ 2164 |  int limitD=atoi(envs("LAYER","0")),shrink=atoi(envs("SHRINK","0"));
+      |                                     ^
+/Users/ameya/Downloads/files/research/experiments/v36/../../../bin/v36_study/closegap.cpp:2081:18: note: previous declaration is here
+ 2081 |  int dr=2,kind=0,shrink=1;
+      |                  ^
+1 error generated.

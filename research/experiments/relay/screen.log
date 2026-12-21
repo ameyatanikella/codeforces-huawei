@@ -1,0 +1,16 @@
+Reference v38_original
+run relay100 native-arm64-cxx23 sim rate 1.9578 workers 9 jobs 500
+work check 1 rate 1.3717 host cpu share 0.963 workers 9
+100 / 500
+200 / 500
+work check 2 rate 1.1094 host cpu share 0.744 workers 9
+300 / 500
+400 / 500
+500 / 500
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+repeat38  100  3601.484310  900.37108  -0.09841  0.08664   35/39/26    0    5.9604    41.94
+v36d      100  3601.126066  900.28152  -0.18797  0.09844   35/44/21    0    5.9360    42.14
+relay     100  3600.525425  900.13136  -0.33813  0.19064   35/44/21    0    5.9573    57.98
+v38_original 100  3601.877935  900.46948  +0.00000  0.00000    0/0/100    0    5.9017    41.64
+noArchive 100  3598.087250  899.52181  -0.94767  0.22716   14/69/17    0    5.9697     6.05
+/Users/ameya/Downloads/files/bin/cf_local/runs/relay100/scores.csv

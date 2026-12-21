@@ -1,0 +1,104 @@
+{
+  "binary_hashes": {
+    "base": "5412982c4ddcb74fba0640517fe55177734de9991a27b54ab8d7d6ba6ecbd776",
+    "mem": "1e19964afe584e3021d58368b2a09bc80075000e2ee507aa94039fa268cd4274",
+    "o3": "95ef78ea5b6a24d1863eb5c8496995a5b01fdc647b4adad021dc69ee0b17b100",
+    "work": "9823c42baa670b1d00e58398f88760945f17ebefcb2f459acbdbc5c745f03477"
+  },
+  "by_probe": {
+    "base": 0.9971974915246578,
+    "mem": 1.1985458612975393,
+    "o3": 1.314827099197574
+  },
+  "host": "Ameyas-MacBook-Pro-2.local",
+  "processor": "arm64",
+  "rate": 0.9971974915246578,
+  "reference_compiler": "G++20",
+  "refs": "research/experiments/research_v11/README.md and calib/probe_mem_results.txt",
+  "toolchain": {
+    "arch": "arm64",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "driver": "/usr/bin/g++",
+    "engine": "native",
+    "flags": [
+      "-Wall",
+      "-std=c++20",
+      "-O2",
+      "-DONLINE_JUDGE"
+    ],
+    "os": "Darwin",
+    "standard": "20",
+    "triple": "arm64-apple-darwin25.6.0"
+  },
+  "trials": [
+    {
+      "probe": "base",
+      "rate": 0.8694685751295653,
+      "raw": "v11-base main_iters=17375744 reheat_iters=688384 F=10.590871 wall=2.042 clock=1.990 process_cpu=1.996",
+      "repeat": 0
+    },
+    {
+      "probe": "o3",
+      "rate": 1.3509568239300769,
+      "raw": "v11-O3 main_iters=24825088 reheat_iters=963328 F=10.591343 wall=1.985 clock=1.984 process_cpu=1.990",
+      "repeat": 0
+    },
+    {
+      "probe": "mem",
+      "rate": 1.2189988623435724,
+      "raw": "u32        n=128 table=     64 KB  ns/iter=  7.68  (chk 95)\nu32        n=256 table=    256 KB  ns/iter=  8.30  (chk 106)\nu32        n=362 table=    512 KB  ns/iter=  8.39  (chk 6)\nu32        n=500 table=    977 KB  ns/iter=  8.33  (chk 39)\nu32        n=724 table=   2048 KB  ns/iter=  8.39  (chk 168)\nu16        n=500 table=    488 KB  ns/iter=  7.43  (chk 73)\nu8         n=500 table=    244 KB  ns/iter=  6.44  (chk 11)\nu32        n=500 table=    977 KB  ns/iter=  9.25  (chk 69)",
+      "repeat": 0
+    },
+    {
+      "probe": "work",
+      "raw": "CF36timing build=1 hash=246a7ee6 work=6291456 accepted=103829 walk=1.157189 rows=1540 dp=0.061331 scans=128 beam=0.689116 order=e3781fb8 wall=1.930221",
+      "repeat": 0
+    },
+    {
+      "probe": "work",
+      "raw": "CF36timing build=1 hash=246a7ee6 work=6291456 accepted=103829 walk=1.155362 rows=1540 dp=0.060863 scans=128 beam=0.688640 order=e3781fb8 wall=1.937052",
+      "repeat": 1
+    },
+    {
+      "probe": "mem",
+      "rate": 1.1314677930306232,
+      "raw": "u32        n=128 table=     64 KB  ns/iter=  7.63  (chk 47)\nu32        n=256 table=    256 KB  ns/iter=  8.40  (chk 228)\nu32        n=362 table=    512 KB  ns/iter=  9.47  (chk 132)\nu32        n=500 table=    977 KB  ns/iter=  9.67  (chk 46)\nu32        n=724 table=   2048 KB  ns/iter=  9.69  (chk 36)\nu16        n=500 table=    488 KB  ns/iter=  8.64  (chk 58)\nu8         n=500 table=    244 KB  ns/iter=  6.38  (chk 246)\nu32        n=500 table=    977 KB  ns/iter=  9.27  (chk 66)",
+      "repeat": 1
+    },
+    {
+      "probe": "o3",
+      "rate": 1.314827099197574,
+      "raw": "v11-O3 main_iters=24173312 reheat_iters=903936 F=10.586994 wall=1.987 clock=1.986 process_cpu=1.991",
+      "repeat": 1
+    },
+    {
+      "probe": "base",
+      "rate": 1.2214393153810263,
+      "raw": "v11-base main_iters=24311808 reheat_iters=955904 F=10.588344 wall=1.984 clock=1.983 process_cpu=1.988",
+      "repeat": 1
+    },
+    {
+      "probe": "base",
+      "rate": 0.9971974915246578,
+      "raw": "v11-base main_iters=19898368 reheat_iters=685312 F=10.587174 wall=2.027 clock=1.989 process_cpu=1.993",
+      "repeat": 2
+    },
+    {
+      "probe": "o3",
+      "rate": 1.1476050324520832,
+      "raw": "v11-O3 main_iters=21109504 reheat_iters=852736 F=10.591603 wall=1.987 clock=1.986 process_cpu=1.992",
+      "repeat": 2
+    },
+    {
+      "probe": "mem",
+      "rate": 1.1985458612975393,
+      "raw": "u32        n=128 table=     64 KB  ns/iter=  8.78  (chk 138)\nu32        n=256 table=    256 KB  ns/iter=  9.00  (chk 106)\nu32        n=362 table=    512 KB  ns/iter=  8.43  (chk 140)\nu32        n=500 table=    977 KB  ns/iter=  8.44  (chk 123)\nu32        n=724 table=   2048 KB  ns/iter=  8.82  (chk 146)\nu16        n=500 table=    488 KB  ns/iter=  8.61  (chk 122)\nu8         n=500 table=    244 KB  ns/iter=  6.86  (chk 74)\nu32        n=500 table=    977 KB  ns/iter=  9.44  (chk 128)",
+      "repeat": 2
+    },
+    {
+      "probe": "work",
+      "raw": "CF36timing build=1 hash=246a7ee6 work=6291456 accepted=103829 walk=1.096859 rows=1540 dp=0.061604 scans=128 beam=0.735197 order=e3781fb8 wall=1.914042",
+      "repeat": 2
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+rippleW compared 21956 live closes 6376 other 72144 other closes 16483
+rippleM compared 41285 live closes 12421 other 91898 other closes 27861

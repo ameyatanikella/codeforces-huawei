@@ -1,0 +1,4 @@
+version,suite,case_seed_or_set,seconds,trial,cases,wins,ties,losses,delta_per25_vs_mean_of_v39b_and_repeat,se_per25_within_family,s00_delta,s01_delta,s02_delta,s03_delta
+prism,screen50,contrast100,1.8,projection,50,24,11,15,0.305915,0.088919,0.27702,0.334809
+prism,hold100,12181752,2,prism,100,42,20,38,0.034706,0.075496,0.044825,0.13249,-0.042561,0.00407
+prism,combined50,s1217a,1.8,prism,50,28,9,13,0.370043,0.099478,0.281297,0.458789

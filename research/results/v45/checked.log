@@ -1,0 +1,14 @@
+support 200 hashes verified, Counter({'OK': 200})
+steering 400 hashes verified, Counter({'OK': 400})
+paths 225 hashes verified, Counter({'OK': 225})
+jump mean whole-route changes 27.64
+jump:J_PERIOD=262144,J_ROWS=152,J_HORIZON=2400,J_KEEP=.75,J_HEAT=1.6 mean whole-route changes 13.91
+jump:J_PERIOD=32768,J_ROWS=32,J_HORIZON=64,J_KEEP=.13,J_HEAT=1.4 mean whole-route changes 110.68
+jump:J_PERIOD=65536,J_ROWS=56,J_HORIZON=720,J_KEEP=.05,J_HEAT=3.5 mean whole-route changes 55.45
+fresh 500 hashes verified, Counter({'OK': 500})
+shadow 125 hashes verified, Counter({'OK': 125})
+stress 300 hashes verified, Counter({'OK': 300})
+runs 175 hashes verified, Counter({'OK': 175})
+spanConfirm 300 hashes verified, Counter({'OK': 300})
+spanShadow 100 hashes verified, Counter({'OK': 100})
+Distinct inputs 385

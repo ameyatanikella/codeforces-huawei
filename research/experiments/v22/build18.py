@@ -1,0 +1,10 @@
+from pathlib import Path
+exec(Path('build16.py').read_text().split('\nPath("lab.cpp")')[0])
+rep('static void edgePrices(',Path('slot.inc').read_text()+'\nstatic void edgePrices(')
+rep(' edgePrices(1./QG_EST);',' toll=atof(envs("TOLL",".55"));slotPrices();edgePrices(1./QG_EST);')
+rep('sv(u,v)*t-.002*rv(u,v):-1e9;', 'sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]:-1e9;')
+rep('static double damp,','static double tax2,damp,')
+rep('  double value=join-', '  double value=join-tax2*tax[u][v]-')
+rep(' share=atoi',' tax2=atof(envs("TAX","0"));\n share=atoi')
+s=s.replace('envs("SH","2")','envs("SH","1")').replace('envs("CAD","65536")','envs("CAD","262144")').replace('envs("MODE","3")','envs("MODE","2")').replace('envs("NEAR","1")','envs("NEAR","0")')
+Path("lab.cpp").write_text(s)

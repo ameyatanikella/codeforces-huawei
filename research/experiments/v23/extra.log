@@ -1,0 +1,6 @@
+lifted 17569, gap checks 45072
+1200 small DP comparisons and 852 nested rearrangement checks
+type 0 checked 50135 (22758 feasible)
+type 1 checked 51212 (16708 feasible)
+type 2 checked 50089 (20569 feasible)
+type 3 checked 49178 (20507 feasible)

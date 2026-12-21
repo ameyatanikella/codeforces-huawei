@@ -1,0 +1,16 @@
+v20
+        4.78 real         4.43 user         0.30 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+cost: 1280075217791 / 1297106054108
+gain: 45122.860000
+risk: 35.553000
+points: 32.5372435208
+v23
+        4.73 real         4.45 user         0.24 sys
+time: sysctl kern.clockrate: Operation not permitted
+valid: yes
+cost: 1276291545769 / 1297106054108
+gain: 45308.138000
+risk: 36.046000
+points: 32.6847899163

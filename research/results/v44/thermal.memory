@@ -1,0 +1,24 @@
+thermal
+        4.67 real         4.59 user         0.08 sys
+            38928384  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2556  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                 336  involuntary context switches
+         44564499238  instructions retired
+         13454733573  cycles elapsed
+            38388072  peak memory footprint
+valid: yes
+cost: 3694685615 / 5373114855
+gain: 32359.666000
+risk: 47.363000
+points: 33.0323420932

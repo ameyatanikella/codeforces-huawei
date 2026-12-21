@@ -1,0 +1,12 @@
+set -eo pipefail
+D=research/experiments/sparrow
+B=bin/sparrow
+{ python3 "$D"/briar.py && bash "$D"/compile.sh briar; } || exit 1; { python3 "$D"/toucan.py toucan snipe magpie && bash "$D"/compile.sh toucan toucan_min snipe snipe_min magpie magpie_min; } || exit 1
+{ python3 "$D"/check.py toucan && python3 "$D"/check.py snipe && python3 "$D"/check.py magpie && python3 "$D"/lexcmp.py toucan snipe magpie; } || exit 1
+base='kagu_min kagu_min:r spinnaker spinnaker:r v36d v38_original v38_original:r ibis_min kite_min harrier_min eagle_min aimH:511 crane_min vireo_min auk_min falcon_min sora_min petrel_min plume_min skua_min grebe_min avocet_min murre_min redpoll_min loon_min scoter_min ruff_min wigeon_min guillemot_min curlew_min lapwing_min jacana_min chough_min turnstone_min godwit_min teal_min gannet_min eider_min sanderling_min puffin_min stilt_min pochard_min fulmar_min razorbill_min coot_min egret_min drongo_min kiwi_min toucan_min snipe_min magpie_min starling_min dipper_min robin_min redstart_min scaup_min cuckoo_min myna_min macaw_min dunlin_min thrush_min jay_min bittern_min gull_min barbet_min munia_min manakin_min lorikeet_min jacamar_min whimbrel_min swan_min goldcrest_min ibisbill_min spoonbill_min hawfinch_min waxwing_min tinamou_min auklet_min pitta_min potoo_min bushtit_min fulvetta_min pintail_min roller_min seriema_min grosbeak_min fantail_min courser_min sunbird_min kinglet_min palmchat_min gallinule_min sapsucker_min woodlark_min reedling_min goldeneye_min'
+SEED=8795337 PANEL=1,3,6,7,8,9,12,15,17,19,21,23,25 python3 "$D"/bench.py briarTest @"$B"/mixed 1 .61 $base briar:4096 briar:4098 briar:4099 briar:4104 briar:4112 briar:4136 briar:4170 briar:4171 briar:4241 briar:4360 briar:4616 briar:5128 briar:6160
+python3 "$D"/briar_results.py briarTest
+arms="$base briar:3072 briar:0 briar:1024 briar:2048 briar:1 briar:1025 briar:2049 briar:2 briar:1026 briar:2050 briar:3 briar:1027 briar:2051 briar:4 briar:1028 briar:2052 briar:5 briar:1029 briar:2053 briar:6 briar:1030 briar:2054 briar:7 briar:1031 briar:2055 briar:8 briar:16 briar:40 briar:48 briar:72 briar:80 briar:136 briar:144 briar:264 briar:272 briar:520 briar:528 briar:1032 briar:1040 briar:2056 briar:2064 briar:10 briar:18 briar:11 briar:19 briar:74 briar:82 briar:75 briar:83"
+SEED=8782990 python3 "$D"/bench.py briarI @"$B"/indigo 3 1.88 $arms
+SEED=8962925 python3 "$D"/bench.py briarV @"$B"/vale 2 1.88 $arms
+python3 "$D"/briar_results.py briarI briarV

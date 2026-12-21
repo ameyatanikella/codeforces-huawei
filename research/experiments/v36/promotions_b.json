@@ -1,0 +1,12 @@
+[
+  {
+    "label": "graphredo",
+    "readable": "shortclock",
+    "compact": "guardpacked",
+    "hashes": {
+      "../../../versions/v36b.cpp": "b51aa052dd080419786df999c4dad194f2b1a382abbf26d52cf29421ffe9b75a",
+      "../../sources/solver_v36b.cpp": "6ae20e5ecd71bf4605768b4bb8bb994c4347fa380ad88ba467f1902e7dec2ad8",
+      "../../../bin/v36b": "620267f21a3f1d7b1ccf10dc9b4e2129e7a547c579bbe82c262136c6ba0cb501"
+    }
+  }
+]

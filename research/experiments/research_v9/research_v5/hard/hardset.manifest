@@ -1,0 +1,25 @@
+# name N seed knobs  (generate: python3 -I calib/gen_param.py tests_hard/NAME.in N SEED KNOBS...)
+h00a_q2_027 500 2001 edges=1 span=100 win=1.0 hnoise=2 bmode=0 chain=0 anti=-1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=3 clus=0.5 ncl=8 smooth=0 plant=0.5 slack=1.136
+h00b_q2_027 400 3001 edges=1 span=100 win=1.0 hnoise=2 bmode=0 chain=0 anti=-1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=3 clus=0.5 ncl=8 smooth=0 plant=0.5 slack=1.136
+h01a_q2_041 500 2002 edges=0 span=100 win=1.0 hnoise=99 bmode=0 chain=8 anti=1 otail=1.2 pinlog=1 omu=6.5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=8 clus=0.8 ncl=8 smooth=0 plant=0.5 slack=1.066
+h01b_q2_041 400 3002 edges=0 span=100 win=1.0 hnoise=99 bmode=0 chain=8 anti=1 otail=1.2 pinlog=1 omu=6.5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=8 clus=0.8 ncl=8 smooth=0 plant=0.5 slack=1.066
+h02a_q2_045 500 2003 edges=0 span=100 win=1.0 hnoise=2 bmode=1 chain=0 anti=-1 otail=1.2 pinlog=1 omu=8 omax=50000 pin=200 pout=200 L0=200000 rcorr=0 gexp=3 clus=0.5 ncl=4 smooth=0 plant=0.5 slack=1.145
+h02b_q2_045 400 3003 edges=0 span=100 win=1.0 hnoise=2 bmode=1 chain=0 anti=-1 otail=1.2 pinlog=1 omu=8 omax=50000 pin=200 pout=200 L0=200000 rcorr=0 gexp=3 clus=0.5 ncl=4 smooth=0 plant=0.5 slack=1.145
+h03a_q2_009 500 2004 edges=0 span=0 win=0.3 hnoise=0.5 bmode=0 chain=0 anti=-1 otail=1.2 pinlog=1 omu=8 omax=50000 pin=200 pout=200 L0=200000 rcorr=0 gexp=8 clus=0 ncl=20 smooth=0 plant=0.5 slack=2.087
+h03b_q2_009 400 3004 edges=0 span=0 win=0.3 hnoise=0.5 bmode=0 chain=0 anti=-1 otail=1.2 pinlog=1 omu=8 omax=50000 pin=200 pout=200 L0=200000 rcorr=0 gexp=8 clus=0 ncl=20 smooth=0 plant=0.5 slack=2.087
+h04a_q2_001 500 2005 edges=0 span=100 win=0.5 hnoise=2 bmode=1 chain=0 anti=1 otail=0 pinlog=0 omu=5 omax=50000 pin=200 pout=10000 L0=2000 rcorr=0 gexp=8 clus=0.8 ncl=8 smooth=0 plant=0.5 slack=1.893
+h04b_q2_001 400 3005 edges=0 span=100 win=0.5 hnoise=2 bmode=1 chain=0 anti=1 otail=0 pinlog=0 omu=5 omax=50000 pin=200 pout=10000 L0=2000 rcorr=0 gexp=8 clus=0.8 ncl=8 smooth=0 plant=0.5 slack=1.893
+h05a_q2_049 500 2006 edges=1 span=0 win=0.5 hnoise=99 bmode=0 chain=0 anti=-1 otail=0 pinlog=1 omu=6.5 omax=50000 pin=10000 pout=10000 L0=200000 rcorr=0 gexp=8 clus=0 ncl=20 smooth=0.5 plant=0 slack=1.372
+h05b_q2_049 400 3006 edges=1 span=0 win=0.5 hnoise=99 bmode=0 chain=0 anti=-1 otail=0 pinlog=1 omu=6.5 omax=50000 pin=10000 pout=10000 L0=200000 rcorr=0 gexp=8 clus=0 ncl=20 smooth=0.5 plant=0 slack=1.372
+h06a_q2_004 500 2007 edges=0 span=100 win=1.0 hnoise=0.5 bmode=0 chain=8 anti=1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=3 clus=0 ncl=4 smooth=0 plant=0 slack=1.143
+h06b_q2_004 400 3007 edges=0 span=100 win=1.0 hnoise=0.5 bmode=0 chain=8 anti=1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=3 clus=0 ncl=4 smooth=0 plant=0 slack=1.143
+h07a_q2_006 500 2008 edges=1 span=0 win=0.5 hnoise=2 bmode=0 chain=0 anti=-1 otail=0 pinlog=1 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=1 clus=0.8 ncl=20 smooth=0.5 plant=0.5 slack=1.537
+h07b_q2_006 400 3008 edges=1 span=0 win=0.5 hnoise=2 bmode=0 chain=0 anti=-1 otail=0 pinlog=1 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=1 clus=0.8 ncl=20 smooth=0.5 plant=0.5 slack=1.537
+h08a_q2_014 500 2009 edges=0 span=0 win=0.5 hnoise=0.5 bmode=0 chain=8 anti=1 otail=0 pinlog=1 omu=6.5 omax=50000 pin=10000 pout=10000 L0=2000 rcorr=0.5 gexp=3 clus=0 ncl=4 smooth=0.5 plant=0 slack=1.339
+h08b_q2_014 400 3009 edges=0 span=0 win=0.5 hnoise=0.5 bmode=0 chain=8 anti=1 otail=0 pinlog=1 omu=6.5 omax=50000 pin=10000 pout=10000 L0=2000 rcorr=0.5 gexp=3 clus=0 ncl=4 smooth=0.5 plant=0 slack=1.339
+h09a_q2_030 500 2010 edges=1 span=0 win=1.0 hnoise=0.5 bmode=0 chain=8 anti=1 otail=0 pinlog=1 omu=5 omax=50000 pin=10000 pout=10000 L0=2000 rcorr=0 gexp=1 clus=0.5 ncl=8 smooth=0.5 plant=0 slack=1.592
+h09b_q2_030 400 3010 edges=1 span=0 win=1.0 hnoise=0.5 bmode=0 chain=8 anti=1 otail=0 pinlog=1 omu=5 omax=50000 pin=10000 pout=10000 L0=2000 rcorr=0 gexp=1 clus=0.5 ncl=8 smooth=0.5 plant=0 slack=1.592
+h10a_q2_007 500 2011 edges=0 span=100 win=0.5 hnoise=2 bmode=1 chain=8 anti=1 otail=0 pinlog=0 omu=6.5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=3 clus=0.8 ncl=4 smooth=0 plant=0 slack=1.247
+h10b_q2_007 400 3011 edges=0 span=100 win=0.5 hnoise=2 bmode=1 chain=8 anti=1 otail=0 pinlog=0 omu=6.5 omax=50000 pin=200 pout=200 L0=2000 rcorr=0 gexp=3 clus=0.8 ncl=4 smooth=0 plant=0 slack=1.247
+h11a_q2_053 500 2012 edges=0 span=0 win=0.5 hnoise=0.5 bmode=0 chain=8 anti=-1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=8 clus=0.5 ncl=20 smooth=0.5 plant=0 slack=1.969
+h11b_q2_053 400 3012 edges=0 span=0 win=0.5 hnoise=0.5 bmode=0 chain=8 anti=-1 otail=1.2 pinlog=0 omu=5 omax=50000 pin=10000 pout=200 L0=2000 rcorr=0 gexp=8 clus=0.5 ncl=20 smooth=0.5 plant=0 slack=1.969

@@ -1,0 +1,5 @@
+suite,variant,runs,mean_cpu,maximum_cpu,mean_virtual_wall,maximum_virtual_wall
+timedelay,original,200,1.370466495,1.380158,1.7130831187500002,1.7251975
+timedelay,sundial,200,1.646916265,1.660735,2.05864533125,2.07591875
+clocktest,original,200,1.369333315,1.380148,1.71166664375,1.725185
+clocktest,sundial,200,1.64537926,1.660713,2.056724075,2.07589125

@@ -1,0 +1,13 @@
+paired 77203, rejected 108156
+level 0 entries 185359 accepts 64585
+level 1 entries 28432 accepts 3600
+level 2 entries 24666 accepts 2589
+level 3 entries 21989 accepts 2351
+level 4 entries 19567 accepts 2107
+level 5 entries 17407 accepts 1971
+lifted 7233, gap checks 45741
+1200 small DP comparisons and 879 nested rearrangement checks
+type 0 checked 49223 (22009 feasible)
+type 1 checked 51888 (16629 feasible)
+type 2 checked 49249 (20043 feasible)
+type 3 checked 50291 (20099 feasible)

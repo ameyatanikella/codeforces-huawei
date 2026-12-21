@@ -1,0 +1,19 @@
+Reference v38_original
+run quarry100 native-arm64-cxx23 sim rate 1.9578 workers 9 jobs 600
+work check 1 rate 1.49 host cpu share 0.953 workers 9
+100 / 600
+200 / 600
+work check 2 rate 1.3641 host cpu share 0.96 workers 9
+300 / 600
+400 / 600
+500 / 600
+work check 3 rate 1.3147 host cpu share 0.935 workers 9
+600 / 600
+arm    n    total     per25    delta25    SE25      W/L/T     fail    maxWall    peakMiB
+strata36  100  3601.770841  900.44271  +0.30943  0.14709   43/33/24    0    4.1854    41.83
+v36c      100  3601.401190  900.35030  +0.21702  0.13157   44/35/21    0    4.1538    41.83
+repeat38  100  3601.124499  900.28112  +0.14784  0.12129   42/37/21    0    4.2772    41.83
+v36d      100  3601.088010  900.27200  +0.13872  0.09462   42/35/23    0    4.1287    41.83
+v38_original 100  3600.533121  900.13328  +0.00000  0.00000    0/0/100    0    4.1340    41.27
+quarry    100  3601.112491  900.27812  +0.14484  0.09632   47/30/23    0    4.1103    44.84
+/Users/ameya/Downloads/files/bin/cf_local/runs/quarry100/scores.csv

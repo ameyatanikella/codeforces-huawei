@@ -1,0 +1,19 @@
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/meridian/shared26077
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/meridian/flat19413
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/meridian/tight671293
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/meridian/high31579
+Generated 50 inputs at /Users/ameya/Downloads/files/bin/meridian/loose31973
+mr59 111979
+bytes lines CRLF definitions 62962 156 63118 101
+mr59 46856 preprocessed tokens matched after restoring names
+after single-letter aliases mr59 60841
+compiled mr59_min 60685
+mr59 CRLF 60841 5510c484163233a903039fc5b6062648c34c9e7a6be342ce1981e4e793cb206e
+compiled cpu_mr59 60757
+mr60 111717
+bytes lines CRLF definitions 62996 151 63147 96
+mr60 46749 preprocessed tokens matched after restoring names
+after single-letter aliases mr60 60856
+compiled mr60_min 60705
+mr60 CRLF 60856 4b9ab10159a8526f04639006cd04eedb222cd74f620f53017261a2c23a5a0b25
+compiled cpu_mr60 60777

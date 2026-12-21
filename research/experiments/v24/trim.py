@@ -1,0 +1,6 @@
+cut('struct ExchScratch{','static void mergeChains(')
+rep('   exchangeSearch(cur,rng,TL*.979,lagMu);','')
+rep('  double lagMu=0.0;', '')
+rep('    double cw=(lagMu>0.0&&(it&1))?(1.0+lagMu):1.0;', '    double cw=1.;')
+rep('double f=.937;','double f=.949;')
+rep('".905")),until=.963;','".925")),until=.974;')

@@ -1,0 +1,176 @@
+--- research/sources/solver_spinnaker.cpp	2026-12-18 20:08:37
++++ research/sources/solver_flotilla.cpp	2026-12-19 00:48:13
+@@ -2161,6 +2161,60 @@
+   return pow(ema,alpha);
+  }
+ } drift;
++// Price disjoint equal-length pieces against the current route.
++// Hungarian assignment may move many pieces simultaneously. The full
++// bill, windows and precedence are evaluated on the realized permutation.
++static bool fleet(State&s,WindowPenalty&w,RNG&r,double invT,double price,double pressure){
++ int m=1+r.range(4),a[36],n=0;
++ bool used[505]={};
++ for(int z=0;z<80&&n<36;z++){
++  int i=BADN&&z<16?s.pos[BADA[r.range(BADN)]]+1-(r.range(2)?m:0):r.range(N-m+1);
++  if(n&&z%3){
++   int u=s.at(a[r.range(n)]-1);
++   if(u>=0)i=s.pos[tableQ[u][r.range(32)]&65535];
++  }
++  if(i<0||i+m>N)continue;
++  int j=i;while(j<=i+m&&!used[j])j++;
++  if(j<=i+m)continue;
++  fill(used+i,used+i+m+1,true);a[n++]=i;
++ }
++ vector<double>v(n*n,-1e9);
++ auto f=[&](int x,int y){return sv(x,y)*s.invQG-.002*rv(x,y);};
++ for(int h=0;h<n;h++){
++  int i=a[h],l=0,b=N-m;
++  for(int k=0;k<m;k++){
++   int u=s.p[i+k];
++   for(int y:succ[u])if(s.pos[y]>=i+m)b=min(b,s.pos[y]-m);
++   for(int y:pred[u])if(s.pos[y]<i)l=max(l,s.pos[y]+1);
++  }
++  for(int t=0;t<n;t++){
++   int j=a[t];if(j<l||j>b)continue;
++   int z=0,k=0;
++   for(;k<m;k++){
++    int u=s.p[i+k],d=w.distance(u,j+k);if(d>8)break;
++    z+=w.multiplier[u]*d;
++   }
++   if(k<m)continue;
++   ll c=(s.PO[j]-s.PO[i])*(s.PP[i+m]-s.PP[i])-(s.PP[j]-s.PP[i])*(s.PO[i+m]-s.PO[i]);
++   v[h*n+t]=f(s.at(j-1),s.p[i])+f(s.p[i+m-1],s.at(j+m))-price*c*INV_B-pressure*z+shock[r.range(65536)]/invT;
++  }
++ }
++ auto p=assignment(v,n,-1);auto o=s.p;
++ for(int j=0;j<n;j++)copy_n(s.p.data()+a[p[j+1]-1],m,o.data()+a[j]);
++ if(o==s.p)return false;
++ State t;t.init(o);if(t.cost>B)return false;
++ int z=0;
++ for(int i=0;i<N;i++){
++  int u=o[i];for(int y:succ[u])if(t.pos[y]<=i)return false;
++  z+=w.multiplier[u]*w.distance(u,i);
++ }
++ if(t.F()-s.F()-(price-1)*(t.cost-s.cost)*INV_B+(w.total-z)*pressure+coins[r.range(4096)]/invT<=0)return false;
++ s=std::move(t);w.init(s);w.total=z;
++ for(int i=0;i<N;i++)w.prefix[i+1]=w.prefix[i]+w.D[i];
++ if(!z)offerBest(s);
++ return true;
++}
++
+ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+ 
+  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+@@ -2271,6 +2325,7 @@
+     invert(hist);
+     for(int k=0;k<min(tau,drift.at);k++)invert(drift.lag[k]);
+    }
++   if(soft&&frac>.2&&!(iters&8191))accepted+=fleet(s,win,pivotRng,invT,price,pressure);
+    if(soft&&frac>=archStart&&!(iters&(archEvery-1)))
+     for(int j=0;j<max(1,256/archEvery);j++)accepted+=arch(s,win,rng,invT,price,pressure);
+    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
+@@ -2996,85 +3051,6 @@
+   offerBest(s);
+  }
+ }
+-static void exactBitmaskDP(State&s,double deadline){
+- if(N<2||N>15||elapsed()>=deadline)return;
+- const int size=1<<N;
+- vector<ll>ctx(size,L0);
+- for(int m=1;m<size;++m)ctx[m]=ctx[m&(m-1)]+O[__builtin_ctz(m)];
+- vector<int>need(N,0);
+- for(int v=0;v<N;++v)for(int u:pred[v])need[v]|=1<<u;
+- auto solveLinear=[&](double slope,double price)->vector<int>{
+-  const double NEG=-1e100;
+-  vector<double>dp((size_t)size*N,NEG);
+-  vector<uint8_t>par((size_t)size*N,255);
+-  double cw=price*INV_B;
+-  for(int v=0;v<N;++v)if(!need[v]&&lo[v]==0)dp[(size_t)(1<<v)*N+v]=-cw*(double)(L0*PIN[v]+O[v]*POUT[v]);
+-  for(int m=1;m<size;++m){
+-   if((m&1023)==0&&elapsed()>=deadline)return{
+-   }
+-   ;
+-   int pos=__builtin_popcount(m);
+-   if(pos>=N)continue;
+-   ll c=ctx[m];
+-   const double*row=&dp[(size_t)m*N];
+-   for(int bits=((size-1)^m);bits;bits&=bits-1){
+-    int v=__builtin_ctz(bits);
+-    if((need[v]&~m)||pos<lo[v]||pos>hi[v])continue;
+-    double costTerm=cw*(double)(c*PIN[v]+O[v]*POUT[v]),bestV=NEG;
+-    int bestU=-1;
+-    for(int ub=m;ub;ub&=ub-1){
+-     int u=__builtin_ctz(ub);
+-     double val=row[u];
+-     if(val<=-1e90)continue;
+-     double nv=val+slope*sv(u,v)-0.002*rv(u,v)-costTerm;
+-     if(nv>bestV){
+-      bestV=nv;
+-      bestU=u;
+-     }
+-    }
+-    if(bestU>=0){
+-     size_t idx=(size_t)(m|(1<<v))*N+v;
+-     if(bestV>dp[idx]){
+-      dp[idx]=bestV;
+-      par[idx]=(uint8_t)bestU;
+-     }
+-    }
+-   }
+-  }
+-  int bestLast=-1;
+-  double bestVal=NEG;
+-  for(int v=0;v<N;++v){
+-   double val=dp[(size_t)(size-1)*N+v];
+-   if(val>bestVal){
+-    bestVal=val;
+-    bestLast=v;
+-   }
+-  }
+-  if(bestLast<0)return{
+-  }
+-  ;
+-  vector<int>p(N);
+-  int m=size-1,cur=bestLast;
+-  for(int k=N-1;k>=0;--k){
+-   p[k]=cur;
+-   int prev=par[(size_t)m*N+cur];
+-   m^=(1<<cur);
+-   cur=prev;
+-  }
+-  return p;
+- }
+- ;
+- double price=1.0;
+- for(int iter=0;iter<5&&elapsed()<deadline;++iter){
+-  double slope=1.0/max(1.0,Qsum+(BEST.p.empty()?s.G:BEST.G));
+-  auto p=solveLinear(slope,price);
+-  if(p.empty())break;
+-  ll c=fullCost(p);
+-  considerRoute(s,p);
+-  if(c>B)price=min(1e6,price*2.5+0.5);
+-  else if(price>1.0)price=max(1.0,0.5*(1.0+price));
+- }
+-}
+ static bool smallSearch(State&s,double deadline){
+  vector<int>order(N),need(N);
+  for(int v=0;v<N;++v)for(int u:pred[v])need[v]|=1<<u;
+@@ -3106,7 +3082,7 @@
+ // Multi-Agent Collaboration Routing v38. One instance per process.
+ 
+ static void exactWindowDP(State&s,double deadline){
+- if(N<=15||elapsed()>=deadline)return;
++ if(elapsed()>=deadline)return;
+  vector<vector<int>>C(N+1);
+  vector<ll>forcedO(N+1,L0);
+  int maxC=0;
+@@ -3329,8 +3305,7 @@
+  if(N>=2&&!exact){
+ 
+   exactBudget(cur);
+-  if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));
+-  else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
++  exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
+   if(cur.cost>B){
+    frontierSearch(cur,rng,7,1,1e10,TL*0.2);
+    for(int pass=0;pass<8&&cur.cost>B&&elapsed()<TL*0.18;++pass)mergeChains(cur,rng,0,N,1e6);

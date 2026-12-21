@@ -1,0 +1,28 @@
+{
+  "label": "graphredo",
+  "readable": "shortclock",
+  "compact": "guardpacked",
+  "hashes": {
+    "../../../versions/v36b.cpp": "b51aa052dd080419786df999c4dad194f2b1a382abbf26d52cf29421ffe9b75a",
+    "../../sources/solver_v36b.cpp": "6ae20e5ecd71bf4605768b4bb8bb994c4347fa380ad88ba467f1902e7dec2ad8",
+    "../../../bin/v36b": "620267f21a3f1d7b1ccf10dc9b4e2129e7a547c579bbe82c262136c6ba0cb501"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-std=c++20",
+    "-Wall"
+  ],
+  "files": {
+    "../../sources/solver_v27b.cpp": "d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948",
+    "../../sources/solver_v36.cpp": "44418b458938e2f185a1eb7a2971deb4a0a0e3d069d4a1d7e3bafacf7d38b333",
+    "../../sources/solver_v36b.cpp": "6ae20e5ecd71bf4605768b4bb8bb994c4347fa380ad88ba467f1902e7dec2ad8",
+    "../../../versions/v36b.cpp": "b51aa052dd080419786df999c4dad194f2b1a382abbf26d52cf29421ffe9b75a",
+    "../../../scorer/local_scorer.cpp": "b667d71cbbe894311f16f688139922a632a0dd3aace1f9dc83758a8df46cd22e",
+    "packseq.py": "9b2ccfd11bec32b54593ff028e3cc158c2b1827d0b5fa60618d59b8b611ee263",
+    "builder.py": "d053fd0285e4b24406f194283baef1a029a0c221db80d1b0e45abc7b116d5d27",
+    "shortclock.py": "00d81ae58c174b499e1deace3601d75106fb25c0026614d330381e73835fe96c",
+    "recount.inc": "0e25c88ed946abcee28580ae917e88877785692614e83b183f77859bc977b046"
+  }
+}

@@ -1,0 +1,455 @@
+Meridian research log. ICPC 2026 contest 2291 A, started 2026-12-20 18:12 UTC.
+The baseline is Kagu. The SHA256 of versions/kagu.cpp is b5b8dd6ebadc881de845b45e4d28f681284ddee76bacaa6d670eee30fd040715.
+Codeforces submission 402942182 scored 914.101 with GNU C++23. The local
+research/sources/solver_kagu.cpp is preserved and copied to bin/meridian/base.cpp.
+All tests use matching g++-16 -O3 -std=c++23 -march=native compiles. Locally
+ROUTE_TL=2.0 is the default screening effort, varied explicitly for diagnostics.
+The original 4.75s controller remains active for full checks and judge entries.
+The scorer is built directly from scorer/local_scorer.cpp. All panels use
+independent cases, randomize arm order, include v36d and repeat v38_original
+and Kagu. During screening only compare at equal budgets, except where marked.
+A point change in tables is 25 times the per-input mean paired difference.
+The standard error describes inputs, and excludes uncertainty about the real
+generator. Small gains on short screens can be spurious. No official inputs
+are available or used. The published final family weighting is the same as
+the preliminary one, with four disjoint seeds per family.
+Run from the workspace root with D=research/experiments/meridian.
+All experimental C++ and logs are generated under bin/meridian using
+development scripts in this directory. Use new experiment names.
+1. Timing and trajectory diagnostic:
+bash $D/controls.sh
+python3 $D/build.py
+WORKERS=8 python3 $D/panel.py time1 canyon:2,lagoon:2 2.0 70123527 kagu@.66 kagu@6 dunlin meter
+python3 $D/trajectory.py time1
+The instrumented run checks incremental total cost, gain and risk on the
+way to the answer. The 6-second comparison is diagnostic only.
+time1 on 50 cases. Kagu with 3x the time gained 0.539 (SE 0.096) per 25. Kagu with 0.33x lost 2.220 (0.342). Dunlin +0.128 (0.073) vs Kagu, so include Dunlin as a strong same-budget control. Late in the search two thirds or more of repair steps are undone.
+2. Soft precedence constraints and reconnection candidates. bash $D/testcross.sh then bash $D/batch2.sh
+The 101 instrumented crossAud checks passed. Penalties for allowing a small
+number of reversed dependencies discouraged better states, and waiting on a
+legal state repeated expensive preprocessing. The least bad branch lost 5.447.
+shortAud passed 77, the repaired, short-distance inversion experiment
+still lost at least .628 across the 50 validation inputs. Keep hard DAG.
+dualend:0 (re-cut by the best newly exposed exterior link) +.158 (.151),
+dualend:3 +.026 (.181). mr01 combines dualend:0 with the slower fade of
+recent successful archive experiments. Remove the unreachable origin switch
+and its bookkeeping as origin=.039 and the guard requires fraction>=.18.
+All published entries have an uncompressed copy. Use publish.py and
+audit.py to compile and check them. The macOS resource probe via time -l
+requires a permitted process. The 25-test protocol recorder checks rounded
+point sums, peak time and source hash before appending to the ledger.
+3. price1. bash $D/batch3.sh, testing different credits for a weak link,
+tracking repeated open arcs, lower bound on window charges. 75 generated
+cases. mr01 +.266 (.106) vs Kagu, pricing:0 +.215 (.110). No evidence
+for the complicated credit changes. All 1125 orders were legal.
+4. bash $D/batch4.sh compares time on a larger randomized panel.
+MR01, Codeforces Custom Invocation, 80 agents and 130 edges, deterministic
+LCG seed 294749, legal output, cost 30609658 / 38548114, points 38.85774126.
+GNU G++23 14.2 msys2, Used 4671 ms / 47792 KB. Codeforces 402981467.
+Time2. Five cases repeated using refresh.py time2 (timing overruns
+and their immediate neighbor cases). MR01 and Kagu across paired repeats
++0.043 (SE .080) on these 100 separate examples. The diagnostic 6s Kagu
+increased +1.100 (.126), 6s MR01 +1.125 (.129) over matching 2s means.
+The first real run scored 913.546 at 4750 ms, all cases accepted.
+5. bash $D/batch5.sh. Block exchange using crossed matched endpoints
+and joint selection of side and third cut. Both passed checked builds.
+calibrate.py uses a generated case and the normal annealing search on
+GNU C++23 Custom Invocation to estimate the time discount, stored in
+throughput.txt with mode p1 mixed windows, p0 free, p2 dense DAG.
+Matched synthetic throughput for the solver core. Mode p1 made 1.897 times
+the local two second count on Codeforces. Free p0 1.651, constrained p2
+2.066. All valid. This synthetic test leaves the optional historical
+index off, unlike the submitted solver on some open cases. It does
+not include the final search. Treat this as a rough range and compare
+at 3.6 to 4.0 seconds on Mac for final choices as well as at 2s.
+6. bash $D/batch6.sh. Re-price incoming lists using the current successor,
+two-sided displacement cost and adaptive vertex prices. Test archive-based
+bridges and joint surveying combined with MR01. Collect lightweight elapsed
+time samples on a randomized 1/32 of proposals to guide future changes.
+In cutting1, 1000 legal orders. Bridge:3 +.412 (.157) vs Kagu, Dunlin
++.308 (.140), MR01 +.482 (.136), survey:0 +.355 (.165). Prepare MR02
+from bridge:3 with the policy specified at compile time. Receipt 402982603
+gave 913.327. The compact source matched at submission. Another entry
+402982333 belongs to a different experiment and was not recorded as ours.
+7. bash $D/batch7.sh. Eliminate misdirected backward pruning from the
+early survey variant. For i>j, a block starting at j moves right. Only
+a conservative speed screen changes, exact constraints were checked in
+all versions. MR03 is this corrected joint search, single side, four lengths.
+Two new moves tested along with it. gapval learns the improvement from
+a weak join using observed continuations on one graph. vacancy uses a
+sequence of equal-length disjoint block replacements with one unspecified
+slot for the pending block. While pending, ignore only the precedence and
+window constraints touching that block and keep the exact cost of its
+provisional slot. Validate all installs in vacAud. CPU time controls in
+cpu.py only for local matched trials, activated by CLOCKED=1. The five
+standard controls are built with that same clock. Normal published code
+keeps GetProcessTimes for Windows and the Mac elapsed time guard.
+After replacing the delayed first 2 cases of ports1 by all-arm reruns,
+MR01 +.420 (.132), bridge:3 +.256 (.115), survey:0 +.248 (.135), Dunlin
++.218 (.146) vs Kagu across 100 cases. No convincing effect of ports.
+In 100 time2ok inputs, tripling Kagu's time changed 39.36% of successors,
+and 66.49% of the new ones were present in at least one of five other
+2-second solutions. Slow independent runs changed 35.52%. Profiles
+in overlap.txt via overlap.py. A single local solution is not enough to
+tell whether a link is essential. Study recently changed edges in pulse.
+Vac1. 1300 valid processor-time trials, 50 cases. vacancy:4 +.281 (.119)
+vs Kagu, +.192 (.142) vs pricing:0, -.018 (.139) vs MR01. Gapval:35
++.258 (.112) vs Kagu, stronger than other update rules. MR03 +.082
+(.114). MR03 sent as 402986974. MR05 is vacancy:4 at compile time.
+8. bash $D/batch8.sh. Window and DAG accounting held on 77 checks per
+method. The fixed-work fast scoring experiment (velocity.py) matched
+all 36 checks of trajectory, accepted count and output. Geometric mean
+of paired speed ratios by chain and by level 0.9118 and 0.9136, so
+this attempt to combine junctions and discounts lost time. Record the
+judge timings from a paired synthetic test using Codeforces Custom
+Invocation only. No contest-specific input data is involved.
+Custom Invocation, time_fuse, relative chain rates in modes 1,2,0 were
+0.9464, 0.9137, 0.9618. All slower than control, reject combined tables.
+9. bash $D/batch9.sh. Test short cycles of restricted proposal starting
+points with peak retention, recent edit boundaries in both directions,
+and variable-length ejection chains. Codeforces MR05 402987175.
+MR05 913.712 points, 25 valid, 4765 ms. The point displays use the sum of
+per-test scores rounded to 3 decimals. No official improvement yet.
+10. Compare.py pools paired outcomes across time2ok,vac1,cutting1,ports1ok,
+price1,pulse1 (some reuse different siblings of one input family).
+The time2ok quartile with the lowest ratio of bill to budget gains 1.82
+points for 3x the time. The highest quartile gains .41. For high link
+quality >=79.8 mean per edge it is +1.89, vs +.56 below 63. Weak effect
+of number of direct precedences. Use hard but affordable cases as well.
+MR07 fixes mode 35 of GapValue at compile time to keep only node-based
+repair expectation, using both tails and heads. MR09 fixes CycleSearch
+mode 9, global, 4096 requests per excursion alternating against standard
+search. Same random stream as the general version. Use python3 $D/prepare.py
+mr09 mr07, or bash $D/forge10.sh for a clean build of new variants,
+then bash $D/batch10.sh.
+New tests. ExchangeRing tries to close an alternating cycle in the path's
+matching. Open states can have subtours. A legal closed cycle visits each
+of the old segments once. Compute the exact cost of these fragments with
+prefix sums, then the position changes and constraints for each fragment.
+Branches uses between two and four walks, comparing outcomes by stochastic
+or best-of-batch selection. Branches share the failure and request history.
+Pulse1 complete. All 1700 runs legal. focus:9 +.452 (.131) vs Kagu,
++.233 (.156) vs Dunlin. gapval:35 +.238 (.112) vs Kagu here, +.248
+across two independent 50-case sets. Spread results modest enough that
+validation on new families and longer runs is especially important.
+MR09 402988410 913.589 all 25 valid at peak 4765ms. Codeforces permits
+2 submissions per 600 seconds across the account for this problem.
+MR07 402988792 on the next available slot 19:38:55 UTC received 913.809,
+4734ms (60400KB during live update). Retrieve protocol after browser reset.
+In 25 instrumented trials, ring attempted alternating cycles of up to
+11 cuts. Of 404468 starts only 5309 accepted at 3 cuts, 512 at 5, 81 at
+7, 23 at 9 and 1 at 11. New direct.py starts a chain at the current
+weakest out of a sample of links. arrival.py chooses between admissible
+repairs, with optional extensions. rally.py alternates by the number of
+successful edits, accounting for trajectories that have stalled.
+After 36 complete sets in sprout1 the host load exceeded 500. The external
+17s wall-time guard expired. Use resume.py sprout1 sprout1ok to rerun
+the incomplete groups with the full 2s CPU budget and 4 workers. Leave the
+partial data for traceability. Extended the local panel wall-time guard
+only. All submitted programs retain the same strict judge time controls.
+JointOrder, in quorum.inc and quorum.py: optimize over topological routes
+respecting every ordering shared between two parents. Each minimal job
+is a choice in the DP. Count decreasing subsequences of the permutation
+of cross-ranks to estimate the number of ideals, and reject before search
+when the cap is exceeded. Compare on the stronger parent of recorded pairs.
+Apexr1a.cpp at user request. Preserved versions/apexr1a.cpp and
+research/sources/solver_apexr1a.cpp. The compressed file was identical to
+bin/apex915/apexr1a_min.cpp, and 47758 preprocessed tokens matched using
+its original name mapping. 91 cases and full prec_500 passed. GNU G++23
+402989920 submitted on 19:54:49. Original cached join scores got cleared by
+the candidate refresh at .283. Across 6 instrumented 1.1s CPU runs from
+north.py, 9336 of 431796 roots saw all zeros, within .28305 to .32862.
+Corrected cache invalidation removes this gap but did not consistently
+improve scores, so compare all variants. bash $D/compareNorth.sh at 3.6s.
+The r1a variant has smaller history arrays, one-item scalar window checks,
+fast arc value screening, two backup attempts per root, no random braid
+or four, and the floor for adaptive window pressure raised from .04 to .16.
+MR07 official protocol recorded. 913.809, 4734 ms, 60388 KB.
+Codeforces 402989920 Apex R1A scored 913.832, 4781 ms max, 59372 KB.
+The skipped submission 402989962, 38s later, had identical source and
+was not counted twice. Official protocol logged. MR14 uses the corrected
+cache in Apex plus a conservative slack for the difference between the
+cached and current log gain derivative. Each rotation changes no more than
+three paid joins, with at most 300 quality points total.
+Batch10b, batch11, batch12 and batch13 are the next test programs. Run
+them by priority, not numerical order. The M variants in versions are
+separate from the CPU screening builds and original code.
+11. Sprout1ok 50 cases. sprout:32 +.385 (.143) vs Kagu, +.002 (.142)
+vs pricing:0. MR25 is sprout:32 with the mode fixed in source, local
+quarter-route two-fork search during 59.5% to 95.5%, 91 checks, 64244
+bytes including CRLF. 402991676. Corrected Apex MR14 402990930 scored
+913.854, 25 valid. North1 3.6-second panel, corrected+adaptive vs
+apexr1a +.388 (.172) over 50, +.347 (.166) vs Kagu. GateStats.txt shows
+2886 actually legal continuations recovered in 138646578 observed.
+Ribout.txt: from identical available Trellis states the expanded DAG adds
+.0061 per 25 (2/30 improved) but takes ~30 ms extra, skip this in main.
+Post-run checks on request. Matched identical displayed sources except
+trailing whitespace. 402987961 Kagu rerun 913.524 vs 914.101, W/L/T 7/16/2.
+402982333 matched Grosbeak, 913.884 vs 913.623 original. See recheck.py,
+recheckGros.py and top.py. Repeat averages 913.8125 and 913.7535.
+Dunlin with limitR=.34 instead of .50 and otherwise identical to Kagu was
++.144 on 955 matched local case labels in Sparrow and +.10 on 575 new
+Meridian observations. Repeated labels may include multiple siblings or
+seeds. Keep as a first-class comparator, also Apex corrected.
+12. MR25 402991676 913.481 25 valid 4750 ms. 914.83 is the interim
+checkpoint before 915. Envelope of separate individual best values
+among 248 complete runs is 914.8257 before per-test rounding; the tests
+do not support picking the best answer across different submissions.
+Ceiling.py compares matched time, averaging all 20 choices of 3 out of
+6 shorter samples in time2ok. One longer solve was +.532 (.083) per
+25 over taking the best of three short solves. Larger on hard inputs.
+The relay experiment race.py forks after a common start, carries
+independent adaptation and contemporary states and eliminates one after
+several blocks. Splice.py allows an exchange of separated blocks inside
+a chain and can continue from any of the four new joins. Imprint.py
+borrows candidate arcs from one far trajectory on the same input. Pulses
+expire and never affect incumbent quality. Sample.py and fit.cpp collect
+and model the ability to complete pending repairs on synthetic examples.
+13. arctic1 completed 1750 trials. Check panel.py and pairs.py. Direct
+repairs start with ordinary current weak links, compare candidate
+successors and predecessors and retain a path against one annealing draw.
+Modes 2/0/9/512 gained +.301/+ .217/+.232/+.114 on 50 local cases vs
+Kagu. Mode 2 was +.080 (.203) against Dunlin, 23 wins and 27 losses.
+MR29=2 (one per 256 proposals late), MR27=9 (one per 32, consider
+more incident alternatives). MR30=direct:0 on corrected Apex, combines
+the minimum loss of .34 with the conservative value screen in MR14.
+See release2.py. compile via pre15.sh, local verification via audit.py.
+Audit.py release checks and panel.py lock measured trials with gate.py.
+Use python3 $D/gate.py command args to build between measurements.
+14. MR29 402993180 scored 913.483. No submission of MR27. Front16
+3.6s CPU panel, 50 complete groups with Dunlin, Kagu, v38 repeated.
+MR30 +.034 (.089) vs Dunlin, Spoonbill +.078 (.103), MR14 -.086
+(.065), ApexR1a -.086 (.091). Not evidence for another direct entry.
+Fit.cpp learned continuation quality on 65 synthetic runs, with every
+fifth input reserved, results in fit1.txt and fitReport.txt. Compare
+in the same input, time and depth bucket. Top quarter of continuation
+choices improved 54.17% to 57.18%, same budget. MR36 is learn:128
+applied to Kagu/Dunlin. See release3.py and release4.py for mapping.
+402994453 MR36 913.904 4718ms, 25 valid, 8/14/3 vs Dunlin.
+Closure merges profitable compatible steps via maximum weight closure.
+Replay depends on endpoint and prefix sets. Weave merges alternatives
+from 2 separate walks over a common state using opposite sides of the
+same flow network. Softcap allows the selected window debt to continue.
+770 checked runs over these new mechanisms. Pilot17 completed 25 groups.
+learn:8 +.489(.238), splice:128 +.383(.223), learn:128 +.237(.225)
+against the mean of two Kagu runs. All 975 orders legal. Check on a
+disjoint set before conclusions. 300 new instances per arena.py.
+15. At user request tested research/sources/solver_apexr4b.cpp with
+its original defaults. MR57 is the exact same source, no edits other
+than reversible compression. Preamble 1425 tokens matched, solver
+47234 preprocessed tokens matched after restoring names. Original
+SHA256 3ababcdd932eace45257685e98868426a21bce0edf73e6c1721ea11ae828bedc
+R4check.py tests and compiles. Codeforces 402995012 scored 913.711 at
+4718 ms, 25 valid. Screen9 (separate benchmark, apexstats.py) default
+r4_base +.251 (.175) vs Dunlin on 100, 53/39/8. confirm19 CPU 3.6s
+includes the original raw file as r4raw, with 5 workers. field.py
+candidate reranker uses 32-slot min-plus placement messages. 154 checks.
+16. MR50 (Splice128) 402995332 scored 913.529, 25 tests, 4734ms.
+MR37 is Release3 using corrected Apex and both learned rankings. First
+25 groups in confirm19 vs Dunlin +.470 (.199), 19/6/0. Early estimate.
+The specific gains in the prior progression were from early long repair,
+temporary weak link rebates, historical cut alternatives, and dual prices.
+See ginkgo100.txt, gradient_report.txt, and the run sequence sparrow,
+kestrel, harrier, falcon, loon, dunlin, kagu. The archival factorial trial
+found effects were often synergistic and separate omissions underestimate
+contribution. New reserve.py estimates the endpoint-specific component of
+recoverable link costs. grain.py packs integral gain, risk, and approximate
+reduced value into one 64-bit load. 308/308 audited. Rail22 tests these
+and 32-slot position messages in a new 2s CPU panel on 50 fresh instances.
+17. MR37 402996102 913.604 at 4765ms; no official record. Through
+50 cases confirm19 +.445 (.128) vs two Dunlin, 37/13. R4b +.465(.157)
+on 49 cases. Strong local effects can disappear on the 25 preliminary
+cases. Polar23 balances 15 simultaneous choices with random signs and
+independently permuted columns on every synthetic case. The candidates
+are listed in polar.py, estimator in polarbench.py. Checked 102/102.
+18. cascade.py records entire permutations committed by successful
+repair chains. Restores changed links on a later order, closing the
+open paths by alternating desired links and displaced ones. Handles
+the inverse and reflection. 102 audits passed. The 12 debug runs on
+prec_500 accepted 28840 previous edits, 13014 with positive direct
+objective improvement. Test strict positive versions. release5.py
+removes unreachable type 2 branch from Apex-based programs, extends
+reversible macro compression. MR58 = fieldN:0 on corrected Apex.
+19. MR58 scored 913.578, 4750ms, 25 successes, 6/17/2 against MR14.
+The apparent +.90 at 21/50 rail22 receded to +.22 at 46/50. transfer.py
+estimates the structural difference of Kagu vs repeated v38_original,
+and relative to v36d. Official +1.073 and +1.416, score 36.553 SD 7.1;
+early rail22 +4.049/+3.94 and mean score 43.969. Siblings are independent
+in solver comparisons, but these last two high-mobility families have
+larger gaps than typical. Keep as a stress test. Use more of traits,
+spread, dag, tight in representative panels and disjoint sets for
+checking improvements. New cases via fresh26.sh and ready25.sh.
+Harbor uses link placement and optionally the learned filter and
+continuation inside specialized R4b. 102 checks passed. No other
+existing solver files changed.
+20. collect26.py build run and fit26.sh. 450 synthetic inputs have
+multiple archived solutions for the identical input. Select one current
+route, and use 2 to 5 top scoring different runs as targets. No original
+contest data. Hold out five entire groups named in collect26.py. Sample
+all agents whose successor has a replacement in at least one target.
+Training covers 169666 of 174038 changes and the holdout covers 94121 of
+96944. Normalize target weights by the number of target routes. C++
+softmax BFGS regularized scoring in linkfit.cpp. gradecheck.py compares
+with the original shortlist, using the same static edge prices on that
+route, no trust history. Conditional on the replacement being among the
+28, Kagu rerank top1/5 27.41/74.57 percent, cheap model 33.79/76.87,
+full 36.14/79.41, slightly reduced model 35.95/79.24. The simple and
+reduced models are rounded in compass.py and channel.py. Actual search
+reranks online, and the original solver retains online history. Solver
+PREF is still the ordinary top 24. Check26 and 27 77 each, passed.
+Schedule probe26, polar23 and delta25. Timing budget at 4 plus 5
+workers, CPU time enabled in all three. release6.py MR65-75.
+21. Moor, moor.inc and moor.py. Force one preferred directed adjacency.
+Move all intermediate ancestors left and all intermediate descendants
+right. In the relative order of the remaining agents choose a split.
+Each split update moves one agent over at most 2 + 2*cap other agents.
+Maintain cost, gain, risk and window fees exactly. On a near loss, a
+virtual opening in chainStep starts from the worst changed join with
+this exact margin. Audit check28 passed 102, test every 481st split via
+complete recomputation in debug. Five .9s checks accepted 5506 including
+2367 with higher immediate score. No competition information in these
+features. Confirm end-to-end at matched time before releasing.
+22. Confirm19 finished 2125 legal runs on 125 instances. Relative to paired
+Dunlin at CPU 3.6 seconds, MR36 +.001 (.121), MR37 +.119 (.109), ApexR4b
++.190 (.107). The conspicuously loose/high-quality panels amplify effects
+of search changes relative to judge scores. Compare also on traits, spread,
+dag, tight. Probe26 425 legal runs on 25 instances from these groups.
+MR65, cheap conditional next-link model, +.309 (.232) vs Kagu, -.012
+(.192) vs Dunlin. MR69 +.174 vs Kagu. Official 402998113 MR69 913.483,
+402998204 MR65 913.733. Do not promote either as a control.
+23. Polar23, randomized balanced local contrasts. The low setting for archive
+also reduces access to previous solutions below control. For the first 26
+panel cases the archive difference was +.418 (.200) and movement fade
++.276 (.130). Separate access during repair from reference use in proposals.
+Beacon.py indexes each earlier order and its inverse positions in both
+orientations of the graph. It can move one endpoint of a requested pair
+and carry nearby links on the proper side in a reference order. It can look
+for a differing successor in the archive rather than forfeit a proposal.
+Check30 passed 102 including consistency of the reverse stored permutations.
+MR76 tests the broad repair archive and greater root use, plus movement
+decay .086, based on MR36. Release7.py. Beacon30 for the different guidance
+methods on 50 common instances. Matched CPU times. Study29 fits retention
+models with no judge data, held-out groups as collect26.py.
+24. Study29 completed. 573705 training, 352140 held-out rows across
+450 local inputs. See stay_model0.txt (retained on independent high
+scoring paths) and stay_model1.txt (retained at the end of this run).
+Independent retention AUC .577 current weak ranking, .705 current reduced
+price, .796 path frequency, .815 cheap logit and .817 full. In the lowest
+10% of links these had retention 21.33%,10.02%,11.67%,7.88% and 7.82%.
+Do not use peer feature 7 at inference. Retention.inc implements model 0
+of both tables. Test transfer to actual search before drawing conclusions.
+25. Broad availability of the archive and slower fading. MR76 402998686
+913.475 (6/17/2 against Dunlin). MR77 402998788 913.561 (5/17/3),
+Apex controller with more reversals. Both 91 checks and full 500.
+Check31 retentionAud passed 102. Frontier.py prioritizes saved runner-up
+continuations across all levels of a failed descent, then unwinds to the
+selected parent. Check32 passed 102.
+26. Ferry.inc. When X is blocked from moving right by successor jobs in
+F, transform A X B F C D E to A B C X D F E. D grows one job at a
+time until F has a precedence cut or reaches its range limit. Use
+the dual orientation for a move left. Exact changes to cost, gain,
+risk and window charge. Use the existing continuation after reserving
+a nonpositive candidate, undo on failure. First check33 caught an
+incorrect predecessor of the inserted F. Fixed u=at(b-1) in ferry.inc,
+recompiled all three, check33b passed all 102. Extra five .83s tests
+in mode 83: 21,202 successful repairs and 10,915 improved the immediate
+true objective. This is a count of moves, not wins over the controls.
+Cohort candidates33.sh includes 50 input groups at 2 seconds on CPU.
+27. MR84, base MR36 plus Ferry mode 16. Codeforces 402999255
+913.530, 4765ms, 7/14/4 vs Dunlin. Beacon30 finished 1400 legal outputs.
+MR37 +.185 (.163), mode 4 +.176 (.161), MR76 +.154 (.141) vs Dunlin,
+so no convincing lift. Axis.py adjusts the motion, archive and bill
+schedule using local case properties from influence.py, check34 102/102.
+28. Depth.py studies 299159 observed root calls in branchsample. Last
+sixth 25.3 percent success, summed raw normalized gain -21.31. Fit models
+on 113798 roots later than .54 of each route from 52 generated inputs.
+Latefit.py for likelihood of positive yield, latevalue.py directly
+estimates gains per turn on clipped data. No judge outcomes used.
+On 29832 heldout roots in 13 other cases, same stage, top quarter:
+original key .03240 net gain per work unit, MR36 proxy .02650,
+late1 probability objective .02557, value0 model 010 .03948. Proxies
+are for diagnosis since the exact draw and provisional charge were
+not stored. See lategrade.py and valuegrade.py. Dividend implements
+rounded combinations and timing gates. Check35 102 passed.
+29. Parts.inc builds an approximate matching over persistent runs, prices
+each in 16 possible locations, estimates scarcity of entering or leaving
+a run among other runs, allows the ordinary search to split any of them.
+New candidate moves use edges between blocks, no permanent contraction.
+Check36 passed 102. All the above panels are distinct from evaluation on
+the public website. Use release8.py and release9.py for fixed sources.
+30. MR101 (priority 64) 402999726 913.593, 6/17/2 vs Dunlin. MR102
+(retention 2) 402999794 913.678, 6/15/4 vs Dunlin. All 25 valid in
+both. The direct decimal sum of rounded protocol values disagreed
+with the second result. Re-read #17 as 33.4865008838, which equals
+33.48649978637695 as binary32. contest_score.py now emulates the
+display calculation and got 121/121 official receipts. Decimal-only
+previously missed five. Original scores in official_results.csv stay
+unchanged. Receipt, officialcomp and top use the shared display helper.
+31. Outer.py trial bits 0-1 = L_MODE, 2 = L_FIRST, 3 = L_T1,
+4 = F_MODE=1 (field active), 5 = F_MODE=32, 6 and 7 decay options.
+No exact settings record in the workspace for the R7 series. Use
+outer:5 as reconstructed MR37 approximation from Apex R7 on its default
+caches. Check37 passed 102/102. Compare against R4b, Kagu repeats,
+Dunlin repeats, v36d and v38 repeats. Release10 specializes the R7
+defaults and removes inactive paths. Original Apex files are untouched.
+32. polar23 is complete. Across 100 synthetic cases, 2,800 valid results,
+within-case randomized orthogonal contrasts. Archive high vs low +.345
+(.085), fade +.252 (.055), quantile +.115 (.054). These are differences
+over the design, including interactions, not expected gains from the best
+control. Implemented latitude38.py on R4, R7 and MR36, with feedback based
+on the proportion of transitions that agree with earlier snapshots. The
+instrumented R4 and R7 versions passed 102 checks each.
+33. MR86 used Ferry:3. Individually tested on Codeforces 403000302
+913.666 4734 ms 60268 KB, 25 valid. See timeloss.py. On 135 entries >=913
+with median time >4500 ms, after fixed effects for version and test, the
+shorter times (<4250 ms) are associated with loss of .00641, SE .00311.
+Four such tests for MR86 cannot explain the whole .299 deficit to Dunlin.
+34. Check39 passed 102 cases with temporary alternative risk and
+quality/cost tradeoffs in tilt39.py, including move filtering. Terminal
+and tracked solutions keep actual logarithmic performance.
+35. MR118 (adaptive acceptance, old edges, endpoint reliability and
+priority queue) official 403000460 scored 913.481. The 12-input lead
+on long37 diminished as more cases completed. Use independent tests.
+36. Contraction.inc modifies Smith weights by coordinate ascent in
+the isotonic dual along precedence arcs. For the free list with the new
+weights it uses the exact cost of forcing two jobs to be adjacent.
+This is a heuristic for the full objective and for constrained routes.
+prove40.cpp exhaustively validated 22176 costs, both orientations, 2..8
+jobs, using the C++ search implementation. check40 102 valid cases.
+37. long37 ended with 700/700 valid; 25 case groups. parts:0 (MR116)
++.153 (.165) vs Dunlin, 18/7 and +.016 (.249) vs Kagu, 17/8.
+Its largest loss originated in higher risk, see miss.py long37 parts:0
+kagu,dunlin,r4raw,mr36. confirm41 intentionally uses no cases from
+long37, blend35, or dispatch43. Includes a same-seed timing repeat of
+parts:0, plus combinations with the contraction pricing and dynamic annealing
+control. Mix128 and mix135 checked on 102 each. validate.py pools repeats.
+MR120 (outer:5) +.089 (.133) vs Dunlin, hold until validation.
+38. delayed42.py implements comparison with earlier accepted solutions,
+with costs and infeasibility adjusted to current charges. Includes a
+smoothed version over consecutive improvement and a sign control.
+check42.sh 102/102 valid. dispatch43 combines independent methods with
+all timing controls. Additional tests prepared in separate shell files.
+39. New validation sets. Blend35 complete, axis:4 vs Dunlin +.103
+(.240), vs Kagu +.107 (.275), axisN:74 vs Dunlin +.180 (.231), vs
+Kagu +.184 (.186), 825/825. 3-way comparison in confirm41 and dispatch43.
+On polar23, texture45.py measures relative spread of the top 24
+opportunities by the initial prices, DAG statistics and cost. Correlation
+of normalized gap between first and tenth ranked arcs with adaptation
+gain -.09, weaker than ratio charged to budget. For archive use the
+density of dependencies -0.34, fraction of unrelated pairs +0.32.
+40. Orbit44 enumerates joining the two distinct ends of an incumbent cut
+to partners from archive or preferred sets, scores both repairs together
+and allows continuing the existing search from the resulting triple.
+Check44 102 valid. Lineage (history47) maintains separate records of
+duration, order neighborhoods and age on each side of each agent.
+Check47 102 valid. MR117 is partsN:0 at fixed setting zero. The actual
+60984 CRLF file passed 91 smoke, 500-agent and 25 fixed work equivalent
+orders using same48.py against the screening binary. MR128 unsubmitted.
+41. Meeting49 takes two separated groups of consecutive agents.
+Remove them both, then insert the pair in the original or reversed
+group order at any gap, possibly outside the original interval. Compute
+the bill versus the residual order using prefix sums, and perform a
+virtual first step in the repair chain for selected near-misses. Interval
+calculations account for the two removed lengths. check49 passed
+102/102 plus 1,679 full move checks on five generated dependency graphs
+in mode 68 (1,430 accepted, 565,456 calls, so low acceptance).

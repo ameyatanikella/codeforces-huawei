@@ -1,0 +1,35 @@
+holdoutChannel 25 cases 100 verified
+      base total 913.4174 delta -0.0835 se 0.0601 quality -0.0703 cost -0.3466 risk +0.3334 WLT 8/10/7
+   channel total 913.4317 delta -0.0692 se 0.1301 quality +1.1409 cost -0.3523 risk -0.8579 WLT 9/9/7
+      ctrl total 913.4700 delta -0.0309 se 0.1240 quality +0.4553 cost +0.0779 risk -0.5641 WLT 7/11/7
+    repeat total 913.5844 delta +0.0835 se 0.0601 quality +0.0703 cost +0.3466 risk -0.3334 WLT 10/8/7
+cond25 25 cases 175 verified
+      base total 902.8589 delta -0.0936 se 0.1274 quality -0.1281 cost +0.0988 risk -0.0643 WLT 11/9/5
+   channel total 902.6909 delta -0.2616 se 0.1791 quality +0.9004 cost -0.0987 risk -1.0633 WLT 9/12/4
+      ctrl total 902.7345 delta -0.2180 se 0.2191 quality -0.0078 cost +0.1001 risk -0.3104 WLT 8/13/4
+ direction total 902.8496 delta -0.1029 se 0.1807 quality +0.2785 cost -0.3269 risk -0.0545 WLT 11/10/4
+      mass total 902.9210 delta -0.0315 se 0.1806 quality -0.1173 cost -0.2465 risk +0.3323 WLT 9/11/5
+    repeat total 903.0461 delta +0.0936 se 0.1274 quality +0.1281 cost -0.0988 risk +0.0643 WLT 9/11/5
+    simple total 902.9838 delta +0.0313 se 0.1661 quality +0.4680 cost -0.5330 risk +0.0963 WLT 10/11/4
+gibbs25 25 cases 150 verified
+      base total 900.4140 delta +0.1736 se 0.1115 quality +0.0425 cost +0.0486 risk +0.0825 WLT 10/9/6
+      ctrl total 900.2824 delta +0.0420 se 0.1187 quality +0.2993 cost +0.0435 risk -0.3008 WLT 9/11/5
+      draw total 900.0001 delta -0.2403 se 0.2483 quality +0.1283 cost +0.4441 risk -0.8127 WLT 9/11/5
+    greedy total 900.2064 delta -0.0340 se 0.2142 quality -0.5842 cost +0.5917 risk -0.0415 WLT 11/9/5
+    hotter total 899.8958 delta -0.3446 se 0.1843 quality -0.2563 cost +0.4779 risk -0.5662 WLT 9/11/5
+    repeat total 900.0668 delta -0.1736 se 0.1115 quality -0.0425 cost -0.0486 risk -0.0825 WLT 9/10/6
+frag25 25 cases 150 verified
+      base total 897.1912 delta +0.0359 se 0.1346 quality +0.0578 cost +0.1215 risk -0.1433 WLT 11/8/6
+      cold total 896.8697 delta -0.2856 se 0.1505 quality +0.3908 cost -0.0739 risk -0.6025 WLT 7/15/3
+      cool total 897.2200 delta +0.0647 se 0.1950 quality -0.4231 cost -0.4728 risk +0.9606 WLT 12/10/3
+      ctrl total 897.0674 delta -0.0879 se 0.1644 quality -0.4304 cost -0.0972 risk +0.4398 WLT 11/11/3
+     plain total 897.1941 delta +0.0388 se 0.1447 quality +0.1199 cost -0.3190 risk +0.2380 WLT 12/10/3
+    repeat total 897.1194 delta -0.0359 se 0.1346 quality -0.0578 cost -0.1215 risk +0.1433 WLT 8/11/6
+flow25 25 cases 175 verified
+      base total 898.9865 delta -0.0067 se 0.0969 quality +0.2870 cost -0.1169 risk -0.1769 WLT 9/9/7
+      ctrl total 899.1344 delta +0.1412 se 0.1808 quality +0.3556 cost +0.2887 risk -0.5031 WLT 12/7/6
+      flow total 899.2115 delta +0.2182 se 0.1577 quality +0.1524 cost -0.4666 risk +0.5324 WLT 14/5/6
+      full total 899.1369 delta +0.1437 se 0.1662 quality +0.2653 cost -0.4534 risk +0.3318 WLT 11/9/5
+      init total 899.1633 delta +0.1700 se 0.1399 quality +0.0926 cost +0.0468 risk +0.0306 WLT 13/6/6
+    repeat total 899.0000 delta +0.0067 se 0.0969 quality -0.2870 cost +0.1169 risk +0.1769 WLT 9/9/7
+    static total 899.0982 delta +0.1050 se 0.2076 quality -0.1684 cost -0.0843 risk +0.3577 WLT 11/9/5

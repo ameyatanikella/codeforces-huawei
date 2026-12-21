@@ -1,0 +1,18 @@
+features size
+LOO by entire scenario 504 corr(log1p crossings), corr(early change), corr(time change) 0.0451 0.027 0.2314
+third 0 1.1533 3.7563 0.7282 0.0774
+third 1 1.4303 5.657 1.0506 0.1652
+third 2 1.5929 3.9923 0.7083 0.1643
+combined intercept and coefficients 1.24265 1.10586
+features size,degree,openness,tight,charge
+LOO by entire scenario 504 corr(log1p crossings), corr(early change), corr(time change) 0.7104 0.6809 0.2639
+third 0 0.7516 1.4426 0.2994 0.1058
+third 1 1.3942 3.7898 0.6044 0.1051
+third 2 2.0372 8.1731 1.5833 0.196
+combined intercept and coefficients 1.79951 1.86165 -0.511 0.71587 0.36237 -0.0433
+features size,degree,openness,tight,charge,dispersion,cash,capability,level,affinity
+LOO by entire scenario 504 corr(log1p crossings), corr(early change), corr(time change) 0.7184 0.6532 0.2559
+third 0 0.714 1.6268 0.3425 0.1083
+third 1 1.4157 3.7223 0.6033 0.1071
+third 2 2.0394 8.0564 1.5413 0.1916
+combined intercept and coefficients 0.92469 1.67227 -0.50553 1.08679 0.22229 -0.03404 0.0913 -0.12075 0.8096 0.6164 0.44904

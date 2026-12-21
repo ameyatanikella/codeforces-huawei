@@ -1,0 +1,17 @@
+unchanged families_first e7583ba7c41b5420fce11e6ce0feb87c03bf13ca1c6228a0f439374a03eb105c
+mix01 v20cf as historical v20 archive01 300 matched rows
+mix02 v20cf as historical v20 archive02 300 matched rows
+unchanged families_second 06e6899c15411a3c9ba855b45685d5d47624e97250e1044653f1a1205d839f0d
+mix03 v20cf as historical v20 mix03 400 matched rows
+repeat03 v20cf as historical v20 repeat03 400 matched rows
+unchanged families_finalist af658a6abce2228d7a19f30fcf7c899f6d1d50ee5ea3241f99d060027dd98df2
+tune04 v20cf as historical v20 tune04 100 matched rows
+unchanged families_lock 97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64
+dense mean 0.51854 dense 4 borrowed 9
+unchanged families_assigned f7fe405076105121b0501d73d1a23d480c193e824b4e48bbe46ab592b87f6905
+refine v20cf as historical v20 refine 100 matched rows
+unchanged families_prior eee976ee4a8e09edd4ef33f36367262df3399626e37f4a1974b33b50f244d52c
+reviewlock v20cf as historical v20 reviewlock 100 matched rows
+reviewprior v20cf as historical v20 reviewprior 100 matched rows
+reviewlegacy v20cf as historical v20 reviewlegacy 100 matched rows
+unchanged selection and bootstrap lock 97200d839dd0786ddc1a83f139e97c73acbae79fb341e14f975542db2471eb64

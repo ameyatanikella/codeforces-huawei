@@ -1,0 +1,54 @@
+wall ; lastWall = wall ; }   [-double cpu =]   [+static double used = 0 . ; used = max ( used ,]   lastCPU + ( wall
+lastCPU + ( wall - lastWall )   [-; return max ( cpu , wall * ( 4 . 75 / 4 . 82 )]   [+) ; return max ( used , . 5 * wall]   ) ; } static
+) ; } } } static void   [-]   [+alternatives ( const State & s ) { for ( int pass = 0 ; pass < 2 ; + + pass ) { for ( int i = 0 ; i < N ; + + i ) { double best = - 1e6 ; for ( int j = 0 ; j < N ; + + j ) { if ( s . pos [ pass % 2 ? i : j ] = = 1 + s . pos [ pass % 2 ? j : i ] ) continue ; double q = pass % 2 ? weight [ j ] [ i ] - res [ j ] : weight [ i ] [ j ] - bid [ j ] ; best = max ( q , best ) ; } if ( best < - 10 ) continue ; double & x = pass % 2 ? bid [ i ] : res [ i ] ; x = ( x + best ) * . 5 ;]   } } } static
+diff = - old ; if (   [-]   [+HIK [ a ] + c - b + 1 > 8 | | LOK [ b ] + b - a > 8 ) return forbidden]   ; if ( !
+w . total + = diff ;   [-]   [+int start = was ? w . prefix [ m . a ] : 0]   ; ll o =
+( l , h ) ) ;   [-]   [+w . prefix [ k + 1 ] = start + = w . D [ k ]]   ; } if (
+a + 1 , 0 ) ;   [-int start = w . prefix [ m . a ] ; for ( int k = m . a ; k < = m . c ; k + + ) w . prefix [ k + 1 ] = start + = w . D [ k ]]   [+]   ; if ( !
+syncGE ( ) ; } static bool   [-]   [+retried ;]   static bool chainStep (
+double pressure , int depth ) {   [-]   [+if ( depth = = prevDepth ) retried = false ;]   int old = w
+> 19 ) * . 001 )   [-]   [+- res [ x ] - bid [ y ]]   ; if ( z
+scal : 0 . ; Move more   [-]   [+, backup]   ; int arg1 =
+= N , arg2 = N ;   [-]   [+const bool branch = depth & & ! retried ; double second = best , credit = 0 .]   ; int span =
+cuts [ 1 ] ) continue ;   [-]   [+if ( ! w . freeAll & & ( w . HIK [ L ] + D - C > 8 | | w . LOK [ C ] + C - L > 8 )]   ) continue ; int
+( s , h , d ,   [-no]   [+[ & ] ( int z ) { return rem < = pressure * z + bound ; }]   ) ; if (
+) ; if ( gain < =   [-best]   [+( branch ? second : best )]   ) continue ; int
+scal ; if ( gain < =   [-best]   [+( branch ? second : best )]   | | ! precedenceBlock
+s , h ) ) continue ;   [-]   [+if ( gain > best ) { if ( branch ) backup = more , second = best , credit = remain]   ; best = gain
+= x ; arg2 = y ;   [-]   [+} else if ( h . a ! = more . a | | h . b ! = more . b | | h . c ! = more . c ) { backup = h ; second = gain ; credit = val ; }]   bound = max (
+; bound = max ( bound ,   [-best]   [+( branch ? second : best )]   - ceiling ) ;
+] [ arg2 ] = tick ;   [-]   [+if ( backup . b & & ! retried ) { retried = true ; if ( chainStep ( s , w , backup , credit , price , pressure , depth - 1 ) ) return true ; }]   } } Move inv
+double stop , int offset = 0   [-]   [+, double price = 1 .]   ) { copy_n (
+* PIN [ ref ] * INV_B   [-]   [+* price]   ; for ( int
+* PIN [ z ] * INV_B   [-]   [+* price]   ; Set & to
+( validOrder ( ans ) & &   [-fullCost ( ans ) < = B]   [+]   & & scoreF (
+( ) + 1e - 12 )   [-]   [+{ if ( fullCost ( ans ) < = B]   ) s . init
+) , offerBest ( s ) ;   [-]   [+else if ( price < 2 . 5 & & elapsed ( ) < stop ) solve ( s , stop , offset , price = = 1 . ? 1 . 5 : 2 . 5 ) ; }]   } } ; static
+true ; } } ; static void   [-]   [+refreshValues ( const State & s ) { for ( int a = 0 ; a < N ; + + a ) { BESTV [ a ] = - 1e9 ; for ( int c : preferred [ a ] ) BESTV [ a ] = max ( BESTV [ a ] , sv ( a , c ) * s . invQG - 0 . 002 * rv ( a , c ) - gammaX * bid [ c ] ) ; } }]   static void mirror (
+N - 1 ) ; } ;   [-]   [+swap ( coalFwd , coalBwd ) ; if ( memory0 . seen ) { Survival tmp { } ; tmp . seen = memory0 . seen ; fill_n ( tmp . last , N , - 1 ) ; for ( int a = 0 ; a < N ; a + + ) { int b = memory0 . last [ a ] ; if ( b > = 0 ) tmp . last [ b ] = a , tmp . n [ b ] = memory0 . n [ a ] ; } memory0 = tmp ; } if ( flow . periods ) { int old [ 505 ] ; fill_n ( old , N , N ) ; for ( int a = 0 ; a < N ; a + + ) { old [ flow . prev [ a ] ] = a ; flow . place [ a ] = N - 1 - flow . place [ a ] ; } copy_n ( old , N , flow . prev ) ; for ( int a = 0 ; a < N ; a + + ) { flow . known [ a ] [ N / 64 ] & = ~ ( 1ULL < < ( N % 64 ) ) ; for ( int b = 0 ; b < a ; b + + ) { auto & x = flow . known [ a ] [ b / 64 ] ; auto & y = flow . known [ b ] [ a / 64 ] ; if ( ( ( x > > ( b % 64 ) ) ^ ( y > > ( a % 64 ) ) ) & 1 ) x ^ = 1ULL < < ( b % 64 ) , y ^ = 1ULL < < ( a % 64 ) ; } } }]   flip ( s )
+j ) / N ) ; }   [-]   [+alternatives ( s ) ;]   makeCandidates ( ) ;
+shortlist ) ; prepareIncoming ( ) ;   [-]   [+refreshValues ( s ) ; refreshBad ( s]   ) ; } static
+s ) ; return true ; }   [-]   [+struct Drift { short lag [ 32 ] [ 505 ] ; int at = 0 ; double ema = - 1 ; double observe ( const State & s , int n , double goal , int changed , double target , double alpha ) { int different = 0 , index = at + + % n ; for ( int i = 0 ; i < N ; i + + ) { int u = s . p [ i ] , v = s . at ( i + 1 ) ; different + = lag [ index ] [ u ] ! = v ; lag [ index ] [ u ] = v ; } if ( at < = n ) return 1 . ; double ratio = ( different + . 05 * N ) / ( changed + . 05 * N ) ; double ref = ( N * ( 1 . - exp ( - target * 8192 * n * . 46 / N ) ) + . 05 * N ) / ( goal + . 05 * N ) ; double rel = clamp ( ratio / ref , . 35 , 2 . 5 ) ; if ( ema < 0 ) ema = rel ; ema + = . 17 * ( rel - ema ) ; return pow ( ema , alpha ) ; } } drift ;]   static void anneal (
+; double reflect = . 45 ;   [-]   [+constexpr double sens = . 92 , goalTune = 1 . 1 , startLag = . 28 ; constexpr int tau = 15]   ; static Pivot dual
+) ; high = - 1e20 ;   [-]   [+auto invert = [ ] ( auto row ) { int prev [ 505 ] ; fill_n ( prev , N , - 1 )]   ; for ( int
+< N ; i + + )   [-hist [ s . p [ i ] ] = s . at ( i + 1]   [+if ( row [ i ] > = 0 ) prev [ row [ i ] ] = i ; copy_n ( prev , N , row ) ; } ; invert ( hist ) ; for ( int k = 0 ; k < min ( tau , drift . at ) ; k + + ) invert ( drift . lag [ k ]]   ) ; } if
+if ( mainPass & & shortlist )   [-]   [+{ if ( ! net . n & & frac > = net . next ) { edgePrices ( s . invQG ) ; alternatives ( s ) ; makeCandidates ( ) ; initQ ( shortlist ) ; prepareIncoming ( ) ; }]   net . save (
+save ( s , frac ) ;   [-]   [+}]   if ( mainPass &
+& 131071 ) = = 0 )   [-for ( int a = 0 ; a < N ; + + a ) { BESTV [ a ] = - 1e9 ; for ( int c : preferred [ a ] ) BESTV [ a ] = max ( BESTV [ a ] , sv ( a , c ) * s . invQG - 0 . 002 * rv ( a , c ) - gammaX * bid [ c ] ) ; }]   [+refreshValues ( s ) ;]   refreshBad ( s )
+if ( mainPass & & shortlist )   [-]   [+{]   ratio * = flow
+= flow . response ; if (   [-]   [+frac > = startLag ) ratio * = goalTune * drift . observe ( s , tau , goal , changes , target , sens ) ; }]   if ( ema <
+112 , cap = 6 ; double   [-]   [+costPrice = 1 .]   ; double fee =
+uni ( ) ; double inv =   [-]   [+costPrice *]   INV_B / unit ;
+; if ( fullCost ( p )   [-< = B & &]   [+> B ) costPrice = min ( 32 . , costPrice * 1 . 35 ) ; else { costPrice = max ( 1 . , costPrice * . 91 ) ; if (]   scoreF ( p )
+; } ; vector < vector <   [-]   [+pair < int16_t , int16_t > > > trace ( N + 1 )]   ; vector < vector
+vector < St > > lay (   [-N + 1]   [+2]   ) ; lay [
+constexpr int HSIZE = 1 < <   [-17]   [+20]   , MAX_ST = 24000
+auto & curL = lay [ k   [-]   [+& 1]   ] ; auto &
+; auto & nxtL = lay [   [-k + 1 ]]   [+! ( k & 1 ) ] ; nxtL . clear ( )]   ; for ( int
+0x9e3779b97f4a7c15ULL ) > > ( 64 -   [-17]   [+20]   ) ) ; while
+] = = ~ 0ULL ) {   [-if ( ( int ) nxtL . size ( ) > = MAX_ST ) return { } ;]   [+]   hkey [ h ]
+( ) ) return { } ;   [-]   [+if ( nxtL . size ( ) > MAX_ST ) { nth_element ( nxtL . begin ( ) , nxtL . begin ( ) + MAX_ST , nxtL . end ( ) , [ ] ( const St & a , const St & b ) { return a . val > b . val ; } ) ; nxtL . resize ( MAX_ST ) ; } trace [ k + 1 ] . reserve ( nxtL . size ( ) ) ; for ( auto & v : nxtL ) trace [ k + 1 ] . emplace_back ( v . last , v . parent )]   ; } auto &
+auto & fin = lay [ N   [-]   [+& 1]   ] ; if (
+ord [ k - 1 ] =   [-lay]   [+trace]   [ k ] [
+[ k ] [ ci ] .   [-last ; ci = lay]   [+first ; ci = trace]   [ k ] [
+[ k ] [ ci ] .   [-parent]   [+second]   ; } return ord

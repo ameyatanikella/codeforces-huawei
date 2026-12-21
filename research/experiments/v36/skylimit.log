@@ -1,0 +1,8 @@
+Retrospective starting total 913.8261255589
+reroute:BEGIN=.47 gain 0.0930486 sum 913.9191742 count 5 best 0.04794
+reroute:BEGIN=.67 gain 0.1508832 sum 913.9770087 count 9 best 0.04794
+reroute:BEGIN=.82:RELU=-1.39 gain 0.1337091 sum 913.9598346 count 7 best 0.04794
+post36base:WIDTH=985:FEE=.136:DEG=19 gain 0.0904517 sum 913.9165773 count 6 best 0.03241
+unsorted:WIDTH=890 gain 0.0804301 sum 913.9065556 count 5 best 0.02654
+movebeam:WIDTH=980:HEAT=.044:STICK=1:RADIUS=3.6:PUSH=.37:TOLL=.12:DEG=16 gain 0.0749027 sum 913.9010283 count 4 best 0.03241
+Any diagnostic variant 913.9947037169
