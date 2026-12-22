@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 d=Path(__file__).parent
 tag=sys.argv[1]
-s=Path('research/sources/solver_v39b.cpp').read_text()
+s=Path('research/sources/former_names/solver_v39b.cpp').read_text()
 def sub(a,b):
  global s
  assert s.count(a)==1, (a,s.count(a))

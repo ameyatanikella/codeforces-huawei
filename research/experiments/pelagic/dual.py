@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_sargasso.cpp').read_text()
+s=Path('research/sources/former_names/solver_sargasso.cpp').read_text()
 if name=='tern':
  s=s.replace(' double fee=min(penalty(u,j,i),penalty(v,i+1,j));',''' double fee=min(penalty(u,j,i),penalty(v,i+1,j));
   // Both endpoints can move towards a site between them.
@@ -60,4 +60,4 @@ elif name=='gannetx':
     if(frac>=reprice){
      reprice+=.29;''')
 else:raise ValueError(name)
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

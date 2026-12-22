@@ -18,7 +18,7 @@ def freeze(name,method,params):
  s='\n'.join(l.rstrip() for l in s.splitlines())+'\n'
  extra='forward backward advice adviceN adviceList Policy Arc chosen advantage eligible Paths paths draw top merit edge rows heat head tail count price slot pressure room step original origin tokens horizon slope temp stamp last scale expect budget keep token prev period pick next seen cost price reach update solve current press delay selector required fit'.split()
  release(name,s,extra=extra)
- (b/(name+'.diff')).write_text(''.join(difflib.unified_diff(base().splitlines(True),s.splitlines(True),fromfile='research/sources/solver_v38_original.cpp',tofile='research/sources/solver_v45.cpp')))
+ (b/(name+'.diff')).write_text(''.join(difflib.unified_diff(base().splitlines(True),s.splitlines(True),fromfile='research/sources/former_names/solver_v38_original.cpp',tofile='research/sources/former_names/solver_v45.cpp')))
 if __name__=='__main__':
  for name in sys.argv[1:]:
   method,params=json.loads((d/(name+'.json')).read_text())

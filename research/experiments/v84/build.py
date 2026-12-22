@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static bool chainStep(', '''static double outRef[505],inRef[505];
 static long nChain=0;
 static bool chainStep(''').replace(' int old=w.before(m);\n oldKey',' ++nChain;\n int old=w.before(m);\n oldKey')
@@ -21,4 +21,4 @@ s=s.replace('   if(mainPass&&shortlist&&frac>=.08','''   if(learn&&soft&&!(iters
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE84"))fprintf(stderr,"%ld %ld %ld\\n",iters,nChain,accepted);
  BADN=0;
 }''')
-Path('research/sources/solver_v84.cpp').write_text(s)
+Path('research/sources/former_names/solver_v84.cpp').write_text(s)

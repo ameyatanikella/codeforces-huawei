@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-s=Path('research/sources/solver_prism.cpp').read_text()
+s=Path('research/sources/former_names/solver_prism.cpp').read_text()
 def change(a,b):
  global s
  assert s.count(a)==1,a

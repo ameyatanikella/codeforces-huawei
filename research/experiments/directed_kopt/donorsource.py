@@ -1,0 +1,14 @@
+from common import *
+from spoonlink import fp
+def submitted():
+ z=(root/'versions/compact/pathlk65.cpp').read_text().strip()
+ edit='''I bd;S bs;};Zu Map{Set jd[M+1];I qk=0;I jz[h3]={};Xc first[4][h2],qm[4][M+1];Zz x7(){qk=0;memset(jz,0,sizeof(jz));memset(first,0,sizeof first);}I k8(tw x){Zn g=(x*0x9e3779b97f4a7c15ull)>>(64-13);Yp jz[g]&&jd[jz[g]].xe!=x)g=(g+1)&(h3-1);Y g;}I vh(tw x,tw sig=0){I&i=jz[k8(x)];if(!i){i=++qk;jd[i]={x,-1,0,sig,-1,-1e30};U b=0;b<4;b++){H&w=first[b][(sig>>(b*12))&(h2-1)];qm[b][i]=w;w=i;}}Y i;}}f3[2];nw e2[2][h8];Arc f4 L[h8];Xc p[M]L;tw xe[512],j8[M],tag L,vm[M];I n=0,size=3840;S za=0.283,qm=za;m1(){RNG r(93979);U z=0;z<512;z++){xe[z]=(r.qm()&~511ull)|z;if(z<505)tag[z]=r.qm()&~(tw(h2-1)<<((z&3)*12));}}Zz cr(Yd,S q5){if(q5<qm||n>=size||n>=M-1)Y;copy_n(R.data(),N,p[n++]);qm+=(.985-za)/size;}Zz m2(Zx,S va,I xt=0,S qg=1.){if(N<=1)Y;copy_n(R.data(),N,p[n]);I r=n+1-xt;T S suf[M]L;T Xc okk[M];S zy=s.qp*.001,qgq4=q4*qg;H w=[&](I a,I b){C h=qa[a][b];Y(h&Yx*zy-(h>>19)*.000002;};U j=0;j<r;++j){J Xc*pj=p[j+xt];I lv=-1;ll po=0;T ll poa L;U k=0;k<N;++k){I u=pj[k];poa[k]=po;po+=hf[u];if(k<lo[u]||k>hi[u])lv=k;}okk[j]=(Xc)lv;S acc=0.;suf[j][N-1]=0.;U k=N-2;k>=0;--k){I u=pj[k+1];acc-=S(poa[k+1]*jv[u])*qgq4;if(k+2<N)acc+=w(u,pj[k+2]);suf[j][k]=acc;}}S blin=suf[r-1][0]+w(R[0],R[1]);fill_n(j8,r,0);fill_n(vm,r,0);Map*x=f3,*y=f3+1;nw*u=e2[0],*v=e2[1];x->x7();x->jd[x->vh(0)].f2=0;u[0]={N,-1,0};S qj=1e-12;I ed=-1,dw=-1,don=r-1;I by[M];U k=0;k<N;++k){if(!(k&3)&&Zq>va)Yy y->x7();U j=0;j<r;++j){I vv=p[j+xt][k];j8[j]^=xe[vv];vm[j]^=tag[vv];I id=y->vh(j8[j],vm[j]);by[j]=id;if(k>=okk[j]&&suf[j][k]>y->jd[id].bs){y->jd[id].bs=suf[j][k];y->jd[id].bd=j;}}I q=0;U h=1;h<=x->qk;++h){Set&jw=x->jd[h];if(jw.f2<0)Zg U b=0;b<4;++b)U t=y->first[b][(jw.sig>>(12*b))&(h2-1)];t;t=y->qm[b][t]){tw q3=jw.xe^y->jd[t].xe;I z=q3&511;if((z&3)!=b||z>=N||q3!=xe[z]||lo[z]>k||hi[z]<k)Zg S vl=-1e30;I arg=0;U i=jw.f2;i>=0;i=u[i].qm){S f=u[i].e1+w(u[i].fz,z);if(f>vl)vl=f,arg=i;}vl-=jw.xs*jv[z]*qgq4;Set&to=y->jd[t];to.xs=jw.xs+hf[z];if(q>=h8)Zg f4[k][q]={(short)z,(short)arg};v[q]={z,to.f2,vl};to.f2=q;if(to.bd>=0){I d0=to.bd,ze=k+1<N?p[d0+xt][k+1]:N;S f=vl+to.bs+(k+1<N?w(z,ze):0.)-blin;if(f>qj)qj=f,ed=k,dw=q,don=d0;}if(t==by[r-1]&&to.bd!=r-1){I ze=k+1<N?R[k+1]:N;S f=vl+suf[r-1][k]+(k+1<N?w(z,ze):0.)-blin;if(f>qj)qj=f,ed=k,dw=q,don=r-1;}++q;}}if(!q)Yy swap(u,v);swap(x,y);}if(ed<0)Y;D> u6(N);U k=ed+1;k<N;++k)u6[k]=p[don+xt][k];U k=ed;k>=0;--k){H a=f4[k][dw];dw=a.kd;u6[k]=a.v;}if(q0(u6)&&wt(u6)>s.h7()+1e-12){if(zr(u6)<=B)s.x7(u6),qn(s);Yh if(qg<12.&&Zq<va)m2(s,va,xt,qg<1.2?1.5:qg*2.2'''
+ z=z[:33640]+edit+z[-28142:]
+ print(fp(z));assert fp(z)==(64236,1065883495,1203757347)
+ return z+'\n'
+if __name__=='__main__':
+ z=submitted()
+ for loc in [root/'versions/compact',g]:
+  dst=loc/'donor95957.cpp'
+  if dst.exists():assert dst.read_text()==z
+  else:dst.write_text(z)

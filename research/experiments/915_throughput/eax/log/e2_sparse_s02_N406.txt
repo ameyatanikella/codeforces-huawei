@@ -1,0 +1,4 @@
+pairs differ in 255 links, 8.1 cycles; sizes: 2:1.6 3:0.9 4:0.5 5:0.5 6:0.3 7:0.3 8:0.2 40:1.8
+read 0.03s, 32 anneals 0.00s: mean 36.1074 best 36.2811
+crossover 0.01s: 1 gens 240 kids 2% feasible, best 36.2811
+   blocked by precedence 0% window 8% both 91% cost 0%; of these better 0.0% 5.4% 81.7% 0.0%; cycles per pair 7.5, subtours per child 3.17

@@ -41,7 +41,7 @@ def freeze(label,name):
     old=set()
     for f in sorted((OUT/'runs').glob('*/plan.json')):
         old.update(ids(json.loads(f.read_text())))
-    refs={k:sha(ROOT/'versions'/(k+'.cpp'))for k in controls}
+    refs={k:sha(ROOT/'versions/compact'/(k+'.cpp'))for k in controls}
     refs[name]=src['sha256']
     known=registry/(label+'.seen')
     write(known,sorted(old))

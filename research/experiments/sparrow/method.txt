@@ -2744,3 +2744,587 @@ The three selected omissions did not replicate. Three minus the other
 five was +.005 (.064) on the two held-out groups, and vs the unmodified
 full combination -.097 (.090). The additional Saffron trial is a separate
 test of joint changes. The omission rule alone gets little weight.
+
+Dec 21 01:43 to 02:06 UTC. Direct comparisons with Dunlin
+----------------------------------------------------------
+Recovered the 25 scores for each of the five remaining Dec 20 entries
+Palmchat, Gallinule, Sapsucker, Woodlark and Reedling, in submission
+order. The next official run in this series was Cotinga. Some other
+experiments ran in between. Use the active runs.tsv receipt sequence
+for provenance. The prospective firstlook series now ends at row 102.
+The Brook trio was interrupted after Woodlark and Reedling. Later releases
+do not have the panel order required by the original forecasting test.
+Up to 102 the firstlook panels are unchanged. The prior 99-row
+interactive report was written before these data became available.
+
+Glissade uses log partition sums and draws one conditional predecessor
+per DP cell, with weights including the live prices and soft placement
+penalty. Use only legal states as answers. The 4000 exact checks against
+7155131 enumerated routes tested the partition sum. Initial 17-case
+screen on Gallinule mode 1 vs unmodified moves in the diagnostic binary
++.509 (.177). The full timed tests include both Kagu and Dunlin twice
+on every input with v38_original twice and v36d once. All comparisons
+in jaylong and airfoil use 2.42 seconds, matched shuffled jobs.
+
+The compact Cotinga and Sunangel omitted Pivot and Arch. Respective
+Codeforces 913.165 and 913.017, vs their parent Gallinule 913.023.
+In jaylong100, 100 cases, 1600 valid runs, -.069 (.072) and +.054
+(.075) per 25 vs Dunlin. Keeping all original moves, tested with and
+without the sampler in the same executable, mode 1 -.067 (.089) and
+17 +.029 (.074) vs inactive. Preserve the full core in future trials.
+Deeper reversible token packing fits it within 65536 bytes.
+Airfoil restores both moves on the exact Dunlin and Kagu parents.
+The two differ only by limitR .34 and .50. Honeybird and Tody add the
+same 5-channel sampler. Waxeye has 4 channels on Dunlin. See flyover.py,
+airfoil.py. All compiled, checked with restored tokens, 64 short cases
+and default timing. Sandboxed time -l could not query kern.clockrate.
+Separate authorized full-size N=500 rerun of Honeybird 41779200 bytes
+peak resident, 4.69 real, legal. Use resource.getrusage in resident.py.
+100 other inputs (fresh family siblings), 1500 valid results in
+airfoilcTotal.txt. Honeybird +.064 (.082), Tody -.079 (.083), Waxeye
+-.048 (.101) vs Dunlin. Measurements and estimates refer to this panel.
+For the total-vs-run distinction, see dualityAirfoil.txt, both.py and
+vs_dunlin_kagu.csv. Displayed score, W/L/T, paired test SE vs each
+baseline and the Kagu repeat are recorded separately. The repeat
+label and rendered-source verification come from meridian/recheck.py.
+Honeybird scored 913.770 on CF. Tody 403008882 is being judged.
+
+Dec 21 02:17 UTC. Full sampler and replay
+----------------------------------------
+Tody 403008882 scored 913.741. The two full sampler variants on Dunlin
+and Kagu beat Kagu repeat by .246 / .217, trailed Dunlin by .195 / .224
+and trailed peak Kagu by .331 / .360. Keep those comparisons separate.
+The first two versions had removed a pair of other move types.
+
+Fireline remembers a block that narrowly failed an earlier test. Index
+the request by both ends of the destination gap. If a successful repair
+or direct rotation changes an endpoint, queue a new attempt with the new
+neighbors. All checks are performed with the live positions and prices.
+9-case audit, 23312 complete rotations and 90 valid solutions. On a first
+panel of 25 large cases, mode 3 led 11 treatments at +.510 vs Dunlin
+(+.376 vs mode 0). Budgerigar 403009164 scored 913.835, -.130 vs Dunlin,
+-.266 vs Kagu. 12 wins and 10 losses against Kagu. The faster / larger
+policy used about 14 percent fewer iterations in the new Ascent panel.
+Waxbill uses a tighter allowance and retries after a longer delay.
+Separate 100 inputs, fixed in firelight_trial.py before looking at the
+results. The first launch failed in input generation before any solver
+ran. The empty ascent directory is preserved as ascent_emptystart.
+Generation now runs as a separate process for worker startup. Use
+treeline.py for Conifer, equivalent to b81 with a reduced roster of
+controls. It uses sibling 0. Firelight uses sibling 1. Inputs in each
+panel have distinct profiles, siblings across them share parameters.
+
+Dec 21 02:22 UTC. Firelight completed
+------------------------------------
+Waxbill 403009361 scored 913.751, -.214 vs Dunlin, -.350 vs Kagu,
++.227 vs the Kagu repeat. All 2200 local solutions valid. On 100 cases
+Budgerigar -.208 (.085), Waxbill +.005 (.078), Parakeet -.139 (.094)
+vs Dunlin. Do not add this mechanism to a base solver. The local
+Dunlin minus Kagu contrast was +.105 (.063).
+Run dualbook.py after both.py for a standalone score viewer. Its data
+have been compared with the ledger, the source targets exist, and the
+browser script passed a syntax check. Browser policy disallowed the
+file URL, preventing a visual check. The viewer contains results only.
+
+Glacier offers a promising third cut to the ordinary repair search even
+when none of the first four passes the immediate gain filter. Use extra
+random bits to decide when to do so. In iceValid 46362 independent checks
+of the incremental gain, risk and cost against full rotation and full
+route scoring passed. Any effect of examining more alternatives must also
+be measured against the same fan and coalition schedule without the
+fallback. The diagnostics count calls separately from real improvements.
+
+Dec 21 02:43 UTC. Judge calibration and shorter experiments
+----------------------------------------------------------
+Waxeye 913.585, Nene 913.668, Puffbird 913.303, Kea 913.707. None
+surpassed Dunlin. The three schedules were +.195, +.199 and +.150
+against Dunlin on the first 50 Conifer inputs at 1.87 seconds. Stop
+using short-budget selection alone, especially after trying many arms.
+The 2150 runs in coniferA and coniferR all solved legally. See conifer50.txt.
+Defer the other 50 at the old budget.
+
+Cadet, synthetic only. Custom invocation with GNU G++23, same Dunlin
+source as the local program, including its actual Chronicle activation.
+The exact instrumented program is bin/sparrow/cadet_cf.cpp. The earlier
+readable cadet.cpp is unused. Compare cadetCF.csv with cadetBase.csv
+and flumeClock0.csv using matchclock.py. Repeating inputs 0 and 1 gave
+identical outputs including all counters and elapsed times. Treat those
+as cached and use only the first measurement. Restored the old source
+and input in the custom test form. At 7 workers on 465-agent generated
+data, the median proposal counts over 7 runs per family at 2.19s were
+65.1%, 62.5%, 57.5% of the corresponding judge measurements. At 3.54s,
+107.5%, 105.3%, 93.7%. The fitted median time for the second probe is
+3.36s. These are single-machine capacity comparisons on three problems
+and do not guarantee any match on unknown data or other CPU loads.
+
+Aperture predicts the frequency of a live edge in a collection of
+independent terminal solves. 1200 snapshots on 100 local cases, 509460
+samples, no official test values, case indices or seeds as features.
+All 100 output permutations scored legally. With family groups swapped,
+correlation went from .716 to .742 and .697 to .726. The closest 42%
+of edges went from .781 to .793 and .743 to .765 of the best excess
+support possible within the snapshot. That does not demonstrate a
+solver gain. Test whether keeping adjacent blocks together improves
+runtime-adjusted scores. See aperture_fit.txt, aperture_data.py and
+suture.py. Changes in the choice of open connection to repair are
+tested separately in saddle.py.
+
+Dec 21, 02:35 to 03:05 UTC. Changing the neighborhoods
+-----------------------------------------------------
+Suture used a measure of later edge retention to select whole blocks.
+Saddle tried a second weak connection under selected conditions.
+128103 and 39557 correctness checks were reported. The small calibrated
+panels offered little evidence of a score gain. Saddle 5 versus Dunlin
++.048 (.162), Saddle 129 -.047 (.162). See sutureQuickBoth.txt and
+saddleEarlyBoth.txt. On those 18 inputs, doubling local time from
+3.39 to 6.78 seconds gave +.344 (.103) with Dunlin and +.360 (.208)
+with Kagu, all in 25-case equivalents. The best score from all eight
+runs of Dunlin and Kagu combined was +.894 (.109) compared with the
+average of two Dunlin runs at 3.39 seconds. This selection requires
+seeing the results of those eight full runs. See room_effect.py.
+
+Crossbar chooses an entire sequence of nonoverlapping block swaps,
+retaining the endpoint along with the prefix length in a DP. The
+brute-force oracle on 1400 small inputs tried 788532 permutations
+of which 287683 were legal. Every result agreed. On the 18-case pilot
+mode 65 was +.122 (.161) versus Dunlin, and only 6 wins to 7 losses.
+Too few new records to prioritize a long validation.
+
+Leeway carries unresolved precedence violations in a separate state.
+Each rotation pays actual position and token costs. At most one, two
+or three bad precedences survive an intermediate step. A repair may
+start another repair. Only legal chains can rejoin the main search.
+The pilot passed 14764 independent checks. Mode 17 on 20 large inputs
+gained +.141 (.170) against Dunlin. On the two new panels with 50
+inputs it lost .223 (.094) against Dunlin, .115 (.084) against Kagu
+and .280 against its own inactive control. Stop. See leewayFlowBoth.txt
+and leewayMore1Both.txt. No Codeforces submission from these pilots.
+
+Rewind tracks the actual changes to outgoing edges for accepted moves.
+Roll back a past choice and also every later choice that would be
+affected by undoing it. Removing a decision can change the dependencies
+of any future decision, so propagate forward and validate the full path,
+windows, budget, and true objective. 36326 checks against full replay.
+Use rewind_lab.cpp for the diagnostic, the earlier rewind.cpp has no
+independent replay check. Reprise goes further by finding the maximum
+weight closed subset with a single cut in a directed graph. A decision's
+realized score change is its weight. These weights approximate the change
+after recombination since charges, legality and log gain can interact.
+Always recompute them from the resulting permutation.
+
+Dec 21, 03:25 UTC. Decide what to pursue
+----------------------------------------
+Rewind was level at best on 20 full cases (rewindFlow). Reprise
+matched enumeration on 2459 histories. The frequent minimum cuts hurt
+performance. Disabling adoption of the new routes gave -.135 (.150)
+versus no cuts in the same executable. An unrestricted diagnostic after
+the timed run recorded 2375 combinations on 25 new cases. All 1593
+legal reconstructions failed to beat the regular final solution. See
+cutlinePost logs, cutline_pilot.py. Stop both approaches.
+
+Sector forms groups of positions by following the alternative successors
+and predecessors to the positions they would displace. Group checks on
+4242 constructed groups. At size 57 this included 57.1% of the preferred
+connections inside the group, versus 16.1% for random membership. A
+contiguous window included 61.1%. The score with group 57 on sectorFlow
+was +.118 (.212) vs Dunlin, +.264 (.233) vs Kagu and +.018 (.166) vs
+the unchanged arm of the diagnostic. No release.
+
+Tangent randomized 21932144 non-archive connection requests on two
+panels of 25 generated instances. Among 332577 accepted requests with
+a following trajectory, 53921 were installed and present 128 accepted
+steps later. Retention means present when checked, the arc could have
+left and come back. Compare the successful item with five random items
+from the same refreshed list. Split by whole panels. The old ranking
+was right 36.41%, 40.43% of the time. A 36-term fitted model got 56.00%,
+58.39%, and the eight-term alternative 53.32%, 56.85%. The first fit
+used a sentinel for a bad time-slot price as a real feature. It distorted
+absolute values. See tangent_cap.txt for the model after limiting the range
+of five columns. Only column zero needed adjustment in this sample.
+The unused polar.cpp preceded the correction. Polaris uses the corrected
+model. On 22 other cases the 36-term model scored -.256 (.189) vs
+Dunlin, -.005 (.186) vs Kagu, and the eight-term version -.044 (.156)
+vs Dunlin. The latter increased log acceptance count by .119 over the
+inactive diagnostic. Learned policies predicting presence of an edge
+are not enough to improve the final objective. Do not submit those.
+
+Dec 21, 03:36 UTC. 975 matched searches
+---------------------------------------
+Bearing randomized which endpoint of a requested connection would
+move on 50 other training cases. The previous rule picked the side
+of the successful transition 56.50% and 57.15% of the time. Fitting
+14 variables gave 60.96%, 62.14% for the same two panels when each
+predicted the other. For a choice installed and still present 128
+accepted operations later, the two fits gave 56.64%, 57.40% versus
+53.61%, 53.57%. See bearing_fit.txt. Helmsman is a diagnostic with the
+resulting rule. No conclusion about final scores follows from these
+choice predictions. The two diagnostics that dump random choices as
+binary tables are tangent and bearing in bench.py.
+
+Dissect randomized the order of 32 solver configurations and seven
+controls on each of 25 large generated cases from Pampas. The 16
+presence columns are balanced and orthogonal to each other and to
+all two-factor interactions. A main contrast can include interactions
+of three or more mechanisms. The contrasts do not measure the result
+of removing a single feature from the full solver, or the potential
+improvement over it. All runs were legal. See dissect25.txt and
+dissect_contrasts.csv. Proposal and acceptance columns give percent
+difference relative to the two-group mean, corrected header in the
+summary. Earlier logs incorrectly called these columns log differences.
+
+The strongest positive contrasts included history (+1.227, SE .175),
+recall (+1.028, .130), reverse (+.824, .080), rebate (+.716, .168)
+and rerank (+.599, .090). History includes Chronicle and the associated
+snapshot schedule. Recall changes ordinary and fan requests. Reverse
+changes orientation and recomputes current placement costs as a group.
+The last two features that were positive on every input were reverse
+and rerank. In contrast, saved failures increased the number of tries
+by 11% but had a small negative mean -.073 (.052). The entire solver
+beat the one with all sixteen disabled by +5.584 (.562) per 25.
+All reported score changes in this section are from generated cases.
+
+Parallax separates the two actions at a reflection, then tests rebuilding
+the candidate lists with extra measurements of current placement costs.
+Azimuth maintains two different directional views of the same current
+route, including partner prices and archived predecessor requests.
+Recourse follows the affected endpoints of a broken historical edge
+one step further, potentially restoring two connections in one rotation.
+Zephyr adds temporary coherent perturbations of the scores of links to
+a field used only by the search. Reverse changes during these intervals
+must pay back all artificial credit. Each of these has separate checks.
+
+Dec 21 03:55 UTC. Single walk and orientation
+----------------------------------------------
+The Parallax audit counted 3887069 candidate links. On 20 large cases
+in paraTurn, adding earlier and more frequent price updates (516) gained
+.192 (.124) over Dunlin. A second cadence (16) gained .172 (.129).
+After release builds and 64 smoke runs each, the 50 independent inputs
+in sunpathNew0 and sunpathNew1 had respective means +.105 (.141) and
++.199 (.148) and 22/28 and 26/24 wins/losses. Removing five differences
+at each extreme gave -.018 and +.071. Reducing the current placement
+weight in the second cadence lost .116 (.127), 24/26, so omit Spurfowl.
+Bluejay 403014120 913.565 lost .400 on 9/12/4 against Dunlin and .536
+against Kagu. Koel 403014193 913.619 lost .346 on 8/15/2 and .482
+against Kagu. Both beat the repeat, by .041 and .095 respectively.
+Revisiting prices alone failed to provide a reliable gain on the judge.
+
+Recourse checked 41093 restored links, then admitted extra alternatives.
+The full extension made 5.27 log percent more moves, while its score fell
+.237 (.179) against its inactive control on 20 cases. Neither restricted
+follow-up direction provided a convincing reason to submit.
+
+Compass25 combines four diagnostic builds with unchanged controls in a
+single shuffle. Azimuth checked 2581663 candidates in its second view.
+Zephyr performed 18272 checks. The larger test uses 20 separate inputs.
+Spindle keeps a changing history of neighboring jobs for each endpoint.
+It stores intervals during which a link held at consecutive observations.
+This lets the proposal generator inspect a matching contiguous block at
+the time that particular edge last appeared.
+
+Dec 21 04:15 UTC. Forward and backward requests
+-----------------------------------------------
+Azimuth 1 and 5 choose from reranked entering links in 8/16 and 3/16
+of applicable proposals. In compass25Large these gave +.207 (.140),
+11/9, and +.122 (.146), 14/6 against Dunlin. Gyrfalcon and Longspur
+were generated from these modes. Both were 63446 CRLF bytes, passed
+all 64 smoke cases and matched their expanded tokens. On a separate
+50 generated inputs in roseDiverse0/1, Gyrfalcon was -.027 (.071),
+23/27 and Longspur +.167 (.084), 35/15. Longspur scored 913.794 on
+Codeforces, down .171 on 7/14/4 vs Dunlin and .307 on 9/12/4 vs Kagu.
+Longspur gained .270 on 15/8/2 against the repeat. Omit Gyrfalcon.
+
+Spindle checked 4117714 episode and linkage facts, then all 15 effects
+on larger cases were negative against the unchanged build. Terrace uses
+the prefix sums to test the minimum bill when a pair is relocated to
+any gap in the original order of the other agents. It preserves the
+pair's windows and precedence and can restrict all shifted windows when
+currently feasible. The charge guides ordering and never substitutes
+for checking a final route. Exhaustive checks of 282 pairs agreed.
+The largest 22-case effect relative to unchanged code was +.233 (.122)
+with the first update suppressed. Relative to Dunlin it was +.179 (.148).
+
+Yoke offers a four-cut exchange inside an ongoing sequence of repairs.
+Exchanging opposite pairs of successors at interleaved cuts swaps the
+two outer blocks, allowing a change that might be inaccessible through
+legal individual rotations. It can also become a continuation, in which
+case all four resulting links take part in finding the next opening.
+The audit checked 5823 moves against full reconstruction and inversion.
+
+The assignment of submissions to real and generated cases is audited
+by audit117.py. Carryover.py (lowercase filename) keeps the equal-step
+and wall-time records separate and calculates all reference ranks from
+the earlier 41 versions. Equal numbers of proposals identified the
+higher-scoring release in 64.4% of comparisons on the later 27 versions
+under ranking, compared with 48.9% for the timed data. Matched-work
+programs stop before final polishing. The older timings used 1.89 s,
+far below the local time that matches steps in the latest judge probe.
+See transfer95_plan.txt for the prospective replay design.
+
+Dec 21 04:36 UTC. Corrections to local win counting
+---------------------------------------------------
+The aggregate point contrasts against repeated references were correct.
+The old local W/L counted a win against the *average* of two reference
+runs. In particular the entry for Longspur on Rose above (35/15) should
+be read as that statistic. For a direct matchup it won 25/50 (+.056)
+against the first Dunlin and 28/50 (+.278) against the second. It won
+16 against both and lost 13 against both. Its actual run lost .171 on
+7/14/4 to Dunlin and .307 on 9/12/4 to Kagu. The separate comparisons
+on 50 inputs for Bluejay vs D were 23/27 and 22/28. Koel had 25/25 on
+each. See audited_duels.txt. The scripts both.py and rolling.py now
+use duels.py for local matchups, accepting only complete rectangles.
+The corrected reports retain separate seats for each control run.
+Siblings should be clustered by generator profile when pooling them.
+
+audit117_result.txt records the 2925 individual test number checks,
+117 compact release source hash matches and rescoring 1050 outputs
+against the same 100 physical input files. The 118-receipt comparison
+also includes the verified repeat of Kagu at 913.524. The same Kagu
+code also reached 914.101. All matchups of official records index by
+test number before subtraction. The hypothetical sum of independently
+best scores across 288 complete records is 914.843. It cannot be used
+as a submitted solution.
+
+Pentad handles triples of cuts whose desired arcs form disconnected
+subtours, breaking two additional links to finish in a single update.
+There are two possible complete cycles after forcing both requests.
+pentad.py checked 80080 examples including both route boundaries.
+Thermal adapts a draw or a repair threshold to the observed mobility of
+each cut, recording every sample in the original path orientation.
+The subsequent experiment plan for combinations is in cordage_plan.txt.
+
+Dec 21 04:53 UTC. Timed and equal-work prediction
+-------------------------------------------------
+The timed replay executed 2600 scored orders on 25 new Bayfield cases.
+The reference programs' mean was 35.596, compared with 36.555 on the
+preliminary data. Timed variants used the same seed and a budget matched
+to the custom invocation on three synthetic examples. On the 26 program
+validation set progress (greater weight on cases where modern controls
+improve on v38) had the smallest mean absolute error. On the most recent
+24 eligible releases, the forecast error was .190 vs .301 when adding the
+local point difference to Dunlin's 913.965. The latter was biased upwards
+by .277. Progress ordered 63.0% of pairs, 42.4% within the strongest half.
+The post-selected combined-features method ordered 77.2% and 65.2%.
+
+The count-controlled method stopped before polishing as planned. Both
+modern references matched their respective earlier files on 100/100
+orders byte for byte, and all 1650 instructed runs hit exact counts.
+On the next 27 releases, mean rank correctly ordered 69.7% of pairs.
+On the common 24 most recent versions the same figure was 75.4%, 63.6%
+in the top half. In six consecutive groups of four it selected four
+winners and no last places. Its top six averaged .242 points above the
+cohort. Combining the two prespecified methods gave 75.7%, 57.6% and
++.179. See judge_calibration.html, cf_choices.csv and steps_repeat.txt.
+These are retrospective results. Filter settings using real contest
+identifiers or individual test cases are never part of any solver.
+The default bench.py report now keeps elapsed-time and equal-attempt
+programs separate even when run together. The main study already did so.
+
+The 04:45 UTC scoreboard had 914.101 at rank 134, leader 915.287 and
+20th 915.035. No entries queued. Latest official Longspur at 913.794.
+The four local prospects on the timed and equal-work panels disagree.
+Yoke 3/129 equal-work within-case rank .556 and .560, Dunlin .510 and
+Kagu .465. The timed differences vs Dunlin were -.034 and -.207.
+Terrace +.055, versus an equal-work rank of .486. No confident gain.
+Hypothesis for parallel_swap.py is that the time spent pricing the
+unmoved middle of a same-length block exchange can be saved. Verify
+the exact route, accepted count and trajectory counters at a fixed length.
+The old Fence prototype also used the idea described in
+https://doi.org/10.1016/j.cor.2007.05.003 for a subset of moves.
+Palisade instead enforces temporary forward edges during search epochs
+and removes them when the search can reorient or import whole tours.
+
+Dec 21 05:10 UTC. Independent comparisons and new measurements
+----------------------------------------------------------------
+externalBay replayed 31 other archived G++23 versions in full under the
+same procedure. All 950 inputs plus controls were scored successfully.
+On these 31, per-input normalized timed features with the earlier
+coefficients ranked pairs at 53.1 percent, 47.5 percent among pairs
+within .15 of each other. Mean absolute error .127, versus .121 for
+a constant. The progress model's rank was 48.4 percent. Separate
+random 12/13 splits on the actual pretests give correlation .647
+in the latest 24 and .034 among the other 31, selecting the first
+group's winner gains .218 and .004 respectively on the remaining
+group on a 25-test scale. Do not assume individual forecast accuracy.
+
+Two complementary timing interventions favor a longer middle of the
+walk in timeCoast. The period index starts at 0. Periods 3 and 4 give
++.148 (.052), +.171 (.095) as average differences for adding 72% vs
+removing 72% while keeping four periods long and four short. The last
+period gives -.255 (.082). The neutral timing in this executable was
++.311 vs Dunlin on a 25-case scale. Multiple other runs and mild
+schedules are required. See foreshore_plan.txt for the test design.
+The actual problem statement specifies four final siblings with fresh
+seeds for every preliminary test, same count and generator family.
+
+Swtest L and M compared faster block swap computations against the
+earlier implementations on 50 matched-work inputs. All 100 outputs,
+accepted counts, and changed-link counts agreed. Median original/new
+timing ratios .989, 1.041 on L and .953, .983 on M for the two changes.
+Keep the base version for now.
+
+PentadCheck stopped at the validity audit after two diagnostic programs
+returned no output. A local ring size called n hid the audit counter of
+the same name and was incremented by every audit. The compact solver
+generator did not contain that increment. The original trial is retained
+for provenance under bin/sparrow/pentad_shadowed. Renamed the variable to
+ring in the input fragment and added explicit error locations. The new
+test uses the pentadAudit name. Nothing from the failed trial was submitted.
+
+05:25 UTC. Five cuts, the profiler and follow-throughs
+-------------------------------------------------------
+Thermal 4 sets the acceptance allowance using smoothed log movement of
+the origin endpoint. On Headland 1 it exceeded Dunlin by .126 (.155) while the unchanged diagnostic was +.092. Versus the
+opposite thermal effect it was +.408 (.174). Only an exploratory result.
+The corrected Pentad Audit passed all 130 runs including controls. Its
+650-run panel had Pentad 67 ahead of its own control by .341 (.173),
+14/8/3, Dunlin by .161 (.117), 14/9/2 and 12/10/3, Kagu by .134 (.129)
+13/9/3 and 12/10/3. 25213 installations among 10406079 trials of the
+actual move. Select these changes for further trials. The other choices
+according to cordage_modes.txt are Timetable 51, Terrace 257 and Yoke 3.
+The thermal extension and first mild redistribution of physical times
+from solstice.py are combined with Pentad 67 in Pratincole. Redwing is
+the five-cut change alone. Fixed-work testing preserves the chosen clock
+warping in isowork.py with only the underlying clock changed.
+
+Carve reorders pieces between specified cuts by exact branch and bound
+with a node cap on large neighborhoods. Use an optimistic bill based on
+the cheapest pair order allowed by windows and precedence; outgoing and
+incoming dual bounds for the linearized edge objective. Exact checks
+matched 1329750 brute reorders among 1125 subproblems from v36d routes.
+18730944 bounded calls on Dunlin gave zero gains (750 continuations,
+15 cut choices x two ranges x 25 inputs). Check positive examples on
+much weaker saved witnesses, without locally timing other programs.
+
+Hourglass used a short 1.15 second Mac budget to measure Dunlin. For 25
+cases, average time fractions of 40.69% in repair chains (timing every
+attempt), 43.01% under sampling. The per-period maintenance took 16%,
+and the scanned fan about 10-11%. Times are inclusive, sampling and
+instrumentation affect rates, and the contest machine can differ.
+575058 repair successes in 2672622 attempts in the first measurement.
+The second measurement gives 583464 of 2730142. Results and stage
+counters are in hourglassCoast_raw.csv, summary in the binary directory.
+
+Skein lets the five-cut insertion itself open a new repair. Both kinds
+of opening share pursue(), used only after checking the new order.
+Inlay estimates the value of a proposed edge by pricing a direct block
+insertion behind its tail, with an exact charge at that snapshot. The
+chosen block is a proposal, evaluated in the true current route on use.
+Riprap makes a second decision on the results of an interval of search.
+It can return to a checkpoint under current effective prices. It resets
+all checkpoint state before changing orientation. Only the walk has
+temporary charges. Regular legal orders supply the objective and output.
+
+Dec 21 05:41 UTC. New comparisons and pair effects
+--------------------------------------------------
+Replay with equal search attempts on the 31 external programs had 51.4
+percent agreement, 39 to 63 percent under a block bootstrap of the
+236 pairs, and 49.6 percent on gaps up to .15. Mixing timed and fixed
+gave 46.7 percent. See external_work_metrics.csv. All 24 user interface
+settings and their links checked in calibration_ui_check.js.
+Carve on the scrambled alternatives had 852 wins in 1125 probes, all
+agreed with enumeration over 1329750 orders combined. On the stronger
+inputs there were no wins. Poor initial routes can mask the limitation.
+
+Redwing includes Pentad 67. Pratincole also changes thermal treatment
+and the middle of the time profile. Both compact releases passed 64
+checks each and the full sample, using under 40 MiB on the 500 case.
+solsticeF0 matched 525 runs to 25 inputs. Dunlin - Spinnaker was +.731
+(.286). Redwing - Dunlin +.143 (.130), vs Kagu +.230 (.205). Adding
+Bayfield in firstFlightB reduces those estimates to -.067 (.091) and
+-.030 (.117), with 45 distinct generator families and 50 inputs.
+Pratincole -.077 (.108) vs D and -.040 (.094) vs K. Family clustering
+now reads family IDs across directories, checks every input hash and
+tests uniqueness. firstFlightL and firstFlightM report equal work.
+Forecasts firstFlight_predictions.csv, with no official submissions yet.
+Do not infer an official gain for either. Solstice 1 - neutral is -.094
+(.110), ahead of the opposite by .137 (.173). Siblings 1 to 4 pending.
+
+Lattice uses a precomputed difference table to insert intermediate
+prefix sets which neither route has to contain in the archive. Only a
+topological intermediate prefix can enter. Compare on identical routes.
+Freight computes the exact increase in pair interactions on a free
+ordering when u and v must be consecutive in that order. A second mode
+honors precedences and disjoint windows relative to both endpoints in
+this relaxation. Unlike Terrace, other agents can choose either side
+independently. Compare with exhaustive minima and direct summation.
+
+Dec 21, 06:03 UTC. Official evaluation resumes
+The two repeated independent checks and third panel no longer support
+Redwing at full local time. Redwing - D on 75 inputs was -.101 (.067),
+Redwing - K -.093 (.085), Pratincole -.038 (.077) and -.029 (.077).
+Redwing is in official testing following the user's priority on real
+submissions. Peafowl and Pratincole already have verified minified
+sources. For the next judge comparison favor Pratincole if Redwing
+exceeds 913.965, otherwise use the different sampler Peafowl, which
+is essentially even on the 50 Flume inputs, +.003 (.118) vs Dunlin
+and -.031 (.114) vs Kagu. Its SD is large. These are experiments.
+
+Skein completed 221547 checks and 650 full tests. Best variant 68 vs
+disabled +.114 (.194), vs D +.177 (.126). Inlay completed 89870 checks
+of pricing and 41148 reconstruction checks, 725 full runs. Its best
+mode 131 was -.076 (.152) and -.036 (.177) vs D and K. Stop both.
+
+The next three release candidates include Sheathbill (two-sided cuts)
+and Oilbird (additional continuation on a successful repair). At the
+reservation boundary, compile the frozen combined source also as
+Sandgrouse. If the combination is empty or identical to one already
+being compiled, use Sheathbill with Oilbird for Sandgrouse instead.
+Include all three as extra arms on the unobserved Pumice and Cliffside
+inputs and leave all masks, selection and summaries unchanged. Their
+effects are separate from the prespecified treatment contrasts.
+
+Dec 21 06:13 UTC, direct judging resumed
+Redwing 403023153 913.650, Peafowl 403023536 913.871, Sandgrouse
+403024036 913.866. No demonstrated gain over Dunlin. Peafowl is 0.231
+behind Kagu unrounded and the two most variable tests across prior
+versions account for 0.215. This is not a basis for ignoring those tests.
+outrigger.py defines Needletail, Finfoot and Motmot before either
+cordS2 or cordS3 finishes. Needletail samples the two disjoint feasible
+domains of a forward requested link after its first two failed attempts.
+Finfoot crosses Peafowl with the frozen Cordage pair. Motmot shrinks
+the set of reusable failures with time and also disallows reusing a
+failure from the end of a chain in a more extensive search. The separate
+onward_test.py checks rotations and rollback, then evaluates on two new
+samples with controls rerun and matched. Include all recent releases.
+
+Oilbird 403024376 scored 913.478. Leave out the follow-ups on that
+branch. Keep the audit, 3 sampling variants and inactive plus the paired
+tests of the releases. Sheathbill gave +.309 (.127) with 13/8/4 and
+13/10/2 vs Dunlin controls on cordS2. Sandgrouse +.366 (.170) also
+on this same panel and Oilbird +.012 (.151). Trial and holdout signs
+can reverse. The new stitch.py tries to realize two viable target
+connections in one move while repairing a third one. Undertow learns a
+per-link correction from each successful chain's final credit, with a
+one-sided correction if the predicted improvement exceeded the loss
+when the attempt failed. Both unwound and completed searches update it.
+packets.py on cordS0,1,2 joins Dunlin twice and Kagu twice per input.
+The 17+17+15 inputs with score SD above .01 showed 58.5%,60.4%,58.8%
+mean overlap of directed links across the six pairs. Their mean number
+of fragments after contracting mutual adjacencies is about 180.
+
+Dec 21 06:39 UTC.
+The latest posted totals are Sheathbill 403024892 913.622 and
+Needletail 403025328 913.511. The unscored variants are being paired
+on Scree and Headland. See decision_window.txt. Riprap's median
+treatment was -.261 relative to four controls. Its best, 128, was only
++.034 (.169) vs its own disabled version. No more work on this family.
+hitch_verify.py made 46800 constructions and checked 5586 complete paths
+and the associated token bills. The earlier Hinge had two excess arcs
+at endpoints. Hitch keeps a deficit of one and applies the full chain
+of choices to distinct cuts. See hitch_plan.txt.
+Torque computes live marginal token bills for all jobs on the current
+sequence of prefixes. It prices candidate seams by the attainable
+saving on each of their endpoints after performing that rotation.
+
+New 800 complete runs on two sets of 25, 06:41 UTC
+Onward's disabled control (Dunlin with inactive diagnostics) gained
+.160 over D and K controls, .300 and .021 by panel. A substantial bias
+can arise simply from which trials are compared. The lead Spinetail
+and Finfoot averaged .241 and .180 against the same four references.
+Removing their two best cases from each comparison gave .135 and .118.
+Each was positive against D and K separately in both panels. Spinetail
+gained .129 (.107) on 22/23/5 vs Peafowl while Finfoot gave .068 (.092)
+on 26/18/6, scaled to totals over 25 cases. Motmot and Kori did not
+lead Dunlin's repeat or Peafowl. Do not submit those. On all four
+reference contrasts Needletail was also up, though it lost officially.
+Treat the two leaders as testable ideas and avoid a point prediction.

@@ -2,7 +2,7 @@ import os, sys, subprocess, statistics as st
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-src = Path('research/sources/solver_summit.cpp').read_text()
+src = Path('research/sources/former_names/solver_summit.cpp').read_text()
 
 # Inject lightweight phase-boundary instrumentation
 def rep(a, b):

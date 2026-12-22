@@ -43,7 +43,7 @@ struct Evidence{
   s=replace(s,'  end[a]=b;owner[a]=1+source;', '  if(recent.count>=4)joins[source]++;')
   s=replace(s,'if(h!=v)evidence.reward(s.p[i],v);else evidence.owner[s.p[i]]=0;','')
  return s
-sp=Path('research/sources/solver_spinnaker.cpp').read_text()
+sp=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 save('compassrose',feedback(sp))
 save('drifter',feedback(sp,True))
 save('barometer',feedback(base))

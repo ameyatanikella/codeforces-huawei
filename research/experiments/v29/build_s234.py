@@ -1,4 +1,4 @@
-with open('research/sources/solver_v27.cpp') as f:
+with open('research/sources/former_names/solver_v27.cpp') as f:
     base = f.read()
 
 # --- S2: twoLink (2-link-guided 3-cut proposal) ---

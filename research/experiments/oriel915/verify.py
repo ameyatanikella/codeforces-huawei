@@ -33,7 +33,10 @@ def inject(z,name):
     }
    }
 '''
+ if 'struct Elastic{' in z:expr=expr.replace('multiplier[v]*WindowPenalty::distance(v,k);','multiplier[v]*elastic.price(WindowPenalty::distance(v,k));')
  z=one(z,'   double t=elapsed();\n   tick=',expr+'\n   double t=elapsed();\n   tick=')
+ if 'struct Patterns {' in z:
+  z=one(z,"  won++;exact+=!off;","  if(s.cost>B||s.cost!=fullCost(s.p)||fabs(s.F()-scoreF(s.p))>1.e-10)abort();\n  for(int i=0;i<N;i++)for(int v:succ[s.p[i]])if(s.pos[v]<=i)abort();\n  won++;exact+=!off;")
  if 'struct Splice{' in z:
   z=one(z,'   if(paid){accepted++;tide.record(s);','''   if(paid){
     if(fullCost(s.p)!=s.cost||fabs(scoreF(s.p)-s.F())>1.e-10)abort();

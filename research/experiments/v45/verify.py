@@ -35,7 +35,7 @@ def main(name):
  print('Matched expanded solver tokens,',len(rename),'identifier substitutions')
  builds={'clockLong':text,'clockShort':short}
  for k in ('v38_original','v36d'):
-  builds['clock'+k]=Path('versions/'+k+'.cpp').read_text()
+  builds['clock'+k]=Path('versions/compact/'+k+'.cpp').read_text()
  folders=b/'parity';folders.mkdir(exist_ok=True)
  with ThreadPoolExecutor(3) as pool:list(pool.map(compile_arm,builds.items()))
  def test(f):

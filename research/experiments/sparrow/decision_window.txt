@@ -1,0 +1,25 @@
+Dec 21 06:31 UTC, after Needletail.
+On 50 Pumice and Cliffside cases Sandgrouse, Sheathbill, Oilbird in
+that order matched judged order, but all beat both Dunlin and Kagu
+repetitions locally and all lost to both top results on Codeforces.
+This leaves no reliable point forecast. The release-vs-reference error
+is not explained by a test-index shift. See frontfive.py.
+Use untouched Scree and Headland siblings for a simultaneous followup
+before deciding what to enter next, including Peafowl, Sandgrouse and
+Needletail as calibration. Contrasts against D and K separately x2. Also
+compare vs Peafowl on matched inputs. Report quality, risk and cost
+changes. Check that a small number of outliers are not solely responsible
+for the change. Use the combination of the data and the structural
+hypothesis, rather than trusting the highest total among many variants.
+Do not pursue a large family of minor timing/constant changes.
+The development and validation contrasts for hinged were +.040 and
++.056 on 50 cases each. Its sign was positive on all four panels.
+Aging +.064 and +.019. These prompted Kori. Spinetail tests the first
+change on Peafowl. Finfoot is the main combination, Motmot changes
+failed continuation matching. These are still experimental.
+Oilbird's count and rollback check was 526198, with successful outcomes
+verified and failed attempts checked for restoration. The OuTrigger
+experiment checked 119507 full changes from Needletail's move family.
+Palisade compiled with a reference to an edge count scoped to main.
+It failed before any tests. Replace by local edge count, preserve the
+failed source and logs, and rerun independently of the 3 releases.

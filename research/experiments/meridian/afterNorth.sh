@@ -8,4 +8,4 @@ python3 $D/direct.py build >$D/directlog.txt 2>&1
 wait "$x"
 wait "$y"
 wait "$u"
-wc -lc versions/mr14.cpp
+wc -lc versions/compact/mr14.cpp

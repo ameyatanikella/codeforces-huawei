@@ -25,7 +25,10 @@ def by_panel(tags):
    common=arms if common is None else common&arms
  return control(common) if common else 'spinnaker'
 def values(sid):
- with (d/(sid+'.csv')).open()as f:return [Decimal(x['points'])for x in csv.DictReader(f)]
+ with (d/(sid+'.csv')).open()as f:
+  rows=list(csv.DictReader(f))
+ assert len(rows)==25 and {int(x['test']) for x in rows}==set(range(1,26))
+ return [Decimal(x['points'])for x in sorted(rows,key=lambda x:int(x['test']))]
 def triplet(sid,ref):
  dz=[a-b for a,b in zip(values(sid),values(ref))]
  return sum(x>0 for x in dz),sum(x<0 for x in dz),sum(x==0 for x in dz)

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 export WORKERS=${WORKERS:-4}
 unset ROUTE_TL ROUTE_RNG
 source low_power_check.sh

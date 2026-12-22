@@ -12,7 +12,7 @@ results=here.parents[1]/'results'
 ledger=results/'official_results.csv'
 # Digests of the browser listings with LF and one trailing newline. For test
 # results the three retained fields are time_ms, mem_mb and ten-place score.
-source=here.parents[2]/'versions/v39.cpp'
+source=here.parents[2]/'versions/compact/v39.cpp'
 assert sha256(source.read_bytes()).hexdigest()=='34bc21eecf8c8891ba354a078433861edba32ed13ac8d3dcc4d3680895839983'
 expected={
  'v39_g23':('402530962','912.373','5033f1138afa54dc7d4fb9245b0cd83b6a1dfbb6092bed67ffcea6950579819f'),

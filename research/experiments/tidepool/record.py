@@ -1,7 +1,7 @@
 import sys,csv,statistics,decimal
 from pathlib import Path
 sid,label=sys.argv[1:]
-source=Path('versions/'+label+'.cpp')
+source=Path('versions/compact/'+label+'.cpp')
 assert sid.isnumeric() and source.exists()
 label+='_g23'
 ledger=Path('research/results/official_results.csv')

@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 a=s.index('// Take a candidate arc')
 b=s.index('struct Drift',a)
 s=s[:a]+'''// The unfilled slot can take a piece from anywhere in the order.
@@ -76,4 +76,4 @@ s=s[:a]+'''   if(soft&&frac>.24)for(int i=0;i<3;i++)accepted+=cycleSlots(s,win,r
 '''+s[b:]
 if name=='skiffx':s=s.replace('len=1+r.range(5),path','len=1+r.range(2),path').replace('i<3;i++)accepted','i<7;i++)accepted')
 if name=='cutterx':s=s.replace('len=1+r.range(5),path','len=2+r.range(8),path').replace('1.4/invT','0.65/invT')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

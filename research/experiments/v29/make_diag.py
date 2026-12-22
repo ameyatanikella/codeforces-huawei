@@ -1,4 +1,4 @@
-with open('research/sources/solver_v27.cpp') as f:
+with open('research/sources/former_names/solver_v27.cpp') as f:
     src = f.read()
 
 diag_header = '''

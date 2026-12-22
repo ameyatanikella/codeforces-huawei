@@ -1,0 +1,10 @@
+guard4 120 jobs + 0 cached
+Done 10.72 s 0 invalid
+vs macrocheck:3+HZ=154+GAP=3+LEN=3+FROM=.12                  count    +/25    SE    W/L  med*25   min/max
+              macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  60  +0.974 0.349  37/ 22  +0.982 -0.248/+0.287
+budget23481/  macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  +1.108 0.544   7/  3  +0.982 -0.054/+0.189
+dag65037/     macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  +1.613 0.960   6/  4  +1.176 -0.144/+0.236
+high31579/    macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  +0.918 1.398   7/  3  +0.882 -0.248/+0.269
+s1217a/       macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  -0.018 0.309   4/  5  -0.033 -0.080/+0.044
+tight59133/   macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  +0.854 0.935   6/  4  +1.300 -0.120/+0.287
+traits80315/  macrocheck:1+LEN=4+HZ=146+GAP=2+FROM=.22  10  +1.370 0.690   7/  3  +1.574 -0.082/+0.192

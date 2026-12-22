@@ -1,6 +1,6 @@
 set -eu
 python3 register36.py
-cmp "$D/v36.cpp" ../../../versions/v36.cpp
+cmp "$D/v36.cpp" ../../../versions/compact/v36.cpp
 cp "$D/v0release" "$D/readable"
 python3 exact36.py tiny36 v20 v27b readable v36 v36.mock
 for v in c++17 c++20 c++23; do

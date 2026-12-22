@@ -7,11 +7,11 @@ if [ -e "bin/cf_local/runs/$tag" ]; then
  exit 2
 fi
 log=$D/$tag-screen.log
-cp versions/v38_original.cpp $D/repeat38.cpp
+cp versions/compact/v38_original.cpp $D/repeat38.cpp
 python3 - <<'PY'
 from pathlib import Path
 d=Path('research/experiments/relay')
-s=Path('versions/relay.cpp').read_text().replace('knob("SAVES",3100)','knob("SAVES",0)').replace('knob("EPOCH",4)','knob("EPOCH",0)').replace('knob("STORE",1024)','knob("STORE",0)').replace('knob("WALK",.857)','knob("WALK",.938)')
+s=Path('versions/compact/relay.cpp').read_text().replace('knob("SAVES",3100)','knob("SAVES",0)').replace('knob("EPOCH",4)','knob("EPOCH",0)').replace('knob("STORE",1024)','knob("STORE",0)').replace('knob("WALK",.857)','knob("WALK",.938)')
 for k in ['"SAVES",0','"EPOCH",0','"STORE",0','"WALK",.938']:assert k in s
 (d/'noArchive.cpp').write_text(s)
 PY

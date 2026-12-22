@@ -70,9 +70,9 @@ tail -10 "$R"/gnu23.log
 
 ```bash
 python3 "$D"/replay.py confirm > "$R"/replay.log
-cmp "$B"/release.cpp versions/v41.cpp
-cmp "$B"/release_readable.cpp research/sources/solver_v41.cpp
+cmp "$B"/release.cpp versions/compact/v41.cpp
+cmp "$B"/release_readable.cpp research/sources/unreleased/solver_v41.cpp
 shasum -a 256 -c "$R"/hashes.log
 ```
 
-The [v40 judge review](../../results/v40_analysis.md) uses the actual submission files and per-case results. To check the saved totals again, run `python3 research/experiments/v40/official.py` from the root.
+The [v40 judge review](../../results/analyses/v40_analysis.md) uses the actual submission files and per-case results. To check the saved totals again, run `python3 research/experiments/v40/official.py` from the root.

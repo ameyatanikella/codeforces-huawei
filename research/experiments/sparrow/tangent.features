@@ -1,0 +1,23 @@
+  int from=max(lo[u],0),to=hi[u],lf=lo[v],rt=hi[v];
+  for(int x:pred[u])from=max(from,s.pos[x]+1);
+  for(int x:succ[u])to=min(to,s.pos[x]-1);
+  for(int x:pred[v])lf=max(lf,s.pos[x]+1);
+  for(int x:succ[v])rt=min(rt,s.pos[x]-1);
+  int k0=j-(i<j),k1=i+(i<j);
+  int gap0=max({0,from-k0,k0-to}),gap1=max({0,lf-k1,k1-rt});
+  double rep=0;
+  for(int t=0;t<recent.count;t++)rep+=recent.next[u][t]==v;
+  rep/=max(1,recent.count);
+  int prev=s.at(i+1);
+  double keep=prev<0?0:(sv(u,prev)*s.invQG-.002*rv(u,prev)-res[u]-bid[prev])*r;
+  auto clip0=[](double a){return clamp(a,-.6,2.);};
+  double m0=clip0(pu),m1=clip0(pv);
+  double tangentInput[]={
+    value,double(v==preferred[u].front()),log(1.+count),z,reg,max(0.,reg),
+    p<0?0.:(forgone-bid[v])*r,p>=0?trust[p]/16.:0.,min(2.,fee),min(5.,di/60),
+    double(di<12),double(i>j),double(i+1==j),min(1.,.2*du),min(1.,.2*dv),
+    double(du==0||dv==0),m0,m1,min(m0,m1),max(m0,m1),place,clamp(place,0.,2.),
+    double(gap0==0),double(gap1==0),double(!gap0||!gap1),min(1.,.1*min(gap0,gap1)),
+    rep,sqrt(rep),keep,trust[u]/16.,min(3.,abs(m0-m1)),double(p<0),
+    double(abs(i-j)<4),log(1.+di),double(penV<=penU),double(!gap0&&!gap1)
+  };

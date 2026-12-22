@@ -1,0 +1,5 @@
+L equal_dunlin same route 25 same score 25 of 25 MAE 0.0 iterations 51642368
+L equal_kagu same route 25 same score 25 of 25 MAE 0.0 iterations 51642368
+M equal_dunlin same route 25 same score 25 of 25 MAE 0.0 iterations 167092224
+M equal_kagu same route 25 same score 25 of 25 MAE 0.0 iterations 167092224
+Total identical 100

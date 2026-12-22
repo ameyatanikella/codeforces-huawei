@@ -6,7 +6,7 @@ D=research/experiments/v44
 A=research/experiments/research_v20/bench_shadow_holdout
 arm=$1
 case "$arm" in
-v44) src=versions/v44.cpp; exe=cachedCompass;;
+v44) src=versions/compact/v44.cpp; exe=cachedCompass;;
 *) src=$B/$arm.cpp;exe=$arm;;
 esac
 test -f "$src" && test -x "$B/$exe"

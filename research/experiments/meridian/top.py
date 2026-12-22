@@ -22,7 +22,7 @@ def source():
   return f'{w}/{l}/{25-w-l} {sum(d):+.3f} {sum(sorted(d)[:-2]):+.3f}'
  for k in first:
   row=ids[k]
-  code=Path('versions',k+'.cpp').read_bytes()
+  code=Path('versions/compact',k+'.cpp').read_bytes()
   assert hashlib.sha256(code).hexdigest()==row[-1]
   a=scores[k];assert total(a)==R(row[2])
   d=[q-st.median(scores[m][i]for m in ref)for i,q in a.items()]

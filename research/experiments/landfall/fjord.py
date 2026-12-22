@@ -1,6 +1,6 @@
 from build import *
-eddy=Path('research/sources/solver_eddy.cpp').read_text()
-rime=Path('research/sources/solver_rime.cpp').read_text()
+eddy=Path('research/sources/former_names/solver_eddy.cpp').read_text()
+rime=Path('research/sources/former_names/solver_rime.cpp').read_text()
 pivot='   int diff=win.delta(s,m,old,reject);'
 end='   if(!(m.type==2?fourPrec'
 def combine(s):

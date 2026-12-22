@@ -3,9 +3,9 @@ from pathlib import Path
 from hashlib import sha256
 import sys
 d=Path(__file__).resolve().parent
-src=Path('research/sources/solver_v38_original.cpp').read_text()
+src=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 assert sha256(src.encode()).hexdigest()=='30079fa28fd5a097f52b5d568264dc2f1328be4afb95aa302052d83a534f0079'
-assert sha256(Path('versions/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
+assert sha256(Path('versions/compact/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
 out=Path('bin/v41_study')
 out.mkdir(exist_ok=True)
 sys.path.insert(0,str(d.parent/'v36'))

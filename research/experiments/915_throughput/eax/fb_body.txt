@@ -1,0 +1,11 @@
+double b0=instr();static Guide G;static Beam B;B.init();double bt=opt("BETA",15);vector<int> ws;{string s=getenv("WS")?getenv("WS"):"100,1000";stringstream ss(s);string x;while(getline(ss,x,','))ws.push_back(stoi(x));}
+ B.occ=opt("OCC",1);B.eps=opt("EPS",1e-4);B.hor=opt("HOR",8);B.resolveEvery=opt("RE",40);B.RR=opt("RR",1);B.RS=opt("RS",5);B.RT=opt("RTOL",3);B.soft=opt("SOFT",1);
+ vector<int> br;double best=-1;string info;double gi=0;
+ for(size_t pass=0;pass<ws.size();pass++){
+  G.mu=opt("MU",1);if(!pass){G.start(iq);G.curves(p.data());}else{G.curves(B.freeRoute.data());G.k0=-1;fill_n(G.want,N,1.);G.rescale(1/(QQ*.001+B.bestG));}
+  G.setBeta(bt);double c0=instr();G.sweep(pass?opt("R2",3):opt("R",6),opt("STEPS",12),opt("TOL",8),opt("DAMP",.6));gi+=instr()-c0;
+  vector<vector<float>> lw(N,vector<float>(N));for(int i=0;i<N;i++)for(int j=0;j<N;j++)lw[i][j]=bt*((sv(i,j)*(G.unit*.01)-.002*rv(i,j))/G.unit-1);
+  B.go(G,ws[pass],lw);char bf[200];snprintf(bf,200,"[W%d %.4f] ",ws[pass],B.best);info+=bf;if(B.best>best)best=B.best,br=B.route;if(B.freeRoute.empty())break;}
+ fprintf(stderr,"%s points %.4f %s made %.2fM tried %.2fM dups %.2fM evals %d instr total %.2e\n",string(v[1]).substr(string(v[1]).rfind('/')+1,12).c_str(),best,info.c_str(),B.made/1e6,B.tried/1e6,B.dups/1e6,G.evals,instr()-b0);
+ for(int x:br)printf("%d ",x+1);puts("");
+}

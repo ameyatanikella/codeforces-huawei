@@ -1,0 +1,7 @@
+Use the common C++ contest packaging tools with control flags fixed and measurement removed.
+pathlk01 runs the integrated sequential k-opt policy selected on the development cases, replacing
+Dunlin's final beam with longer integrated search. pathlk02 keeps the final beam with that policy,
+omitting two smaller proposal methods and a secondary budget search to fit the file limit.
+pathlk03 includes the ability to transfer alternating cycles proposed by archived paths.
+Use nine and ten independently generated N=405..500 panels, same clock and seed, and report
+the final compact programs against both Dunlin trials plus Spoonbill.

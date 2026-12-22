@@ -1,4 +1,4 @@
-src = open('research/sources/solver_v38_original.cpp').read()
+src = open('research/sources/former_names/solver_v38_original.cpp').read()
 
 def make_fast_trellis(code, M=16385, size=16300, H=65536, Hbits=16, K=32768, J=16384, Jbits=14, start=0.18, mwin=4500, cutoff=0.86, altBand=False):
     old_tr = '''struct Trellis{

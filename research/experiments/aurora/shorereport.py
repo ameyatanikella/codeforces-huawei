@@ -7,7 +7,7 @@ def read(k):
 def protocol():
  a,b=map(read,('402751221','402745480'))
  assert len(a)==len(b)==25
- v=Path('versions/gemini402751221.cpp')
+ v=Path('versions/compact/gemini402751221.cpp')
  assert hashlib.sha256(v.read_bytes()).hexdigest()=='9396edeb2ce7a476ec477e5cfe34f79292a0d6733e178b3a40592439c1c4b90e'
  with (d/'attached_vs_compass.csv').open('w',newline='')as f:
   w=csv.writer(f)

@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('../../sources/solver_v27b.cpp').read_text()
+s=Path('../../sources/former_names/solver_v27b.cpp').read_text()
 s=s.replace('int main(){','int main(int argc,char**argv){')
 n=s.index(' vector<pair<string,vector<int>>>seeds;')
 s=s[:n]+''' for(int k=1;k<argc;k++){

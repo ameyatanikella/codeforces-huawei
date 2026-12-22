@@ -1,6 +1,6 @@
 """Association of atypically short reported CPU times with scores.
-Remove an intercept per version and per test. Jackknife uncertainty by
-whole submissions and tests. This is exploratory, not a causal estimate."""
+Remove an intercept per version and per test. Cluster sandwich standard
+errors by submission and by test separately. These are associations."""
 from pathlib import Path
 import csv,math,statistics as st,sys
 d=Path(__file__).parent

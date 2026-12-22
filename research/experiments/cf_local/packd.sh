@@ -11,7 +11,7 @@ python3 -m zipfile -e "$temp/check.zip" "$temp/tree"
 cd "$temp/tree"
 python3 research/experiments/cf_local/reproduce.py inventory.json --all -j "${WORKERS:-4}"
 cd research/experiments/v36
-export D="$PWD/../../../bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$PWD/../../../bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 python3 candidatec.py --verify
 python3 send36d.py --verify
 )

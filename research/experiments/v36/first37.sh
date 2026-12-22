@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 export D="$(cd ../../.. && pwd)/bin/v36_study"
-export S=../../sources/solver_v27b.cpp
+export S=../../sources/former_names/solver_v27b.cpp
 source low_power_check.sh
 unset ROUTE_TL ROUTE_RNG
 arm=${1:-match37}

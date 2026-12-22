@@ -1,0 +1,253 @@
+case,arm,seed,points,timing
+global26fresh/p04_s04_N335.in,5,0,32.6769421197,"start 0.015 K 128 warm 0.00 it 2608640 end 1.948
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s04_N335.in,base,0,32.6837474889,start 0.016 K 128 warm 0.00 it 2622720 end 1.941
+global26fresh/p17_s05_N406.in,base,0,32.6875452536,start 0.021 K 144 warm 0.00 it 2669312 end 1.956
+global26fresh/p17_s05_N406.in,5,0,32.6758489512,"start 0.020 K 144 warm 0.00 it 2650112 end 1.966
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s04_N406.in,base,0,33.5711725533,start 0.022 K 152 warm 0.00 it 2543360 end 1.961
+global26fresh/p17_s04_N406.in,5,0,33.6005651992,"start 0.022 K 152 warm 0.00 it 2332160 end 1.958
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s03_N406.in,5,0,31.7096004389,"start 0.022 K 152 warm 0.00 it 2596096 end 1.966
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s03_N406.in,base,0,31.7000868878,start 0.021 K 152 warm 0.00 it 2683392 end 1.959
+global26fresh/p08_s00_N332.in,base,0,39.4204806285,start 0.017 K 208 warm 0.00 it 1679360 end 1.945
+global26fresh/p08_s00_N332.in,5,0,39.4228871455,"start 0.017 K 208 warm 0.00 it 1681152 end 1.948
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s01_N497.in,5,0,37.7683545731,"start 0.040 K 312 warm 0.00 it 2331648 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s01_N497.in,base,0,37.8798846079,start 0.040 K 312 warm 0.00 it 2177792 end 2.000
+global26fresh/p08_s05_N332.in,5,0,39.4216783176,"start 0.018 K 192 warm 0.00 it 1824512 end 1.948
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s05_N332.in,base,0,39.4090076704,start 0.018 K 192 warm 0.00 it 1881344 end 1.943
+global26fresh/p02_s02_N406.in,base,0,42.7523080902,start 0.023 K 168 warm 0.00 it 2578176 end 1.950
+global26fresh/p02_s02_N406.in,5,0,42.7656227709,"start 0.022 K 168 warm 0.00 it 2329600 end 1.959
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s02_N406.in,5,0,32.9865483604,"start 0.022 K 160 warm 0.00 it 2477568 end 1.973
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s02_N406.in,base,0,32.9612586932,start 0.021 K 160 warm 0.00 it 2497280 end 1.957
+global26fresh/p08_s01_N332.in,5,0,39.7178228927,"start 0.017 K 200 warm 0.00 it 1779456 end 1.953
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s01_N332.in,base,0,39.7181358093,start 0.018 K 200 warm 0.00 it 1831168 end 1.945
+global26fresh/p02_s04_N406.in,base,0,44.0859794916,start 0.022 K 184 warm 0.00 it 2185472 end 1.954
+global26fresh/p02_s04_N406.in,5,0,44.0511485802,"start 0.023 K 184 warm 0.00 it 2400768 end 1.968
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s01_N497.in,5,0,36.6126920126,"start 0.042 K 328 warm 0.00 it 2236416 end 1.998
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s01_N497.in,base,0,36.6495748296,start 0.042 K 328 warm 0.00 it 2472448 end 1.982
+global26fresh/p06_s00_N497.in,base,0,37.3757361868,start 0.040 K 328 warm 0.00 it 1962240 end 2.000
+global26fresh/p06_s00_N497.in,5,0,37.4177123406,"start 0.043 K 328 warm 0.00 it 1947904 end 1.964
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s04_N332.in,base,0,40.0385423184,start 0.019 K 208 warm 0.00 it 1892608 end 1.933
+global26fresh/p08_s04_N332.in,5,0,40.0344605652,"start 0.018 K 208 warm 0.00 it 1837568 end 1.936
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s01_N406.in,base,0,35.9830858903,start 0.022 K 160 warm 0.00 it 2831360 end 1.937
+global26fresh/p17_s01_N406.in,5,0,35.9938825648,"start 0.023 K 160 warm 0.00 it 2767616 end 1.943
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s03_N497.in,5,0,38.5468403639,"start 0.031 K 312 warm 0.00 it 3009280 end 1.965
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s03_N497.in,base,0,38.4013375130,start 0.031 K 312 warm 0.00 it 3040256 end 1.955
+global26fresh/p04_s00_N335.in,5,0,33.3268759310,"start 0.013 K 136 warm 0.00 it 3654656 end 1.935
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s00_N335.in,base,0,33.2788726168,start 0.013 K 136 warm 0.00 it 3604736 end 1.934
+global26fresh/p02_s05_N406.in,base,0,44.0278748410,start 0.017 K 192 warm 0.00 it 3795200 end 1.935
+global26fresh/p02_s05_N406.in,5,0,44.0444120628,"start 0.019 K 192 warm 0.00 it 3945984 end 1.942
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s02_N335.in,base,0,33.0713633426,start 0.013 K 136 warm 0.00 it 3557632 end 1.927
+global26fresh/p04_s02_N335.in,5,0,33.0524807809,"start 0.013 K 136 warm 0.00 it 3650304 end 1.938
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s01_N497.in,base,0,41.5475825967,start 0.030 K 304 warm 0.00 it 3140608 end 1.965
+global26fresh/p06_s01_N497.in,5,0,41.5571903124,"start 0.031 K 304 warm 0.00 it 3045888 end 1.979
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s04_N497.in,5,0,38.7680718920,"start 0.031 K 312 warm 0.00 it 3164672 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s04_N497.in,base,0,38.8357698142,start 0.031 K 312 warm 0.00 it 3130624 end 1.989
+global26fresh/p10_s02_N497.in,5,0,37.4266748912,"start 0.032 K 304 warm 0.00 it 3693824 end 1.998
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s02_N497.in,base,0,37.4142678713,start 0.030 K 304 warm 0.00 it 3530496 end 1.975
+global26fresh/p02_s00_N406.in,base,0,43.3455428959,start 0.018 K 184 warm 0.00 it 3687168 end 1.941
+global26fresh/p02_s00_N406.in,5,0,43.2700982230,"start 0.018 K 184 warm 0.00 it 3621888 end 1.945
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s01_N335.in,5,0,33.1833934884,"start 0.012 K 128 warm 0.00 it 3776768 end 1.931
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s01_N335.in,base,0,33.1924058709,start 0.012 K 128 warm 0.00 it 3850240 end 1.927
+global26fresh/p04_s03_N335.in,5,0,33.1303682385,"start 0.013 K 136 warm 0.00 it 3677952 end 1.933
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s03_N335.in,base,0,33.1184885793,start 0.011 K 136 warm 0.00 it 3862784 end 1.932
+global26fresh/p23_s02_N497.in,base,0,35.4976186102,start 0.033 K 360 warm 0.00 it 3780096 end 1.951
+global26fresh/p23_s02_N497.in,5,0,35.6888874612,"start 0.033 K 360 warm 0.00 it 3541248 end 1.957
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s03_N406.in,5,0,43.6550434838,"start 0.018 K 184 warm 0.00 it 3325184 end 1.944
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s03_N406.in,base,0,43.6322677866,start 0.018 K 184 warm 0.00 it 3507712 end 1.935
+global26fresh/p10_s04_N497.in,5,0,37.7117886357,"start 0.029 K 320 warm 0.00 it 3459584 end 1.982
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s04_N497.in,base,0,37.8179590025,start 0.032 K 320 warm 0.00 it 3387904 end 1.983
+global26fresh/p06_s05_N497.in,base,0,37.7256109087,start 0.031 K 320 warm 0.00 it 2948608 end 1.970
+global26fresh/p06_s05_N497.in,5,0,37.7515511481,"start 0.031 K 320 warm 0.00 it 2902784 end 1.964
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s04_N497.in,base,0,36.7961927876,start 0.031 K 296 warm 0.00 it 3402496 end 1.965
+global26fresh/p23_s04_N497.in,5,0,36.6930673204,"start 0.028 K 296 warm 0.00 it 3436288 end 1.970
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s00_N497.in,base,0,43.7338988543,start 0.031 K 336 warm 0.00 it 3162368 end 1.965
+global26fresh/p23_s00_N497.in,5,0,43.6516600688,"start 0.029 K 336 warm 0.00 it 3264256 end 1.983
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s05_N497.in,5,0,36.3807482929,"start 0.029 K 352 warm 0.00 it 3046144 end 1.964
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s05_N497.in,base,0,36.3278990527,start 0.029 K 352 warm 0.00 it 3195904 end 1.959
+global26fresh/p10_s03_N497.in,5,0,38.0076596220,"start 0.030 K 312 warm 0.00 it 2617856 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s03_N497.in,base,0,37.9937985301,start 0.037 K 312 warm 0.00 it 2765312 end 1.989
+global26fresh/p23_s03_N497.in,5,0,37.8643422105,"start 0.037 K 352 warm 0.00 it 3137280 end 1.984
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s03_N497.in,base,0,38.0296197064,start 0.037 K 352 warm 0.00 it 3201536 end 1.959
+global26fresh/p04_s05_N335.in,5,0,33.9577602364,"start 0.014 K 144 warm 0.00 it 3197184 end 1.934
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s05_N335.in,base,0,33.8536524339,start 0.013 K 144 warm 0.00 it 3325696 end 1.933
+global26fresh/p08_s02_N332.in,5,0,40.1180460416,"start 0.015 K 184 warm 0.00 it 2172672 end 1.944
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s02_N332.in,base,0,40.1202990219,start 0.014 K 184 warm 0.00 it 2113024 end 1.939
+global26fresh/p10_s05_N497.in,5,0,37.6860811031,"start 0.031 K 304 warm 0.00 it 2853632 end 1.988
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s05_N497.in,base,0,37.7418705415,start 0.031 K 304 warm 0.00 it 2701056 end 1.973
+global26fresh/p10_s00_N497.in,5,0,37.3867433222,"start 0.030 K 296 warm 0.00 it 3057408 end 1.986
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s00_N497.in,base,0,37.5205256596,start 0.034 K 296 warm 0.00 it 3546880 end 1.977
+global26fresh/p06_s02_N497.in,5,0,38.3326495307,"start 0.032 K 312 warm 0.00 it 2961664 end 1.967
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s02_N497.in,base,0,38.3320997268,start 0.032 K 312 warm 0.00 it 2834944 end 1.955
+global26fresh/p02_s01_N406.in,5,0,43.9718522489,"start 0.019 K 168 warm 0.00 it 3575296 end 1.940
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s01_N406.in,base,0,43.9451879607,start 0.018 K 168 warm 0.00 it 3635712 end 1.933
+global26fresh/p17_s00_N406.in,base,0,34.5215100879,start 0.016 K 160 warm 0.00 it 3613440 end 1.937
+global26fresh/p17_s00_N406.in,5,0,34.5270593823,"start 0.016 K 160 warm 0.00 it 3717120 end 1.939
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s03_N332.in,5,0,39.1869451855,"start 0.013 K 192 warm 0.00 it 2423552 end 1.937
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s03_N332.in,base,0,39.1937037606,start 0.013 K 192 warm 0.00 it 2369280 end 1.930
+global26fresh/p08_s04_N332.in,base,1,40.0317428100,start 0.013 K 208 warm 0.00 it 2561024 end 1.934
+global26fresh/p08_s04_N332.in,5,1,40.0397333591,"start 0.014 K 208 warm 0.00 it 2441984 end 1.936
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s03_N332.in,5,1,39.1884303575,"start 0.013 K 192 warm 0.00 it 2490624 end 1.934
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s03_N332.in,base,1,39.1943600295,start 0.013 K 192 warm 0.00 it 2329600 end 1.931
+global26fresh/p23_s01_N497.in,5,1,36.8002930837,"start 0.031 K 328 warm 0.00 it 4102144 end 1.966
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s01_N497.in,base,1,36.6778979339,start 0.029 K 328 warm 0.00 it 3820288 end 1.952
+global26fresh/p17_s00_N406.in,5,1,34.5233675123,"start 0.018 K 160 warm 0.00 it 3693568 end 1.943
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s00_N406.in,base,1,34.5436586125,start 0.017 K 160 warm 0.00 it 3920384 end 1.938
+global26fresh/p10_s00_N497.in,5,1,37.4377782127,"start 0.028 K 296 warm 0.00 it 3567616 end 1.997
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s00_N497.in,base,1,37.5204359785,start 0.028 K 296 warm 0.00 it 3670272 end 1.986
+global26fresh/p10_s03_N497.in,base,1,37.9804286385,start 0.028 K 312 warm 0.00 it 3325696 end 1.985
+global26fresh/p10_s03_N497.in,5,1,37.9988714496,"start 0.031 K 312 warm 0.00 it 3334400 end 1.997
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s01_N335.in,5,1,33.1412976819,"start 0.012 K 128 warm 0.00 it 3753216 end 1.931
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s01_N335.in,base,1,33.1517419998,start 0.012 K 128 warm 0.00 it 3873536 end 1.925
+global26fresh/p02_s03_N406.in,base,1,43.6633897790,start 0.018 K 184 warm 0.00 it 3313408 end 1.937
+global26fresh/p02_s03_N406.in,5,1,43.6506537605,"start 0.018 K 184 warm 0.00 it 3406080 end 1.937
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s05_N497.in,base,1,37.7000449721,start 0.029 K 320 warm 0.00 it 2908416 end 1.961
+global26fresh/p06_s05_N497.in,5,1,37.6835934332,"start 0.028 K 320 warm 0.00 it 2943488 end 1.970
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s01_N332.in,base,1,39.7270010533,start 0.013 K 200 warm 0.00 it 2538240 end 1.942
+global26fresh/p08_s01_N332.in,5,1,39.6770731276,"start 0.013 K 200 warm 0.00 it 2482176 end 1.944
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s05_N406.in,5,1,32.7678440054,"start 0.016 K 144 warm 0.00 it 3603968 end 1.943
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s05_N406.in,base,1,32.7143820729,start 0.019 K 144 warm 0.00 it 3715840 end 1.935
+global26fresh/p17_s04_N406.in,base,1,33.5835999044,start 0.018 K 152 warm 0.00 it 3637504 end 1.939
+global26fresh/p17_s04_N406.in,5,1,33.6446866073,"start 0.018 K 152 warm 0.00 it 3732224 end 1.942
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s02_N406.in,base,1,42.8034287494,start 0.018 K 168 warm 0.00 it 3801344 end 1.934
+global26fresh/p02_s02_N406.in,5,1,42.7443701673,"start 0.018 K 168 warm 0.00 it 3866880 end 1.942
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s05_N497.in,base,1,36.4151988741,start 0.032 K 352 warm 0.00 it 3646976 end 1.961
+global26fresh/p23_s05_N497.in,5,1,36.2353445502,"start 0.032 K 352 warm 0.00 it 3552768 end 1.960
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s02_N497.in,5,1,35.5888811896,"start 0.030 K 360 warm 0.00 it 3519232 end 1.987
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s02_N497.in,base,1,35.7168517890,start 0.031 K 360 warm 0.00 it 3657728 end 1.997
+global26fresh/p17_s02_N406.in,5,1,32.9762302640,"start 0.016 K 160 warm 0.00 it 3469056 end 1.961
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s02_N406.in,base,1,32.9934763717,start 0.023 K 160 warm 0.00 it 2687232 end 1.960
+global26fresh/p10_s05_N497.in,5,1,37.7791792648,"start 0.039 K 304 warm 0.00 it 2178048 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s05_N497.in,base,1,37.6680161673,start 0.041 K 304 warm 0.00 it 2361088 end 1.991
+global26fresh/p08_s05_N332.in,5,1,39.4257899641,"start 0.017 K 192 warm 0.00 it 1852160 end 1.953
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s05_N332.in,base,1,39.4402021223,start 0.016 K 192 warm 0.00 it 1811968 end 1.946
+global26fresh/p06_s02_N497.in,base,1,38.4025767499,start 0.039 K 312 warm 0.00 it 1839872 end 1.993
+global26fresh/p06_s02_N497.in,5,1,38.3682107831,"start 0.044 K 312 warm 0.00 it 1595392 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s03_N335.in,base,1,33.1108418616,start 0.016 K 136 warm 0.00 it 2261248 end 1.939
+global26fresh/p04_s03_N335.in,5,1,33.0915156950,"start 0.016 K 136 warm 0.00 it 2331392 end 1.946
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s04_N497.in,base,1,38.7961393357,start 0.047 K 312 warm 0.00 it 1659648 end 2.000
+global26fresh/p06_s04_N497.in,5,1,38.8017501432,"start 0.042 K 312 warm 0.00 it 1763072 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s04_N497.in,5,1,36.5717655009,"start 0.041 K 296 warm 0.00 it 2156544 end 1.998
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s04_N497.in,base,1,36.7387229576,start 0.039 K 296 warm 0.00 it 2108416 end 1.990
+global26fresh/p17_s03_N406.in,5,1,31.6608423959,"start 0.022 K 152 warm 0.00 it 2493440 end 1.971
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s03_N406.in,base,1,31.6604170055,start 0.021 K 152 warm 0.00 it 2429696 end 1.956
+global26fresh/p06_s03_N497.in,5,1,38.5307365988,"start 0.044 K 312 warm 0.00 it 1677568 end 1.994
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s03_N497.in,base,1,38.4292226644,start 0.043 K 312 warm 0.00 it 1648896 end 1.976
+global26fresh/p17_s01_N406.in,5,1,35.9478159141,"start 0.023 K 160 warm 0.00 it 2537728 end 1.968
+ attempts 960 gains 0 jumps 0"
+global26fresh/p17_s01_N406.in,base,1,35.9591761618,start 0.024 K 160 warm 0.00 it 2493952 end 1.960
+global26fresh/p10_s04_N497.in,base,1,37.7458494305,start 0.041 K 320 warm 0.00 it 2190592 end 2.000
+global26fresh/p10_s04_N497.in,5,1,37.7928827432,"start 0.041 K 320 warm 0.00 it 2046208 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s04_N406.in,base,1,44.0760352407,start 0.023 K 184 warm 0.00 it 2421504 end 1.957
+global26fresh/p02_s04_N406.in,5,1,44.0477851829,"start 0.023 K 184 warm 0.00 it 2425600 end 1.967
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s01_N406.in,5,1,43.9432527352,"start 0.023 K 168 warm 0.00 it 2311424 end 1.960
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s01_N406.in,base,1,43.9475571491,start 0.022 K 168 warm 0.00 it 2327808 end 1.955
+global26fresh/p06_s00_N497.in,5,1,37.4325810720,"start 0.043 K 328 warm 0.00 it 1614080 end 1.986
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s00_N497.in,base,1,37.3688707794,start 0.042 K 328 warm 0.00 it 1678592 end 1.985
+global26fresh/p04_s02_N335.in,base,1,33.0713633426,start 0.016 K 136 warm 0.00 it 2328320 end 1.938
+global26fresh/p04_s02_N335.in,5,1,33.0543354420,"start 0.016 K 136 warm 0.00 it 2327296 end 1.951
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s05_N406.in,base,1,44.0150810157,start 0.023 K 192 warm 0.00 it 2277632 end 1.955
+global26fresh/p02_s05_N406.in,5,1,44.0142627292,"start 0.024 K 192 warm 0.00 it 2311168 end 1.961
+ attempts 960 gains 0 jumps 0"
+global26fresh/p06_s01_N497.in,base,1,41.5401987978,start 0.041 K 304 warm 0.00 it 1827840 end 2.000
+global26fresh/p06_s01_N497.in,5,1,41.5357250578,"start 0.045 K 304 warm 0.00 it 1664000 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s02_N332.in,5,1,40.1266888244,"start 0.018 K 184 warm 0.00 it 1497344 end 1.953
+ attempts 960 gains 0 jumps 0"
+global26fresh/p08_s02_N332.in,base,1,40.1229352947,start 0.018 K 184 warm 0.00 it 1577984 end 1.949
+global26fresh/p04_s00_N335.in,5,1,33.3099454179,"start 0.016 K 136 warm 0.00 it 2525184 end 1.949
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s00_N335.in,base,1,33.3092146740,start 0.017 K 136 warm 0.00 it 2449664 end 1.943
+global26fresh/p10_s02_N497.in,5,1,37.3876473748,"start 0.041 K 304 warm 0.00 it 2190848 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s02_N497.in,base,1,37.4125455650,start 0.042 K 304 warm 0.00 it 2150912 end 2.000
+global26fresh/p04_s04_N335.in,5,1,32.7264197755,"start 0.015 K 128 warm 0.00 it 2501120 end 1.949
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s04_N335.in,base,1,32.6143179169,start 0.016 K 128 warm 0.00 it 2376192 end 1.950
+global26fresh/p08_s00_N332.in,base,1,39.4246514207,start 0.019 K 208 warm 0.00 it 1493504 end 1.944
+global26fresh/p08_s00_N332.in,5,1,39.4088678863,"start 0.019 K 208 warm 0.00 it 1516544 end 1.949
+ attempts 960 gains 0 jumps 0"
+global26fresh/p10_s01_N497.in,base,1,37.8188692061,start 0.042 K 312 warm 0.00 it 1974016 end 2.000
+global26fresh/p10_s01_N497.in,5,1,37.8479200137,"start 0.040 K 312 warm 0.00 it 2030336 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p02_s00_N406.in,base,1,43.3565452521,start 0.025 K 184 warm 0.00 it 2036736 end 1.963
+global26fresh/p02_s00_N406.in,5,1,43.3531207548,"start 0.024 K 184 warm 0.00 it 2157824 end 1.964
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s03_N497.in,base,1,37.7939446355,start 0.048 K 352 warm 0.00 it 1963776 end 1.990
+global26fresh/p23_s03_N497.in,5,1,37.9860425333,"start 0.049 K 352 warm 0.00 it 2043392 end 2.000
+ attempts 960 gains 0 jumps 0"
+global26fresh/p23_s00_N497.in,base,1,43.6821482842,start 0.048 K 336 warm 0.00 it 2145024 end 1.986
+global26fresh/p23_s00_N497.in,5,1,43.7105743506,"start 0.050 K 336 warm 0.00 it 2197760 end 1.996
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s05_N335.in,5,1,33.9136762370,"start 0.016 K 144 warm 0.00 it 2297600 end 1.944
+ attempts 960 gains 0 jumps 0"
+global26fresh/p04_s05_N335.in,base,1,33.9459897390,start 0.017 K 144 warm 0.00 it 2530560 end 1.940

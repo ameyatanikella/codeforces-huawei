@@ -1,0 +1,30 @@
+{
+ "arm": "pathlk47",
+ "created": "2026-12-21T14:29:23.785267+00:00",
+ "status_at_creation": "reconstructed from panels done before submission",
+ "source": "4e0303d6136727609bce3aee526f82fc1844cfe60e2eded5ed235e05ec03b9ff",
+ "panels": {
+  "lkgather_a": {
+   "index": "c41bac0d7642c69c692dbe2621bccfe35f5dc59ff51623bc4a74ba0369ac1b33",
+   "table": "50fcdd734f6fa3adb83ca5f705bc2535f87e512a080926305d3b387cfa55fb24"
+  },
+  "lkconveyor_a": {
+   "index": "66c0ffa57489b195d03e4b8380797ee0bfabac8ff50b38d20cf21b12ffa0a3d0",
+   "table": "7dfdffaae58157b7a3a407f048a004aeb7fb262b04d2e10e9b350749ab85d788"
+  }
+ },
+ "estimate": {
+  "points": 0.13267759966665396,
+  "scaled": 0.20376917854264276,
+  "vote": 0.19333333333333333,
+  "dunlin": 0.20829711034998155,
+  "spoonbill": 0.050057389499986726,
+  "grouped": 0.13967829914999363,
+  "families": 50,
+  "inputs": 50,
+  "se": 0.0710767926766004,
+  "drop": 0.08645310127602884,
+  "positive": 27,
+  "negative": 17
+ }
+}

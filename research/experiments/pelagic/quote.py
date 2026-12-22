@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('  int k=count++;','''  // Quote a complete rotation for this arc, including the two
   // replacement joints. Retain the placement in the proposal table.
   if(i+1!=j&&i!=j){
@@ -36,4 +36,4 @@ s=s.replace(' int mn=i<j?', ''' if((e>>18)&&(a>>40&3)&&(a>>53&1))gap=e>>18;
 if name=='chartx':s=s.replace('n<=4;n++){\n     int k=h?', 'n<=2;n++){\n     int k=h?').replace('1.2*clamp(top','.6*clamp(top')
 if name=='mapx':s=s.replace('1.2*clamp(top','2.7*clamp(top').replace('&&(a>>53&1)','').replace('&&(r>>53&1)','')
 assert s.count('Quote a complete')==1
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

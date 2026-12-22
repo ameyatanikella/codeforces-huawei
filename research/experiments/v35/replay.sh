@@ -3,11 +3,11 @@ set -euo pipefail
 # Run from the project root or extracted archive. Use a fresh directory for a replay.
 cd "$(dirname "$0")"
 : "${D:=$(mktemp -d /tmp/routing-v35.XXXXXXXX)}"
-export D S=../../sources/solver_v27b.cpp
+export D S=../../sources/former_names/solver_v27b.cpp
 export BINDIR="$D"
 mkdir -p "$D" ../../../bin
 g++ --version
-for v in v20 v27b; do g++ -O3 -march=native -std=c++20 -Wall "../../../versions/$v.cpp" -o "$D/$v"; done
+for v in v20 v27b; do g++ -O3 -march=native -std=c++20 -Wall "../../../versions/compact/$v.cpp" -o "$D/$v"; done
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$D/score"
 bash release.sh
 bash release_b.sh

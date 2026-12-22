@@ -2,7 +2,7 @@
 # Build the fixed compact program and verify the surrounding route machinery.
 set -euo pipefail
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 source low_power_check.sh
 unset ROUTE_TL ROUTE_RNG
 name=${1:?candidate}

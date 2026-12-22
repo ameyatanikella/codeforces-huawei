@@ -1,3 +1,6 @@
+#if defined(__GNUC__) && !defined(__clang__)
+#pragma GCC optimize("O3")
+#endif
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -1516,36 +1519,17 @@ static bool heatBath(const State&s,RNG&r,Move&m,double invT,double price,double 
 // Rank the incoming alternatives by their contribution after charging the
 // price of the origin. The current order supplies the outgoing alternatives.
 static int invK,invQ[505][12],nr[505];
-static double scal;static int inPool[505][24],poolN[505];
-static double localWeight,localCost,localRange;
-static void refreshIncoming(const State&s,int v){
- int j=s.pos[v],n=0;double rank[6];
- for(int h=0;h<poolN[v];h++){
-  int u=inPool[v][h],i=s.pos[u];
-  if(i+1==j)continue;
-  int l=min(i+1,j),r=max(i+1,j),dir=i<j?1:-1;
-  ll om=(s.PO[r]-s.PO[l])*dir,pm=(s.PP[r]-s.PP[l])*dir;
-  ll cv=O[v]*pm-PIN[v]*om,cu=om*PIN[u]-pm*O[u];
-  double pv=cv*INV_B+scal*.22*WindowPenalty::distance(v,i+(i<j));
-  double pu=cu*INV_B+scal*.22*WindowPenalty::distance(u,j-(i<j));
-  double x=weight[u][v]-alpha*res[u]-localWeight*(localCost*clamp(min(pu,pv),-scal,2*scal)+localRange*scal*(r-l)/N);
-  int t=min(n,5);if(n==6&&x<=rank[5])continue;
-  while(t&&x>rank[t-1])rank[t]=rank[t-1],invQ[v][t]=invQ[v][t-1],t--;
-  rank[t]=x;invQ[v][t]=u;n=min(6,n+1);
- }
- nr[v]=n;
-}
 static void prepareIncoming(){
  for(int v=0;v<N;v++){
-  int n=0;double rank[24];
+  int n=0;double rank[12];
   for(int u=0;u<N;u++){
    if(weight[u][v]<-1e6)continue;
-   double x=weight[u][v]-alpha*res[u];int t=min(23,n);
-   if(n==24&&x<=rank[23])continue;
-   while(t&&x>rank[t-1])rank[t]=rank[t-1],inPool[v][t]=inPool[v][t-1],t--;
-   rank[t]=x;inPool[v][t]=u;n=min(24,n+1);
+   double x=weight[u][v]-alpha*res[u];int t=min(11,n);
+   if(n==12&&x<=rank[11])continue;
+   while(t&&x>rank[t-1])rank[t]=rank[t-1],invQ[v][t]=invQ[v][t-1],t--;
+   rank[t]=x;invQ[v][t]=u;n=min(12,n+1);
   }
-  poolN[v]=n;nr[v]=min(n,12);copy_n(inPool[v],nr[v],invQ[v]);
+  nr[v]=n;
  }
 }
 // Each recursion level applies one rotation and opens its weakest new
@@ -1555,7 +1539,7 @@ static void prepareIncoming(){
 static int layers;
 static double origin,extension,recovery;
 
-static double weightR,limitR,pruneR;
+static double weightR,limitR,pruneR,scal;
 static array<ll,3> oldKey[24];
 static int prevDepth;
 
@@ -1566,6 +1550,12 @@ static int tick,timeoutR;
 static double caution;
 static int dead[505][505];
 
+
+// Several attempts can open the same link within a single batch.
+// Age failures in units of 1024 proposals. A random bypass permits
+// retries when the two blocks have changed length or direction.
+static int skipped[505][505];
+static bool roomy;
 static int nextK,stepK;
 
 static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
@@ -1602,7 +1592,9 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  oldKey[depth]={s.cost,s.Gi,s.Ei};
 
  auto no=[](int){return false;};
- int v=w.delta(s,m,old,no);
+ int v=w.delta(s,m,old,[&](int z){
+  return roomy&&room-z*pressure<-.4*scal-1.4*extension;
+ });
  if(v==w.forbidden)return false;
  turn(s,w,m,v);room-=v*pressure;
  int cuts[3]={m.a,m.a+m.c+1-m.b,m.c+1};
@@ -1701,6 +1693,136 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  turn(s,w,inv,-v);return false;
 }
 
+// Track connections that persist across evenly spaced snapshots.
+struct Survival{
+ int seen=0,n[505],last[505];
+ void update(const State&s){
+  ++seen;
+  for(int k=0;k<N;k++){
+   int u=s.p[k],v=s.at(k+1);
+   if(n[u]&&last[u]==v)n[u]++;
+   else n[u]=1,last[u]=v;
+  }
+ }
+ double strength(int a,int b)const{
+  return n[a]&&last[a]==b?min(1.,double(n[a])/max(seen,1)):0.;
+ }
+} memory0;
+
+// A trellis of order ideals seen at different times along one trajectory.
+// Store only candidate prefix membership at each cardinality. A new arc
+// is admitted if it grows one such ideal into another by exactly one job.
+struct Trellis{
+ using U64=uint64_t;
+ static constexpr int M=3841,H=8192,K=12288,J=4096;
+ struct Arc{short v,prev;};
+ struct Front{int tail,next;double score;};
+ struct Set{U64 key;int head;ll tokens;U64 sig;};
+ struct Map{
+  Set cells[M+1];int count=0;
+  int row[H]={};
+  int16_t first[4][J],next[4][M+1];
+  void init(){count=0;memset(row,0,sizeof(row));memset(first,0,sizeof first);}
+  int slot(U64 x){
+   unsigned g=(x*0x9e3779b97f4a7c15ull)>>(64-13);
+   while(row[g]&&cells[row[g]].key!=x)g=(g+1)&(H-1);
+   return g;
+  }
+  int add(U64 x,U64 sig=0){
+   int&i=row[slot(x)];
+   if(!i){
+    i=++count;cells[i]={x,-1,0,sig};
+    for(int b=0;b<4;b++){
+     auto &w=first[b][(sig>>(b*12))&(J-1)];
+     next[b][i]=w;w=i;
+    }
+   }
+   return i;
+  }
+ } tables[2];
+ Front line[2][K];
+ Arc choice[505][K];
+ int16_t p[M][505];
+ U64 key[512],bits[M],tag[505],trace[M];
+ // For a one-element difference, one of four hashes is invariant.
+ // Its bucket generates all possible arrivals for that element's
+ // group. The full signature checks them before the DP relaxation.
+ int n=0;
+ int size=3840;
+ double start=0.283,next=start;
+
+ Trellis(){RNG r(93979);
+  for(int z=0;z<512;z++){
+   key[z]=(r.next()&~511ull)|z;
+   if(z<505)tag[z]=r.next()&~(U64(J-1)<<((z&3)*12));
+  }
+ }
+ void save(const State&s,double frac){
+  if(frac<next||n>=size||n>=M-1)return;
+  copy_n(s.p.data(),N,p[n++]);
+  next+=(.985-start)/size;
+ }
+ void solve(State&s,double stop,int offset=0){
+  copy_n(s.p.data(),N,p[n]);int r=n+1-offset;
+  fill_n(bits,r,0);fill_n(trace,r,0);
+  Map*x=tables,*y=tables+1;
+  Front*u=line[0],*v=line[1];x->init();
+  x->cells[x->add(0)].head=0;u[0]={N,-1,0};
+  double slope=s.invQG*.001;
+  double best=1e-12;int end=-1,idx=-1;
+  double carry=0;
+  auto w=[&](int a,int b){uint32_t h=junction[a][b];return (h&524287)*slope-(h>>19)*.000002;};
+  int by[M];
+  for(int k=0;k<N;k++){
+   if(!(k&3)&&elapsed()>stop)break;
+   y->init();
+   for(int j=0;j<r;j++){
+    int v=p[j+offset][k];bits[j]^=key[v];
+    trace[j]^=tag[v];by[j]=y->add(bits[j],trace[j]);
+   }
+
+   int q=0;
+   int ref=s.p[k],prior=k?s.p[k-1]:N;
+   carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;
+   for(int h=1;h<=x->count;h++){
+    Set&from=x->cells[h];if(from.head<0)continue;
+
+    for(int b=0;b<4;b++)for(int t=y->first[b][(from.sig>>(12*b))&(J-1)];t;t=y->next[b][t]){
+
+     U64 diff=from.key^y->cells[t].key;int z=diff&511;
+     if((z&3)!=b||z>=N||diff!=key[z]||lo[z]>k||hi[z]<k)continue;
+     double val=-1e30;int arg=0;
+     for(int i=from.head;i>=0;i=u[i].next){
+      double f=u[i].score+w(u[i].tail,z);
+      if(f>val)val=f,arg=i;
+     }
+     val-=from.tokens*PIN[z]*INV_B;
+     Set&to=y->cells[t];to.tokens=from.tokens+O[z];
+     if(q>=K)continue;
+     choice[k][q]={(short)z,(short)arg};v[q]={z,to.head,val};to.head=q;
+     if(t==by[r-1]){
+      int last=k+1<N?s.p[k+1]:N;
+      double f=val-carry+w(z,last)-w(ref,last);
+      if(f>best)best=f,end=k,idx=q;
+     }
+     ++q;
+    }
+   }
+   if(!q)break;
+   swap(u,v);swap(x,y);
+  }
+  if(end<0)return;
+  auto ans=s.p;
+  for(int k=end;k>=0;k--){auto a=choice[k][idx];idx=a.prev;ans[k]=a.v;}
+  if(validOrder(ans)&&fullCost(ans)<=B&&scoreF(ans)>s.F()+1e-12)s.init(ans),offerBest(s);
+ }
+};
+
+static Trellis net;
+// Collect order ideals during a single walk. Measure both accepted
+// transitions and the number of distinct changed successors per batch.
+// A sample tracks novelty among actual successor changes. The one-way
+// transition expands the neighborhood when turnover ceases to add options.
 struct Flow{
  uint64_t known[505][8]={};
  int16_t prev[505]={},place[505]={};
@@ -1845,7 +1967,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;recovery=2.18;
- nextK=atoi(envs("NK","30"));stepK=atoi(envs("SK","5"));origin=.34;
+ nextK=30;stepK=5;origin=.34;
 
  const double grantW=0.76,gateW=1,radiusW=1.5;
  const int freq=8;
@@ -1853,7 +1975,6 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  caution=.6;timeoutR=17;
  const double lose=2.52;
  invK=stepK;
- localWeight=atof(envs("WT","1"));localCost=atof(envs("LC",".65"));localRange=atof(envs("LR",".8"));
  if(invK&&N>=50)prepareIncoming();
  double fraction=0;
  const double ramp=lose*1.875,pivot=.018;
@@ -1909,7 +2030,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  }
  ;
  // Try the most recent prefix sets while the walk can still build on a gain.
- double nextMerge=.625;
+ double nextMerge=roomy?.785:.625;
  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
  for(;;iters++){
   if((iters&255)==0){
@@ -1919,7 +2040,26 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
    double frac=(t-start)*invDur;fraction=frac;
    if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
        &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
+   if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
    if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
+   if(mainPass&&shortlist)net.save(s,frac);
+   if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
+    nextMerge+=roomy?.135:.085;
+    State b=BEST;
+    double f=BEST_F;
+    net.solve(b,deadline,max(0,net.n-960));
+    // Keep any better legal answer. Only restart from it if it
+    // also beats the current walk under the current search prices.
+    if(BEST_F>f+1e-12&&BEST_F-s.F()+pressure*win.total>(price-1)*(BEST.cost-s.cost)*INV_B){
+     s=BEST;
+     if(soft){
+      // The incumbent is legal. No prefix charge survives this replacement.
+      win.total=0;
+      win.init(s);
+     }
+    }
+   }
+   if(roomy){invK=stepK=frac<.52?4:5;nextK=stepK*6;}
    if(N>=20&&(iters&16383)==0){
     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
      BESTV[a]=-1e9;
@@ -1943,7 +2083,6 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
 
     if((iters&511)==0){
      int u=int((iters>>8)%N);
-     if(localWeight){refreshIncoming(s,u);refreshIncoming(s,(u+1)%N);}
      rerank(s,u);
      rerank(s,(u+1)%N);pairCuts(s,u);pairCuts(s,(u+1)%N);fillQ(u,shortlist);fillQ((u+1)%N,shortlist);
     }
@@ -2017,11 +2156,13 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
      double opt=max({loss(m.a-1,m.b),loss(m.c,m.a),loss(m.b-1,m.c+1)});
      grant=gateW*grant+grantW*opt;
     }
-    if(d+grant>bump&&precedenceBlock(s,m)){
+    if(d+grant*(roomy?.78:1.)>bump&&precedenceBlock(s,m)){
+     int x=s.p[m.a],y=s.p[m.c];
+     if(roomy&&tick-skipped[x][y]<4&&((rng.s>>23)&7))return;
      prevDepth=fraction>=origin?layers:0;
      if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
       ++accepted;if(!win.total)offerBest(s);
-     }
+     }else if(roomy)skipped[x][y]=tick;
     }
    };
    if(d+coin+pressure*old<=0){rescue(0);continue;}
@@ -2052,6 +2193,287 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  offerBest(s);
  BADN=0;
 }
+// A beam over arbitrary ordered prefixes of up to 126 variable-size pieces.
+// For reverse sweeps, reverse the piece list, transpose the connections,
+// and exchange output tokens and input price in the pair bill.
+
+static uint16_t netEdgeFreq[505][505];
+static int netEdgeTotal=0;
+static void buildNetEdges(){
+ if(!net.n){netEdgeTotal=0;return;}
+ for(int i=0;i<N;++i)memset(netEdgeFreq[i],0,sizeof(uint16_t)*N);
+ for(int r=0;r<net.n;++r){
+  const int16_t*row=net.p[r];
+  for(int k=0;k+1<N;++k)netEdgeFreq[row[k]][row[k+1]]++;
+ }
+ netEdgeTotal=net.n;
+}
+static inline double netStrength(int a,int b){
+ if(a<0||b<0||a>=N||b>=N||!netEdgeTotal)return 0.0;
+ return min(1.0,double(netEdgeFreq[a][b])/netEdgeTotal);
+}
+
+struct Band{
+ using U64=uint64_t;
+ struct Mask{
+  U64 a,b;
+  Mask operator&(Mask x)const{return {a&x.a,b&x.b};}
+  Mask operator|(Mask x)const{return {a|x.a,b|x.b};}
+  void mark(int k){(k<64?a:b)|=1ULL<<(k&63);}
+  void del(int k){(k<64?a:b)&=~(1ULL<<(k&63));}
+  int first()const{return a?__builtin_ctzll(a):64+__builtin_ctzll(b);}
+  int pop(){if(a){int i=__builtin_ctzll(a);a&=a-1;return i;}int i=__builtin_ctzll(b)+64;b&=b-1;return i;}
+  bool has(int k)const{return ((k<64?a:b)>>(k&63))&1;}
+  int count()const{return __builtin_popcountll(a)+__builtin_popcountll(b);}
+  operator bool()const{return a||b;}
+ };
+ static Mask prefix(int i){
+  return {i<64?(1ULL<<i)-1:~0ULL,i<=64?0ULL:(1ULL<<(i-64))-1};
+ }
+ static constexpr int M=128,H=1<<16,W=1024,K=24;
+ struct Job{
+  int at,to,early,late,from,last,len,deadline;
+  ll o,p;
+  Mask pred,pref;
+ };
+ struct Line{
+  Mask rem,due;int tm,last;unsigned hash;double value;
+ };
+ struct Ed{double raw,f;unsigned code;int src;short job;};
+ struct Back{short father,job;};
+ int width=244,degree=15,span=112,cap=6;
+
+ double fee=0.188,noise=.044,alpha0=.24,disp=.12;
+ int cutbin[W*(K+8)];
+ double margin=.11,bins=126;
+
+ double noise0[4096];
+ double wobble=.1,mix=1.37,chance=0.81,grip=1;
+
+ int brk[505]={};
+ int tries=5,land=2;
+ double breadth=1.04,capRange=.6,wide=1.4;
+ pair<int,int> select(const State&s,RNG&rng){
+  int n=min({N,126,span/2+rng.range(span)});
+  if(rng.uni()>=chance){
+   int start=rng.range(N-n+1);
+   if(rng.range(5)==0)start=rng.range(2)?0:N-n;
+   fill_n(brk,N,1);
+   return {start,start+n};
+  }
+  int count=min(land,(n+10)/11);
+  double unit=.001+38*min(.01,s.invQG),cash[505],val[505];
+  int ranking[505],center[2];
+  int left=N,right=0;
+  for(int i=1;i<N;i++){
+   int a=s.p[i-1],b=s.p[i];
+   double ev=sv(a,b)*s.invQG-.002*rv(a,b);
+   cash[i]=(ev-grip*(res[a]+bid[b]))/unit+mix*(netEdgeTotal?netStrength(a,b):memory0.strength(a,b));
+   ranking[i-1]=i;
+  }
+  cash[0]=.5;
+  // Center on a pair of expensive junctions that can be bridged.
+  double g=1.e6;
+  int first=rng.range(N),second=rng.range(N);
+  for(int r=0;r<tries;r++){
+   int i=1+rng.range(N-1),a=s.p[i-1];
+   int num=min(PREFN[a],14);
+   if(!num)continue;
+   int u=preferred[a][rng.range(num)];
+   int j=s.pos[u];
+   if(!j||abs(j-i)<n/6||abs(j-i)>capRange*N)continue;
+   double b=cash[i]+cash[j]+(res[a]+bid[u]-sv(a,u)*s.invQG+.002*rv(a,u))/unit;
+   if(b<g)first=i,second=j,g=b;
+  }
+  center[0]=first;
+  center[1]=second;
+
+  double fuzz=wobble*(.5+rng.uni());
+
+  double w=wide*min(N,max(n,int(n*(1+rng.uni()))));
+  for(int i=1;i<N;++i){
+   int d=N;
+   for(int j=0;j<count;j++)d=min(d,abs(i-center[j]));
+   double z=(d*count-.42*n)/w;
+   double near=z;
+   val[i]=near+breadth*cash[i]-fuzz*shock[rng.next()&65535];
+   brk[i-1]=0;
+  }
+  nth_element(ranking,ranking+n-1,ranking+N-1,[&](int a,int b){return val[a]<val[b];});
+  for(int k=0;k<n-1;k++){
+   int i=ranking[k];left=min(i,left);right=max(i,right);brk[i-1]=1;
+  }
+  left=max(0,left-1);right=min(N,right+1);
+  if(left<n/6)left=0;
+  if(N-right<n/6)right=N;
+
+  return {left,right};
+ }
+ int generation=0,tab[H]={},loc[H],own[505],dueOrder[M],units;
+ unsigned key[M];
+ double value[M][M],share[M],prior[M],slope,unit;
+ ll po[M],pp[M];int pi[M];
+ Job job[M];Ed pool[W*(K+8)];Line front[W],after[W];Back route[M][W];
+
+ Band(){RNG gen(212733);for(auto&x:key)x=gen.next();}
+ double w(int a,int b)const{uint32_t e=junction[a][b];return (e&524287)*slope-(e>>19)*.000002;}
+ void prepare(const State&s,RNG&rng,int l,int r,bool rev){
+  unit=.001+38*min(.01,s.invQG);slope=s.invQG*.001;
+  int m=0;
+  fill_n(own,N,-1);
+  for(int i=l;i<r;){
+   int j=i+1;
+   while(j<r&&!brk[j-1])++j;
+   Job&z=job[m++];z.at=i;z.to=j;i=j;
+  }
+  units=m;
+  if(rev)reverse(job,job+m);
+  po[0]=pp[0]=pi[0]=0;
+  for(int i=0;i<m;i++){
+   auto&z=job[i];int a=z.at,b=z.to;
+   int low=0,high=N;
+   for(int k=a;k<b;k++){
+    int u=s.p[k];own[u]=i;low=max(low,lo[u]-k+a);high=min(high,hi[u]-k+a);
+   }
+   z.len=b-a;z.early=rev?r-high-z.len:low-l;z.late=rev?r-low-z.len:high-l;
+   z.o=s.PO[b]-s.PO[a];z.p=s.PP[b]-s.PP[a];if(rev)swap(z.o,z.p);
+   z.from=s.p[rev?b-1:a];z.last=s.p[rev?a:b-1];
+   po[i+1]=po[i]+z.o;pp[i+1]=pp[i]+z.p;pi[i+1]=pi[i]+z.len;
+   dueOrder[i]=i;
+  }
+  sort(dueOrder,dueOrder+m,[&](int i,int j){return job[i].late<job[j].late;});
+  for(int i=0;i<m;i++)job[dueOrder[i]].deadline=i;
+  int before=l?s.p[l-1]:N,next=r<N?s.p[r]:N;
+  job[m].last=rev?next:before;job[m].from=rev?before:next;
+  auto arc=[&](int a,int b){return rev?w(b,a):w(a,b);};
+  for(int a=0;a<=m;a++){
+   int u=job[a].last,b=a==m?0:a+1,v=job[b].from;
+   double z=arc(u,v);prior[b]=z;share[a]=(u==N||v==N)?z*.5:((1-alpha0)*.5*(z+(rev?bid[u]-res[v]:res[u]-bid[v]))+alpha0*(rev?bid[u]:res[u]));
+  }
+  for(int i=0;i<=m;i++){
+   Job&d=job[i];d.pref={};d.pred={};
+   if(i<m)for(int k=d.at;k<d.to;k++){
+    int v=s.p[k];for(int a:(rev?succ[v]:pred[v]))if(own[a]>=0&&own[a]!=i)d.pred.mark(own[a]);
+   }
+   double rank[K];int nn=0,ind[K];int k=i==m?0:i+1;
+   for(int j=0;j<=m;j++){
+    double delta=arc(d.last,job[j].from)-prior[j]+share[j?j-1:m]-share[i];value[i][j]=delta/unit;
+    if(netEdgeTotal&&j!=m&&j!=i&&j!=k){double ns=rev?netStrength(job[j].from,d.last):netStrength(d.last,job[j].from);if(ns>0.01)delta+=0.12*unit*ns;}
+    if(j==m||j==i||j==k)continue;
+    double z=delta-disp*unit*(.014*abs(pi[k]-pi[j])+.2*min(4,max({0,job[j].early-pi[k],pi[k]-job[j].late})));
+    if(nn==degree&&rank[nn-1]>=z)continue;
+    int t=min(nn,degree-1);
+    while(t&&rank[t-1]<z)rank[t]=rank[t-1],ind[t]=ind[t-1],--t;
+    rank[t]=z;ind[t]=j;nn=min(nn+1,degree);
+   }
+   for(int j=0;j<nn;j++)d.pref.mark(ind[j]);
+  }
+ }
+ void scan(State&s,RNG&rng,int l,int r,bool rev,double stop){
+  prepare(s,rng,l,r,rev);
+  int m=units;
+  Line*x=front,*y=after;
+  x[0]={prefix(m),prefix(m),0,m,0,0};
+  int n=1,best=-1,ix=0;double high=1.e-12,low=-1.;int owner=0,id0=-1;
+  double ev=fee*unit*(.4+1.2*rng.uni()),eta=noise*unit*1.7*rng.uni();
+  double inv=INV_B/unit;ev/=unit;eta/=unit;
+  for(int i=0;i<4096;i++)noise0[i]=eta*shock[rng.next()&65535];
+  for(int k=0;k<m&&n;k++){
+   if(!(k&3)&&elapsed()>stop)break;
+   int num=0;generation++;int counts[256]={};double floor=low-margin;
+   Mask suffix={~prefix(k+1).a&prefix(m).a,~prefix(k+1).b&prefix(m).b};
+   for(int j=0;j<n;j++){
+    auto&t=x[j];Mask a=t.rem;
+    int w=dueOrder[t.due.first()],expires=job[w].late,at=t.tm;
+    if(expires<at)continue;
+    int v=t.last;
+    Mask heads={a.a&~(a.a<<1),a.b&~((a.b<<1)|(a.a>>63))};
+    int gaps=heads.count();
+    Mask choices=(heads|job[v].pref)&a;
+    int base=heads.first();
+    if(base+1<m&&a.has(base+1))choices.mark(base+1);
+    if(expires==at)choices={},choices.mark(w);
+    while(choices){
+     int i=choices.pop();auto&z=job[i];
+     if(z.early>at||z.late<at||(i!=w&&expires<at+z.len)||(z.pred&a))continue;
+     int g=gaps+int(i&&a.has(i-1))+int(a.has(i+1))-1;
+     if(g>cap)continue;
+
+     // Unplaced positions smaller than i form disjoint runs.
+     ll C=0;
+     if(i!=base){
+      Mask b=a&prefix(i);
+      while(b){
+       int u=b.first();int e;
+       if(u<64){
+        U64 bits=(~b.a)&(~0ULL<<u);
+        if(bits){e=__builtin_ctzll(bits);b.a&=(~0ULL<<e);}
+        else{e=64;b.a=0;}
+       }else{
+        U64 bits=(~b.b)&(~0ULL<<(u-64));
+        e=64+__builtin_ctzll(bits);b.b&=(~0ULL<<(e-64));
+       }
+       C+=(pp[e]-pp[u])*z.o-(po[e]-po[u])*z.p;
+      }
+     }
+     // A return to the reference suffix completes a legal candidate
+     // even if this label would miss the next beam cutoff.
+     double d=t.value+value[v][i]-C*inv;
+     Mask tail=a;tail.del(i);
+     if(tail.a==suffix.a&&tail.b==suffix.b){
+      double cost=d+value[i][k+1];
+      if(cost>high)high=cost,best=k,owner=j,id0=i;
+     }
+     unsigned h=t.hash^key[i];int b=(h+key[i]*13585u)>>16;
+     double fit=d-ev*g+noise0[rng.next()&4095];
+     if(fit<floor&&n>width/2&&h!=0)continue;
+     int e;
+     if(tab[b]==generation&&pool[loc[b]].code==h&&pool[loc[b]].job==i){
+      e=loc[b];
+      if(d<=pool[e].raw)continue;
+      counts[cutbin[e]]--;
+     }else tab[b]=generation,loc[b]=e=num++;
+     int bin=84+int(clamp((fit-low)*bins,-84.,171.));
+     counts[bin]++;cutbin[e]=bin;
+     pool[e]={d,fit,h,j,(short)i};
+    }
+   }
+
+   // Reduce the label set by approximate score quantiles. Bounds and
+   // hash matches affect pruning only. Replay the actual cut sequence.
+   int cap=width,minbin=255;
+   while(minbin>0&&cap>counts[minbin])cap-=counts[minbin--];
+   if(num>=width)low+=(minbin-84)/bins;else low=max(-2.5,low-.2);
+   n=0;
+   for(int a=0;a<num&&n<width;a++){
+    int b=cutbin[a];if(b<minbin||(b==minbin&&--cap<0))continue;
+    int j=n++;auto&c=pool[a];int i=c.job;auto&z=job[i];auto&t=y[j];t=x[c.src];
+    route[k][j]={(short)c.src,(short)i};t.value=c.raw;
+    t.rem.del(i);t.due.del(z.deadline);t.tm+=z.len;t.last=i;t.hash=c.code;
+   }
+   swap(x,y);
+  }
+
+  if(best>=0){
+   int ids[M];ids[best]=id0;ix=owner;for(int k=best-1;k>=0;k--){auto z=route[k][ix];ids[k]=z.job;ix=z.father;}
+   auto p=s.p;
+   int a=rev?r-pi[best+1]:l;
+   for(int k=0;k<=best;k++){
+    auto&z=job[ids[rev?best-k:k]];
+    for(int j=z.at;j<z.to;j++)p[a++]=s.p[j];
+   }
+   if(!validOrder(p))return;
+   if(fullCost(p)<=B&&scoreF(p)>s.F()+1.e-12)s.init(p),offerBest(s);
+  }
+ }
+ void apply(State&s,RNG&rng,double stop){
+  while(elapsed()<stop){
+   auto [l,r]=select(s,rng);int a=r-l;
+   scan(s,rng,l,l+a,rng.range(2),stop);
+  }
+ }
+};
+
 static void polish(State&s,double deadline){
  vector<int>firstSucc(N),lastPred(N);
  bool improved=true;
@@ -2432,6 +2854,112 @@ static bool smallSearch(State&s,double deadline){
  return!stopped;
 }
 // Multi-Agent Collaboration Routing v38. One instance per process.
+
+static void exactWindowDP(State&s,double deadline){
+ if(N<=15||elapsed()>=deadline)return;
+ vector<vector<int>>C(N+1);
+ vector<ll>forcedO(N+1,L0);
+ int maxC=0;
+ for(int k=0;k<=N;++k){
+  for(int v=0;v<N;++v){
+   if(hi[v]<k)forcedO[k]+=O[v];
+   else if(lo[v]<k&&hi[v]>=k)C[k].push_back(v);
+  }
+  maxC=max(maxC,(int)C[k].size());
+  if(maxC>20)return;
+ }
+ vector<vector<int>>bitOf(N+1,vector<int>(N,-1));
+ for(int k=0;k<=N;++k)for(int b=0;b<(int)C[k].size();++b)bitOf[k][C[k][b]]=b;
+ auto solveLinear=[&](double slope,double price)->vector<int>{
+  struct St{uint32_t mask;int16_t last;double val;int parent;};
+  vector<vector<St>>lay(N+1);
+  lay[0].push_back({0u,-1,0.0,-1});
+  constexpr int HSIZE=1<<17,MAX_ST=24000;
+  vector<uint64_t>hkey(HSIZE,~0ULL);
+  vector<int>hval(HSIZE,-1),touched;
+  touched.reserve(16384);
+  for(int k=0;k<N;++k){
+   if((k&7)==0&&elapsed()>=deadline)return{};
+   int mustBitMask=0,mustFresh=-1;
+   vector<int>elig;
+   for(int v=0;v<N;++v)if(lo[v]<=k&&hi[v]>=k){
+    elig.push_back(v);
+    if(hi[v]==k){if(bitOf[k][v]>=0)mustBitMask|=1<<bitOf[k][v];else mustFresh=v;}
+   }
+   int szK=(int)C[k].size(),nextBit[22];
+   for(int b=0;b<szK;++b)nextBit[b]=bitOf[k+1][C[k][b]];
+   struct EI{int v,ob,nb;uint32_t preq;};
+   vector<EI>einf;
+   for(int v:elig){
+    bool blk=false;uint32_t preq=0;
+    for(int u:pred[v]){
+     if(hi[u]<k)continue;
+     int bu=bitOf[k][u];
+     if(bu>=0)preq|=1u<<bu;else{blk=true;break;}
+    }
+    if(!blk)einf.push_back({v,bitOf[k][v],bitOf[k+1][v],preq});
+   }
+   auto&curL=lay[k];auto&nxtL=lay[k+1];
+   for(int pos:touched){hkey[pos]=~0ULL;hval[pos]=-1;}
+   touched.clear();
+   for(int si=0;si<(int)curL.size();++si){
+    const St&st=curL[si];
+    uint32_t missM=(uint32_t)mustBitMask&~st.mask;
+    int nMiss=__builtin_popcount(missM)+(mustFresh>=0?1:0);
+    if(nMiss>1)continue;
+    ll ctx=forcedO[k];
+    uint32_t mm=st.mask,proj=0;
+    while(mm){
+     int b=__builtin_ctz(mm);mm&=mm-1;
+     ctx+=O[C[k][b]];
+     int nb=nextBit[b];if(nb>=0)proj|=1u<<nb;
+    }
+    for(const auto&ei:einf){
+     int v=ei.v;
+     if(ei.ob>=0&&((st.mask>>ei.ob)&1u))continue;
+     if(nMiss==1){
+      if(mustFresh>=0){if(v!=mustFresh)continue;}
+      else if(ei.ob<0||!((missM>>ei.ob)&1u))continue;
+     }
+     if((ei.preq&~st.mask)!=0)continue;
+     uint32_t nm=proj|(ei.nb>=0?(1u<<ei.nb):0u);
+     double lk=st.last>=0?(slope*sv(st.last,v)-0.002*rv(st.last,v)):0.0;
+     double nv=st.val+lk-price*double(ctx*PIN[v]+O[v]*POUT[v])*INV_B;
+     uint64_t key=((uint64_t)nm<<10)|(uint64_t)(v+1);
+     int h=int((key*0x9e3779b97f4a7c15ULL)>>(64-17));
+     while(hkey[h]!=~0ULL&&hkey[h]!=key)h=(h+1)&(HSIZE-1);
+     if(hkey[h]==~0ULL){
+      if((int)nxtL.size()>=MAX_ST)return{};
+      hkey[h]=key;hval[h]=(int)nxtL.size();touched.push_back(h);
+      nxtL.push_back({nm,(int16_t)v,nv,si});
+     }else{
+      int ix=hval[h];
+      if(nv>nxtL[ix].val){nxtL[ix].val=nv;nxtL[ix].parent=si;}
+     }
+    }
+   }
+   if(nxtL.empty())return{};
+  }
+  auto&fin=lay[N];if(fin.empty())return{};
+  int bi=0;for(int i=1;i<(int)fin.size();++i)if(fin[i].val>fin[bi].val)bi=i;
+  vector<int>ord(N);int ci=bi;
+  for(int k=N;k>=1;--k){ord[k-1]=lay[k][ci].last;ci=lay[k][ci].parent;}
+  return ord;
+ };
+ double price=1.0;
+ for(int it=0;it<5&&elapsed()<deadline;++it){
+  double slope=1.0/max(1.0,Qsum+(BEST.p.empty()?s.G:BEST.G));
+  auto p=solveLinear(slope,price);
+  if(p.empty())break;
+  ll c=fullCost(p);
+  double prevBest=BEST_F;
+  considerRoute(s,p);
+  if(c>B)price=min(1e6,price*2.5+0.5);
+  else if(price>1.0)price=max(1.0,0.5*(1.0+price));
+  else if(it>=1&&fabs(BEST_F-prevBest)<1e-12)break;
+ }
+}
+
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2545,6 +3073,7 @@ int main(){
 
   exactBudget(cur);
   if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));
+  else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));
   if(cur.cost>B){
    frontierSearch(cur,rng,7,1,1e10,TL*0.2);
    for(int pass=0;pass<8&&cur.cost>B&&elapsed()<TL*0.18;++pass)mergeChains(cur,rng,0,N,1e6);
@@ -2562,11 +3091,28 @@ int main(){
   offerBest(cur);
 
   {
-   double cutoff=.975;
+   // In wide windows, exact prefix matches are sparse. Preserve
+   // more time for reaching a better global ordering there.
+   int mobility=0;
+   for(int i=0;i<N;++i)mobility+=hi[i]-lo[i];
+   roomy=N>=150&&mobility>.22*N*N&&M<3*N;
+   double cutoff=roomy?.915:.82;
 
    anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
    cur=BEST.p.empty()?cur:BEST;
 
+   if(N>=50&&!BEST.p.empty()){
+    double tm=elapsed();
+    if(net.n)net.solve(cur,min(TL*.96,tm+TL*0.05),max(0,net.n-(roomy?2000:3840)));
+    buildNetEdges();
+    double preBF=BEST_F;
+    static Band w;
+    w.apply(cur,rng,TL*.98);
+    if(net.n&&BEST_F>preBF+1e-12&&elapsed()<TL*.990){
+     cur=BEST;
+     net.solve(cur,min(TL*.992,elapsed()+TL*0.015),max(0,net.n-960));
+    }
+   }
   }
   State s=BEST.p.empty()?cur:BEST;
   polish(s,TL*0.994);

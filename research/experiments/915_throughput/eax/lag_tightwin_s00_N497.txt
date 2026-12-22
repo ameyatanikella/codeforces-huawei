@@ -1,0 +1,9 @@
+tightwin_s00_N497.in: pool of 16, best 35.4867 points, others 35.4573 35.4370 35.4277 35.4464 35.3904 35.4183 35.4640 35.4339 35.4360 35.4420 35.4333 35.4432 35.4062 35.4867 35.4212 35.4744; link unit 0.001534 = 0.0545 points
+reference value in link units 292.948; pool linear minus true: 0.070 0.102 0.160 0.072 0.131 0.152 0.104 0.125 0.209 0.128 0.084 0.039 0.117 0.000 0.115 0.040
+beta 5: 29 steps, 30 evals, smooth +94.314 hard +26.861 sum|visits-1| 1.00  0.3s
+beta 10: 23 steps, 54 evals, smooth +33.220 hard +16.214 sum|visits-1| 0.88  0.5s
+beta 20: 37 steps, 92 evals, smooth +17.616 hard +12.657 sum|visits-1| 0.94  0.8s
+beta 40: 115 steps, 211 evals, smooth +13.188 hard +11.407 sum|visits-1| 0.97  1.8s
+beta 80: 77 steps, 290 evals, smooth +11.658 hard +10.939 sum|visits-1| 0.92  2.6s
+beta 160: 150 steps, 444 evals, smooth +11.046 hard +10.730 sum|visits-1| 1.57  4.0s
+bound: 10.730 link units above the best route = 0.5843 points; relaxed path misses 112 agents

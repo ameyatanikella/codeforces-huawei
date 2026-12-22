@@ -1,9 +1,9 @@
 ## Reproducing the comparison
 
-All paths in this note are relative to the project root or to the unzipped evidence directory. The submission is `versions/v21.cpp`. The readable source is `research/sources/solver_v21.cpp`. They use standard C++20 and the same search logic. Compiling on the target toolchain remains advisable.
+All paths in this note are relative to the project root or to the unzipped evidence directory. The submission is `versions/compact/v21.cpp`. The readable source is `research/sources/solver_v20.cpp`. They use standard C++20 and the same search logic. Compiling on the target toolchain remains advisable.
 
 ```sh
-g++ -O3 -march=native -std=c++20 -Wall versions/v21.cpp -o solver21
+g++ -O3 -march=native -std=c++20 -Wall versions/compact/v21.cpp -o solver21
 g++ -O2 -std=c++17 scorer/local_scorer.cpp -o score21
 ./solver21 < research/tests/ex/ex1.in > example21.out
 ./score21 research/tests/ex/ex1.in example21.out

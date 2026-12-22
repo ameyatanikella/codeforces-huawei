@@ -1,0 +1,38 @@
+{
+ "arm": "pathlk46",
+ "created": "2026-12-21T14:29:23.824496+00:00",
+ "status_at_creation": "pending",
+ "source": "a04f7bb55090f30e1c55cd3c1fa1fa004affed436954b9fafda7af50ee1dcecb",
+ "panels": {
+  "lkgather_a": {
+   "index": "c41bac0d7642c69c692dbe2621bccfe35f5dc59ff51623bc4a74ba0369ac1b33",
+   "table": "50fcdd734f6fa3adb83ca5f705bc2535f87e512a080926305d3b387cfa55fb24"
+  },
+  "lkconveyor_a": {
+   "index": "66c0ffa57489b195d03e4b8380797ee0bfabac8ff50b38d20cf21b12ffa0a3d0",
+   "table": "7dfdffaae58157b7a3a407f048a004aeb7fb262b04d2e10e9b350749ab85d788"
+  },
+  "lkrelink_a": {
+   "index": "5cec32c4d4c0d27b6f41cd8cbceea540d3596f32f7a31bece39d492ecbed3cd6",
+   "table": "a9f82d7dff5f19dfe3e1bab37a822e6601df75e2170c505dfdfe3c50beb6044e"
+  },
+  "lkbasin_a": {
+   "index": "45e7ec9a455d2b1fe366f22553d6646379c55eab9af7dee65dad01bf50701c12",
+   "table": "c601cc6f92dd42d6016317a8e37b711b7fa23a7a575d0be10e383aa518828f70"
+  }
+ },
+ "estimate": {
+  "points": 0.09454883673749462,
+  "scaled": 0.1795863146240723,
+  "vote": 0.07666666666666666,
+  "dunlin": 0.10840728556249157,
+  "spoonbill": 0.03295608682499207,
+  "grouped": 0.14228313782500024,
+  "families": 100,
+  "inputs": 100,
+  "se": 0.06639125333261882,
+  "drop": 0.030461544140620047,
+  "positive": 49,
+  "negative": 40
+ }
+}

@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('static bool retried;', '''static int loopMode=atoi(envs("MODE","1"));
 static bool retried;''')
 s=s.replace('  int trials=span?nextK:0;', '''  // A gap i->j can close with any k in cyclic order. Target both

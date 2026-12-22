@@ -4,7 +4,7 @@ D=research/experiments/v43
 B=bin/v43_study
 R=research/results/v43
 shasum -a 256 -c "$R"/hashes.log
-cmp "$B"/release.cpp versions/v43.cpp
+cmp "$B"/release.cpp versions/compact/v43.cpp
 cmp "$B"/release bin/v43
 for tag in fresh shadow slope;do
  case $tag in

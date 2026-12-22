@@ -1,10 +1,10 @@
 # Building a different, better solver
 
-Use this guide when you start a new search strategy rather than another round of tuning. It was written on 2026-12-17, after v38 through v53. Details and raw numbers are in [v50_probes.md](../results/v50_probes.md).
+Use this guide when you start a new search strategy rather than another round of tuning. It was written on 2026-12-17, after v38 through v53. Details and raw numbers are in [v50_probes.md](../results/analyses/v50_probes.md).
 
 ## Goal and finish line
 
-- **Baseline:** `versions/v38_original.cpp`, readable copy `research/sources/solver_v38_original.cpp`. On the judge it scored 912.874, 912.579 and 912.767 (mean 912.74). The leaders are at 915.15 (#1), 914.87 (#10) and 914.66 (#20). The targets are 913.3, then 915.
+- **Baseline:** `versions/compact/v38_original.cpp`, readable copy `research/sources/solver_v50.cpp`. On the judge it scored 912.874, 912.579 and 912.767 (mean 912.74). The leaders are at 915.15 (#1), 914.87 (#10) and 914.66 (#20). The targets are 913.3, then 915.
 - **What counts:** the system test uses 100 fresh instances, four siblings per preliminary test, with the same N and family. Only the last submission with a positive score is system-tested.
 - **Done** means all of the following:
   - A candidate beats v38_original by at least **+0.3 per 25** on the 100-case screen, with SE ≤ 0.1 and at matched judge-equivalent time.
@@ -72,7 +72,7 @@ Use this guide when you start a new search strategy rather than another round of
 | `research/tools/cf_local.py run v38_original v36d research/sources/solver_vX.cpp --inputs bin/cf_local/cases/s1217a --std 23 --tag T --baseline v38_original -j 6` | 100-case screen, one arm per listed solver. Results go to `bin/cf_local/runs/T/scores.csv`. `--no-control` skips the v20/v27b arms. `--rate` changes simulated time (0.9789 = 2×). |
 | `research/experiments/v52/fam.sh TAG BIN "ENV=.."` and `cmp.py` | p03/p10/p23 × seeds 1–3 at TL 2.0, compared against the base/base2/base3 reference |
 | `research/experiments/v52/all25.sh` | One s00 case per profile × 2 seeds. Hardwired to `bin/v52_dev`. |
-| `research/sources/solver_v52.cpp` | v38 with env knobs `V_CUT`, `V_T0`, `V_TE`, `V_FADE`, `V_FACTOR`, `V_NOBAND`, `V_CW` |
+| `research/sources/unreleased/solver_v52.cpp` | v38 with env knobs `V_CUT`, `V_T0`, `V_TE`, `V_FADE`, `V_FACTOR`, `V_NOBAND`, `V_CW` |
 | `v52/bound.cpp`, `v52/revprobe.cpp`, `v53/slotprobe.cpp`, `v53/chainprobe.cpp` | Upper bound, 2-opt, slot and chain reassignment probes. Each takes an instance and a route. |
 | `v52/stats.py`, `v53/overlap.py`, `v53/relax.py` | Matrix symmetry and constraints, window coverage per position, relaxed instance copies |
 | `bin/cf_local/runs/b1217a`, `_s2`, `_s3`, `_x2`; `d1217a_x8` | Saved v38 runs: default seed, seeds 2 and 3, 2× time, and v36d at 8× |

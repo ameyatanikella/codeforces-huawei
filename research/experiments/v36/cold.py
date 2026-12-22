@@ -1,7 +1,7 @@
 from pathlib import Path
 import os,sys,subprocess,csv,re
 d=Path(os.environ['D'])
-paths=[Path('../../sources/solver_v20.cpp'),Path('../../sources/solver_v27b.cpp'),Path('../../sources/solver_v36.cpp'),d/'countgraph.cpp']
+paths=[Path('../../sources/former_names/solver_v20.cpp'),Path('../../sources/former_names/solver_v27b.cpp'),Path('../../sources/former_names/solver_v36.cpp'),d/'countgraph.cpp']
 for p in paths:
  src=d/('cold'+p.stem.replace('solver_','')+'.cpp')
  src.write_text('''#define main entryPoint

@@ -3,8 +3,8 @@ import csv,statistics as st
 d=Path(__file__).parent
 def get(tag):return list(csv.DictReader((d/(tag+'.csv')).open()))
 def make():
- base=Path('research/sources/solver_cove.cpp').read_text()
- t=Path('research/sources/solver_tempo.cpp').read_text()
+ base=Path('research/sources/former_names/solver_cove.cpp').read_text()
+ t=Path('research/sources/former_names/solver_tempo.cpp').read_text()
  assert base[base.index('struct RNG'):]==t[t.index('struct RNG'):]
  res=[]
  for name,ratio in [('corethird',1.5),('corehalf',2.)]:

@@ -4,14 +4,14 @@ import csv,hashlib,json
 d=Path(__file__).resolve().parent
 orig=(d/'original.cpp').read_bytes()
 assert hashlib.sha256(orig).hexdigest()==json.loads((d.parent/'v36/v36c.lock.json').read_text())['readable_sha256']
-assert orig==Path('research/sources/solver_v36c.cpp').read_bytes()
-assert (d/'repeat38.cpp').read_bytes()==Path('versions/v38_original.cpp').read_bytes()
+assert orig==Path('research/sources/former_names/solver_v36c.cpp').read_bytes()
+assert (d/'repeat38.cpp').read_bytes()==Path('versions/compact/v38_original.cpp').read_bytes()
 trellis=orig[orig.index(b'struct Trellis{'):orig.index(b'static Trellis net;')]
 print('v36c trellis',len(trellis),hashlib.sha256(trellis).hexdigest())
 for name in ('quarry','strata36','contrast36'):
  code=(d/(name+'.cpp')).read_bytes()
- assert trellis in code and code==Path('research/sources/solver_'+name+'.cpp').read_bytes()
- packed=Path('versions/'+name+'.cpp').read_bytes()
+ assert trellis in code and code==Path('research/sources/former_names/solver_'+name+'.cpp').read_bytes()
+ packed=Path('versions/compact/'+name+'.cpp').read_bytes()
  size=len(packed)+packed.count(b'\n')-packed.count(b'\r\n')
  assert size<=65536
  print(name,'CRLF',size,'packed sha256',hashlib.sha256(packed).hexdigest())

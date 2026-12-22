@@ -1,0 +1,40 @@
+Transfer study, specified before running Bayfield, 2026-12-21 UTC
+----------------------------------------------------------------
+The question is whether a change in a local score predicts the next
+preliminary result. Each program has a single target, its displayed
+Codeforces total. Use the 95 releases starting at Falcon (#23) and
+ending at Longspur (#117). Dunlin and Kagu are reference programs.
+Use the repeat of Kagu to describe noise, never as a second label.
+
+Complete identical sets of instances at seed 12345 with an expected
+work budget of 3.39 local seconds per 4.75 judge seconds. Preserve the
+three earlier time extensions proportionately. Test Bayfield sibling 0.
+Use explicit (suite, sibling, profile, program, repeat) keys. Verify the
+input SHA256 and budget against its manifest. Keep v36d and two v38s
+as older controls. Use both repeat runs of each of the modern controls
+to estimate their local means. Compare the candidate once per case.
+No aggregate over an unfinished set is a forecast.
+
+Use #23..66 for fitting, #67..93 for comparing prediction rules, and
+#94..117 as the final chronological test. Neither reference program
+is a target. The inputs are new, the past verdicts were known when
+designing the comparison. This is a retrospective backtest. The first
+real test of a new forecast will be on a future submission.
+
+Compare the raw 25-case point difference added to the published Dunlin
+total, historical mean of preceding results and linear calibration of
+the average improvement over the two reference programs. Compare win
+shares, clipping / trimming, relative score, scaled paired residuals,
+a split by constraint density, the quality, risk and bill contributions,
+and their regularized combination. Choose a rule for the chronological
+test only from the training and validation period, by prediction error.
+Use a version as one observation. Report mean absolute error, bias,
+rank ordering and pairwise win accuracy, as well as improvement of
+the predicted top quarter on the judge. Check how well the method
+distinguishes the better programs within the recent cohort, independent
+of identifying occasional poor programs. No case-dependent solver rules.
+
+Four additional programs run beside the 95 published ones to provide
+blinded local comparisons. They do not enter training, calibration,
+reference rank or the score checks. These are Yoke 3 and 129, Terrace
+257 and Gyrfalcon. Added before the replay began.

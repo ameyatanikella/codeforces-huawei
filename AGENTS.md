@@ -2,34 +2,37 @@
 
 ## Current state as of 2026-12-17
 
-**Start from original v38 on GNU G++23.** [Submission 402522968](https://codeforces.com/contest/2291/submission/402522968) leads at **912.874**, 2.126 points short of 915. Use [versions/v38_original.cpp](versions/v38_original.cpp) for the exact baseline and [research/sources/solver_v38_original.cpp](research/sources/solver_v38_original.cpp) for development. Preserve both files. The ledger labels are `v38_original_g23` and `v38_original_g20`.
+**Start from original v38 on GNU G++23.** [Submission 402522968](https://codeforces.com/contest/2291/submission/402522968) leads at **912.874**, 2.126 points short of 915. Use [versions/compact/v38_original.cpp](versions/compact/v38_original.cpp) for the exact baseline and [research/sources/solver_v50.cpp](research/sources/solver_v50.cpp) for development. Preserve both files. The ledger labels are `v38_original_g23` and `v38_original_g20`.
 
-**Disregard everything after original v38.** See the [current handoff](research/docs/HANDOFF.md). The revised `versions/v38.cpp` and all later code, experiments, results and recommendations are historical only. Start fresh from a copy of the readable original in a new, unused file. Aim for structural improvements toward 913.3 and then 915.
+**Disregard everything after original v38.** See the [current handoff](research/docs/HANDOFF.md). The revised `versions/compact/v38.cpp` and all later code, experiments, results and recommendations are historical only. Start fresh from a copy of the readable original in a new, unused file. Aim for structural improvements toward 913.3 and then 915.
 
 **New search strategy:** before designing one, read [research/docs/NEW_SOLVER_GUIDE.md](research/docs/NEW_SOLVER_GUIDE.md). It is the one exception to the rule above. Its 2026-12-17 probes (v50–v53) show the gap is global rather than local, and it lists ranked hypotheses, falsification tests and the submission checks.
 
-- **Secondary control** is `versions/v36d.cpp`, the strongest recorded G++20 run at 912.726 displayed. Earlier guidance naming v36d, v27b or root `v20.cpp` as the starting point is historical. Follow the method exclusions in [instructions.md](instructions.md).
+- **Secondary control** is `versions/compact/v36d.cpp`, the strongest recorded G++20 run at 912.726 displayed. Earlier guidance naming v36d, v27b or root `v20.cpp` as the starting point is historical. Follow the method exclusions in [instructions.md](instructions.md).
 - **Only the user submits.** Never submit on their behalf.
 
 ## Layout
-- `versions/` contains the compact baseline and archived variants.
+- `versions/v1.cpp` to `versions/v561.cpp` are readable copies, numbered by creation time. They exceed the source limit, so do not submit them.
+- `versions/compact/` holds the byte-exact submission files under their former names (`v38_original.cpp`, `kagu.cpp`). Submit and benchmark these.
+- `versions/VERSIONS.csv` maps each number to its former name, date, official score and closest earlier version.
+- **Version names in this file, the docs, the ledger, `research/experiments/` and `bin/` are former names.** Former `v38_original` is now `versions/v50.cpp`, and former `v36d` is `versions/v46.cpp`. The new `versions/v38.cpp` is former `v33b`.
 - `bin/`: built binaries. `scorer/local_scorer.cpp`: scorer source.
-- `research/sources/`: unminified and variant solvers.
+- `research/sources/`: working sources. `solver_v50.cpp` is the source of `versions/v50.cpp`. `unreleased/` holds solvers that never became a version, under their old names. `former_names/` holds links from every old name, which the experiment scripts use.
 - `research/tests/`: instances (`tests`, `tests2`, `tests3`, `tests_hard`, `tests_fp`, `ex`).
-- `research/results/`: `official_results.csv` (append each new official run) and scorecards.
-- `research/experiments/`, `research/evidence/`: past runs and archives.
-- `research/docs/HANDOFF.md`: current handoff followed by an archived guide through v5.
+- `research/results/`: `official_results.csv` (append each new official run), `analyses/`, `scorecards/` and per-version run folders.
+- `research/experiments/`, `research/evidence/`: past runs and archives. Experiments are listed in `research/experiments/INDEX.md`.
+- `research/docs/`: `HANDOFF.md` (current handoff, then an archived guide through v5), `NEW_SOLVER_GUIDE.md`, `ideas/`, `literature/` and `solver_notes/`.
 - `research/tools/`: `gen.py`, `bench.py`.
 - `research/MOVES.tsv`: old path to new path. Old scripts and notes still use old paths.
 - There is no `problem.txt` or `analyze.py`.
 
 ## Hard limits
-- **Source limit** is 65,536 bytes including CRLF. Check with `wc -lc versions/v38_original.cpp` (105 lines + 64,165 bytes = 64,270).
+- **Source limit** is 65,536 bytes including CRLF. Check with `wc -lc versions/compact/v38_original.cpp` (105 lines + 64,165 bytes = 64,270).
 - **Time / memory:** 5.0 s, 256 MB.
 
 ## Commands
 ```bash
-g++ -O3 -march=native -std=c++23 -Wall versions/v38_original.cpp -o bin/v38_original
+g++ -O3 -march=native -std=c++23 -Wall versions/compact/v38_original.cpp -o bin/v38_original
 ```
 ```bash
 bin/v38_original < research/tests/tests/cost_060.in > out.txt

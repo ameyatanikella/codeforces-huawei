@@ -4,7 +4,7 @@ d=Path(__file__).parent;b=Path('bin/kestrel915')
 tests=Path('research/tests')
 samples=sorted((tests/'ex').glob('*.in'))+sorted((tests/'tests').glob('*_060.in'))+sorted((tests/'tests').glob('*_500.in'))+sorted((tests/'tests_hard').glob('h00*.in'))+sorted(Path('bin/sparrow/mesa').glob('p0[1-5]_s00*.in'))
 for name in sys.argv[1:]:
- raw=Path('versions',name+'.cpp').read_bytes()
+ raw=Path('versions/compact',name+'.cpp').read_bytes()
  assert raw==(b/(name+'_min.cpp')).read_bytes()
  assert len(raw)+raw.count(b'\n')<=65536
  assert len(samples)>=14

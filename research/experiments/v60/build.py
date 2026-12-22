@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v60')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('struct LinkHistory{',(d/'pop.inc').read_text()+'\nstruct LinkHistory{')
 s=s.replace('  int k=count++;','  int k=count++;')
 s=s.replace('  int k=count++;\n  while(k&&key','  value+=elite.bonus*min(6,elite.freq[u][v]);\n  int k=count++;\n  while(k&&key')
@@ -18,4 +18,4 @@ s=s.replace('    if((iters&8191)==0)updateCoalitions(s,rng);','''    if(mainPass
     if((iters&8191)==0)updateCoalitions(s,rng);''')
 s=s.replace('    w.apply(cur,rng,TL*.98);','''    w.width=atoi(envs("BW","144"));w.apply(cur,rng,TL*.98);''')
 s=s.replace('  cash[i]=(ev-grip*(res[a]+bid[b]))/unit+mix*memory0.strength(a,b);','  cash[i]=(ev-grip*(res[a]+bid[b]))/unit+mix*(memory0.strength(a,b)*.45+.55*elite.freq[a][b]/max(1,elite.nb));')
-Path('research/sources/solver_v60.cpp').write_text(s)
+Path('research/sources/former_names/solver_v60.cpp').write_text(s)

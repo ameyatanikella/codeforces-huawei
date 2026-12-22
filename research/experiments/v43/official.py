@@ -13,7 +13,7 @@ if not __debug__:
 here = Path(__file__).resolve().parent
 results = here.parents[1] / 'results'
 ledger = results / 'official_results.csv'
-source = here.parents[2] / 'versions/v42b.cpp'
+source = here.parents[2] / 'versions/compact/v42b.cpp'
 # Check the compact local LF file and the two Codeforces listing checksums.
 raw = source.read_bytes()
 assert sha256(raw).hexdigest() == '5480e0947722cab16a31d6792c42f60e1e665428da1f01d621082cb7ac4c1a60'

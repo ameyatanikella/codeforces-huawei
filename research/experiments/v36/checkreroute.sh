@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 source low_power_check.sh
 python3 builder.py reroute37
 python3 - <<'PY'

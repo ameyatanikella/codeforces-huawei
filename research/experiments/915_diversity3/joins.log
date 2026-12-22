@@ -1,0 +1,47 @@
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/dualjoin_cpu.cpp: In function 'bool fan(const State&, RNG&, Move&, double, double, double, double&)':
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/dualjoin_cpu.cpp:1486:18: error: 'nr' was not declared in this scope; did you mean 'r'?
+ 1486 |    if(t==2&&x<N&&nr[x])g=s.pos[invQ[x][(a>>23&3)%nr[x]]]+1;
+      |                  ^~
+      |                  r
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/dualjoin_cpu.cpp:1486:32: error: 'invQ' was not declared in this scope; did you mean 'invT'?
+ 1486 |    if(t==2&&x<N&&nr[x])g=s.pos[invQ[x][(a>>23&3)%nr[x]]]+1;
+      |                                ^~~~
+      |                                invT
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/backlink_cpu.cpp: In function 'bool fan(const State&, RNG&, Move&, double, double, double, double&)':
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/backlink_cpu.cpp:1486:12: error: 'nr' was not declared in this scope; did you mean 'r'?
+ 1486 |    if(x<N&&nr[x])g=s.pos[invQ[x][(a>>23&3)%nr[x]]]+1;
+      |            ^~
+      |            r
+/Users/ameya/Downloads/files/research/experiments/915_diversity3/backlink_cpu.cpp:1486:26: error: 'invQ' was not declared in this scope; did you mean 'invT'?
+ 1486 |    if(x<N&&nr[x])g=s.pos[invQ[x][(a>>23&3)%nr[x]]]+1;
+      |                          ^~~~
+      |                          invT
+Traceback (most recent call last):
+  File "/Users/ameya/Downloads/files/research/experiments/915_diversity3/joins.py", line 13, in <module>
+    compile_cases(v,sys.argv[1:])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ameya/Downloads/files/research/experiments/915_diversity3/build.py", line 45, in compile_cases
+    with ThreadPoolExecutor(3) as pool:list(pool.map(build,names))
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/ameya/Downloads/files/research/experiments/915_diversity3/build.py", line 44, in build
+    sp.run(['g++-16','-std=c++23','-O3','-march=native',d/(name+'_cpu.cpp'),'-o',d/name],check=True)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['g++-16', '-std=c++23', '-O3', '-march=native', PosixPath('/Users/ameya/Downloads/files/research/experiments/915_diversity3/dualjoin_cpu.cpp'), '-o', PosixPath('/Users/ameya/Downloads/files/research/experiments/915_diversity3/dualjoin')]' returned non-zero exit status 1.

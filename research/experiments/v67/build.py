@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static State BEST;', '''static bool biased=false;
 static vector<uint32_t> raw;
 static State BEST;''')
@@ -52,4 +52,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&frac>=guideAt){
    if(soft&&dual.mode''')
 s=s.replace(' if(mainPass&&shortlist&&frac>=nextMerge', ' if(!biased&&mainPass&&shortlist&&frac>=nextMerge')
 s=s.replace('\n closeWindows();\n offerBest(s);','\n restore();closeWindows();\n offerBest(s);')
-Path('research/sources/solver_v67.cpp').write_text(s)
+Path('research/sources/former_names/solver_v67.cpp').write_text(s)

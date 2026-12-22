@@ -1,4 +1,4 @@
-with open('research/sources/solver_v27.cpp') as f:
+with open('research/sources/former_names/solver_v27.cpp') as f:
     base = f.read()
 
 # --- M1: Dynamic dual price & candidate refresh ---

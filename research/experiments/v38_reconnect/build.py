@@ -8,7 +8,7 @@ dest = root / 'bin/v38_reconnect'
 dest.mkdir(exist_ok=True)
 sys.path.insert(0,str(here.parent/'v36'))
 from packseq import solve
-src = (root/'research/sources/solver_v36d.cpp').read_text()
+src = (root/'research/sources/former_names/solver_v36d.cpp').read_text()
 assert hashlib.sha256(src.encode()).hexdigest()=='0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54'
 def rep(a,b):
     global src

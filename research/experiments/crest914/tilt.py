@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_soundings.cpp').read_text()
+s=Path('research/sources/former_names/solver_soundings.cpp').read_text()
 s=s.replace('const double factor=2.09,initprice=0.71,pEnd=0.747;', '''// Taper the excess token price as the current order approaches the
  // best feasible bill. If it grows again, restore part of the premium.
  const double factor=2.09,initprice=0.71,pEnd=0.747;

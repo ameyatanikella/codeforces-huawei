@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v39b.cpp').read_text()
+s=Path('research/sources/former_names/solver_v39b.cpp').read_text()
 s=s.replace(' double nextMerge=.625;', ''' double nextMerge=.625,pt=0.; long triggers=0, success=0, won=0, step=0, pr=0;
  fprintf(stderr,"start %d %.6f %.6f %.6f\n",N,start,100*exp(BEST_F)/U,s.cost*INV_B);''')
 s=s.replace('double frac=(t-start)*invDur;fraction=frac;', '''double frac=(t-start)*invDur;fraction=frac;

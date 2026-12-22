@@ -5,8 +5,10 @@ from leader import triplet,values,recent
 with contextlib.redirect_stdout(io.StringIO()):from receipts import *
 leader,name,sid,size=scores[0]
 def references():
- old=[D(r['points'])for r in ledger if r['version']=='spinnaker_g23']
- with (d/'history.csv').open()as stream:control=list(csv.DictReader(stream))
+ original=sorted((r for r in ledger if r['version']=='spinnaker_g23'),key=lambda r:int(r['test']))
+ old=[D(r['points'])for r in original]
+ with (d/'history.csv').open()as stream:control=sorted(csv.DictReader(stream),key=lambda r:int(r['test']))
+ assert all([int(r['test'])for r in rows]==list(range(1,26))for rows in (original,control))
  data=[('spinnaker','402766482',old)]
  for ref in ('402866368','402875153'):
   data.append(('spinnaker_repeat_'+ref,ref,[D(r['aggressive_'+ref])for r in control]))
@@ -24,8 +26,8 @@ def lines():
  yield f'Change from the 913.059 baseline      {leader-D("913.059"):+.3f}'
  yield f'Remaining to 915.000                  {max(D(0),D("915")-leader):.3f}'
  yield f'Codeforces receipt                    https://codeforces.com/contest/2291/submission/{sid}'
- yield f'Single-file entry                     versions/{name}.cpp'
- yield f'Readable source                       research/sources/solver_{name}.cpp'
+ yield f'Single-file entry                     versions/compact/{name}.cpp'
+ yield f'Readable source                       research/sources/former_names/solver_{name}.cpp'
  yield f'Size including CRLF                   {size} bytes'
  yield ''
  yield 'Scores use the displayed totals for 25 preliminary cases. Rounding before'
@@ -59,7 +61,7 @@ def lines():
   yield ''
   yield 'Submissions without a test score'
   for r in pending:
-   fn=Path('versions')/(r['version']+'.cpp')
+   fn=Path('versions/compact')/(r['version']+'.cpp')
    assert hashlib.sha256(fn.read_bytes()).hexdigest()==r['sha256']
    yield '   '.join([r['version'],r['submission'],r['diagnostic']])
 (d/'scores.txt').write_text('\n'.join(lines())+'\n')

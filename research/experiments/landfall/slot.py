@@ -19,6 +19,6 @@ def plus(s):
   if(l>h)return false;
   b=m.b=clamp(b,l,h);
  }''')
-s=Path('research/sources/solver_eddy.cpp').read_text()
+s=Path('research/sources/former_names/solver_eddy.cpp').read_text()
 save('strait',clip(s))
 save('channel',plus(clip(s)))

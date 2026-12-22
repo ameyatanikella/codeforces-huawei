@@ -128,7 +128,7 @@ static double readReal(){
  }
  return v;
 }
-static int N;
+static int N,M_ARCS=0;
 static ll L0,B;
 static vector<double>Qv;
 static vector<ll>O,PIN,POUT;
@@ -719,6 +719,7 @@ static inline void deltaBlock(const State&s,Move&m){
  m.dC=OB*PA-OA*PB;
 }
 static inline bool precedenceBlock(const State&s,const Move&m){
+ if(!M_ARCS)return true;
  int a=m.a,b=m.b,c=m.c,lenA=b-a,lenB=c-b+1;
  if(lenA<=lenB){
   for(int k=a;k<b;k++)for(int y:succ[s.p[k]]){
@@ -1186,8 +1187,6 @@ struct WindowPenalty{
    refresh(s,c);
   }
   else for(int k=a;k<=c;++k)refresh(s,k);
-  // Only the changed interval requires a serial prefix calculation.
-  // Every later prefix differs from its old value by exactly diff.
   if(total){
    for(int k=was?a:0;k<=(was?c:N-1);++k)prefix[k+1]=prefix[k]+D[k];
    if(was&&diff)for(int k=c+2;k<=N;k++)prefix[k]+=diff;
@@ -1560,7 +1559,7 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
   double ceiling=depth?pruneR*scal:0.;
   Move more;int arg1=N,arg2=N;
   int span=limit+n;
-  int trials=span?nextK:0;
+  int trials=span?(depth==0?50:40):0;
   for(int t=0;t<trials;t++){
    Move h;
    {
@@ -1572,10 +1571,23 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
     if(z<limit)j=s.pos[PREF[u*24+z]&65535];
     else i=s.pos[invQ[v][z-limit]]+1;
     if(j==i||j==i-1)continue;
-    bool side=t&1;int len=1+t/(2*span);
-    int a=min(i,j),b=max(i,j),k;
-    if(i>j)k=side?min(b-1,a+len):max(a+1,b-len);
-    else k=side?min(N,b+len):max(0,a-len);
+    bool side=t&1;int rnd=t/(2*span);
+    int a=min(i,j),b=max(i,j),k=-1;
+    if(rnd<2){
+     int cLen=min(8,side?coalFwd[s.p[j]]:coalBwd[s.p[i-1]]);
+     int len=rnd==0?1:(cLen>1?cLen:2);
+     if(i>j)k=side?min(b-1,a+len):max(a+1,b-len);
+     else k=side?min(N,b+len):max(0,a-len);
+    }else{
+     if(side){
+      int y=j?s.p[j-1]:-1;
+      if(y>=0&&PREFN[y]>0)k=s.pos[PREF[y*24]&65535];
+     }else{
+      int x=i<N?s.p[i]:-1;
+      if(x>=0&&nr[x]>0)k=s.pos[invQ[x][0]]+1;
+     }
+     if(k<0||k>N||!((i<j)?(k<i||k>j):(k>j&&k<i)))continue;
+    }
     if(k==a||k==b)continue;
     h.a=min(a,k);h.c=max(b,k)-1;h.b=a+b+k-h.a-h.c-1;
    }
@@ -1632,67 +1644,6 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  applyMove(s,inv);w.update(s,inv,-v);return false;
 }
 
-// Move a block across a specific early/late job. The job itself and its
-// neighbours travel together. Scan gaps from near to far, accumulating
-// the penalty for the one extra position crossed at each step.
-
-static bool slide(const State&s,const WindowPenalty&w,RNG&r,Move&m,double T,double price,double pressure,int span,int tries,double fuzz){
- int at=upper_bound(w.prefix,w.prefix+N+1,r.range(w.total))-w.prefix-1;
- bool plus=at<w.LOK[at];
- int d=w.D[at]/w.weight[at];
- int width=d+r.range(span),side=plus?N-at-1:at;
- if(width>side)return false;
- int src=-1;
- double best=-1e90,t=s.invQG*.001;
- auto val=[&](int x,int y){
-  uint32_t e=sr(x,y);return (e&131071)*t-(e>>17)*2.e-6;
- };
- for(int h=0;h<tries;h++){
-  int a=(plus?at+1:0)+r.range(side-width+1),b=a+width;
-  int x=s.p[a],y=s.p[b-1],u=s.at(a-1),v=s.at(b);
-  if(plus?lo[x]>at+2:hi[y]<at-2)continue;
-  double merit=val(u,v)-val(u,x)-val(y,v);
-  // The nearest possible landing gap gives a cheap estimate of the
-  // context cost. The chosen block then gets a full gap scan.
-  int k=plus?at:at+1;
-  ll cost=(s.PP[b]-s.PP[a])*(s.PO[k]-s.PO[a])-(s.PO[b]-s.PO[a])*(s.PP[k]-s.PP[a]);
-  merit-=.5*cost*price*INV_B;
-  if(merit>best)best=merit,src=a;
- }
- if(src<0)return false;
- int a=src,b=a+width,U=s.p[a],V=s.p[b-1];
- int limit=plus?0:N;
- for(int j=a;j<b;j++){
-  int u=s.p[j];
-  if(plus){
-   limit=max(limit,lo[u]-j+a-1);
-   for(int v:pred[u])if(s.pos[v]<a)limit=max(limit,s.pos[v]+1);
-  }else{
-   limit=min(limit,hi[u]-j+b+1);
-   for(int v:succ[u])if(s.pos[v]>=b)limit=min(limit,s.pos[v]);
-  }
- }
- double P=price*INV_B*(s.PP[b]-s.PP[a]),Q=price*INV_B*(s.PO[b]-s.PO[a]);
- int diff=0,k=plus?a:b,step=plus?-1:1,winner=-1;
- best=-1.e99;
- unsigned off=r.next()&65535;
- while(plus?k>limit:k<limit){
-  int j=plus?k-1:k;k+=step;
-  int dist=WindowPenalty::distance(s.p[j],j-step*width);
-  if(dist>8)break;
-  diff+=dist*w.weight[j]-w.D[j];
-  if(plus?j>at:j<at)continue;
-  int l=s.at(k-1),u=s.at(k);
-  // This price ranks gaps only. The ordinary acceptance rule evaluates
-  // the actual rotation, including both blocks and all constraints.
-  double f=val(l,U)+val(V,u)-val(l,u)-1.35*(P*s.PO[k]-Q*s.PP[k])-diff*pressure+T*fuzz*shock[(off+k)&65535];
-  if(f>best)best=f,winner=k;
- }
- if(winner<0)return false;
- m.a=min(a,winner);m.b=plus?a:b;m.c=max(b,winner)-1;deltaBlock(s,m);
- return true;
-}
-
 static State stash[64];
 static int ns=0;
 // Feedback is based on how many successors actually changed within each
@@ -1720,15 +1671,12 @@ const double cooldown=1,stopsoft=.955,CH=.12;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;origin=.62;recovery=2.2;
- nextK=30;stepK=5;
+ nextK=50;stepK=5;
 
  const double grantW=1,startCredit=.63,gateW=1,radiusW=1.5;
  const int freq=8;
 
  caution=.6;timeoutR=17;
- const int every=128,span=2,tries=6;
- const double fuzz=1.2,beginS=.3;
-
  const double lose=2.4;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
@@ -1856,9 +1804,7 @@ const double cooldown=1,stopsoft=.955,CH=.12;
   extension=recovery/invT;
   Move m;
   double carry=-1;
-  if(soft&&(iters&(every-1))==7&&win.total&&fraction>=beginS){
-   if(!slide(s,win,rng,m,1/invT,price,pressure,span,tries,fuzz))continue;
-  }else if(shortlist&&iters%GRate==0){
+  if(shortlist&&iters%GRate==0){
    if(!heatBath(s,rng,m,invT,price,soft?pressure:0,carry))continue;
   }else if(shortlist && (rng.s>>60)<(unsigned)mode){
    if(!((rng.s&7)?braid(s,rng,m,width,bias):four(s,rng,m,width,bias)))continue;
@@ -2330,123 +2276,6 @@ static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
  }
  considerRoute(s,p);
 }
-static void assignFragments(State&s,RNG&rng,int len,double costWeight){
- const int limit=min(48,N/(len+1));
- if(limit<3)return;
- const double gainWeight=1.0/max(1.0,Qsum+s.G),inf=1e50;
- auto arc=[&](int a,int b){
-  return sv(a,b)*gainWeight-0.002*rv(a,b);
- }
- ;
- vector<int>group(N,-1),starts;
- if(rng.range(3)!=0){
-  vector<pair<double,int>>cands;
-  cands.reserve(N);
-  for(int a=0;a+len<=N;++a){
-   double bnd=arc(s.at(a-1),s.p[a])+arc(s.p[a+len-1],s.at(a+len));
-   double jitter=(0.001+25.0*s.invQG)*rng.uni();
-   cands.push_back({
-    bnd+jitter,a
-   }
-   );
-  }
-  sort(cands.begin(),cands.end());
-  for(auto&[sc,a]:cands){
-   if(int(starts.size())>=limit)break;
-   bool ok=true;
-   for(int k=max(0,a-1);k<min(N,a+len+1);++k)if(group[s.p[k]]>=0)ok=false;
-   for(int k=a;ok&&k<a+len;++k){
-    for(int v:pred[s.p[k]])if(group[v]>=0)ok=false;
-    for(int v:succ[s.p[k]])if(group[v]>=0)ok=false;
-   }
-   if(!ok)continue;
-   for(int k=a;k<a+len;++k)group[s.p[k]]=starts.size();
-   starts.push_back(a);
-  }
- }
- else{
-  int offset=rng.range(N),extent=rng.range(3)?N:min(N,max(30,N/3));
-  for(int tries=0;tries<4*limit&&int(starts.size())<limit;++tries){
-   int a=(offset+rng.range(extent))%N;
-   if(a+len>N)continue;
-   bool ok=true;
-   for(int k=max(0,a-1);k<min(N,a+len+1);++k)if(group[s.p[k]]>=0)ok=false;
-   for(int k=a;ok&&k<a+len;++k){
-    for(int v:pred[s.p[k]])if(group[v]>=0)ok=false;
-    for(int v:succ[s.p[k]])if(group[v]>=0)ok=false;
-   }
-   if(!ok)continue;
-   for(int k=a;k<a+len;++k)group[s.p[k]]=starts.size();
-   starts.push_back(a);
-  }
- }
- const int n=starts.size();
- if(n<3)return;
- vector<double>weight(n*n,inf);
- for(int i=0;i<n;++i){
-  int a=starts[i],lower=0,upper=N-len;
-  for(int t=0;t<len;++t){
-   int v=s.p[a+t];
-   lower=max(lower,lo[v]-t);
-   upper=min(upper,hi[v]-t);
-   for(int p:pred[v])if(group[p]!=i)lower=max(lower,s.pos[p]+1-t);
-   for(int q:succ[v])if(group[q]!=i)upper=min(upper,s.pos[q]-1-t);
-  }
-  for(int j=0;j<n;++j){
-   int b=starts[j];
-   if(b<lower||b>upper)continue;
-   ll lengths=s.PO[a+len]-s.PO[a],prices=s.PP[a+len]-s.PP[a];
-   double cost=double(s.PO[b]*prices+(s.PP[N]-s.PP[b+len])*lengths)/B;
-   weight[i*n+j]=costWeight*cost-arc(s.at(b-1),s.p[a])-arc(s.p[a+len-1],s.at(b+len));
-  }
- }
- auto match=assignment(weight,n,1);
- vector<int>p=s.p,movedHead;
- bool changed=false;
- for(int j=0;j<n;++j)if(match[j+1]-1!=j){
-  int a=starts[match[j+1]-1];
-  copy_n(s.p.begin()+a,len,p.begin()+starts[j]);
-  movedHead.push_back(s.p[a]);
-  changed=true;
- }
- if(!changed)return;
- considerRoute(s,p);
- if(!movedHead.empty()&&validOrder(p)){
-  State cand;
-  cand.init(p);
-  for(int h:movedHead){
-   int pos=cand.pos[h];
-   if(pos+len>N)continue;
-   for(int sh:{
-    -2,-1,1,2
-   }
-   ){
-    int dst=pos+sh;
-    if(dst<0||dst+len>N)continue;
-    Move m{
-    }
-    ;
-    m.type=0;
-    if(sh>0){
-     m.a=pos;
-     m.b=pos+len;
-     m.c=dst+len-1;
-    }
-    else{
-     m.a=dst;
-     m.b=pos;
-     m.c=pos+len-1;
-    }
-    deltaBlock(cand,m);
-    if(deltaF(cand,m,1)>1e-12&&feasibleBlock(cand,m)){
-     applyMove(cand,m);
-     break;
-    }
-   }
-  }
-  considerRoute(s,cand.p);
- }
-}
 static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
  struct Unit{
   int begin,end,earliest,latest;
@@ -2817,7 +2646,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v33. One instance per process.
+// Multi-Agent Collaboration Routing v29. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2843,7 +2672,7 @@ int main(){
  SR.assign((size_t)N*N,0);
  for(size_t i=0;i<(size_t)N*N;i++)SR[i]=min(readMilli(),100000u);
  for(size_t i=0;i<(size_t)N*N;i++)SR[i]|=min(readMilli(),1000u)<<17;
- int M=(int)readInt();
+ int M=(int)readInt();M_ARCS=M;
  succ.assign(N,{
  }
  );
@@ -2954,8 +2783,8 @@ int main(){
    int loops=0;
 
    if(N>=50&&!BEST.p.empty()){
-    const double f=.949;
-    for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j+=2)
+    const double f=.952;
+    for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j++)
      splice(cur,stash[(ns-1-j)%64],TL*f,153,1.);
    }
 
@@ -2972,7 +2801,7 @@ int main(){
    for(int i=0;i<N;++i)slackM+=hi[i]-lo[i];
    bool tightM=M>=N||slackM*2<ll(N)*N;
 
-   const int nOps=N>=30?5:4;
+   const int nOps=N>=30?2:1;
    double qVal[6]={
    }
    ;
@@ -2994,19 +2823,14 @@ int main(){
      }
     }
     double f0=BEST_F,t0=elapsed();
-    if(op==0)frontierSearch(cur,rng,7,1+rng.range(5),cw,maomStop);
-    else if(op==1)mergeChains(cur,rng,0,N,cw);
-    else if(op==2)assignFragments(cur,rng,1+rng.range(4),cw);
-    else if(op==3){
-     int K=(N<=250&&(it&8))?6:((it&4)?5:4);
+    if(op==0){
+     int K=(N<=250&&(it&2))?6:((it&1)?5:4);
      reinsertK(cur,rng,K,cw,maomStop);
-    }
-
-    else{
-     int m=tightM?7+rng.range(7):10+rng.range(9);
+    }else{
+     int m=tightM?8+rng.range(7):11+rng.range(9);
      int n=min(N,m*(1+rng.range(tightM?3:6)));
      int l=rng.range(N-n+1);
-     diagram(cur,rng,l,l+n,m,64,maomStop,cw);
+     diagram(cur,rng,l,l+n,m,128,maomStop,cw);
     }
     double dt=max(1e-4,elapsed()-t0);
     double dg=max(0.0,BEST_F-f0);

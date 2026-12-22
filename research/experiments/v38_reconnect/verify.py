@@ -37,7 +37,7 @@ for i,src in enumerate([readable,compact]):
     filename.write_text(clock(src))
     build(filename)
 solvers=[bin/'v36d',bin/'fixed0',bin/'fixed1']
-control=Path('versions/v36d.cpp').read_text()
+control=Path('versions/compact/v36d.cpp').read_text()
 (bin/'reference_fixed.cpp').write_text(clock(control))
 build(bin/'reference_fixed.cpp')
 solvers[0]=bin/'reference_fixed'

@@ -8,10 +8,10 @@ def pairs(a,b):
  assert a.read_bytes()==b.read_bytes(),(a,b)
 def main(tags):
  b=root/'bin/v45_study'
- pairs(root/'versions/v45.cpp',b/'release.cpp')
- pairs(root/'research/sources/solver_v45.cpp',b/'release_readable.cpp')
+ pairs(root/'versions/compact/v45.cpp',b/'release.cpp')
+ pairs(root/'research/sources/former_names/solver_v45.cpp',b/'release_readable.cpp')
  pairs(d/'relative_to_original.diff',b/'release.diff')
- pairs(root/'versions/v45.cpp',b/'gnu/src/release.cpp')
+ pairs(root/'versions/compact/v45.cpp',b/'gnu/src/release.cpp')
  data=(b/'release.cpp').read_bytes()
  assert b'\r' not in data
  assert len(data)+data.count(b'\n')<=65536

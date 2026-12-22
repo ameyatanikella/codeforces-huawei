@@ -1,8 +1,8 @@
 # How v43 chooses links
 
-[Readable source](../../sources/solver_v43.cpp) · [Diff from original v38](../../experiments/v43/relative_to_original.diff) · [Reproduction](../../experiments/v43/README.md)
+[Readable source](../../sources/unreleased/solver_v43.cpp) · [Diff from original v38](../../experiments/v43/relative_to_original.diff) · [Reproduction](../../experiments/v43/README.md)
 
-The extra pass in [v42b](../v42b_analysis.md) improved one of 125 local routes. In v43, link selection changes during the main search. The [original v38](../../../versions/v38_original.cpp) supplies the input reader, graph, initial orders, feasibility checks, move evaluation, acceptance rule and final search. A single core handles every route. v43 uses no case identifiers or judge scores in its logic.
+The extra pass in [v42b](../analyses/v42b_analysis.md) improved one of 125 local routes. In v43, link selection changes during the main search. The [original v38](../../../versions/compact/v38_original.cpp) supplies the input reader, graph, initial orders, feasibility checks, move evaluation, acceptance rule and final search. A single core handles every route. v43 uses no case identifiers or judge scores in its logic.
 
 ## Placement costs
 

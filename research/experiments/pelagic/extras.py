@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 if name=='estuary':
  s=s.replace('static void anneal(','''static void frontierSearch(State&,RNG&,int,int,double,double);
 static void anneal(''').replace(' double reflect=.45;', ''' double reflect=.45;
@@ -42,4 +42,4 @@ elif name=='riptide':
    fraction=frac;''')
  s=s.replace('pressure=scale*.075*.25*control*pow(2.0/.075,u*u);','''pressure=scale*.075*.25*control*pow(2.0/.075,u*u)*clamp(1.+phase*9,.66,1.75);''')
 else:raise ValueError(name)
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

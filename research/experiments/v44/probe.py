@@ -14,5 +14,5 @@ def build(t):
  s=s.replace('closeWindows();Yf BADN=0;', 'closeWindows();Yf BADN=0;printf("Work=%ld accepted=%ld",iters,accepted);')
  return s
 if __name__=='__main__':
- s=build(Path('versions/v38_original.cpp').read_text().rstrip())
+ s=build(Path('versions/compact/v38_original.cpp').read_text().rstrip())
  print(len(s),checksum(s));Path('bin/v44_study/probe.cpp').write_text(s)

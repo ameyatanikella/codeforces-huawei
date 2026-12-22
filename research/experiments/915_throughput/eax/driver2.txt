@@ -1,0 +1,25 @@
+static double KMX=280;
+static Guide gd;static Beam bm;
+static bool build(State&cur,double stop){
+ double warm=WARM;WARM=0;
+ vector<int>p(N);for(int i=0;i<N;i++)p[i]=i;sort(p.begin(),p.end(),[](int a,int b){int x=lo[a]+hi[a],y=lo[b]+hi[b];return x<y||(x==y&&a<b);});
+ gd.start(1/(Qsum+88.*(N-1)));if(gd.K>KMX)return false;bm.init();gd.curves(p.data());double top=-1;
+ for(int pass=0;pass<6;pass++){
+  if(pass){gd.curves(bm.freeRoute.data());gd.k0=-1;fill_n(gd.want,N,1.);gd.rescale(1/(Qsum+bm.bestG));}
+  gd.setBeta(20);gd.sweep(pass?3:6,12,8,.6);
+  bm.stop=pass?stop:0;
+  for(int w=pass?30000:100;;w*=10){bm.go(gd,w);if(!bm.freeRoute.empty()||w>3000)break;}
+  if(bm.freeRoute.empty())break;
+  if(bm.best>top){top=bm.best;cur.init(bm.route);offerBest(cur);}
+  if((pass&&top>0)||elapsed()>stop)break;
+  if(bm.best<0)gd.mu*=1.5;
+ }
+ bm.hist.clear();if(top>0)WARM=warm;return top>0;
+}
+//MAIN
+ vector<int> edf=scheduleBy([](int,int v){return smithRatio(v);});
+ if(edf.empty()||!validOrder(edf)){vector<char>none(N,0);edf.clear();edfFrom(none,0,&edf);}
+ if(!validOrder(edf))return 1;
+ State cur;cur.init(edf);offerBest(cur);
+ if(N>=2){
+  if(N>=12&&!build(cur,TL*.36))for(;cur.cost>B&&elapsed()<TL*.9;){State a=cur;budgetPhase(a,rng,min(TL*.96,elapsed()+TL*.065));if(a.cost<cur.cost)cur=a;}

@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('static bool retried;', '''// Route signatures steer the walk away from short cycles. Equal
 // triples need not identify the same permutation, so the filter is only
 // used inside annealing and never overrides an incumbent improvement.

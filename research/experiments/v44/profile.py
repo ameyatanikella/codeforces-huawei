@@ -2,7 +2,7 @@ from pathlib import Path
 from hashlib import sha256
 b=Path('bin/v44_study')
 def base():
-    s=Path('research/sources/solver_v38_original.cpp').read_text()
+    s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
     assert sha256(s.encode()).hexdigest()=='30079fa28fd5a097f52b5d568264dc2f1328be4afb95aa302052d83a534f0079'
     return s
 def profile(s):

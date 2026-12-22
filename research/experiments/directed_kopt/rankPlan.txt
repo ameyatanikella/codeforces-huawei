@@ -1,0 +1,8 @@
+Train using starts1 snapshots only. Validate on starts2. All scores and route
+labels come from the generated problems. Observe withheld links that change
+between partial and final tours, excluding the unchanged current successor.
+Compare a raw reward rank, an assignment price rank, one-tree alpha rank and
+a fit ranking using alpha and actual estimated placement on the current
+path. Evaluate recall for top 1, 5, 12 and 24 among all legal candidates.
+The oracle is a single completed Dunlin trajectory so a more promising
+ranking here must still face completely unrelated equal-clock solver jobs.

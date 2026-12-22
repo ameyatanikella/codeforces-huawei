@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/arcflow')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('int main(){',(d/'flow.inc').read_text()+'\nint main(int argc,char**argv){')
 s=s[:s.index(' offerBest(cur);\n bool exact=')]+'''
  double start=elapsed();model.infer(cur,5.);

@@ -1,0 +1,22 @@
+Dec 21. Cordage. New structural experiments on the Dunlin base.
+Revisit the process that produced Loon, then Dunlin. No official cases
+are targets here. Generate four panels of 25 unseen, independent families.
+Use the first two for discovery, then freeze a joint policy before
+measuring the remaining two. In each panel run the same 32 complementary
+states and their unchanged code control, alongside two Dunlins, two
+Kagus, v36d and two v38 originals. Randomize signs and column assignments
+per input, preserving orthogonality to each other and all pairwise
+interactions. Count each source family once. Joins use its SHA256,
+budget, case and prespecified assignment, independent of worker order.
+
+Use 25 times the average point contrast as primary. Check the sign with
+the average case-rank contrast and with capped deviations from the median.
+Check timing and acceptance as diagnostics. Select up to five favorable
+contrasts whose positive t statistic exceeds 1.5 in development, with
+both panels positive and both secondary summaries positive overall.
+Do not flip signs to favor a poor intervention against unchanged code.
+Use the same choices on the two fresh panels, as well as a direct
+side-by-side comparison of the chosen combination and unchanged code.
+Differentiate the sum of the contrast estimates from any observed
+improvement of a complete program. Compare the actual minified program
+on distinct inputs before pursuing any official comparison.

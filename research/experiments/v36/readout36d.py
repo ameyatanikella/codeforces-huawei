@@ -59,7 +59,7 @@ if __name__=='__main__':
     a=ap.parse_args()
     rows,panels=results(['coherent01:rotary:blue2:coherent01','shadow:v36d:v36c:shh36d',*a.extra])
     text=render(rows,panels)
-    path=RESEARCH/'results/v36d_analysis.md'
+    path=RESEARCH/'results/analyses/v36d_analysis.md'
     before=path.read_text().partition('## Local recheck of the exact v36d file')[0].rstrip()
     path.write_text(before+'\n\n'+text+'\n')
     print(text)

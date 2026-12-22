@@ -6,9 +6,9 @@ paths={}
 def add(p,name=None):
  if not p.is_file():raise RuntimeError(p)
  paths[name or str(p.resolve().relative_to(root))]=p
-for rel in ['scorer/local_scorer.cpp','versions/v20.cpp','versions/v27b.cpp','versions/v35.cpp','versions/v35b.cpp',
- 'research/sources/solver_v27b.cpp','research/sources/solver_v35.cpp','research/sources/solver_v35b.cpp',
- 'research/results/v27b_official.csv','research/results/v35_default_time.csv','research/results/v35b_default_time.csv','research/results/v35_analysis.md']:
+for rel in ['scorer/local_scorer.cpp','versions/compact/v20.cpp','versions/compact/v27b.cpp','versions/compact/v35.cpp','versions/compact/v35b.cpp',
+ 'research/sources/former_names/solver_v27b.cpp','research/sources/former_names/solver_v35.cpp','research/sources/former_names/solver_v35b.cpp',
+ 'research/results/scorecards/v27b_official.csv','research/results/scorecards/v35_default_time.csv','research/results/scorecards/v35b_default_time.csv','research/results/analyses/v35_analysis.md']:
  add(root/rel)
 for f in Path('.').glob('*'):
  if f.is_file():add(f)

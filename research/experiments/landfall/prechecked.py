@@ -1,5 +1,5 @@
 from build import *
-s=Path('research/sources/solver_eddy.cpp').read_text()
+s=Path('research/sources/former_names/solver_eddy.cpp').read_text()
 def borrow(s):
  # A child move's full window difference was computed while ranking it.
  # The parent is unchanged, including after the rollback of a failed first

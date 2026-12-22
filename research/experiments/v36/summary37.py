@@ -43,7 +43,7 @@ def panels():
     return chosen
 def main():
     meta=json.loads((D/'v37.lock.json').read_text())
-    assert sha(D/'release/v37.cpp')==meta['sha256'] and sha(RESEARCH/'sources/solver_v37.cpp')==meta['published_source']
+    assert sha(D/'release/v37.cpp')==meta['sha256'] and sha(RESEARCH/'sources/former_names/solver_v37.cpp')==meta['published_source']
     rows,usage=tables(meta,panels())
     print('sample baseline n pt delta lo hi W/L/T')
     for row in rows:print(row['series'],row['vs'],row['n'],*[round(row[k],4)for k in ('points','delta','low','high')],row['WLT'])
@@ -55,7 +55,7 @@ def write_report(meta,rows,usage):
         for row in csv.DictReader(judge.open()):
             if row['baseline'].startswith('v36d_g'):reports[row['run']]=(float(row['points']),float(row['delta']),row['wins']+'/'+row['losses']+'/'+row['ties'])
     text=['# v37 test release','',
-        'The [submission](../../versions/v37.cpp) starts from [v36d](../sources/solver_v36d.cpp). See the [readable v37 source](../sources/solver_v37.cpp), [diff](../experiments/v37/v37_vs_v36d.diff), [experiment plan](../experiments/v37/plan.md) and [source record](../experiments/v37/v37.lock.json).','',
+        'The [submission](../../versions/compact/v37.cpp) starts from [v36d](../sources/former_names/solver_v36d.cpp). See the [readable v37 source](../sources/former_names/solver_v37.cpp), [diff](../experiments/v37/v37_vs_v36d.diff), [experiment plan](../experiments/v37/plan.md) and [source record](../experiments/v37/v37.lock.json).','',
         f'It occupies {meta["bytes"]:,} bytes, or {meta["crlf"]:,} including Windows line endings. Its frozen SHA-256 is `{meta["sha256"]}`.','',
         '## Judge comparison against v36d','']
     if not reports:

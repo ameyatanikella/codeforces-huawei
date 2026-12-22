@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 a=s.index('static inline double deltaF')
 b=s.index('// Track connections that persist')
 c=s.index('struct Pivot{')
@@ -21,4 +21,4 @@ s=s.replace('   if(soft){\n    double u=frac/stopsoft;', '''   if(soft&&!(iters&
    if(soft){
     double u=frac/stopsoft;''')
 s=s.replace(' closeWindows();\n offerBest(s);',' chargeR=2.e-6;\n closeWindows();\n offerBest(s);')
-Path('research/sources/solver_v91.cpp').write_text(s)
+Path('research/sources/former_names/solver_v91.cpp').write_text(s)

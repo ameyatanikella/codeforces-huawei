@@ -1,0 +1,13 @@
+One current judge entry changed the step size of the inner repair from the pass
+number to a coalition length. Its provisional lead over both originals came
+from one test. Validate it as an additional reference, keeping both original
+runs and two more runs of each reference on two fresh local holdouts.
+
+Search direction. In an alternating exchange the request i->j makes two
+temporary pieces. If i<j a legal third cut lies before i or after j. If i>j
+it is strictly between j and i. Instead of changing the common distance
+for both cuts, form independent walks on both paths. Build links to nearest
+weak cut and the next boundaries for each arc using current reduced costs.
+Use the precomputed path lengths up to the next refresh and verify every
+move with current positions and full constraints. Test ranking by one-tree
+alpha together with the disjoint subtour search.

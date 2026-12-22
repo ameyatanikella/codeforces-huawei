@@ -1,6 +1,6 @@
 set -euo pipefail
 python3 pack.py
-cmp base.cpp ../../sources/solver_v27b.cpp
+cmp base.cpp ../../sources/former_names/solver_v27b.cpp
 diff -u base.cpp release.cpp >v34.diff || test $? -eq 1
 for n in release compact;do
  g++ -O3 -march=native -std=c++20 -Wall -S "$n.cpp" -o "$BINDIR/$n.s"
@@ -8,5 +8,5 @@ for n in release compact;do
 done
 cmp "$BINDIR/release.norm" "$BINDIR/compact.norm"
 echo "Normalized assembly matched"
-cp release.cpp ../../sources/solver_v34.cpp
-cp compact.cpp ../../../versions/v34.cpp
+cp release.cpp ../../sources/former_names/solver_v34.cpp
+cp compact.cpp ../../../versions/compact/v34.cpp

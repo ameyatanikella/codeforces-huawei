@@ -13,7 +13,7 @@ esac
 for name in undertow "${names[@]}"; do
   exe="$name"
   if [ "$name" = undertow ]; then exe=base; fi
-  g++-16 -std=c++23 -O3 -march=native "versions/$name.cpp" -o "$b/$exe"
+  g++-16 -std=c++23 -O3 -march=native "versions/compact/$name.cpp" -o "$b/$exe"
 done
 python3 "$d/$generator"
 python3 "$d/bench.py" "$tag" "$group" 0123 2.0 base "${names[@]}" base:repeat

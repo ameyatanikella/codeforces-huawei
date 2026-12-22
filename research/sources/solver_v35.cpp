@@ -1186,8 +1186,6 @@ struct WindowPenalty{
    refresh(s,c);
   }
   else for(int k=a;k<=c;++k)refresh(s,k);
-  // Only the changed interval requires a serial prefix calculation.
-  // Every later prefix differs from its old value by exactly diff.
   if(total){
    for(int k=was?a:0;k<=(was?c:N-1);++k)prefix[k+1]=prefix[k]+D[k];
    if(was&&diff)for(int k=c+2;k<=N;k++)prefix[k]+=diff;
@@ -1632,64 +1630,6 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  applyMove(s,inv);w.update(s,inv,-v);return false;
 }
 
-// Project a relaxed route to the legal domain. A DP edge is either a
-// singleton left in place or a rotation followed by one untouched agent.
-// That separator makes every changed arc belong to just one DP edge.
-// Charge exactly the reversed token pairs and use one common gain slope.
-// Rebuild and rescore the winner before publishing any improvement.
-static bool project(const State&s,int width,double stop){
- if(s.F()<BEST_F-.0001)return false;
- int next[506],left[505],right[505],prev[506],turn[506];
- double dp[507];
- int n=N;next[n]=n;
- for(int i=n-1;i>=0;--i){
-  int u=s.p[i];
-  left[i]=i-lo[u];right[i]=hi[u]-i;
-  next[i]=(left[i]<0||right[i]<0)?i:next[i+1];
- }
- if(next[0]==n)return false;
- fill_n(dp,n+2,-1e8);dp[0]=0;
- for(int l=0;l<n;l++){
-  if((l&31)==0&&elapsed()>=stop)return false;
-  if(dp[l]<-1e6)continue;
-  int bad=next[l];
-  if(bad>l&&dp[l]>dp[l+1])dp[l+1]=dp[l],prev[l+1]=l,turn[l+1]=0;
-  if(bad>=n||bad-l>=width)continue;
-  // The first block shifts by r-b, in the intersection [loR,hiR].
-  // The second shifts by l-b. Its first violation or a crossed arc
-  // rules out every longer suffix for the same l,b.
-  int hiR=n,loR=1;
-  for(int b=l+1;b<min(n,l+width);b++){
-   loR=max(loR,-left[b-1]);hiR=min(hiR,right[b-1]);
-   if(loR>hiR)break;
-   int end=min({l+width,n,hiR+b});
-   if(end<=bad)continue;
-   for(int r=b+1;r<=end;r++){
-    if(left[r-1]<b-l||right[r-1]<l-b)break;
-    if(r<b+loR||r<=bad||(r<n&&next[r]==r))continue;
-    Move h{0,l,b,r-1};deltaBlock(s,h);
-    double z=dp[l]+h.dGi*.001*s.invQG-h.dEi*2e-6-h.dC*INV_B;
-    if(z<=dp[r+1])continue;
-    if(!precedenceBlock(s,h))break;
-    dp[r+1]=z;prev[r+1]=l;turn[r+1]=b;
-   }
-  }
- }
- int t=dp[n+1]>dp[n]?n+1:n;
- if(dp[t]<-1e6)return false;
- if(s.F()+dp[t]<=BEST_F+1e-12)return false;
- auto q=s.p;
- while(t){
-  int l=prev[t];
-  if(turn[t])rotate(q.begin()+l,q.begin()+turn[t],q.begin()+t-1);
-  t=l;
- }
- State result;result.init(q);
- if(result.cost>B||result.F()<=BEST_F+1e-12||!validOrder(q))return false;
- offerBest(result);
- return true;
-}
-
 static State stash[64];
 static int ns=0;
 // Feedback is based on how many successors actually changed within each
@@ -1726,13 +1666,6 @@ const double cooldown=1,stopsoft=.955,CH=.12;
  const double lose=2.4;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
- // Four cycles give the late search repeated chances to leave a basin.
- // Preserve the incumbent, history, and fast candidate tables. Only the
- // current order and its window state roll back between cycles.
- const double when=.63,amp=1.4;
- const int pulses=4;
- double pulse=.5;
- int epoch=-1;
  double fraction=0;
  const double ramp=4.5,pivot=.15;
 
@@ -1793,20 +1726,6 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    tick=1+timeoutR+int(iters>>10);
    if(t>deadline)break;
    double frac=(t-start)*invDur;fraction=frac;
-   if(soft&&frac>when&&frac<stopsoft){
-    double f=(frac-when)*pulses/(stopsoft-when);
-    pulse=f-int(f);
-    if(int(f)!=epoch){
-     if(epoch>=0&&!BEST.p.empty()){
-      s=BEST;
-      win.total=0;
-      win.init(s);
-      feasibleSamples=0;
-      for(int i=0;i<N;i++)hist[s.p[i]]=s.at(i+1);
-     }
-     epoch=int(f);
-    }
-   }else pulse=.5;
    if(N>=20&&(iters&16383)==0){
     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
      BESTV[a]=-1e9;
@@ -1837,9 +1756,6 @@ const double cooldown=1,stopsoft=.955,CH=.12;
     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
    }
    if(soft){
-    // A repaired route can improve BEST even if the ongoing search
-    // has not returned to feasibility. Continue from the live order.
-    if(frac>.48&&win.total&&!(iters&16383))project(s,36,deadline);
     double u=frac/stopsoft;
     if(u>=1.0)closeWindows();
     else{
@@ -1866,12 +1782,10 @@ const double cooldown=1,stopsoft=.955,CH=.12;
     if(ema<0)ema=ratio;
     ema+=(ratio-ema)*rho;
     double step=clamp(-lambda*log(.025+live*ema+(1-live)*rate/(target+1e-6)),-.06,.06);
-    // Dampen feedback during a cycle so it cannot cancel the reheat.
-    adj=clamp(adj+(epoch<0?step:step*.14),-1.8,1.0);
+    adj=clamp(adj+step,-1.8,1.0);
     last=accepted;
    }
-   double burst=epoch<0?0:amp*(.4-pulse);
-   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj+burst));
+   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
   }
   extension=recovery/invT;
   Move m;
@@ -2280,6 +2194,85 @@ static void diagram(State&s,RNG&rng,int L,int R,int m,int W,double stop,double c
   if(s.F()>f)break;
  }
 }
+
+static bool consensusDiagram(State&s,const State&D,RNG&rng,int maxM,int W,double stop,double costWeight=1.0){
+ using U64=uint64_t;
+ if(N<6||D.p.size()!=(size_t)N||elapsed()>=stop)return false;
+ int nextD[505];
+ for(int i=0;i<N;i++)nextD[D.p[i]]=(i+1<N)?D.p[i+1]:-1;
+ int cuts[505],nc=0;
+ cuts[nc++]=0;
+ for(int i=1;i<N;i++)if(nextD[s.p[i-1]]!=s.p[i])cuts[nc++]=i;
+ cuts[nc++]=N;
+ int C=nc-1;
+ if(C<3)return false;
+ int m=min({C,maxM,24});
+ int c0=rng.range(C-m+1);
+ int L=cuts[c0],R=cuts[c0+m];
+ const U64 all=(1ULL<<m)-1;
+ auto edge=[&](int i,int j){return sv(s.at(i),s.at(j))*s.invQG-.002*rv(s.at(i),s.at(j));};
+ int p[25],id[505];
+ for(int i=0;i<=m;i++)p[i]=cuts[c0+i];
+ struct Unit{int n,l,r;U64 need;ll o,w;};
+ Unit a[24];
+ double arc[25][24],leave[24],cross[24][24];
+ const double cwB=costWeight*INV_B;
+ for(int i=0;i<m;i++){
+  int st=p[i],en=p[i+1];
+  Unit&u=a[i];
+  u={en-st,L,R-(en-st),0,s.PO[en]-s.PO[st],s.PP[en]-s.PP[st]};
+  for(int k=st;k<en;k++){
+   int x=s.p[k];id[k]=i;
+   u.l=max(u.l,lo[x]-(k-st));u.r=min(u.r,hi[x]-(k-st));
+   for(int y:pred[x]){int py=s.pos[y];if(py>=L&&py<st)u.need|=1ULL<<id[py];}
+  }
+  for(int j=0;j<=m;j++)arc[j][i]=edge(j==m?L-1:p[j+1]-1,st)-edge(st-1,st);
+  leave[i]=edge(en-1,R)-edge(R-1,R);
+  for(int j=0;j<i;j++)cross[i][j]=(double(u.o)*a[j].w-double(a[j].o)*u.w)*cwB;
+ }
+ struct Node{U64 mask;double score;int at,last,prev;};
+ vector<Node>layer((m+1)*W),pool;pool.reserve(m*W);
+ layer[0]={0,0,L,m,-1};
+ int H=1;while(H<4*m*W)H*=2;
+ vector<int>tab(H,-1);
+ int count=1;
+ for(int h=0;h<m;h++){
+  if((h&3)==0&&elapsed()>=stop)return false;
+  pool.clear();fill(tab.begin(),tab.end(),-1);
+  for(int b=0;b<count;b++){
+   auto f=layer[h*W+b];U64 rest=all^f.mask;
+   for(U64 t=rest;t;t&=t-1){
+    int i=__builtin_ctzll(t);auto&u=a[i];
+    if((rest&u.need)||f.at<u.l||f.at>u.r)continue;
+    double q=f.score+arc[f.last][i];
+    for(U64 x=rest&((1ULL<<i)-1);x;x&=x-1)q-=cross[i][__builtin_ctzll(x)];
+    if(h+1==m)q+=leave[i];
+    Node z{f.mask|(1ULL<<i),q,f.at+u.n,i,b};
+    U64 k=z.mask*11995408973635179863ULL+i*10150724397891781847ULL;
+    int slot=(k^(k>>32))&(H-1);
+    while(tab[slot]>=0){
+     Node&old=pool[tab[slot]];
+     if(old.mask==z.mask&&old.last==i){if(q>old.score)old=z;break;}
+     slot=(slot+1)&(H-1);
+    }
+    if(tab[slot]<0){tab[slot]=int(pool.size());pool.push_back(z);}
+   }
+  }
+  if(pool.empty())return false;
+  count=min(W,int(pool.size()));
+  auto cmp=[](const Node&x,const Node&y){return x.score>y.score;};
+  if((int)pool.size()>W)nth_element(pool.begin(),pool.begin()+W,pool.end(),cmp);
+  if(h+1==m)sort(pool.begin(),pool.begin()+count,cmp);
+  copy_n(pool.begin(),count,layer.begin()+(h+1)*W);
+ }
+ for(int b=0;b<count&&layer[m*W+b].score>1e-12;b++){
+  auto path=s.p;int k=b;
+  for(int h=m;h;h--){auto&z=layer[h*W+k];int i=z.last;copy(s.p.begin()+p[i],s.p.begin()+p[i+1],path.begin()+z.at-a[i].n);k=z.prev;}
+  double f=s.F();considerRoute(s,path);
+  if(s.F()>f)return true;
+ }
+ return false;
+}
 static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
  struct Chain{
   vector<int>jobs,required;
@@ -2347,123 +2340,6 @@ static void mergeChains(State&s,RNG&rng,int left,int right,double costWeight){
   d=prev;
  }
  considerRoute(s,p);
-}
-static void assignFragments(State&s,RNG&rng,int len,double costWeight){
- const int limit=min(48,N/(len+1));
- if(limit<3)return;
- const double gainWeight=1.0/max(1.0,Qsum+s.G),inf=1e50;
- auto arc=[&](int a,int b){
-  return sv(a,b)*gainWeight-0.002*rv(a,b);
- }
- ;
- vector<int>group(N,-1),starts;
- if(rng.range(3)!=0){
-  vector<pair<double,int>>cands;
-  cands.reserve(N);
-  for(int a=0;a+len<=N;++a){
-   double bnd=arc(s.at(a-1),s.p[a])+arc(s.p[a+len-1],s.at(a+len));
-   double jitter=(0.001+25.0*s.invQG)*rng.uni();
-   cands.push_back({
-    bnd+jitter,a
-   }
-   );
-  }
-  sort(cands.begin(),cands.end());
-  for(auto&[sc,a]:cands){
-   if(int(starts.size())>=limit)break;
-   bool ok=true;
-   for(int k=max(0,a-1);k<min(N,a+len+1);++k)if(group[s.p[k]]>=0)ok=false;
-   for(int k=a;ok&&k<a+len;++k){
-    for(int v:pred[s.p[k]])if(group[v]>=0)ok=false;
-    for(int v:succ[s.p[k]])if(group[v]>=0)ok=false;
-   }
-   if(!ok)continue;
-   for(int k=a;k<a+len;++k)group[s.p[k]]=starts.size();
-   starts.push_back(a);
-  }
- }
- else{
-  int offset=rng.range(N),extent=rng.range(3)?N:min(N,max(30,N/3));
-  for(int tries=0;tries<4*limit&&int(starts.size())<limit;++tries){
-   int a=(offset+rng.range(extent))%N;
-   if(a+len>N)continue;
-   bool ok=true;
-   for(int k=max(0,a-1);k<min(N,a+len+1);++k)if(group[s.p[k]]>=0)ok=false;
-   for(int k=a;ok&&k<a+len;++k){
-    for(int v:pred[s.p[k]])if(group[v]>=0)ok=false;
-    for(int v:succ[s.p[k]])if(group[v]>=0)ok=false;
-   }
-   if(!ok)continue;
-   for(int k=a;k<a+len;++k)group[s.p[k]]=starts.size();
-   starts.push_back(a);
-  }
- }
- const int n=starts.size();
- if(n<3)return;
- vector<double>weight(n*n,inf);
- for(int i=0;i<n;++i){
-  int a=starts[i],lower=0,upper=N-len;
-  for(int t=0;t<len;++t){
-   int v=s.p[a+t];
-   lower=max(lower,lo[v]-t);
-   upper=min(upper,hi[v]-t);
-   for(int p:pred[v])if(group[p]!=i)lower=max(lower,s.pos[p]+1-t);
-   for(int q:succ[v])if(group[q]!=i)upper=min(upper,s.pos[q]-1-t);
-  }
-  for(int j=0;j<n;++j){
-   int b=starts[j];
-   if(b<lower||b>upper)continue;
-   ll lengths=s.PO[a+len]-s.PO[a],prices=s.PP[a+len]-s.PP[a];
-   double cost=double(s.PO[b]*prices+(s.PP[N]-s.PP[b+len])*lengths)/B;
-   weight[i*n+j]=costWeight*cost-arc(s.at(b-1),s.p[a])-arc(s.p[a+len-1],s.at(b+len));
-  }
- }
- auto match=assignment(weight,n,1);
- vector<int>p=s.p,movedHead;
- bool changed=false;
- for(int j=0;j<n;++j)if(match[j+1]-1!=j){
-  int a=starts[match[j+1]-1];
-  copy_n(s.p.begin()+a,len,p.begin()+starts[j]);
-  movedHead.push_back(s.p[a]);
-  changed=true;
- }
- if(!changed)return;
- considerRoute(s,p);
- if(!movedHead.empty()&&validOrder(p)){
-  State cand;
-  cand.init(p);
-  for(int h:movedHead){
-   int pos=cand.pos[h];
-   if(pos+len>N)continue;
-   for(int sh:{
-    -2,-1,1,2
-   }
-   ){
-    int dst=pos+sh;
-    if(dst<0||dst+len>N)continue;
-    Move m{
-    }
-    ;
-    m.type=0;
-    if(sh>0){
-     m.a=pos;
-     m.b=pos+len;
-     m.c=dst+len-1;
-    }
-    else{
-     m.a=dst;
-     m.b=pos;
-     m.c=pos+len-1;
-    }
-    deltaBlock(cand,m);
-    if(deltaF(cand,m,1)>1e-12&&feasibleBlock(cand,m)){
-     applyMove(cand,m);
-     break;
-    }
-   }
-  }
-  considerRoute(s,cand.p);
- }
 }
 static void frontierSearch(State&s,RNG&rng,int width,int maxRun,double costWeight,double deadline){
  struct Unit{
@@ -2580,7 +2456,8 @@ static void reinsertK(State&s,RNG&rng,int K,double costWeight,double deadline){
  double worstScore=1e100;
  for(int t=0;t<12;++t){
   int k=rng.range(N);
-  double sc=arc(s.at(k-1),s.p[k])+arc(s.p[k],s.at(k+1));
+  int a0=s.at(k-1),a1=s.p[k],a2=s.at(k+1);
+  double sc=arc(a0,a1)+arc(a1,a2)-(a0>=0?res[a0]+bid[a1]:0.0)-(a2>=0?res[a1]+bid[a2]:0.0);
   if(sc<worstScore)worstScore=sc,seedPos=k;
  }
  auto add=[&](int v){
@@ -2835,7 +2712,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v35. One instance per process.
+// Multi-Agent Collaboration Routing v31. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2972,9 +2849,14 @@ int main(){
    int loops=0;
 
    if(N>=50&&!BEST.p.empty()){
-    const double f=.949;
-    for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j+=2)
+    const double f=.952;
+    for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j++)
      splice(cur,stash[(ns-1-j)%64],TL*f,153,1.);
+    const double cdStop=TL*.964;
+    for(int it=0;ns>0&&elapsed()<cdStop;it++){
+     const State&D=stash[(ns-1-(it%min(ns,64)))%64];
+     consensusDiagram(cur,D,rng,12+rng.range(7),128,cdStop,1.0);
+    }
    }
 
    while(!BEST.p.empty()&&elapsed()<TL*until){
@@ -2990,7 +2872,7 @@ int main(){
    for(int i=0;i<N;++i)slackM+=hi[i]-lo[i];
    bool tightM=M>=N||slackM*2<ll(N)*N;
 
-   const int nOps=N>=30?5:4;
+   const int nOps=N>=30?2:1;
    double qVal[6]={
    }
    ;
@@ -3012,19 +2894,14 @@ int main(){
      }
     }
     double f0=BEST_F,t0=elapsed();
-    if(op==0)frontierSearch(cur,rng,7,1+rng.range(5),cw,maomStop);
-    else if(op==1)mergeChains(cur,rng,0,N,cw);
-    else if(op==2)assignFragments(cur,rng,1+rng.range(4),cw);
-    else if(op==3){
-     int K=(N<=250&&(it&8))?6:((it&4)?5:4);
+    if(op==0){
+     int K=(N<=250&&(it&2))?6:((it&1)?5:4);
      reinsertK(cur,rng,K,cw,maomStop);
-    }
-
-    else{
-     int m=tightM?7+rng.range(7):10+rng.range(9);
+    }else{
+     int m=tightM?8+rng.range(7):11+rng.range(9);
      int n=min(N,m*(1+rng.range(tightM?3:6)));
      int l=rng.range(N-n+1);
-     diagram(cur,rng,l,l+n,m,64,maomStop,cw);
+     diagram(cur,rng,l,l+n,m,128,maomStop,cw);
     }
     double dt=max(1e-4,elapsed()-t0);
     double dg=max(0.0,BEST_F-f0);

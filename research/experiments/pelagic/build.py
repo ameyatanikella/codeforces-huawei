@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 s=s[:s.index('static void exactBitmaskDP')]+s[s.index('static bool smallSearch'):]
 s=s.replace('if(N<=15||elapsed()>=deadline)return;', 'if(elapsed()>=deadline)return;').replace('if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));\n  else exactWindowDP','exactWindowDP')
 if name=='pelagic':
@@ -92,4 +92,4 @@ static void offerBest(const State&s){
    if(soft&&frac>=reflect''')
  s=s.replace(' closeWindows();\n offerBest(s);',' clearWave();closeWindows();\n offerBest(s);')
 else:raise ValueError(name)
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

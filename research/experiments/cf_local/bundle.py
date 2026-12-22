@@ -102,7 +102,7 @@ class Bundle:
     def solver(self):
         self.folder(STUDY / "release", ["v36*.cpp", "v36*.diff"])
         for v in ("v27b", "v36", "v36b", "v36c", "v36d"):
-            for p in (ROOT / "versions" / (v + ".cpp"), RESEARCH / "sources" / ("solver_" + v + ".cpp")):
+            for p in (ROOT / "versions/compact" / (v + ".cpp"), RESEARCH / "sources/former_names" / ("solver_" + v + ".cpp")):
                 if p.exists():
                     self.add(p)
         self.add(CF.parent / "v27/shrink.py")
@@ -136,7 +136,8 @@ class Bundle:
             p = STUDY / (n + ".csv")
             if p.is_file():
                 self.add(p)
-        self.folder(RESEARCH / "results", ["v36*.csv", "v36*.md"])
+        self.folder(RESEARCH / "results/scorecards", ["v36*.csv"])
+        self.folder(RESEARCH / "results/analyses", ["v36*.md"])
         for version in ("v36c", "v36d"):
             self.folder(RESEARCH / "results" / version, ["*.csv", "*.md", "*.json"], True)
         self.folder(ROOT / "bin/v36_study/candidatec", ["*.cpp", "*.json"])

@@ -1,6 +1,6 @@
 from pathlib import Path
 import zipfile
-v=Path('versions')
+v=Path('versions/compact')
 names=['contrast36','quarry','strata36']
 for n in names:
  b=(v/(n+'.cpp')).read_bytes()

@@ -23,5 +23,5 @@ Each number is a difference in points scaled to 25 cases, followed by the paired
    s+=f'| [{key}](../experiments/altitude/{fn}.log) | {arm} | {compare["v38mean"]} | {compare.get("v39b","—")} |\n'
  return s
 head='# Testing new starting orders after the 912.384 run\n\n'
-obj=Path('research/results/altitude.md')
+obj=Path('research/results/analyses/altitude.md')
 obj.write_text(head+include('decision.md')+'\n'+include('official.md')+'\n'+table()+'\n'+include('validation.md')+'\n'+include('screen.md')+include('reproduction.md'))

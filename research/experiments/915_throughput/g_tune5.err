@@ -1,0 +1,11 @@
+g_tune5.cpp: In member function 'void Cluster::lap(int)':
+g_tune5.cpp:2736:5: warning: this 'for' clause does not guard... [-Wmisleading-indentation]
+ 2736 |     for(int j=0;j<=m;j++)if(us[j])U[P[j]]+=d,V[j]-=d;else mn[j]-=d;j0=j1;}while(P[j0]);
+      |     ^~~
+g_tune5.cpp:2736:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'for'
+ 2736 |     for(int j=0;j<=m;j++)if(us[j])U[P[j]]+=d,V[j]-=d;else mn[j]-=d;j0=j1;}while(P[j0]);
+      |                                                                    ^~
+g_tune5.cpp: At global scope:
+g_tune5.cpp:195:15: warning: 'double cyclesNow()' defined but not used [-Wunused-function]
+  195 | static double cyclesNow(){rusage_info_v4 r;proc_pid_rusage(getpid(),RUSAGE_INFO_V4,(rusage_info_t*)&r);return (double)r.ri_cycles;}
+      |               ^~~~~~~~~

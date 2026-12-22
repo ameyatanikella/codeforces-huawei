@@ -1476,27 +1476,18 @@ static bool heatBath(const State&s,RNG&r,Move&m,double invT,double price,double 
  }
  if(lo0>hi0)return false;
  int l=s.at(a-1),h=s.at(b);
- const double sc=s.invQG*.001;
- auto value=[&](int i,int j){if(i<0||j<0)return 0.0;uint32_t z=junction[i][j];return int(z&524287)*sc-int(z>>19)*2.e-6;};
+ auto value=[&](int i,int j){uint32_t z=sr(i,j);return int(z&131071)*s.invQG*.001-int(z>>17)*2.e-6;};
  double alpha=price*INV_B*(s.PP[b]-s.PP[a]),beta0=price*INV_B*(s.PO[b]-s.PO[a]);
  double c0=value(l,x)+value(y,h)-value(l,h)-alpha*s.PO[a]+beta0*s.PP[a];
  unsigned mask=r.next()&65535;double T=therm/invT,ss=0;
  int pos=-1;double best=c0+T*baseNoise*shock[r.next()&65535]-min(2.e-3,pressure*8);
- const int*__restrict pp=s.p.data();
- const ll*__restrict po=s.PO.data(),*__restrict pi=s.PP.data();
- auto scanRange=[&](int k0,int k1){
-  for(int k=k0;k<=k1;k++){
-   int i=k?pp[k-1]:N,j=k<N?pp[k]:N;
-   uint32_t z1=junction[i][x],z2=junction[y][j],z3=junction[i][j];
-   int dg=int((z1&524287)+(z2&524287))-int(z3&524287);
-   int dr=int((z1>>19)+(z2>>19))-int(z3>>19);
-   double z=dg*sc-dr*2.e-6-alpha*po[k]+beta0*pi[k];
-   double nx=shock[(mask+k)&65535]*T;
-   if(z+nx>best)best=z+nx,pos=k,ss=nx;
-  }
- };
- if(lo0<a)scanRange(lo0,min(a-1,hi0));
- if(b+1<=hi0+len)scanRange(max(b+1,lo0+len),hi0+len);
+ for(int k=lo0;k<=hi0+len;k++){
+  if((k>=a&&k<=b)||(k<a?k:k-len)<lo0||(k<a?k:k-len)>hi0)continue;
+  int i=s.at(k-1),j=s.at(k);
+  double z=value(i,x)+value(y,j)-value(i,j)-alpha*s.PO[k]+beta0*s.PP[k];
+  double nx=shock[(mask+k)&65535]*T;
+  if(z+nx>best)best=z+nx,pos=k,ss=nx;
+ }
  if(pos<0)return false;
  m.a=min(a,pos);m.c=max(b,pos)-1;m.b=pos<a?a:b;deltaBlock(s,m);
  carry=max(0.,ss);return true;
@@ -1533,18 +1524,21 @@ static int prevDepth;
 // Store the last failed attempt to use the new join from the end of
 // the right block to the start of the left block. The key survives a
 // shift of the whole interval. The value changes proposal ranking only.
+
 static int tick,timeoutR;
 static double caution;
 static int dead[505][505];
 
-static int nextK,stepK;
+static int stepK;
 
-static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
+static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth,int known=-10000000){
  int old=w.before(m);
  oldKey[depth]={s.cost,s.Gi,s.Ei};
 
  auto no=[](int){return false;};
- int v=w.delta(s,m,old,no);
+ // A child starts in exactly the state in which the parent
+ // priced its winning continuation. Reuse that penalty.
+ int v=known==-10000000?w.delta(s,m,old,no):known;
  if(v==w.forbidden)return false;
  applyMove(s,m);w.update(s,m,v);room-=v*pressure;
  int cuts[3]={m.a,m.a+m.c+1-m.b,m.c+1};
@@ -1567,9 +1561,9 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
   double best=depth?-extension:0.,remain=0;
   double bound=depth?-extension-limitR*scal:0.;
   double ceiling=depth?pruneR*scal:0.;
-  Move more;int arg1=N,arg2=N;
+  Move more;int arg1=N,arg2=N,pen=0;
   int span=limit+n;
-  int trials=span?nextK:0;
+  int trials=span?30:0;
   for(int t=0;t<trials;t++){
    Move h;
    {
@@ -1629,11 +1623,11 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
     if(gain<=best||!precedenceBlock(s,h))continue;
     // Pass the uncredited score down. If the next step fails,
     // the inverse rotation will undo all of these changes.
-    best=gain;more=h;remain=val;arg1=x;arg2=y;bound=max(bound,best-ceiling);
+    best=gain;more=h;remain=val;pen=p;arg1=x;arg2=y;bound=max(bound,best-ceiling);
    }
   }
   if(more.b){
-   if(chainStep(s,w,more,remain,price,pressure,depth-1))return true;
+   if(chainStep(s,w,more,remain,price,pressure,depth-1,pen))return true;
    dead[arg1][arg2]=tick;
   }
  }
@@ -1649,7 +1643,7 @@ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.
 
  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
 const double cooldown=1,stopsoft=.955,CH=.12;
- const int mode=1,width=4,bias=6;
+ const int mode=2,width=4,bias=6;
  const double factor=1.25,initprice=.58;
 
  scan=2;term=.6;
@@ -1663,17 +1657,21 @@ const double cooldown=1,stopsoft=.955,CH=.12;
  double ema=-1;
  int hist[505];
  for(int i=0;i<N;i++)hist[s.p[i]]=s.at(i+1);
- const int chance=4, GRate=64;
+ const int chance=4, GRate=256;
  therm=1.18;baseNoise=1;lenG=7;keepG=5;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;origin=.62;recovery=2.2;
- nextK=30;stepK=5;
+stepK=5;
 
  const double grantW=1,startCredit=.63,gateW=1,radiusW=1.5;
  const int freq=8;
 
  caution=.6;timeoutR=17;
+
+
+ const int odds=8;
+ const double recoverW=.35,relaxAt=.46;
  const double lose=2.4;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
@@ -1816,7 +1814,7 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    double coin=carry>=0?carry:coins[rng.next()&4095]/invT;
    // The widening gate controls work only. Passing a pair still
    // requires the original draw over the complete chain and penalties.
-   auto rescue=[&](double bump){
+   auto rescue=[&](double bump,int cached=-10000000){
     if(m.type||fraction<pivot)return;
     double grant=coin*(lose+fraction*fraction*ramp);
     // A single poor link can dominate the first move. Screen the
@@ -1834,7 +1832,7 @@ const double cooldown=1,stopsoft=.955,CH=.12;
     }
     if(d+grant>bump&&precedenceBlock(s,m)){
      prevDepth=fraction>=origin?layers:0;
-     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
+     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth,cached)){
       ++accepted;if(!win.total)offerBest(s);
      }
     }
@@ -1845,7 +1843,15 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    }
    ;
    int diff=win.delta(s,m,old,reject);
-   if(diff==WindowPenalty::forbidden||reject(diff))continue;
+   if(diff==WindowPenalty::forbidden||reject(diff)){
+    // Early rejection may have left the penalty estimate incomplete.
+    // Price the entire rotation before opening a provisional chain.
+    if(!m.type&&fraction>=relaxAt&&int(rng.s>>29&15)<odds){
+     int total=diff==WindowPenalty::forbidden?win.delta(s,m,old,[](int){return false;}):diff;
+     if(total!=WindowPenalty::forbidden)rescue(recoverW*pressure*total,total);
+    }
+    continue;
+   }
    if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m))){
     if(!m.type&&int(rng.s>>50&15)<liftR&&lift(s,m,win,coin,price,pressure,rng)){
      accepted++;if(!win.total)offerBest(s);
@@ -2760,7 +2766,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v32. One instance per process.
+// Multi-Agent Collaboration Routing v28d. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();

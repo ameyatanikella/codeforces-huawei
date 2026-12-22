@@ -1,0 +1,12 @@
+Hitch. Motivated by directed ejection chains, including the distinction
+between extending an incomplete reference structure and trying a legal
+tour in https://leeds-faculty.colorado.edu/glover/Publications/TSP%20-%20Doubly%20Rooted%20ATSP.pdf
+Here temporarily leave a single predecessor unassigned. An outgoing
+request takes a head and leaves its original predecessor free. Targets
+are from ranked arcs or previously seen choices. Intermediate cycles
+may be disconnected, and no intermediate arrangement enters the walk.
+Close by assigning the original unattended head to the last tip.
+A permutation of successors is necessary but insufficient. Sort taken
+gaps and follow the reassigned intervals. Require exactly one complete
+path, certify costs by exact interval crossing arithmetic, recompute
+everything in the audit and check every constraint before adoption.

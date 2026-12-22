@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from cfbench import HERE, RESEARCH, sha
 
-src = RESEARCH / "sources/solver_v36b.cpp"
+src = RESEARCH / "sources/former_names/solver_v36b.cpp"
 assert sha(src) == "6ae20e5ecd71bf4605768b4bb8bb994c4347fa380ad88ba467f1902e7dec2ad8"
 s = src.read_text()
 

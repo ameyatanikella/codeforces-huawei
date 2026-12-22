@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('#if defined(_WIN32) || defined(MOCK_WIN)\n','')
 s=s[:s.index('#else\n#include <sys/resource.h>')]+s[s.index('static double elapsed()'):]
 s=s.replace(' double reflect=.45;', ''' double reflect=.45;
@@ -30,4 +30,4 @@ if name=='frontx':
 if name=='eddyx':
  s=s.replace('N/10);\n   }\n   hot','N/18);\n   }\n   hot').replace('.74*max(0.,(pulse','1.44*max(0.,(pulse').replace('hot:.91','hot:.96').replace('frac+.021','frac+.009').replace('(pulse-frac)/.021','(pulse-frac)/.009')
 assert s.count('extension*=factor')==1
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

@@ -1,6 +1,6 @@
 # v26 experiment notes
 
-Start from the top-level directory in an extracted copy. The two candidates are versions/v26.cpp and versions/v26b.cpp. Each reads one instance on stdin and writes one permutation on stdout. Their formatted counterparts are in research/sources. The report is research/results/v26_analysis.md.
+Start from the top-level directory in an extracted copy. The two candidates are versions/compact/v26.cpp and versions/compact/v26b.cpp. Each reads one instance on stdin and writes one permutation on stdout. Their formatted counterparts are in research/sources. The report is research/results/analyses/v26_analysis.md.
 
 Use bash research/experiments/v26/replay.sh for the integrity and correctness checks. Append all to repeat the timed work. The run requires Python 3.10 or later and a C++20 compiler. It assumes the user sets WORKERS no higher than half the physical core count. The default for replay is two. Timing-driven orders will vary. To reproduce the original source compaction, pack.py constructs release.cpp from the archived v25 source and writes compact.cpp. The assembly equivalence test in validation.sh was performed on macOS and records toolchain-specific output. Use replay.sh for a portable rebuild.
 

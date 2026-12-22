@@ -1,0 +1,10 @@
+type | s1: mean diff ±se, best, run sd | free1: mean diff ±se, best, run sd | free.6: mean diff ±se, best, run sd | free3: mean diff ±se, best, run sd
+A06 | +0.0000±0.0076 best +0.016 sd 0.018 | -0.0175±0.0103 best +0.014 sd 0.029 | -0.0109±0.0173 best +0.043 sd 0.051 | -0.0128±0.0179 best +0.026 sd 0.039
+A10 | +0.0000±0.0152 best +0.024 sd 0.032 | +0.0172±0.0127 best +0.040 sd 0.021 | -0.0075±0.0144 best +0.024 sd 0.030 | +0.0068±0.0145 best +0.041 sd 0.032
+z10 | +0.0000±0.0090 best +0.019 sd 0.021 | -0.0132±0.0089 best +0.008 sd 0.019 | -0.0265±0.0132 best +0.005 sd 0.038 | -0.0438±0.0165 best +0.010 sd 0.050
+z10c | +0.0000±0.0472 best +0.073 sd 0.104 | +0.0496±0.0443 best +0.129 sd 0.086 | +0.0420±0.0395 best +0.107 sd 0.066 | +0.0470±0.0417 best +0.138 sd 0.081
+z23 | +0.0000±0.0390 best +0.095 sd 0.089 | +0.0610±0.0415 best +0.140 sd 0.098 | +0.0428±0.0293 best +0.076 sd 0.034 | +0.0364±0.0355 best +0.102 sd 0.070
+all s1: +0.00±0.32 per 25 such cases (20 cases)
+all free1: +0.49±0.32 per 25 such cases (20 cases)
+all free.6: +0.20±0.28 per 25 such cases (20 cases)
+all free3: +0.17±0.31 per 25 such cases (20 cases)

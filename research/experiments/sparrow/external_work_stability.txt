@@ -1,0 +1,6 @@
+joint all, lower and upper block bootstrap, close pairs 236 0.531 0.409 0.626 0.475
+raw_on_record all, lower and upper block bootstrap, close pairs 236 0.499 0.359 0.615 0.483
+progress all, lower and upper block bootstrap, close pairs 236 0.484 0.369 0.581 0.453
+wins all, lower and upper block bootstrap, close pairs 236 0.501 0.355 0.65 0.477
+fixed all, lower and upper block bootstrap, close pairs 236 0.514 0.393 0.633 0.496
+mix all, lower and upper block bootstrap, close pairs 236 0.467 0.356 0.564 0.453

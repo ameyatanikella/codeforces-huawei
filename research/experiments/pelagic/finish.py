@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace(' int generation=0,tab',' short slack[M][M];\n int generation=0,tab')
 s=s.replace('  Line*x=front,*y=after;', '''  // A retained prefix can be closed by appending the remaining jobs
   // in reference order. Each residual run shifts only to the right.
@@ -46,4 +46,4 @@ s=s.replace('   auto p=s.p;\n   int a=rev?r-pi[best+1]:l;', '''   while(rest)ids
    int a=rev?r-pi[best+1]:l;''')
 if name=='tidex':s=s.replace('.45*extra','0*extra').replace('g<=4&&d>high-.72','g<=3&&d>high-.15')
 if name=='inletx':s=s.replace('.45*extra','.82*extra').replace('g<=4&&d>high-.72','g<=6').replace('width=244','width=128').replace('fee=0.188','fee=.085')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

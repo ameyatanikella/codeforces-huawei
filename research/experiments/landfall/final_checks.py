@@ -12,7 +12,7 @@ with (d/'releases.csv').open('w',newline='')as f:
  w=csv.writer(f)
  w.writerow('version submission points max_ms max_mb crlf_size source sha256'.split())
  for name,sid,shown,expected in versions:
-  file=d/'tempo_402752446.cpp' if name=='tempo' else Path('versions')/(name+'.cpp')
+  file=d/'tempo_402752446.cpp' if name=='tempo' else Path('versions/compact')/(name+'.cpp')
   size,key=check(file);assert key==expected
   r=[v for v in ledger if v['version']==name+'_g23']
   assert len(r)==25 and [int(v['test'])for v in r]==list(range(1,26))

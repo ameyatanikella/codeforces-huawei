@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace(' int brk[505]={};',''' int brk[505]={};
  int low[505],high[505],support[505][505]={};
  int spread=atoi(envs("SPREAD","4")),seen=0;
@@ -32,4 +32,4 @@ s=s.replace('  while(elapsed()<stop){\n   auto [l,r]=select(s,rng);', '''  learn
    limit=rng.uni()<strength;
    width=min(768,atoi(envs("W","24"))<<(phase++%4));
    auto [l,r]=select(s,rng);''')
-Path('research/sources/solver_v64.cpp').write_text(s)
+Path('research/sources/former_names/solver_v64.cpp').write_text(s)

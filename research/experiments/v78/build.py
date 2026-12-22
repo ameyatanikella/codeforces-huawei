@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('struct WindowPenalty{','''static int capW,feeW;
 static inline int charge(int d){return d+(d>0?feeW:0);}
 struct WindowPenalty{''')
@@ -7,4 +7,4 @@ for a,b in [('weight[k]*distance(v,k)','weight[k]*charge(distance(v,k))'),('sum+
  double nextMerge=.625;''')]:
  assert a in s,a
  s=s.replace(a,b)
-Path('research/sources/solver_v78.cpp').write_text(s)
+Path('research/sources/former_names/solver_v78.cpp').write_text(s)

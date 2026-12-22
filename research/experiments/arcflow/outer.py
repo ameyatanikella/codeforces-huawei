@@ -39,4 +39,4 @@ for tool in ('plug','testflow'):
  t=(d/(tool+'.py')).read_text().replace("d/'flow.inc'","d/'outer.inc'").replace('solver_arcflow.cpp','solver_timeflow.cpp').replace('measure.cpp','diagnose.cpp')
  exec(t)
 
-Path('research/sources/solver_channel.cpp').write_text(Path('research/sources/solver_timeflow.cpp').read_text().replace('AMP",".62"','AMP",".7"'))
+Path('research/sources/former_names/solver_channel.cpp').write_text(Path('research/sources/former_names/solver_timeflow.cpp').read_text().replace('AMP",".62"','AMP",".7"'))

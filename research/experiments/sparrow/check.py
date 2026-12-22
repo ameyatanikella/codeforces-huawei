@@ -54,8 +54,8 @@ with j.open() as inp,out.open('w')as ans:
  q=sp.run([p.with_suffix('')],stdin=inp,stdout=ans,stderr=sp.PIPE,check=True,timeout=12)
 print('run',time.monotonic()-start,flush=True)
 print(sp.check_output(['bin/scorer',j,out]).decode().strip())
-dst=Path('versions')/a.name
-un=Path('research/sources')/('solver_'+a.name)
+dst=Path('versions/compact')/a.name
+un=Path('research/sources/former_names')/('solver_'+a.name)
 for f,src in [(un,a),(dst,p)]:
  if f.exists():assert f.read_bytes()==src.read_bytes()
  else:f.write_bytes(src.read_bytes())

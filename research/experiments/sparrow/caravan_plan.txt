@@ -1,0 +1,13 @@
+A temporary chain of intact pieces
+Form a partition by agreement with one or more past tours. Each unit
+has a known first job, last job and fixed length. Operate in place on
+the full route. Every move starts and ends at a unit boundary, so
+the pieces do not need to be rebuilt after ordinary moves. Use the
+actual cost, quality, window penalties and precedence checks. Search
+for a choice of the next piece after a selected tail in both orientations.
+Use an entire piece, or whole successive pieces, for the third cut.
+This resembles operating on a contracted route of varying durations.
+In a final pass allow an ordinary continuation to split the pieces,
+then stop using the partition. Compare with the same procedure acting
+on single-job units, with disabled, and with direct control releases.
+Separately validate the integrity and every recomputed state.

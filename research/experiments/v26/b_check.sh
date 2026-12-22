@@ -23,8 +23,8 @@ assert len(r)==60 and all(x['valid']=='1' and not x['log'] for x in r)
 print('Smoke checks',len(r))
 PY
 python3 oracle_b.py
-cp compact_b.cpp ../../../versions/v26b.cpp
-cp release_b.cpp ../../sources/solver_v26b.cpp
+cp compact_b.cpp ../../../versions/compact/v26b.cpp
+cp release_b.cpp ../../sources/former_names/solver_v26b.cpp
 cp "$BINDIR"/v26b ../../../bin/v26b
 for v in v20 v25 v26 v26b;do "$BINDIR/$v" < ../../tests/ex/ex1.in >"$BINDIR/outb";done
 python3 default_b.py

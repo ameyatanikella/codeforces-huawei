@@ -1,6 +1,6 @@
 import subprocess
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # Patch main right after makeCandidates() to load a reference .out file from env REF_OUT and check how many of its edges are in preferred[u] and invQ[v]!
 hook = """

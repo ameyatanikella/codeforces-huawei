@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v68')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('int main(){',(d/'model.inc').read_text()+'\nint main(int argc,char**argv){')
 s=s[:s.index(' vector<pair<string,vector<int>>>seeds;')]+''' descriptors();FILE*f=fopen(argv[1],"r");
  vector<int>p(N);

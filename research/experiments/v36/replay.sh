@@ -4,15 +4,15 @@ set -euo pipefail
 cd "$(dirname "$0")"
 unset ROUTE_TL ROUTE_RNG
 export D="$(mktemp -d "${TMPDIR:-/tmp}/replay36.XXXXXXXX")"
-export S=../../sources/solver_v27b.cpp
+export S=../../sources/former_names/solver_v27b.cpp
 export WORKERS=${WORKERS:-4}
 echo "Build directory $D"
 bash buildbase.sh
 python3 register36.py
 python3 builder.py v0release
 python3 pack.py "$D/v0release.cpp" "$D/v0assembly.cpp"
-cmp "$D/v0release.cpp" ../../sources/solver_v36.cpp
-cmp "$D/v0assembly.cpp" ../../../versions/v36.cpp
+cmp "$D/v0release.cpp" ../../sources/former_names/solver_v36.cpp
+cmp "$D/v0assembly.cpp" ../../../versions/compact/v36.cpp
 g++ -O3 -march=native -std=c++20 -Wall "$D/v0assembly.cpp" -o "$D/v36"
 python3 post36.py
 export ORDERS="$PWD/orders"

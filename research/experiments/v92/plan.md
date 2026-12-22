@@ -1,6 +1,6 @@
 # v92: from-scratch solver (2026-12-17), work in progress
 
-Source: research/sources/solver_v92.cpp (new code; only the v38 timer block is shared, for the cf_local harness).
+Source: research/sources/unreleased/solver_v92.cpp (new code; only the v38 timer block is shared, for the cf_local harness).
 Dev screen: research/experiments/v92/dev.sh TAG BIN "ENV=.." (25 s00 cases, ROUTE_TL=2.0, 6 jobs) -> bin/v92/TAG.csv;
 compare: python3 research/experiments/v92/cmp.py v38 TAG... (v38 = original v38 run with the same script).
 

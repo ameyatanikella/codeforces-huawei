@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 i=s.index(' vector<pair<string,vector<int>>>seeds;',s.index('int main('))
 s=s[:i]+'''
  initQ(13);State cur;vector<int>p(N);

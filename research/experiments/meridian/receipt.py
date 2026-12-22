@@ -4,7 +4,7 @@ from pathlib import Path
 import sys,csv,hashlib,fcntl,io,decimal
 D=Path('research/experiments/meridian')
 name,number,total,ms,kb=sys.argv[1:]
-raw=Path('versions',name+'.cpp').read_bytes()
+raw=Path('versions/compact',name+'.cpp').read_bytes()
 digest=hashlib.sha256(raw).hexdigest()
 prior=name.startswith('k915')
 origin=Path('research/experiments/kestrel915') if prior else D

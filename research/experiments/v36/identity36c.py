@@ -5,7 +5,7 @@ import hashlib, json
 
 WORK = Path(__file__).resolve().parent
 REFERENCE = WORK / "release/v36c.cpp"
-CURRENT = WORK.parents[2] / "versions/v36c.cpp"
+CURRENT = WORK.parents[2] / "versions/compact/v36c.cpp"
 
 
 def verify_release():

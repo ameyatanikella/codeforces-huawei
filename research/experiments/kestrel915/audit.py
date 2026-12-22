@@ -1,7 +1,7 @@
 from build import *
 # Instrument accepted states, including soft-window and mirrored walks.
 def audit(name):
- z=Path('research/sources/solver_'+name+'.cpp').read_text()
+ z=Path('research/sources/former_names/solver_'+name+'.cpp').read_text()
  z=change(z,'   tick=1+timeoutR+int(iters>>10);','''   if(shortlist&&iters&&(iters&2047)==0){
     ll g0,r0;fullGEi(s.p,g0,r0);
     if(s.cost!=fullCost(s.p)||s.Gi!=g0||s.Ei!=r0)abort();

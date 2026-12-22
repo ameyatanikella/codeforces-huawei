@@ -1,0 +1,26 @@
+{
+ "arm": "pathlk54",
+ "created": "2026-12-21T15:24:33.515800+00:00",
+ "status_at_creation": "pilot lklikely:1",
+ "source": "725c0d4c7ab06cd3cabcfb907043f28a0ad4213af34d17489b80d6a4b10ba312",
+ "panels": {
+  "lklikely_a": {
+   "index": "7ee0d032413ba0aeea3938b526ea746b3b211af9f3ebde2450ad8ab736daf118",
+   "table": "d5232258a3d4b655e1ea521db5ec9039401fd57c63099ac1f4278395148cfbb2"
+  }
+ },
+ "estimate": {
+  "points": 0.21917778669999896,
+  "scaled": 0.26946558374344537,
+  "vote": 0.27999999999999997,
+  "dunlin": 0.1479766032000036,
+  "spoonbill": 0.3113858622999892,
+  "grouped": 0.19817089460000403,
+  "families": 25,
+  "inputs": 25,
+  "se": 0.1060689735269569,
+  "drop": 0.16265232399305476,
+  "positive": 18,
+  "negative": 6
+ }
+}

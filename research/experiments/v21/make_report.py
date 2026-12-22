@@ -37,5 +37,5 @@ t['ORACLE']='An independent end-to-end test enumerated all orders on 80 instance
 for a,b in t.items():head=head.replace('@'+a+'@',b)
 assert '@' not in head
 text=head+Path('findings.md').read_text().replace('## Research trail',Path('cost.md').read_text()+'\n## Research trail')+'\n'+Path('reproducibility.md').read_text()
-dig=hashlib.sha256(Path('../../../versions/v21.cpp').read_bytes()).hexdigest()
-Path('../../results/v21_analysis.md').write_text(text+'\nSubmission SHA-256 `'+dig+'`\n')
+dig=hashlib.sha256(Path('../../../versions/compact/v21.cpp').read_bytes()).hexdigest()
+Path('../../results/analyses/v21_analysis.md').write_text(text+'\nSubmission SHA-256 `'+dig+'`\n')

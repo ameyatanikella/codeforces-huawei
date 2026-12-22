@@ -1,0 +1,1 @@
+dense_s00_N4 slots 72 evals 38 | mean rank 2.56 top1 48.0% top5 88.9% top8 95.2% mean odds 0.285 mean log -1.588 total odds 449.00 | instr 4.95e+08

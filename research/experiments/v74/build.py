@@ -1,8 +1,8 @@
 from pathlib import Path
 a=Path('research/experiments/v72/build.py').read_text()
 b=Path('research/experiments/v65/build.py').read_text()
-exec(a[:a.index("Path('research/sources/solver_v72.cpp')")])
-exec(b[b.index('s=s.replace'):b.index("Path('research/sources/solver_v65.cpp')")])
+exec(a[:a.index("Path('research/sources/former_names/solver_v72.cpp')")])
+exec(b[b.index('s=s.replace'):b.index("Path('research/sources/former_names/solver_v65.cpp')")])
 s=s.replace(' double nextPrice=.08;', ''' double nextPrice=.08;
  int feedback=atoi(envs("FEEDBACK","0"));
  double signal=0;''')
@@ -13,4 +13,4 @@ s=s.replace('    priceQuality(1+amp*(1-step*step)*wave);','''    if(feedback&&!B
      wave=.3*wave+feedback*signal;
     }
     priceQuality(1+amp*(1-step*step)*wave);''')
-Path('research/sources/solver_v74.cpp').write_text(s)
+Path('research/sources/former_names/solver_v74.cpp').write_text(s)

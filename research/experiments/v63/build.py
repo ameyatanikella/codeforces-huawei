@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static double rent;','static double rent;')
 s=s.replace('const double curve=',''' const double horizon=atof(envs("HORIZON",".67")),bar=atof(envs("BAR",".22")),chill=atof(envs("CHILL",".32"));
  const double curve=''')
@@ -18,4 +18,4 @@ s=s.replace('static constexpr int forbidden=1000000;', 'static constexpr int for
 s=s.replace('    w.apply(cur,rng,TL*.98);','    w.width=atoi(envs("BW","128"));w.apply(cur,rng,TL*.98);')
 s=s.replace('   if(soft){\n    double u=frac/stopsoft;', '   if(soft){\n    double u=frac/stopsoft;')
 s=s.replace('   double cutoff=.82;', '   double cutoff=atof(envs("CUT",".84"));')
-Path('research/sources/solver_v63.cpp').write_text(s)
+Path('research/sources/former_names/solver_v63.cpp').write_text(s)

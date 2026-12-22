@@ -1,7 +1,7 @@
 set -e
 D=research/experiments/v88
 python3 $D/build.py
-clang++ -O3 -march=native -std=c++23 research/sources/solver_v88.cpp -o bin/v88
+clang++ -O3 -march=native -std=c++23 research/sources/former_names/solver_v88.cpp -o bin/v88
 runfam(){ bash research/experiments/v52/fam.sh "$@"; }
 runfam archive88 bin/v88
 runfam dense88 bin/v88 "STEP=2048 DEPTH=4 POL=1"

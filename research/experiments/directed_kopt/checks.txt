@@ -1,0 +1,13 @@
+Independent checks on 50 generated cases, using the initial Dunlin route as a known feasible path.
+covercheck reconstructed 261659 covers after 1571364 edge changes including inverses. 41989 were single paths,
+3650 of these had at least 10 segments, and 12166 were feasible including budget. No mismatches.
+pricecheck compared 13444 forced-link projected tree costs from Kruskal to directed alpha in the production
+Prim calculation. Worst absolute difference 1.593e-7 in search units. The candidate charge is a heuristic for
+the ordered token bill, not a lower bound on the contest objective.
+splitcheck compared 1393404 possible attachments with full composition or reconstruction, including 554250
+involving at least 10 segments. No mismatches. The splice table handles a two-cycle cover with one fixed break
+and an untouched alternative cut. Preprocessing is proportional to the number of segments times W, followed
+by O(W) work per alternative, where W is ceil(N/64) <= 8. The elementary cover walk is O(k W) for k segments.
+The first timed coupled builds also allow temporary soft windows in the exploration phase. They rescan any
+segment that would violate a window to get the exact weighted soft penalty. They reject graph violations at
+every completed path and never offer an invalid path as an answer. Soft checks can take longer.

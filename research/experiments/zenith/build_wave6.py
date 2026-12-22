@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-base = Path('research/sources/solver_summit.cpp').read_text()
+base = Path('research/sources/former_names/solver_summit.cpp').read_text()
 
 # Inject pure CPU-clock timing for contention-free development benchmarking
 ckey = '#else\nstatic double elapsed(){\n'

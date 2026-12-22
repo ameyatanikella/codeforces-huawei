@@ -2,7 +2,7 @@
 """Batch 14 (100-case dev screen): Test initprice/pEnd cost-overpricing, braid/four ablation, origin=0.49 speed, cutoff=0.94, and clean fast stack."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 OUT = "research/experiments/v39_fresh/batch14"
 os.makedirs(OUT, exist_ok=True)
 

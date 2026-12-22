@@ -5,7 +5,7 @@ import math, os, subprocess, sys
 V38 = "research/experiments/v39_fresh/v38_warm"
 
 # Patch v38_warm so START_FILE repairs 1-slot window discrepancies cleanly via repairToward(sp)!
-src = open("research/sources/solver_v38_original.cpp").read()
+src = open("research/sources/former_names/solver_v38_original.cpp").read()
 hook = """
  const char* sf=getenv("START_FILE");
  if(sf){

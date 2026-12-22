@@ -42,4 +42,4 @@ v25 changed the local 25-case score by **{sum(d):+.6f}** against C++23 v24, with
 z=z.replace('## How I selected',insert+'## How I selected')
 z=z.replace('## What the judge measured','**Recommendation. Keep v24 as the current submission.** v25 is a tested research candidate. Its measured differences from v24 are too small to support a change based on these results. There is no official score for v25.\n\n## What the judge measured')
 z=z.replace('@TIME@',Path('timing.md').read_text().strip())
-Path('../../results/v25_analysis.md').write_text(z)
+Path('../../results/analyses/v25_analysis.md').write_text(z)

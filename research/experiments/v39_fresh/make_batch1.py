@@ -1,4 +1,4 @@
-src = open('research/sources/solver_v38_original.cpp').read()
+src = open('research/sources/former_names/solver_v38_original.cpp').read()
 
 # --- Arm 1: e1_fast_chain (pure behavior-preserving speedups) ---
 e1 = src

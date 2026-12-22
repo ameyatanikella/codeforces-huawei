@@ -1,0 +1,16 @@
+New branch initialized from submission 402914362 on 21 Dec 2026.
+The sha256 and 47197 restored tokens were checked against the two
+preserved Dunlin sources. No other contest variant is a parent.
+Inputs were generated with inputs.py before the first experiment.
+Panels one and two are exploratory. Panels three and four are reserved
+for the decision between Dunlin, pace, forward and their combination.
+Timed runs use seven workers maximum in random order, exact input hashes,
+two Dunlin trials, and the v36d and two original v38 reference runs.
+The timing study in one sibling 1 has selected the monotone time curve
+from mode 25, the raw mean leader at +.189 (.165) vs Dunlin and +.388
+against the inactive setting. Earlier phases can advance by at most
+.007 (thus the curve principally affects the second half of the walk).
+The next candidate will use the top forward_a mode as chosen by
+decide.order. Check scores on both new panels before changing the
+solver further. Check each control, sample spread, win count and
+leave-out estimate. Check budget and runtime in the compact build.

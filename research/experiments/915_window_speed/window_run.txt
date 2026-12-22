@@ -1,0 +1,27 @@
+ template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
+  if(from>to)return true;
+  int i=from;
+  if(to-from<4){
+   for(;i<=to;++i){
+    int d=max(0,max(LOK[i]-sh,HIK[i]+sh));
+    if(d>8)return false;
+    diff+=d*weight[i];
+   }
+   return !reject(diff);
+  }
+  static const V id={0,1,2,3,4,5,6,7};
+  V sum{},zero{};
+  auto load=[](const int16_t*p){V v;memcpy(&v,p,sizeof v);return v;};
+  for(;i<=to;i+=8){
+   V x=load(LOK+i)-short(sh),y=load(HIK+i)+short(sh);
+   V d=x>y?x:y;
+   d=d>zero?d:zero;
+   if(i+7>to)d&=id<=short(to-i);
+   if(!__builtin_memcmp(&d,&zero,sizeof d))continue;
+   V stop=d>short(8);
+   if(__builtin_memcmp(&stop,&zero,sizeof stop))return false;
+   sum+=d*load(weight+i);
+  }
+  diff+=sum[0]+sum[1]+sum[2]+sum[3]+sum[4]+sum[5]+sum[6]+sum[7];
+  return !reject(diff);
+ }

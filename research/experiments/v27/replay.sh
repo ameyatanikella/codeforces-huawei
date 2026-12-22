@@ -9,11 +9,11 @@ python3 transfer.py
 python3 check_regret.py
 python3 joint_check.py
 python3 pack.py
-cmp compact.cpp ../../../versions/v27.cpp
-cmp release.cpp ../../sources/solver_v27.cpp
+cmp compact.cpp ../../../versions/compact/v27.cpp
+cmp release.cpp ../../sources/former_names/solver_v27.cpp
 python3 packfast.py
-cmp compact_b.cpp ../../../versions/v27b.cpp
-cmp release_b.cpp ../../sources/solver_v27b.cpp
+cmp compact_b.cpp ../../../versions/compact/v27b.cpp
+cmp release_b.cpp ../../sources/former_names/solver_v27b.cpp
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$BINDIR/score"
 python3 verify_orders.py orders
 python3 checkfast.py ordersfast

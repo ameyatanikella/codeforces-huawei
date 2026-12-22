@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static ll fullCost(', 'static ll offsetBill=0;\nstatic ll fullCost(').replace('ll ctx=L0,c=0;', 'll ctx=L0,c=offsetBill;')
 s=s.replace(' double nextMerge=.625;', ''' double nextMerge=.625;
  double flipAt=atof(envs("FLIP",".41")),period=atof(envs("SPAN",".32"));
@@ -45,4 +45,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&N>=100&&frac>=flipAt&&frac<.
    if(soft&&dual.mode''')
 s=s.replace('if(mainPass&&shortlist&&frac>=.08+memory0','if(!rev&&mainPass&&shortlist&&frac>=.08+memory0')
 s=s.replace('\n closeWindows();\n offerBest(s);','\n if(rev)reflect();\n closeWindows();\n offerBest(s);')
-Path('research/sources/solver_v70.cpp').write_text(s)
+Path('research/sources/former_names/solver_v70.cpp').write_text(s)

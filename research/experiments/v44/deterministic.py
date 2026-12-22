@@ -4,7 +4,7 @@ from pathlib import Path
 from hashlib import sha256
 import sys
 def control():
- t=Path('research/sources/solver_v36d.cpp').read_text()
+ t=Path('research/sources/former_names/solver_v36d.cpp').read_text()
  assert sha256(t.encode()).hexdigest()=='0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54'
  return t
 def fixed(s):

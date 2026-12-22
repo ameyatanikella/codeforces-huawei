@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('void solve(State&s,double stop,int offset=0){','''void solve(State&s,double stop,int offset=0,WindowPenalty*win=nullptr,double price=1,double pressure=0){
   double slopeCost=price*INV_B;''')
 s=s.replace('carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;', '''carry+=w(prior,ref)-s.PO[k]*PIN[ref]*slopeCost;
@@ -34,4 +34,4 @@ s=s.replace('   if(mainPass&&shortlist&&frac>=nextMerge','''   if(soft&&frac>=re
     if(strategy&&frac>=nextMerge)nextMerge+=.085;
    }
    if(mainPass&&shortlist&&frac>=nextMerge''')
-Path('research/sources/solver_v65.cpp').write_text(s)
+Path('research/sources/former_names/solver_v65.cpp').write_text(s)

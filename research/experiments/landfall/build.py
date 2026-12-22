@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,sys
 d=Path(__file__).parent
-base=Path('research/sources/solver_tempo.cpp').read_text()
+base=Path('research/sources/former_names/solver_tempo.cpp').read_text()
 assert hashlib.sha256((d/'tempo_402752446.cpp').read_bytes()).hexdigest()=='463b5191d0b2a78a8560ad1b34f0f515c1b2b68dcf3dd1801c72d02ad5a05dae'
 def replace(s,old,new):
  assert s.count(old)==1,old

@@ -16,8 +16,8 @@ def trim(z):
  z=replace(z,' const double grantW=0.76,gateW=1,radiusW=1.5;', ' const double grantW=0.76,gateW=1,radiusW=1.5;')
  return z
 def compact(name,z,write=True):
- assert not Path('versions',name+'.cpp').exists()
- assert not Path('research/sources','solver_'+name+'.cpp').exists()
+ assert not Path('versions/compact',name+'.cpp').exists()
+ assert not Path('research/sources/former_names','solver_'+name+'.cpp').exists()
  pack.squeeze(name,z,587,67250)
  compressed=B/(name+'_min.cpp')
  metadata=compressed.with_suffix('.map')
@@ -40,7 +40,7 @@ def compact(name,z,write=True):
   with p.open()as inp,out.open('w')as o:sp.run([B/name],env=dict(os.environ,ROUTE_TL='.2'),stdin=inp,stdout=o,check=True)
   sp.check_output([B/'scorer',p,out])
  if write:
-  for src,dst in [(compressed,Path('versions',name+'.cpp')),(B/(name+'.cpp'),Path('research/sources','solver_'+name+'.cpp'))]:
+  for src,dst in [(compressed,Path('versions/compact',name+'.cpp')),(B/(name+'.cpp'),Path('research/sources/former_names','solver_'+name+'.cpp'))]:
    with dst.open('xb')as f:f.write(src.read_bytes())
  print(name,'CRLF',len(raw)+raw.count(b'\n'),hashlib.sha256(raw).hexdigest(),flush=True)
 def first(name):

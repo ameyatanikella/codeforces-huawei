@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/arcflow')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('struct LinkHistory{',(d/'flow.inc').read_text().replace('"TAU",".14"','"TAU",".065"')+'''
 static double priorLink[505][505],amp;
 static int useMap;
@@ -37,4 +37,4 @@ s=s.replace('   anneal(cur,rng,TL*(N<50?', '''   if(N>=50&&cur.cost<=B){
    }
    anneal(cur,rng,TL*(N<50?''')
 s=s.replace('  bins=min(M,','  bins=min(N,min(M,').replace('envs("BINS","16")));','envs("BINS","16"))));')
-Path('research/sources/solver_arcflow.cpp').write_text(s)
+Path('research/sources/former_names/solver_arcflow.cpp').write_text(s)

@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_soundings.cpp').read_text()
+s=Path('research/sources/former_names/solver_soundings.cpp').read_text()
 s=s.replace('static int retries;', 'static bool expandChain;\nstatic int retries;').replace('retries=3;', 'retries=expandChain?3:1;')
 a=s.index('  if(fraction>=origin){')
 b=s.index('  Move m;',a)

@@ -1,0 +1,19 @@
+h000_N478.in: pool of 3, best 40.5341 points, others 40.5324 40.5341 40.4653; link unit 0.001555 = 0.0630 points
+reference value in link units 300.002; pool linear minus true: 0.301 -0.000 0.010
+last message change 1.46
+   raw link value         mean rank  6.38 | in top 1:22.7% 2:38.3% 3:46.8% 5:62.4% 8:76.1% 12:87.2% 16:91.7% 24:96.8%
+   path marginal          mean rank  3.36 | in top 1:42.3% 2:61.3% 3:73.2% 5:84.7% 8:92.6% 12:95.1% 16:97.6% 24:99.4%
+   expected violated pairs 31.0 of 531
+   arcs per agent with marginal >.1 1.6  >.01 20.0  >.001 67.8
+beta 5: 1 steps, 62 evals, smooth +113.545 hard +153.124 sum|visits-1| 0.75  3.8s
+last message change 1.42
+   path marginal          mean rank  2.60 | in top 1:50.8% 2:69.7% 3:79.4% 5:90.6% 8:95.8% 12:97.8% 16:99.1% 24:99.9%
+   expected violated pairs 33.9 of 531
+   arcs per agent with marginal >.1 2.8  >.01 11.4  >.001 26.4
+beta 10: 2 steps, 141 evals, smooth +18.999 hard +151.161 sum|visits-1| 0.89  7.5s
+last message change 4.62
+   path marginal          mean rank  2.71 | in top 1:49.9% 2:68.1% 3:79.5% 5:88.9% 8:95.1% 12:97.9% 16:99.1% 24:99.6%
+   expected violated pairs 46.1 of 531
+   arcs per agent with marginal >.1 2.8  >.01 6.9  >.001 11.9
+beta 20: 6 steps, 312 evals, smooth +-2.263 hard +129.674 sum|visits-1| 0.88  14.7s
+bound: 129.674 link units above the best route = 8.1726 points; relaxed path misses 374 agents

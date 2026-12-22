@@ -42,7 +42,7 @@ def make(arm,check=False):
     immutable(DEST/(arm+'.map.json'),json.dumps(tokens,sort_keys=True,indent=1)+'\n',check)
     report=dict(name=arm,sha256=sha(small),readable_sha256=sha(readable),bytes=len(packed.encode()),
                 lines=packed.count('\n'),crlf=len(packed.encode())+packed.count('\n'),
-                base_sha256=sha(ROOT/'versions/v27b.cpp'),base_source=sha(ROOT/'research/sources/solver_v27b.cpp'))
+                base_sha256=sha(ROOT/'versions/compact/v27b.cpp'),base_source=sha(ROOT/'research/sources/former_names/solver_v27b.cpp'))
     immutable(ART/(arm+'.json'),json.dumps(report,indent=2,sort_keys=True)+'\n',check)
     print(arm,report['crlf'],report['sha256'])
     return report,readable,small
@@ -55,7 +55,7 @@ def publish(arm,tags,check=False):
             field={d['name']:d['source_sha']for d in p['arms']}
             assert field[arm]==meta['sha256']
             for ctrl in ['v20','v27b','v36','v36b']:
-                assert field[ctrl]==sha(ROOT/'versions'/(ctrl+'.cpp'))
+                assert field[ctrl]==sha(ROOT/'versions/compact'/(ctrl+'.cpp'))
             matched=[r for r in rows if r['arm']==arm]
             assert len(matched)==len(p['sources']) and all(r['status']=='OK'for r in matched)
     if check:
@@ -63,8 +63,8 @@ def publish(arm,tags,check=False):
         immutable(REFERENCE,small.read_bytes(),check)
         print('Verified launch source, extra spaces in working copy:',verify_release())
     else:
-        immutable(ROOT/'versions/v36c.cpp',small.read_bytes(),check)
-    immutable(ROOT/'research/sources/solver_v36c.cpp',readable.read_bytes(),check)
+        immutable(ROOT/'versions/compact/v36c.cpp',small.read_bytes(),check)
+    immutable(ROOT/'research/sources/former_names/solver_v36c.cpp',readable.read_bytes(),check)
     immutable(Path('v36c.lock.json'),json.dumps(dict(meta,comparisons=tags),sort_keys=True,indent=2)+'\n',check)
     print('v36c compact and readable match the recorded candidate.')
 

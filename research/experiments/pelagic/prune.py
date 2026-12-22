@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace(' turn(s,w,m,v);room-=v*pressure;', ''' room-=v*pressure;
  if(depth==prevDepth){
   auto fee=[&](int i,int j){
@@ -33,4 +33,4 @@ if name=='foilx':
  b=s.index(' turn(s,w,m,v);',a)
  s=s[:a]+s[b:]
  s=s.replace('accepted-e.when<96','accepted-e.when<680').replace('coin<e.coin+.15/invT','coin<e.coin+.6/invT')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

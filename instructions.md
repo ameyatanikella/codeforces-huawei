@@ -1,8 +1,8 @@
 # Mandatory starting point for future routing work
 
-**Start from original v38 on GNU G++23.** The [leading submission](https://codeforces.com/contest/2291/submission/402522968) scored 912.874. Preserve [the compact baseline](versions/v38_original.cpp) and [the readable original](research/sources/solver_v38_original.cpp). Work in a new, unused file. Include original v38 as the primary baseline and v36d as a secondary control in every comparison. Only the user submits.
+**Start from original v38 on GNU G++23.** The [leading submission](https://codeforces.com/contest/2291/submission/402522968) scored 912.874. Preserve [the compact baseline](versions/compact/v38_original.cpp) and [the readable original](research/sources/solver_v50.cpp). Work in a new, unused file. Include original v38 as the primary baseline and v36d as a secondary control in every comparison. Only the user submits.
 
-**Disregard everything after original v38**, including the revised `versions/v38.cpp` and all later code, experiments, results and advice. Follow the [current handoff](research/docs/HANDOFF.md) and [AGENTS.md](AGENTS.md). The suffix `_original` matters.
+**Disregard everything after original v38**, including the revised `versions/compact/v38.cpp` and all later code, experiments, results and advice. Follow the [current handoff](research/docs/HANDOFF.md) and [AGENTS.md](AGENTS.md). The suffix `_original` matters.
 
 Do not use v28, v28b, v28c or v28d as source material. Do not copy, port, tune or reimplement their changes. This includes their compact and readable sources, experiments, patches and evidence archives. Their judge scores in `research/results/official_results.csv` are historical records only.
 
@@ -370,7 +370,7 @@ The failure test is equally important. If this ranking increases the number of c
 
 ### Translate it into code
 
-Use the readable `research/sources/solver_v38_original.cpp`. The worked example below used `solver_v26b.cpp`. Inspect `State`, `deltaBlock`, `precedenceBlock`, `WindowPenalty`, `edgePrices`, `chainStep`, `anneal` and `offerBest`. Compare the corresponding functions in the previous candidate before changing them.
+Use the readable `research/sources/solver_v50.cpp`. The worked example below used `solver_v26b.cpp`. Inspect `State`, `deltaBlock`, `precedenceBlock`, `WindowPenalty`, `edgePrices`, `chainStep`, `anneal` and `offerBest`. Compare the corresponding functions in the previous candidate before changing them.
 
 1. **Select a first move.** Start with a rotation the ordinary search would reject but that falls within a bounded exploratory allowance. Limit the number of such attempts.
 2. **Record the old state.** Save the cuts, integer changes, old window contribution and information needed to undo the move. Use a full snapshot in the test harness.
@@ -521,7 +521,7 @@ g++ -O2 -std=c++17 scorer/local_scorer.cpp -o "$BINDIR/score"
 for arm in v20 v25 v26b
 do
   g++ -O3 -march=native -Wall -std=c++20 \
-    "versions/$arm.cpp" -o "$BINDIR/$arm"
+    "versions/compact/$arm.cpp" -o "$BINDIR/$arm"
 done
 for arm in v20 v25 v26b
 do
@@ -531,7 +531,7 @@ done
 python3 research/experiments/v26/bench.py "$BINDIR/screen.csv" \
   2 v20,v25,v26b 12345 research/tests/tests/{cost,prec,rand,risk}_060.in
 python3 research/experiments/v26/stats.py "$BINDIR/screen.csv"
-wc -lc versions/v26b.cpp
+wc -lc versions/compact/v26b.cpp
 printf 'Results saved in %s\n' "$BINDIR"
 ```
 
@@ -565,7 +565,7 @@ Paths below are relative to the project root. For the v26 files in the table, `E
 | Which settings failed? | `E/b1.py` through `E/b15.py` and matching shell scripts | `E/development.log` and raw screen CSVs |
 | Does reversing the instance help? | `E/mirror_make.py`, `E/mirror_audit.py`, `E/split.py` | `E/mirror.log`, `E/split.log` |
 | Why choose v26b? | `E/followup.py` and the diff of `E/release.cpp` against `E/release_b.cpp` | `E/comparison.log`, `E/bcheck.log` |
-| What was verified at release? | `E/pack.py`, `E/pack_b.py`, `E/replay.sh` | `research/results/v26_analysis.md`, `research/results/v26b_default_time.csv` |
+| What was verified at release? | `E/pack.py`, `E/pack_b.py`, `E/replay.sh` | `research/results/analyses/v26_analysis.md`, `research/results/scorecards/v26b_default_time.csv` |
 
 The runnable archive is `research/evidence/v26_evidence.zip`. The analysis report contains the detailed build results. Use the notes and diffs to avoid repeating earlier experiments under different names.
 

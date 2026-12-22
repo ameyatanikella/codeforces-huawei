@@ -4,9 +4,9 @@ exp=Path(__file__).resolve().parent
 root=exp.parents[2]
 target=root/'research/evidence/v28_evidence.zip'
 files={}
-for pat in '''versions/v20.cpp versions/v27b.cpp versions/v28.cpp v20.cpp scorer/local_scorer.cpp
-research/sources/solver_v28.cpp research/results/v28_analysis.md research/results/official_results.csv
-research/results/v27b_official.csv research/results/v28_default_time.csv research/tests/ex/*.in
+for pat in '''versions/compact/v20.cpp versions/compact/v27b.cpp versions/compact/v28.cpp v20.cpp scorer/local_scorer.cpp
+research/sources/former_names/solver_v28.cpp research/results/analyses/v28_analysis.md research/results/official_results.csv
+research/results/scorecards/v27b_official.csv research/results/scorecards/v28_default_time.csv research/tests/ex/*.in
 research/experiments/v27/fast.csv research/experiments/v27/release_b.cpp research/experiments/v27/verifyfast.cpp
 research/experiments/research_v20/bench_shadow_holdout/*.in research/experiments/calib/gen_param.py
 research/experiments/research_shadow/picks1x.json research/experiments/research_shadow/picks2.json research/experiments/research_shadow/targets.json
@@ -26,9 +26,9 @@ for folder in ('orders','orders_b','orders_c','orders_d','held_d','orders_final'
  orders=sorted((Path(os.getenv('BINDIR','/tmp/ic28'))/folder).glob('*.out'))
  assert len(orders)==(50 if folder=="held_d" else 100 if folder=="orders_final" else 75 if folder.startswith("orders")else 225)
  for p in orders:files[f'research/experiments/v28/{folder}/'+p.name]=p
-for k in ('versions/v28b.cpp','research/sources/solver_v28b.cpp','research/results/v28b_default_time.csv'):files[k]=root/k
-for k in ('versions/v28c.cpp','research/sources/solver_v28c.cpp','research/results/v28c_default_time.csv'):files[k]=root/k
-for k in ('versions/v28d.cpp','research/sources/solver_v28d.cpp','research/results/v28d_default_time.csv'):files[k]=root/k
+for k in ('versions/compact/v28b.cpp','research/sources/former_names/solver_v28b.cpp','research/results/scorecards/v28b_default_time.csv'):files[k]=root/k
+for k in ('versions/compact/v28c.cpp','research/sources/former_names/solver_v28c.cpp','research/results/scorecards/v28c_default_time.csv'):files[k]=root/k
+for k in ('versions/compact/v28d.cpp','research/sources/former_names/solver_v28d.cpp','research/results/scorecards/v28d_default_time.csv'):files[k]=root/k
 manifest=[]
 with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
  for k,p in sorted(files.items()):

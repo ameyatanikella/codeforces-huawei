@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 def edit(a,b):
  global s
  assert s.count(a)==1,a
@@ -30,4 +30,4 @@ edit('   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));','''   if(soft&&BADN&&!(iters
    }
    temp=nz?1+amp*(1-(iters&16383)/16384.):1.;
    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj)*temp);''')
-Path('research/sources/solver_v77.cpp').write_text(s)
+Path('research/sources/former_names/solver_v77.cpp').write_text(s)

@@ -10,7 +10,7 @@ s=re.sub(r'(?:integer|realvar)\("([A-Z0-9]+)",([0-9.]+)\)',lambda m:vals.get(m[1
 s=s.replace('double rate=.14;', 'double rate=.14;')
 s=s.replace(' if(n>1&&mode==0)', ' if(n>1&&mode==0)')
 s='// v40 research prototype '+name+' | C++23\n'+s
-z=Path('research/sources/solver_'+name+'.cpp')
+z=Path('research/sources/former_names/solver_'+name+'.cpp')
 assert not z.exists()or s==z.read_text()
 z.write_text(s)
 print(z,len(s.encode())+s.count('\n'))

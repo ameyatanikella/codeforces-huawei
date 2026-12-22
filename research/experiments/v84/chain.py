@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess as sp,concurrent.futures as cf,csv,random
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace("static bool chainStep(","static long nChain=0;\nstatic bool chainStep(").replace(' int old=w.before(m);\n oldKey',' ++nChain;\n int old=w.before(m);\n oldKey')
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE84"))fprintf(stderr,"%ld %ld %ld\\n",iters,nChain,accepted);
  BADN=0;

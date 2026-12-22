@@ -1,7 +1,7 @@
 import subprocess, os
 from concurrent.futures import ThreadPoolExecutor
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # Parameterize PREF capacity from 24 to 64 cleanly!
 # Wait: PREF is indexed as 24*u + z in several places; replace 24 with PREF_CAP!

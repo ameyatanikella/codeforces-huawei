@@ -8,7 +8,7 @@ python3 "$D/load.py" ascent100 aloft100 > "$D/load.log"
 python3 "$D/drill.py" ascent100 aloft100 > "$D/families.log"
 python3 "$D/policy.py" ascent100 aloft100 |tee "$D/selection-test.log"
 grep -E 'vs v38mean |vs v39b ' "$D/both.log"
-test ! -e versions/glide.cpp && test ! -e research/sources/solver_glide.cpp
-cp bin/altitude/hybrid.cpp research/sources/solver_glide.cpp
-GOAL=65000 python3 research/experiments/v36/packseq.py research/sources/solver_glide.cpp versions/glide.cpp |tee "$D/pack3.log"
+test ! -e versions/compact/glide.cpp && test ! -e research/sources/former_names/solver_glide.cpp
+cp bin/altitude/hybrid.cpp research/sources/former_names/solver_glide.cpp
+GOAL=65000 python3 research/experiments/v36/packseq.py research/sources/former_names/solver_glide.cpp versions/compact/glide.cpp |tee "$D/pack3.log"
 bash "$D/verifyboth.sh"

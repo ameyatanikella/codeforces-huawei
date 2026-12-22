@@ -2,8 +2,8 @@ set -euo pipefail
 export BINDIR=/tmp/ic28
 unset LOG ROUTE_RNG ROUTE_TL DOSE
 bash validation_b.sh
-cp compact_b.cpp ../../../versions/v28b.cpp
-cp release_b.cpp ../../sources/solver_v28b.cpp
+cp compact_b.cpp ../../../versions/compact/v28b.cpp
+cp release_b.cpp ../../sources/former_names/solver_v28b.cpp
 cp /tmp/ic28/v28b ../../../bin/v28b
 diff -u release.cpp release_b.cpp >v28b.diff || test $? -eq 1
 python3 fresh_b.py

@@ -41,8 +41,8 @@ bash "$D"/lift.sh
 bash "$D"/gnu.sh "$B"/release.cpp c++23
 bash "$D"/final.sh
 bash "$D"/smoke.sh release
-cmp "$B"/release.cpp versions/v42.cpp
-cmp "$B"/release_readable.cpp research/sources/solver_v42.cpp
+cmp "$B"/release.cpp versions/compact/v42.cpp
+cmp "$B"/release_readable.cpp research/sources/unreleased/solver_v42.cpp
 shasum -a 256 -c "$R"/hashes.log
 ```
 
@@ -63,8 +63,8 @@ bash "$D"/lift.sh tail >"$R"/tail_lift.log
 python3 research/tools/cf_local.py generate "$B"/tailfresh --seed 426934213 --siblings 4 -j 6
 python3 "$D"/trace.py
 bash "$D"/compile.sh tailtrace
-cmp "$B"/tail.cpp versions/v42b.cpp
-cmp "$B"/tail_readable.cpp research/sources/solver_v42b.cpp
+cmp "$B"/tail.cpp versions/compact/v42b.cpp
+cmp "$B"/tail_readable.cpp research/sources/unreleased/solver_v42b.cpp
 shasum -a 256 -c "$R"/tail_hashes.log
 bash "$D"/tail_final.sh
 bash "$D"/smoke.sh tail >"$R"/tail_smoke.log

@@ -2,7 +2,7 @@ from outer import *
 from release5 import *
 from hashlib import sha256
 def fix(m):
- assert sha256(Path('research/sources/solver_apexr7.cpp').read_bytes()).hexdigest()=='e901a7ef6c13eb0a7e7221ea11315dcb5cdde04f13b4930cfadd1b25a7f55d1b'
+ assert sha256(Path('research/sources/former_names/solver_apexr7.cpp').read_bytes()).hexdigest()=='e901a7ef6c13eb0a7e7221ea11315dcb5cdde04f13b4930cfadd1b25a7f55d1b'
  z=r7(m)
  # Only normal-size caches in these experiments.
  z,count=re.subn(r'#if(?:def MICRO_CACHE| defined\(ULTRA_CACHE\)\|\|defined\(MICRO_CACHE\))\n.*?#else\n(.*?)#endif\n',r'\1',z,flags=re.S)

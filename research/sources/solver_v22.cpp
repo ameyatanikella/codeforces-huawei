@@ -785,7 +785,7 @@ static inline int pickDist(RNG&rng){
 static vector<vector<int>>preferred;
 static vector<int>PREF,PREFN;
 // Approximate loss if each outgoing or incoming link has to take its next-best alternative.
-static double res[505],bid[505],weight[505][505],alpha,mixPrice,gammaX;
+static double res[505],bid[505],weight[505][505],alpha,bPrice,gammaX;
 static int depth;
 // Cheapest possible change in the interactions incident on u at a given slot.
 // A forced predecessor is already left of u. Sort the savings of the others.
@@ -817,7 +817,7 @@ static void slotPrices(){
 }
 
 static void edgePrices(double t){
- alpha=.72;mixPrice=.55;gammaX=.48;
+ alpha=.72;bPrice=.55;gammaX=.48;
  depth=4;
  for(int u=0;u<N;++u)for(int v=0;v<N;++v)
   weight[u][v]=canBeAdj(u,v)?sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]:-1e9;
@@ -831,14 +831,11 @@ static void edgePrices(double t){
    }
    if(second<-10)second=best<-10?0:best;
    double &x=pass%2?bid[i]:res[i];
-   x=.55*x+.45*(mixPrice*second+(1-mixPrice)*best);
+   x=.55*x+.45*(bPrice*second+(1-bPrice)*best);
   }
  }
 }
 
-static vector<vector<int>> incoming;
-static int share,period,clockR;
-static int orientation[505];
 static void makeCandidates(){
  preferred.assign(N,{
  }
@@ -852,16 +849,6 @@ static void makeCandidates(){
   }
   );
   row.resize(count);
- }
- incoming.assign(N,{});
- for(int a=0;a<N;++a){
-  auto&row=incoming[a];
-  for(int b=0;b<N;++b)if(weight[b][a]>-1e6)row.push_back(b);
-  int m=min((int)row.size(),24);
-  partial_sort(row.begin(),row.begin()+m,row.end(),[&](int x,int y){
-   return weight[x][a]-alpha*res[x]>weight[y][a]-alpha*res[y];
-  });
-  row.resize(m);
  }
  PREF.assign((size_t)N*24,0);
  PREFN.assign(N,0);
@@ -882,14 +869,23 @@ struct LinkHistory{
 ;
 static LinkHistory recent;
 static int coalFwd[505],coalBwd[505];
+static int trust[505],active[505],na;
+static int rare,activeP;
+static double conf,prior;
 static void updateCoalitions(const State&s,RNG&rng){
  if(N<4)return;
  static double ev[505],tmp[505];
  for(int i=0;i+1<N;++i){
   int a=s.p[i],b=s.p[i+1];
   ev[i]=sv(a,b)*s.invQG-0.002*rv(a,b);
+  int freq=0;
+  for(int j=0;j<recent.count;j++)freq+=recent.next[a][j]==b;
+  trust[a]=freq;
+  ev[i]+=conf*(.001+40*s.invQG)*freq/16.;
   tmp[i]=ev[i];
  }
+ na=0;trust[s.p.back()]=0;
+ for(int j=0;j<N;j++)if(trust[j]<rare)active[na++]=j;
  int qidx=((N-1)*58)/100;
  nth_element(tmp,tmp+qidx,tmp+(N-1));
  double thr=tmp[qidx];
@@ -945,7 +941,6 @@ static bool propose(const State&s,RNG&rng,Move&m,unsigned shortlist=0){
    int entry=PREF[(size_t)px*24+rng.range((int)k1)];
    y=s.pos[entry&0xFFFF];
    prefDir=entry>>16;
-   if(orientation[px])swap(x,y);
   }
   if(y==x||y==x+1)return false;
   uint64_t r2=rng.next();
@@ -955,7 +950,7 @@ static bool propose(const State&s,RNG&rng,Move&m,unsigned shortlist=0){
   bool sd=(r2&1ULL)!=0;
   if(prefDir&&((r2>>40)&3ULL))sd=(prefDir==2);
   if(shortlist&&((r2>>42)&7ULL)<3ULL){
-   int clen=sd?coalFwd[s.p[y]]:coalBwd[s.p[x]];
+   int clen=sd?coalFwd[s.p[y]]:coalBwd[px];
    gap=clen;
   }
   int a1=sd?x+1:max(0,x-gap+1),b1p=sd?y:x+1,c1=sd?min(N-1,y+gap-1):y-1;
@@ -990,14 +985,12 @@ static bool propose(const State&s,RNG&rng,Move&m,unsigned shortlist=0){
  deltaBlock(s,m);
  return true;
 }
-// Exchanging separated blocks X M Y -> Y M X costs det(V(M+Y), V(X+M)),
-// where V holds output length and total input price. No internal edges change.
 static inline bool four(const State&s,RNG&rng,Move&m,int width,int bias){
  uint64_t r=rng.next();
  int x=rng.range(N),y;
  if((r&7)<2&&BADN)x=s.pos[BADA[rng.range(BADN)]];
  int u=s.p[x];
- if((r&24)&&!orientation[u]&&PREFN[u])y=s.pos[PREF[24*u+rng.range(1+rng.range(min(12,PREFN[u])))]&65535];
+ if((r&24)&&PREFN[u])y=s.pos[PREF[24*u+rng.range(1+rng.range(min(12,PREFN[u])))]&65535];
  else if((r&32)&&recent.count>=4){
   int v=recent.next[u][rng.range(recent.count)];
   if(v<0)return false;
@@ -1189,34 +1182,13 @@ struct WindowPenalty{
  }
 }
 ;
-static int boundL[505],boundH[505],pushL[505],pushH[505];
-static double tax2,damp,localcost,lockstep,shove,recoil;
-// Refresh the legal slot range with all other positions held fixed. Prefixes
-// count jobs already pushing against either bound. These are proposal hints.
-static void corridor(const State&s){
- pushL[0]=pushH[0]=0;
- for(int i=0;i<N;i++){
-  int u=s.p[i],l=lo[u],h=hi[u];
-  for(int w:pred[u])l=max(l,s.pos[w]+1);
-  for(int w:succ[u])h=min(h,s.pos[w]-1);
-  boundL[u]=l;boundH[u]=h;
-  pushL[i+1]=pushL[i]+(i<=lo[u]);
-  pushH[i+1]=pushH[i]+(i>=hi[u]);
- }
-}
-
-// Score two ways of forcing u -> v, moving v toward u or u toward v.
-// Rows can name a source or a destination. The direction bit survives until sampling.
-static void rerank(const State&s,int t){
- int count=0;
- bool rev=(clockR%period)<share;
- orientation[t]=rev;
- int*row=PREF.data()+24*t;
- double key[24],scale=.002+100*s.invQG;
- const auto&list=rev?incoming[t]:preferred[t];
- PREFN[t]=int(list.size());
- for(int member:list){
-  int u=rev?member:t,v=rev?t:member,i=s.pos[u];
+static double rent;
+// Reprice outgoing arcs using scarcity, displacement and edge survival.
+static void rerank(const State&s,int u){
+ int i=s.pos[u],count=0;
+ double key[24],scale=0.002+100.0*s.invQG;
+ int*row=PREF.data()+24*u;
+ for(int v:preferred[u]){
   int j=s.pos[v],p=s.at(j-1);
   double join=sv(u,v)*s.invQG-0.002*rv(u,v),lost=sv(p,v)*s.invQG-0.002*rv(p,v);
   int dv=WindowPenalty::distance(v,i+(i<j)),du=WindowPenalty::distance(u,j-(i<j));
@@ -1233,18 +1205,11 @@ static void rerank(const State&s,int t){
   }
   double penV=scale*min(0.5,0.06*dv)+clamp(0.65*double(dCv)*INV_B,-0.5*scale,2.0*scale);
   double penU=scale*min(0.5,0.06*du)+clamp(0.65*double(dCu)*INV_B,-0.5*scale,2.0*scale);
-  int y=s.at(i+1),z=s.at(j+1),x=s.at(i-1);
-  int L=min(i,j),R=max(i,j);
-  int left=pushL[R]-pushL[L],right=pushH[R]-pushH[L];
-  double pv=i<j?right:left,pu=i<j?left:right;
-  int w=i+(i<j),h=j-(i<j);
-  auto q=[&](int a,int b){return sv(a,b)*s.invQG-.002*rv(a,b);};
-  penV+=scale*(shove*min(4.,pv)+lockstep*(w<boundL[v]||w>boundH[v]))+recoil*(q(v,z)-q(v,y)-q(p,z));
-  penU+=scale*(shove*min(4.,pu)+lockstep*(h<boundL[u]||h>boundH[u]))+recoil*(q(x,u)-q(p,u)-q(x,y));
-  if(rev){p=y;lost=q(u,y);}
-  int entry=((penV<=penU?2:1)<<16)|member;
-  double value=join-tax2*tax[u][v]-gammaX*(p<0?0:lost-(rev?bid[p]:res[p]))-(1-gammaX)*alpha*(rev?res[u]:bid[v])-min(penV,penU)-scale*localcost*abs(i-j)/N;
-  if(member==list.front())value+=damp*scale;
+  int entry=((penV<=penU?2:1)<<16)|v;
+  double forgone=p<0?0:lost-res[p];
+  double value=join-rent*tax[u][v]-gammaX*forgone-(1-gammaX)*bid[v]*alpha-min(penV,penU)-scale*(0.25*abs(i-j)/N);
+  if(p>=0)value-=prior*scale*(trust[p]/16.0);
+  if(v==preferred[u].front())value+=.35*scale;
   int k=count++;
   while(k&&key[k-1]<value){
    key[k]=key[k-1];
@@ -1261,8 +1226,7 @@ static double initialExtraPrice(const State&s){
  return clamp(0.003*N/(sum+0.1),0.45,4.0);
 }
 static int tableQ[505][32],slotsQ[25][32];
-// Three gains sum to at most 300000. Three risks sum to at most 3000.
-// Use 19 low bits for gain and add all old and all new arcs separately.
+// A sum of three gains fits in 19 bits. Three risks fit in 12 bits.
 static uint32_t junction[505][505];
 
 static void fillQ(int u,unsigned sh){
@@ -1289,14 +1253,14 @@ static void initQ(unsigned sh){
 static inline bool quick(const State&s,RNG&rng,Move&m){
  uint64_t r=rng.next();
  int u=int((uint64_t(uint32_t(r))*N)>>32);
- if((r&3)==0&&BADN)u=BADA[((r>>16&65535)*BADN)>>16];
+ if(int(r>>56&15)<activeP&&na)u=active[((r>>16&65535)*na)>>16];
+ else if((r&3)==0&&BADN)u=BADA[((r>>16&65535)*BADN)>>16];
  int x=s.pos[u],e=tableQ[u][(r>>35)&31];
  int v=e&65535;
  if(((r>>48)&3)==0&&recent.count>=4){
   v=recent.next[u][((r>>56)*recent.count)>>8];if(v<0)return false;
   e=v;
  }
- if((e>>16)&&orientation[u])swap(u,v),x=s.pos[u];
  int y=s.pos[v];
  if(y==x||y==x+1)return false;
  bool left=x<y;
@@ -1311,25 +1275,243 @@ static inline bool quick(const State&s,RNG&rng,Move&m){
  int b=m.b=left?(side?y:x+1):min(x,max(y+1,z));
  int c=left?max(y,min(N,z)):x+1;m.c=c-1;
  int i=a?s.p[a-1]:N,j=s.p[b-1],k=s.p[c-1],A=s.p[a],D=s.p[b],C=c==N?N:s.p[c];
- uint32_t p=junction[i][D]+junction[j][C]+junction[k][A],q=junction[i][A]+junction[j][D]+junction[k][C];
- m.dGi=int(p&524287)-int(q&524287);
- m.dEi=int(p>>19)-int(q>>19);
+ uint32_t g=junction[i][D]+junction[j][C]+junction[k][A],h=junction[i][A]+junction[j][D]+junction[k][C];
+ m.dGi=int(g&524287)-int(h&524287);
+ m.dEi=int(g>>19)-int(h>>19);
  m.dC=(s.PO[c]-s.PO[b])*(s.PP[b]-s.PP[a])-(s.PP[c]-s.PP[b])*(s.PO[b]-s.PO[a]);
  return true;
 }
 
-static State bank[128];static int records=0;
-// The search can temporarily violate windows. The incumbent cannot.
-static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
- tax2=.07;
- share=1;period=4;
- const int cadence=262144,flip=0;
- const int mode=2,near=0,ratio=6;
- const int speed=15;
- const double full=.96,fee=.6,target0=.15;
- damp=.32;localcost=.25;shove=.01;lockstep=.08;recoil=.03;
+// A pair of cuts gets a score without choosing the lengths yet. Search
+// forward and backward for an interleaving pair that restores connectivity.
+static int crossed[505][6],xc[505],scan;
+static double term,edgeScale;
+static int16_t merit[505][505];
+static inline int crossVal(const State&s,int a,int c){
+ int u=s.p[a-1],v=s.p[c-1],x=s.p[a],y=s.p[c];
+ return merit[u][y]+merit[v][x]-merit[u][x]-merit[v][y];
+}
+static void pairCuts(const State&s,int u){
+ int a=s.pos[u]+1,n=0,k[6];
+ if(a<N)for(int z=0;z<PREFN[u];z++){
+  int b=s.pos[PREF[24*u+z]&65535];
+  int d=abs(b-a);
+  if(!b||d<2)continue;
+  int v=s.p[b-1],x=s.p[a],y=s.p[b];
+  int A=WindowPenalty::distance(x,b)+WindowPenalty::distance(y,a);
+  int B=WindowPenalty::distance(u,b-1)+WindowPenalty::distance(v,a-1);
+  int g=crossVal(s,a,b)-int(term*28000*(double(d)/N+.16*min(9,min(A,B))));
+  if(n>=6&&g<=k[5])continue;
+  int t=min(n,5);
+  while(t&&k[t-1]<g)k[t]=k[t-1],crossed[u][t]=crossed[u][t-1],--t;
+  k[t]=g;crossed[u][t]=y;n=min(6,n+1);
+ }
+ xc[u]=n;
+}
+static inline bool braid(const State&s,RNG&r,Move&m,int width,int bias){
+ int u=r.range(N),x=s.pos[u]+1;
+ if(!xc[u]||x>=N)return false;
+ int y=s.pos[crossed[u][r.range(1+r.range(xc[u]))]];
+ if(x>y)swap(x,y);
+ if(!x||x+1>=y)return false;
+ int a=0,b=0,c=0,d=0;
+ double best=-1e99;
+ for(int j=0;j<scan;j++){
+  uint64_t w=r.next();int i=1+int(((w>>32)*width)>>32);
+  int k=(w&15)<(unsigned)bias?i:1+int(((w>>8&65535)*width)>>16);
+  int A=x-(w&16?i:0),C=y-(w&16?k:0),B=A+i,D=C+k;
+  if(!A||A<0||B>=C||D>=N)continue;
+  int f=w&16?crossVal(s,A,C):crossVal(s,B,D);
+  ll cost=(s.PO[D]-s.PO[B])*(s.PP[C]-s.PP[A])-(s.PP[D]-s.PP[B])*(s.PO[C]-s.PO[A]);
+  double q=f-cost*edgeScale;
+  if(q>best)best=q,a=A,b=B,c=C,d=D,m.dC=cost;
+ }
+ if(!a)return false;
+ m.type=2;m.a=a;m.b=b;m.c=d-1;m.j=c;
+ auto add=[&](int i,int j){
+  int x=s.p[i-1],y=s.p[j-1],v=s.p[i],w=s.p[j];
+  uint32_t l=sr(x,v),h=sr(y,w),t=sr(x,w),z=sr(y,v);
+  m.dGi+=int((t&131071)+(z&131071))-int((l&131071)+(h&131071));
+  m.dEi+=int((t>>17)+(z>>17))-int((l>>17)+(h>>17));
+ };
+ add(a,c);add(b,d);return true;
+}
 
- if(heat>.5&&N>=50)edgePrices(1./max(1.,Qsum+s.G));
+// Rotating three cuts i -> j -> k -> i. Once i and j are fixed, the
+// cost change for every valid k is the same linear form on prefix sums.
+static double coins[4096];
+static int multiK,nShift,rough;
+static inline bool fan(const State&s,RNG&r,Move&m,double invT,double price,double slack,double&carry){
+ uint64_t a=r.next(),b=r.next();
+ int u=int((uint64_t(uint32_t(a))*N)>>32);
+ if(int(a>>56&15)<activeP&&na)u=active[((a>>16&65535)*na)>>16];
+ else if(!(a&3)&&BADN)u=BADA[((a>>16&65535)*BADN)>>16];
+ int i=s.pos[u]+1,e=tableQ[u][a>>35&31],v=e&65535;
+ if(!(a>>47&3)&&recent.count>=4){
+  v=recent.next[u][(a>>56)*recent.count>>8];if(v<0)return false;
+  e=v;
+ }
+ int j=s.pos[v];if(i==j||i-1==j)return false;
+ bool side=e>>16&&(a>>40&3)?bool(e>>17):bool(a>>42&1);
+ if(side?WindowPenalty::distance(v,i-(i>j))>8:WindowPenalty::distance(u,j-(i<=j))>8)return false;
+ int x=i==N?N:s.p[i],y=!j?N:s.p[j-1];
+ ll q=s.PO[j]-s.PO[i],p=s.PP[j]-s.PP[i];
+ double P=INV_B*price*p,Q=INV_B*price*q;
+ int gap=(a>>43&7)<3?(side?coalFwd[v]:coalBwd[u]):1+int(((a>>50)*nShift)>>14);
+ int mn=i<j?(side?j+1:0):j+1,mx=i<j?(side?N:i-1):i-1;
+ if(mn>mx)return false;
+ int k=side?min(mx,j+gap):max(mn,i-gap);
+ uint32_t l=junction[u][v],h=junction[u][x]+junction[y][v];
+ const double scale=s.invQG*.001;
+ double th=1/invT,best=0;
+ int kept=-1;
+ for(int t=0;t<multiK;t++){
+  int w=k+(side?t:-t);
+  if(w>mx||w<mn)w=side?mn+t-1:mx-t+1;
+  if(w<mn||w>mx)break;
+  int o=w?s.p[w-1]:N,d=w<N?s.p[w]:N;
+  uint32_t ge=l+junction[y][d]+junction[o][x],old=h+junction[o][d];
+  int dg=int(ge&524287)-int(old&524287),dr=int(ge>>19)-int(old>>19);
+  double coin=coins[b&4095]*th;
+  double z=slack+dg*scale-dr*2e-6-(s.PO[w]-s.PO[i])*P+(s.PP[w]-s.PP[i])*Q+coin;
+  if(z>best){
+   best=z;carry=coin;kept=w;m.dGi=dg;m.dEi=dr;
+   if(!rough)break;
+  }
+  b>>=12;
+ }
+ if(kept<0)return false;
+ k=kept;
+ m.a=min({i,j,k});m.c=max({i,j,k})-1;m.b=i+j+k-m.a-m.c-1;
+ m.dC=(s.PO[k]-s.PO[i])*p-(s.PP[k]-s.PP[i])*q;
+ return true;
+}
+
+// For an attempted exchange X Y, move X to the right, appending its
+// descendants in Y in their original order. Or pull Y and its prerequisites
+// left. The complement of a filter is an ideal, so no edge is inverted.
+static int maxBlock,extendC;
+static bool lift(State&s,const Move&m,WindowPenalty&w,double coin,double price,double pressure,RNG&r){
+ int a=m.a,b=m.b,c=m.c+1;
+ bool right=b-a<c-b;
+ if(min(b-a,c-b)>4||c-a<3)return false;
+ uint64_t keep[8]={};
+ auto &row=right?DESC_BS:ANC_BS;
+ auto add=[&](int v){
+  auto *p=&row[ANC_W*v];for(int z=0;z<ANC_W;z++)keep[z]|=p[z];
+ };
+ int l=right?b:a,h=right?c:b;
+ for(int k=right?a:b;k<(right?b:c);k++)add(s.p[k]);
+ int p[505],t[505],n=0,f=0;
+ bool spread=extendC&&r.range(16)<extendC;
+
+ int prev=-1;
+ for(int d=0;d<h-l;d++){
+  int k=right?l+d:h-d-1,x=s.p[k];
+  bool force=keep[x>>6]>>(x&63)&1;
+  if(!force&&spread&&k==prev){
+   force=true;add(x);
+  }
+  if(force){
+   if(n>=maxBlock)return false;
+   t[n++]=x;
+   if(spread&&((right?coalFwd[x]:coalBwd[x])>1))prev=k+(right?1:-1);
+  }else p[a+f++]=x;
+ }
+ if(!n||!f)return false;
+ if(right){
+  copy(s.p.begin()+a,s.p.begin()+b,p+a+f);
+  copy(t,t+n,p+c-n);
+ }else{
+  reverse(p+a,p+a+f);copy_backward(p+a,p+a+f,p+c);
+  reverse_copy(t,t+n,p+a);
+  copy(s.p.begin()+b,s.p.begin()+c,p+a+n);
+ }
+
+ int dg=0,de=0,delta=-w.before(m),u=s.at(a-1),v=u;
+ ll po=s.PO[a],dc=0;
+ for(int i=a;i<=c;i++){
+  int x=i==c?s.at(c):p[i],y=s.at(i);
+  uint32_t j=sr(u,x),k=sr(v,y);
+  dg+=int(j&131071)-int(k&131071);de+=int(j>>17)-int(k>>17);
+  u=x;v=y;
+  if(i==c)break;
+  int d=WindowPenalty::distance(x,i);
+  if(d>8)return false;
+  delta+=d*w.multiplier[x];
+  dc+=(po-s.PO[s.pos[x]])*PIN[x];po+=O[x];
+ }
+ if(s.cost+dc>B||dg*.001*s.invQG-de*2e-6-price*dc*INV_B+coin<=pressure*delta)return false;
+ copy(p+a,p+c,s.p.begin()+a);
+ s.rebuild(a,c-1);s.cost+=dc;s.Gi+=dg;s.Ei+=de;s.syncGE();
+ w.update(s,m,delta);return true;
+}
+
+// Given a directed block, rank each admissible insertion gap using two new
+// links, the lost link and the affine cost line of the block's two totals.
+static double shock[65536],therm,baseNoise;
+static int lenG,keepG;
+static bool heatBath(const State&s,RNG&r,Move&m,double invT,double price,double pressure,double&carry){
+ int a=(BADN&&r.range(4)==0)?(s.pos[BADA[r.range(BADN)]]+1)%N:r.range(N);
+ int len=min(N-a,r.range(16)<keepG?coalFwd[s.p[a]]:1+r.range(lenG));
+ int b=a+len,x=s.p[a],y=s.p[b-1],lo0=0,hi0=N-len;
+ for(int i=a;i<b;i++){
+  int u=s.p[i];
+  lo0=max(lo0,lo[u]-i+a);hi0=min(hi0,hi[u]-i+a);
+  for(int v:pred[u])if(s.pos[v]<a)lo0=max(lo0,s.pos[v]+1);
+  for(int v:succ[u])if(s.pos[v]>=b)hi0=min(hi0,s.pos[v]-len);
+ }
+ if(lo0>hi0)return false;
+ int l=s.at(a-1),h=s.at(b);
+ auto value=[&](int i,int j){uint32_t z=sr(i,j);return int(z&131071)*s.invQG*.001-int(z>>17)*2.e-6;};
+ double alpha=price*INV_B*(s.PP[b]-s.PP[a]),beta0=price*INV_B*(s.PO[b]-s.PO[a]);
+ double c0=value(l,x)+value(y,h)-value(l,h)-alpha*s.PO[a]+beta0*s.PP[a];
+ unsigned mask=r.next()&65535;double T=therm/invT,ss=0;
+ int pos=-1;double best=c0+T*baseNoise*shock[r.next()&65535]-min(2.e-3,pressure*8);
+ for(int k=lo0;k<=hi0+len;k++){
+  if((k>=a&&k<=b)||(k<a?k:k-len)<lo0||(k<a?k:k-len)>hi0)continue;
+  int i=s.at(k-1),j=s.at(k);
+  double z=value(i,x)+value(y,j)-value(i,j)-alpha*s.PO[k]+beta0*s.PP[k];
+  double nx=shock[(mask+k)&65535]*T;
+  if(z+nx>best)best=z+nx,pos=k,ss=nx;
+ }
+ if(pos<0)return false;
+ m.a=min(a,pos);m.c=max(b,pos)-1;m.b=pos<a?a:b;deltaBlock(s,m);
+ carry=max(0.,ss);return true;
+}
+
+static State stash[64];
+static int ns=0;
+// Feedback is based on how many successors actually changed within each
+// 8192-step batch as well as the number of accepted proposals.
+static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
+
+ if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
+const double cooldown=1,stopsoft=.955,CH=.12;
+ const int mode=2,width=4,bias=6;
+ const double factor=1.25,initprice=.58;
+
+ scan=2;term=.6;
+ double qq=1./QG_EST;edgeScale=29000/(qq*100+.002);
+ for(int i=0;i<N;++i){
+  xc[i]=0;
+  for(int j=0;j<N;++j)merit[i][j]=int(edgeScale*(qq*sv(i,j)-.002*rv(i,j)));
+ }
+ edgeScale*=INV_B;
+ const double live=.62,kept=1.4,rho=.27,lambda=.05;
+ double ema=-1;
+ int hist[505];
+ for(int i=0;i<N;i++)hist[s.p[i]]=s.at(i+1);
+ const int chance=4, GRate=256;
+ therm=1.18;baseNoise=1;lenG=7;keepG=5;
+ if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
+ const int liftR=5;
+ maxBlock=4;extendC=6;
+ multiK=4;rough=0;nShift=6;
+ for(int i=0;i<4096;i++)coins[i]=-log((i+.5)/4096.);
+ rare=10;activeP=2;
+ conf=1.5;prior=.06;
+ rent=.05;
  const bool adapt=N>=20,mainPass=heat>0.5;
  if(mainPass){
   recent.count=recent.slot=0;
@@ -1350,6 +1532,7 @@ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.
  int arcs=0;
  for(const auto&row:succ)arcs+=int(row.size());
  const unsigned shortlist=N<50?0u:(4*arcs<N?5u:12u);
+ const int fq=13;
  if(shortlist)initQ(shortlist);
  bool soft=mainPass&&shortlist&&s.cost<=B;
  if(soft){
@@ -1383,7 +1566,7 @@ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.
     refreshBad(s);
    }
    if(shortlist){
-    if((iters&8191)==0){updateCoalitions(s,rng);corridor(s);}
+    if((iters&8191)==0)updateCoalitions(s,rng);
     if(mainPass&&(iters&4095)==0){
      double f=s.F();
      if(f>high){
@@ -1391,27 +1574,26 @@ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.
       high=f;
      }
      if((iters&131071)==0){
-      recent.save(peak);
-      if(!(iters&262143))bank[(records++)%128]=peak;
+      recent.save(peak);if(!(iters&524287))stash[ns++%64]=peak;
       high=-numeric_limits<double>::infinity();
      }
     }
+
     if((iters&511)==0){
      int u=int((iters>>8)%N);
-     clockR=iters/cadence+(flip?u/2:0);
      rerank(s,u);
-     rerank(s,(u+1)%N);fillQ(u,shortlist);fillQ((u+1)%N,shortlist);
+     rerank(s,(u+1)%N);pairCuts(s,u);pairCuts(s,(u+1)%N);fillQ(u,shortlist);fillQ((u+1)%N,shortlist);
     }
-    if(mainPass)price=1.0+fee*extra*max(0.0,1.0-1.4*frac);
+    if(mainPass)price=1.0+initprice*extra*max(0.0,1.0-1.4*frac);
     else if(mu0>0.0)price=1.0+mu0*max(0.0,1.0-1.2*frac);
    }
    if(soft){
-    double u=frac/full;
+    double u=frac/stopsoft;
     if(u>=1.0)closeWindows();
     else{
      if(iters&&!win.total)++feasibleSamples;
      if(iters&&(iters&8191)==0){
-      control=clamp(control*exp(.10*(target0*.18-feasibleSamples/32.0)),.04,4.0);
+      control=clamp(control*exp(.10*(CH*.18-feasibleSamples/32.0)),.04,4.0);
       feasibleSamples=0;
       if((iters&65535)==0)win.adjust(s);
      }
@@ -1421,41 +1603,59 @@ static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.
    if(adapt&&iters&&(iters&8191)==0){
     double rate=(accepted-last)/8192.0;
     double decay=shortlist&&mainPass?0.03:0.01;
-    double target=(shortlist?1.2:1.0)*(mainPass?0.019:0.003)*pow(decay,frac);
-    double step=clamp(0.055*log(target/(rate+1e-5)),-0.06,0.06);
+    double target=factor*(shortlist?1.2:1.0)*(mainPass?0.019:0.003)*pow(decay,frac*cooldown);
+    int changes=0;
+    for(int i=0;i<N;i++){
+     int &h=hist[s.p[i]],v=s.at(i+1);changes+=h!=v;h=v;
+    }
+
+    double goal=N*(1-exp(-kept*target*8192/N));
+    double ratio=changes/(goal+.02);
+    if(ema<0)ema=ratio;
+    ema+=(ratio-ema)*rho;
+    double step=clamp(-lambda*log(.025+live*ema+(1-live)*rate/(target+1e-6)),-.06,.06);
     adj=clamp(adj+step,-1.8,1.0);
     last=accepted;
    }
    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
   }
   Move m;
-  if(shortlist&&int((rng.s>>46)&15)<near){
-   int a=rng.range(N-1),w=min(N-a-1,4+rng.range(46));m.a=a;m.c=a+1+rng.range(w);
-   m.b=(rng.next()&1)?a+1+rng.range(min(6,m.c-a)):m.c-rng.range(min(6,m.c-a));
-   deltaBlock(s,m);
-  }else if(shortlist&&int(rng.s>>60)<mode){if(!four(s,rng,m,4,ratio))continue;}
-  else if(shortlist&&int(rng.s>>60)<speed){if(!quick(s,rng,m))continue;}
-  else if(!propose(s,rng,m,shortlist))continue;
+  double carry=-1;
+  if(shortlist&&iters%GRate==0){
+   if(!heatBath(s,rng,m,invT,price,soft?pressure:0,carry))continue;
+  }else if(shortlist && (rng.s>>60)<(unsigned)mode){
+   if(!((rng.s&7)?braid(s,rng,m,width,bias):four(s,rng,m,width,bias)))continue;
+  }else if(shortlist && int((rng.s>>60))<mode+fq){
+   if((int)(rng.s>>48&15)<chance){
+    if(!fan(s,rng,m,invT,price,pressure*min(10,win.total),carry))continue;
+   }else if(!quick(s,rng,m))continue;
+  }else if(!propose(s,rng,m,shortlist))continue;
   double d=deltaF(s,m,1,price);
   if(soft){
    int old=win.before(m);
-   double coin=rng.uni();
-   if(coin>=fastAccept((d+pressure*old)*invT))continue;
+   double coin=carry>=0?carry:coins[rng.next()&4095]/invT;
+   if(d+coin+pressure*old<=0)continue;
    auto reject=[&](int x){
-    return coin>=fastAccept((d-pressure*x)*invT);
+    return d+coin<=pressure*x;
    }
    ;
    int diff=win.delta(s,m,old,reject);
    if(diff==WindowPenalty::forbidden||reject(diff))continue;
-   if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m)))continue;
+   if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m))){
+    if(!m.type&&int(rng.s>>50&15)<liftR&&lift(s,m,win,coin,price,pressure,rng)){
+     accepted++;if(!win.total)offerBest(s);
+    }
+    continue;
+   }
    applyMove(s,m);
    win.update(s,m,diff);
   }
   else{
-   if(!(d>=0)&&!(rng.uni()<fastAccept(d*invT)))continue;
+   if(d<0&&d+(carry>=0?carry:coins[rng.next()&4095]/invT)<=0)continue;
    if(!feasibleMove(s,m))continue;
    applyMove(s,m);
   }
+
   accepted++;
   if(!win.total&&(d>0||soft||price!=1.0)&&s.cost<=B)offerBest(s);
  }
@@ -1531,6 +1731,97 @@ static void considerRoute(State&incumbent,const vector<int>&order){
   offerBest(incumbent);
  }
 }
+// Parse nested block reversals. Every node records the interval of legal
+// starts of its ENTIRE expansion and its two exposed endpoints.
+struct Label{
+ double f;
+ short x,y,L,H,h,i,j;
+};
+struct List{
+ Label a[5];int n;
+ void offer(Label x,int cap){
+  if(x.L>x.H||x.H<0)return;
+  if(n==cap&&x.f<=a[n-1].f+1e-12)return;
+  int q=n;
+  for(int p=0;p<n;p++)if(a[p].x==x.x&&a[p].y==x.y){
+   if(x.f<=a[p].f+1e-12)return;
+   q=p;break;
+  }
+  if(q==n){if(n==cap)--q;else n++;}
+  while(q&&a[q-1].f<x.f)a[q]=a[q-1],--q;
+  a[q]=x;
+ }
+};
+static int chart(State&s,RNG&rng,int width,int cap,int skip,double stop,double mu){
+ static List S[505][65];
+ static short minp[505][505];
+ int m=0,q[505],slot[505];double ori[505]={},dp[505]={};
+ int rgt[505]={};Label picked[505];
+ auto e=[&](int u,int v){return sv(u,v)*s.invQG-.002*rv(u,v);};
+ for(int i=0;i<N;i++){
+  if(!i||skip==1||!rng.range(skip))q[m++]=i;
+  slot[s.p[i]]=m-1;
+  ori[i+1]=ori[i]+e(s.at(i-1),s.p[i]);
+ }
+ q[m]=N;
+ // minp[h][b] is the last atom before h with an edge into [h,b).
+ for(int h=0;h<m;h++){
+  int low=-1;
+  for(int b=h+1;b<=min(m,h+width);b++){
+   for(int i=q[b-1];i<q[b];i++)for(int u:pred[s.p[i]])if(slot[u]<h)low=max(low,slot[u]);
+   minp[h][b]=low;
+  }
+ }
+ for(int l=m-1;l>=0;l--){
+  if((l&7)==0&&elapsed()>stop)return -1;
+  int L=q[l];dp[l]=dp[l+1];
+  int low=0,high=N;
+  for(int r=l+1;r<=min(m,l+width);r++){
+   int R=q[r],size=R-L;
+   for(int b=q[r-1];b<R;b++)low=max(low,lo[s.p[b]]-b+L),high=min(high,hi[s.p[b]]-b+L);
+   auto&t=S[l][r-l];t.n=0;
+   double orig=ori[R]-ori[L+1];
+   t.offer({orig,(short)s.p[L],(short)s.p[R-1],(short)low,(short)high,0,0,0},cap);
+   for(int h=l+1;h<r;h++){
+    auto&A=S[l][h-l];auto&C=S[h][r-h];
+    int k=q[h];double fee=((s.PO[R]-s.PO[k])*(s.PP[k]-s.PP[L])-(s.PP[R]-s.PP[k])*(s.PO[k]-s.PO[L]))*INV_B*mu;
+    for(short i=0;i<A.n;i++)for(short j=0;j<C.n;j++){
+     Label a=A.a[i],c=C.a[j];double sum=a.f+c.f;
+     auto join=[&](Label x,Label y,int d,short split,double f){
+      int b=max(int(x.L),y.L-d),u=min({int(x.H),y.H-d,N-size});
+      if(b>u)return;
+      f+=e(x.y,y.x);
+      Label z{f,x.x,y.y,(short)b,(short)u,split,i,j};
+      if(b<=L&&u>=L){
+       int left=s.at(L-1),right=s.at(R);
+       double v=f-orig+e(left,x.x)-e(left,s.p[L])+e(y.y,right)-e(s.p[R-1],right)+dp[r+1];
+       if(v>dp[l]+1e-11)dp[l]=v,rgt[l]=r,picked[l]=z;
+      }
+      t.offer(z,cap);
+     };
+     if(a.h||c.h)join(a,c,k-L,h,sum);
+     if(minp[h][r]<l)join(c,a,R-k,-h,sum-fee);
+    }
+   }
+  }
+ }
+ if(dp[0]<1e-11)return 0;
+ auto out=s.p;
+ int pos=0,swaps=0;
+ auto emit=[&](auto&&self,int a,int b,Label z)->void{
+  if(!z.h){for(int k=q[a];k<q[b];k++)out[pos++]=s.p[k];return;}
+  int h=abs(z.h);
+  auto A=[&](){self(self,a,h,S[a][h-a].a[z.i]);};
+  auto C=[&](){self(self,h,b,S[h][b-h].a[z.j]);};
+  if(z.h<0)C(),A(),swaps++;else A(),C();
+ };
+ for(int a=0;a<m;a++)if(rgt[a]){
+  int b=rgt[a];pos=q[a];emit(emit,a,b,picked[a]);a=b;
+ }
+ double old=s.F();considerRoute(s,out);
+ return s.F()>old?swaps:0;
+}
+
 // Order the jobs of A[l..r] by their appearance in D, regardless of where D put the others.
 // Prefixes in A fix every interaction with the outside. DP from the right keeps a separator.
 static int splice(State&s,const State&D,double stop,int limit,double mul){
@@ -1555,7 +1846,6 @@ static int splice(State&s,const State&D,double stop,int limit,double mul){
   next[T]=-1;
   ll c=0;
   int x=A[l];
-  // swept[k] counts all changed pair products whose right index in A is k.
   for(int k=l+1;k<end;++k){
    int u=A[k];
    if(D.pos[u]<D.pos[x])swept[k]+=O[u]*PIN[x]-O[x]*PIN[u];
@@ -1709,240 +1999,6 @@ static void diagram(State&s,RNG&rng,int L,int R,int m,int W,double stop,double c
   considerRoute(s,path);
   if(s.F()>f)break;
  }
-}
-static bool reconnect(State&s,const vector<int>&cut,double stop,int limit,double costWeight=1.0){
- const int m=int(cut.size())-1,n=m+1,left=cut.front(),right=cut.back();
- const unsigned all=(1u<<m)-1;
- const double tangent=Qsum+s.G,cwB=costWeight*INV_B;
- if(tangent<1||elapsed()>=stop)return false;
- struct Fragment{
-  int len,lo,hi;
-  ll tokens,price;
-  unsigned need;
- }
- ;
- vector<Fragment>unit(m);
- vector<int>owner(N,-1);
- for(int i=0;i<m;++i){
-  const int a=cut[i],b=cut[i+1];
-  auto&u=unit[i];
-  u={
-   b-a,left,right-(b-a),s.PO[b]-s.PO[a],s.PP[b]-s.PP[a],0
-  }
-  ;
-  for(int k=a;k<b;++k){
-   owner[s.p[k]]=i;
-   u.lo=max(u.lo,lo[s.p[k]]-(k-a));
-   u.hi=min(u.hi,hi[s.p[k]]-(k-a));
-  }
- }
- for(int i=0;i<m;++i)for(int k=cut[i];k<cut[i+1];++k)for(int x:pred[s.p[k]])if(owner[x]>=0&&owner[x]!=i)unit[i].need|=1u<<owner[x];
- for(int k=0;k<m;++k)for(auto&u:unit)if(u.need&(1u<<k))u.need|=unit[k].need;
- const ll inf=1LL<<58;
- vector<ll>excess(m*m,inf);
- ll saving=0;
- for(int i=0;i<m;++i)for(int j=i+1;j<m;++j){
-  const auto&a=unit[i],&b=unit[j];
-  ll ab=a.tokens*b.price,ba=b.tokens*a.price;
-  bool reverse=!(b.need&(1u<<i))&&b.lo+b.len<=a.hi;
-  ll low=reverse?min(ab,ba):ab;
-  saving+=ab-low;
-  excess[i*m+j]=ab-low;
-  if(reverse)excess[j*m+i]=ba-low;
- }
- auto link=[&](int i,int j){
-  int a=s.at(i==m?left-1:cut[i+1]-1),b=s.at(j==m?right:cut[j]);
-  return sv(a,b)/tangent-.002*rv(a,b);
- }
- ;
- double offset=double(saving)*cwB;
- for(int i=0;i<n;++i)offset-=link(i,(i+1)%n);
- vector<double>weight(n*n);
- vector<unsigned>allowed(n);
- double maxAbs=0;
- auto add=[&](int i,int j,ll charge){
-  double w=link(i,j)-.25*double(charge)*cwB;
-  weight[i*n+j]=w;
-  maxAbs=max(maxAbs,abs(w));
-  allowed[i]|=1u<<j;
- }
- ;
- for(int i=0;i<m;++i){
-  if(unit[i].lo==left&&!unit[i].need)add(m,i,0);
-  if(unit[i].hi+unit[i].len==right)add(i,m,0);
-  for(int j=0;j<m;++j){
-   if(excess[i*m+j]==inf)continue;
-   const auto&a=unit[i],&b=unit[j];
-   int l=max(a.lo,b.lo-a.len),r=min(a.hi,b.hi-a.len);
-   if(l>r)continue;
-   ll charge=2*excess[i*m+j];
-   bool possible=true;
-   for(int k=0;k<m;++k){
-    if(k==i||k==j)continue;
-    ll before=unit[k].lo+unit[k].len<=r?excess[k*m+i]+excess[k*m+j]:inf;
-    ll after=unit[k].hi>=l+a.len+b.len?excess[i*m+k]+excess[j*m+k]:inf;
-    ll side=min(before,after);
-    if(side>=inf){
-     possible=false;
-     break;
-    }
-    charge+=side;
-   }
-   if(possible)add(i,j,charge);
-  }
- }
- struct Cover{
-  vector<unsigned>rows;
-  vector<int>next;
-  double upper;
-  bool operator<(const Cover&o)const{
-   return upper<o.upper;
-  }
- }
- ;
- priority_queue<Cover>queue;
- double best=s.F(),threshold=0;
- vector<int>bestOrder;
- int solved=0;
- const double forbidden=-(2*n+1)*(1+maxAbs),cushion=1e-9*(1+n*maxAbs+abs(offset));
- vector<double>matrix(n*n);
- auto solve=[&](const vector<unsigned>&rows){
-  if(solved>=limit||elapsed()>=stop)return;
-  for(int i=0;i<n;++i){
-   if(!rows[i])return;
-   for(int j=0;j<n;++j)matrix[i*n+j]=(rows[i]&(1u<<j))?weight[i*n+j]:forbidden;
-  }
-  ++solved;
-  auto match=assignment(matrix,n,-1);
-  Cover node{
-   rows,vector<int>(n),offset+cushion
-  }
-  ;
-  for(int j=0;j<n;++j){
-   int i=match[j+1]-1;
-   if(!(rows[i]&(1u<<j)))return;
-   node.next[i]=j;
-   node.upper+=weight[i*n+j];
-  }
-  if(node.upper>threshold)queue.push(std::move(node));
- }
- ;
- solve(allowed);
- while(!queue.empty()&&queue.top().upper>threshold&&elapsed()<stop){
-  auto node=queue.top();
-  queue.pop();
-  vector<int>branch;
-  unsigned placed=0;
-  int prev=m,pos=left;
-  bool feasible=true;
-  for(int j=node.next[m];j!=m;j=node.next[j]){
-   branch.push_back(prev);
-   const auto&u=unit[j];
-   if(pos<u.lo||pos>u.hi||(u.need&~placed)){
-    feasible=false;
-    break;
-   }
-   placed|=1u<<j;
-   pos+=u.len;
-   prev=j;
-  }
-  if(feasible&&placed!=all){
-   branch.clear();
-   unsigned rest=all^placed;
-   while(rest){
-    int start=__builtin_ctz(rest);
-    vector<int>cycle;
-    for(int i=start;;i=node.next[i]){
-     cycle.push_back(i);
-     rest^=1u<<i;
-     if(node.next[i]==start)break;
-    }
-    if(branch.empty()||cycle.size()<branch.size())branch=std::move(cycle);
-   }
-  }
-  else if(feasible){
-   branch.push_back(prev);
-   auto order=s.p;
-   int at=left;
-   for(int i=node.next[m];i!=m;i=node.next[i]){
-    copy_n(s.p.begin()+cut[i],unit[i].len,order.begin()+at);
-    at+=unit[i].len;
-   }
-   if(fullCost(order)<=B){
-    double score=scoreF(order);
-    if(score>best+1e-12&&validOrder(order)){
-     best=score;
-     threshold=best-s.F();
-     bestOrder=std::move(order);
-    }
-   }
-  }
-  for(int i:branch){
-   if(solved>=limit||elapsed()>=stop)break;
-   unsigned bit=1u<<node.next[i],old=node.rows[i];
-   if(old==bit)continue;
-   node.rows[i]=old^bit;
-   solve(node.rows);
-   node.rows[i]=bit;
-  }
- }
- if(bestOrder.empty())return false;
- considerRoute(s,bestOrder);
- return true;
-}
-static void targetedPass(State&s,RNG&rng,const vector<int>&alt,bool tight,double stop,double costWeight=1.0){
- const int m=10+rng.range(tight?5:11);
- int span=min(N,m*(2+rng.range(tight?3:6)));
- const bool wide=!tight&&rng.range(4)==0;
- int left=wide?0:rng.range(N-span+1),right=wide?N:left+span;
- auto link=[&](int a,int b){
-  return s.invQG*sv(a,b)-.002*rv(a,b);
- }
- ;
- double best=0;
- int first=-1,second=-1;
- for(int t=0;t<112;++t){
-  int i=left+1+rng.range(right-left-1),a=s.p[i-1],b=-1;
-  if(!alt.empty()&&t%7==0)b=alt[a];
-  if(b<0&&recent.count&&t%5==0)b=recent.next[a][rng.range(recent.count)];
-  if(b<0&&!orientation[a]&&PREFN[a]&&(t%3!=0||wide))b=PREF[size_t(a)*24+rng.range(min(14,PREFN[a]))]&0xFFFF;
-  int j=b<0?left+1+rng.range(right-left-1):s.pos[b];
-  if(j<=left||j>=right||i==j||j==i-1)continue;
-  b=s.p[j];
-  if(!canBeAdj(a,b))continue;
-  double old=.5*(link(a,s.p[i])+link(s.p[j-1],b)),gain=(link(a,b)-old)*(.7+.6*rng.uni());
-  if(gain>best){
-   best=gain;
-   first=i;
-   second=j;
-  }
- }
- if(first<0)return;
- vector<int>cut{
-  left,first,second
- }
- ;
- for(int k:{
-  first-1,second+1
- }
- )if(left<k&&k<right&&find(cut.begin(),cut.end(),k)==cut.end()&&rng.range(2))cut.push_back(k);
- vector<pair<double,int>>keys;
- for(int k=left+1;k<right;++k){
-  if(find(cut.begin(),cut.end(),k)!=cut.end())continue;
-  int a=s.p[k-1],b=s.p[k];
-  double noise=30*s.invQG*rng.uni();
-  if(wide&&(abs(first-k)<=8||abs(second-k)<=8))noise-=24*s.invQG;
-  keys.push_back({
-   link(a,b)+noise,k
-  }
-  );
- }
- const int take=min(int(keys.size()),m-int(cut.size()));
- if(take<int(keys.size()))nth_element(keys.begin(),keys.begin()+take,keys.end());
- for(int i=0;i<take;++i)cut.push_back(keys[i].second);
- sort(cut.begin(),cut.end());
- cut.push_back(right);
- reconnect(s,cut,stop,180,costWeight);
 }
 struct ExchScratch{
  vector<int>mark,firstSucc,lastPred,loSlack;
@@ -2754,7 +2810,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v22. One instance, one process.
+// Multi-Agent Collaboration Routing v23. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2808,7 +2864,7 @@ int main(){
   maxRowS+=m;
  }
  QG_EST=max(1.0,Qsum+0.7*maxRowS);
- toll=.45;slotPrices();edgePrices(1./QG_EST);
+ toll=.15;slotPrices();edgePrices(1.0/QG_EST);
  makeCandidates();
  vector<pair<string,vector<int>>>seeds;
  vector<int>edf=scheduleBy([](int,int v){
@@ -2864,7 +2920,7 @@ int main(){
  offerBest(cur);
  bool exact=N<=10&&smallSearch(cur,TL*0.8);
  if(N>=2&&!exact){
-  vector<int>alternate;
+
   exactBudget(cur);
   if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));
   if(cur.cost>B){
@@ -2884,24 +2940,32 @@ int main(){
   offerBest(cur);
   double lagMu=0.0;
   {
-   const double frac=.915,end=.945;
-   const int stride=4,limit=155;
-   anneal(cur,rng,TL*frac,0.7);
+   double cutoff=.905,until=.963;
+   int len=24,cap=2,skip=1;
+   anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
    cur=BEST.p.empty()?cur:BEST;
-   for(int k=0;k<min(128,records)&&elapsed()<TL*end&&!BEST.p.empty();k+=stride){
-    int i=(records-1-k)%128;
-    splice(cur,bank[i],TL*end,limit,1);
+   int loops=0;
+
+   if(N>=50&&!BEST.p.empty()){
+    const double f=.937;
+    for(int j=0;j<min(ns,64)&&elapsed()<TL*f;j+=2)
+     splice(cur,stash[(ns-1-j)%64],TL*f,153,1.);
    }
-   exchangeSearch(cur,rng,TL*.963,lagMu);
+
+   while(!BEST.p.empty()&&elapsed()<TL*until){
+    int x=chart(cur,rng,len,cap,loops?2+rng.range(3):skip,TL*until,1.);
+    if(x<0)break;
+    loops++;
+   }
+   exchangeSearch(cur,rng,TL*.979,lagMu);
    cur=BEST.p.empty()?cur:BEST;
-   alternate.assign(N,-1);
-   if(records)for(int k=1;k<N;++k)alternate[bank[(records-1)%128].p[k-1]]=bank[(records-1)%128].p[k];
+
    const double maomStop=TL*0.985;
    ll slackM=0;
    for(int i=0;i<N;++i)slackM+=hi[i]-lo[i];
    bool tightM=M>=N||slackM*2<ll(N)*N;
-   RNG joinsM(rng.s^0x728d03c71832f4d5ULL);
-   const int nOps=N>=30?6:4;
+
+   const int nOps=N>=30?5:4;
    double qVal[6]={
    }
    ;
@@ -2930,7 +2994,7 @@ int main(){
      int K=(N<=250&&(it&8))?6:((it&4)?5:4);
      reinsertK(cur,rng,K,cw,maomStop);
     }
-    else if(op==4)targetedPass(cur,joinsM,alternate,tightM,maomStop,cw);
+
     else{
      int m=tightM?7+rng.range(7):10+rng.range(9);
      int n=min(N,m*(1+rng.range(tightM?3:6)));
@@ -2947,23 +3011,7 @@ int main(){
   }
   State s=BEST.p.empty()?cur:BEST;
   polish(s,TL*0.994);
-  if(N>=30&&!BEST.p.empty()&&elapsed()<TL*0.996){
-   s=BEST;
-   ll slack=0;
-   for(int i=0;i<N;++i)slack+=hi[i]-lo[i];
-   bool tight=M>=N||slack*2<ll(N)*N;
-   RNG joins(rng.s^0x728d03c71832f4d5ULL);
-   for(int pass=0;elapsed()<TL*0.996;++pass){
-    double cw=(lagMu>0.0&&(pass&1))?(1.0+lagMu):1.0;
-    if(pass%3!=0){
-     targetedPass(s,joins,alternate,tight,TL*0.996,cw);
-     continue;
-    }
-    int m=tight?7+rng.range(7):10+rng.range(9);
-    int n=min(N,m*(1+rng.range(tight?3:6)));
-    int l=rng.range(N-n+1);
-    diagram(s,rng,l,l+n,m,64,TL*0.996,cw);
-   }
+  if(!BEST.p.empty()&&elapsed()<TL){
    s=BEST;
    polish(s,TL);
   }

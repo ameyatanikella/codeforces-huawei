@@ -8,4 +8,4 @@ s=s.replace(' int how=knob',''' int jumpsEvery=knob("ALLGAP",512);fan=knob("FAN"
   library.push(f);''')
 s=s.replace('"BRAKE",0','"BRAKE",.35').replace('if(trace)fprintf(stderr,"projects %d legal %d ",library.projects,library.legalized);','if(trace)fprintf(stderr,"projects %d legal %d jumps %d ",library.projects,library.legalized,jumps);')
 (d/'phase9.cpp').write_text(s)
-Path('research/sources/solver_relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)

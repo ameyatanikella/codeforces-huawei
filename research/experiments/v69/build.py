@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v69')
-s=Path('research/sources/solver_v68.cpp').read_text().replace('envs("MIX",".45")','envs("MIX",".42")').replace('envs("INC",".35")','envs("INC",".15")')
+s=Path('research/sources/former_names/solver_v68.cpp').read_text().replace('envs("MIX",".45")','envs("MIX",".42")').replace('envs("INC",".35")','envs("INC",".15")')
 t='''  float moveFeat[21]={float(logit[u][v]),float(z),float(reg),float(forgone*r),float(min(5.,fee)),
     float(di/N),float(i>j),float(di<12),float(di<30),float(min(10,dv)),float(min(10,du)),
     float(clamp(pu,-3.,3.)),float(clamp(pv,-3.,3.)),float(place),float(clamp(min(pu,pv),-3.,3.)),
@@ -31,4 +31,4 @@ if (d/'params').exists():
   for(int h=0;h<21;h++)model+=moveFeat[h]*coef[h];
   value+=rankM*model;
  ''')
- Path('research/sources/solver_v69.cpp').write_text(s)
+ Path('research/sources/former_names/solver_v69.cpp').write_text(s)

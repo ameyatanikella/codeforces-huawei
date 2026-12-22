@@ -3,10 +3,10 @@ from pathlib import Path
 exp=Path(__file__).resolve().parent
 root=exp.parents[2]
 target=root/'research/evidence/v26_evidence.zip'
-files={exp/'posted.txt',exp/'release_b.cpp',exp/'compact_b.cpp',root/'versions/v26b.cpp',root/'research/sources/solver_v26b.cpp',root/'research/results/v26b_default_time.csv'}
-for p in '''versions/v20.cpp versions/v25.cpp versions/v26.cpp scorer/local_scorer.cpp
-research/sources/solver_v26.cpp research/results/v26_analysis.md research/results/official_results.csv
-research/results/v25_official.csv research/results/v26_default_time.csv research/tests/ex/*.in
+files={exp/'posted.txt',exp/'release_b.cpp',exp/'compact_b.cpp',root/'versions/compact/v26b.cpp',root/'research/sources/former_names/solver_v26b.cpp',root/'research/results/scorecards/v26b_default_time.csv'}
+for p in '''versions/compact/v20.cpp versions/compact/v25.cpp versions/compact/v26.cpp scorer/local_scorer.cpp
+research/sources/former_names/solver_v26.cpp research/results/analyses/v26_analysis.md research/results/official_results.csv
+research/results/scorecards/v25_official.csv research/results/scorecards/v26_default_time.csv research/tests/ex/*.in
 research/experiments/v21/findings.md research/experiments/v21/replay.csv research/experiments/v22/final.csv
 research/experiments/v22/second.csv research/experiments/v23/confirm.csv research/experiments/v25/confirm.csv research/experiments/v25/release.cpp
 research/experiments/research_v20/bench_shadow_holdout/*.in research/experiments/calib/gen_param.py

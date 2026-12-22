@@ -1,0 +1,76 @@
+case,arm,seed,points,timing
+holdout2212/p04_s00_N335.in,base,0,32.3620195363,start 0.017 K 144 warm 0.00 it 2490368 end 1.940
+holdout2212/p04_s00_N335.in,1,0,32.3725632610,"start 0.015 K 144 warm 0.00 it 2795264 end 1.974
+ trials 200 improved 0 delta 0.00000000000 started 1.94221"
+holdout2212/p19_s00_N311.in,1,0,41.6517531902,"start 0.999 K 88 warm 0.50 it 2021632 end 1.960
+ trials 200 improved 0 delta 0.00000000000 started 1.93252"
+holdout2212/p19_s00_N311.in,base,0,41.6517531902,start 0.998 K 88 warm 0.50 it 2013696 end 1.931
+holdout2212/p14_s00_N387.in,1,0,47.1563750149,"start 1.003 K 112 warm 0.50 it 2082816 end 1.979
+ trials 200 improved 0 delta 0.00000000000 started 1.94702"
+holdout2212/p14_s00_N387.in,base,0,47.1648508889,start 1.003 K 112 warm 0.50 it 2192896 end 1.946
+holdout2212/p05_s00_N434.in,base,0,30.4128438554,start 1.000 K 72 warm 0.50 it 2477824 end 1.949
+holdout2212/p05_s00_N434.in,1,0,30.4207780911,"start 1.000 K 72 warm 0.50 it 2447616 end 1.986
+ trials 200 improved 0 delta 0.00000000000 started 1.94995"
+holdout2212/p24_s00_N87.in,1,0,47.8852060704,"start 0.256 K 40 warm 0.50 it 5731072 end 1.914
+ trials 200 improved 0 delta 0.00000000000 started 1.90427"
+holdout2212/p24_s00_N87.in,base,0,47.8852060704,start 0.256 K 40 warm 0.50 it 5890304 end 1.904
+holdout2212/p10_s00_N497.in,1,0,37.6887980686,"start 0.041 K 312 warm 0.00 it 2407936 end 2.000
+ trials 0 improved 0 delta 0.00000000000 started 2.00003"
+holdout2212/p10_s00_N497.in,base,0,37.7577348991,start 0.041 K 312 warm 0.00 it 2257664 end 2.000
+holdout2212/p03_s00_N497.in,base,0,35.6191805251,start 1.756 K 240 warm 0.50 it 271872 end 1.963
+holdout2212/p03_s00_N497.in,1,0,35.6074641071,"start 1.759 K 240 warm 0.50 it 262400 end 1.997
+ trials 139 improved 0 delta 0.00000000000 started 1.96202"
+holdout2212/p21_s00_N335.in,1,0,41.0018683436,"start 1.004 K 104 warm 0.50 it 2018816 end 1.966
+ trials 200 improved 0 delta 0.00000000000 started 1.93596"
+holdout2212/p21_s00_N335.in,base,0,41.0018683436,start 1.003 K 104 warm 0.50 it 2050560 end 1.937
+holdout2212/p02_s00_N406.in,base,0,43.8721201171,start 0.022 K 176 warm 0.00 it 2457344 end 1.956
+holdout2212/p02_s00_N406.in,1,0,43.9140677557,"start 0.023 K 176 warm 0.00 it 2345472 end 1.996
+ trials 200 improved 0 delta 0.00000000000 started 1.95525"
+holdout2212/p18_s00_N478.in,1,0,29.8458921495,"start 1.099 K 104 warm 0.50 it 2287360 end 1.997
+ trials 163 improved 0 delta 0.00000000000 started 1.96522"
+holdout2212/p18_s00_N478.in,base,0,29.8479977996,start 1.107 K 104 warm 0.50 it 2296064 end 1.966
+holdout2212/p09_s00_N387.in,base,0,29.7441015685,start 1.002 K 104 warm 0.50 it 1930496 end 1.946
+holdout2212/p09_s00_N387.in,1,0,29.7412443962,"start 1.003 K 104 warm 0.50 it 1954304 end 1.979
+ trials 200 improved 0 delta 0.00000000000 started 1.94491"
+holdout2212/p17_s00_N406.in,base,0,33.7289990491,start 0.021 K 152 warm 0.00 it 2598912 end 1.963
+holdout2212/p17_s00_N406.in,1,0,33.6884626261,"start 0.021 K 152 warm 0.00 it 2490624 end 1.991
+ trials 200 improved 0 delta 0.00000000000 started 1.95376"
+holdout2212/p12_s00_N450.in,base,0,27.6817271659,start 0.993 K 64 warm 0.50 it 2785536 end 1.955
+holdout2212/p12_s00_N450.in,1,0,27.6817271659,"start 0.993 K 64 warm 0.50 it 2711296 end 1.987
+ trials 200 improved 0 delta 0.00000000000 started 1.95237"
+holdout2212/p07_s00_N87.in,1,0,31.1173509797,"start 0.002 K 32 warm 0.00 it 3526400 end 1.914
+ trials 200 improved 0 delta 0.00000000000 started 1.90388"
+holdout2212/p07_s00_N87.in,base,0,31.1173509797,start 0.001 K 32 warm 0.00 it 3579648 end 1.904
+holdout2212/p20_s00_N30.in,1,0,25.8773650666,"start 0.004 K 8 warm 0.50 it 35810816 end 1.924
+ trials 0 improved 0 delta 0.00000000000 started 1.92431"
+holdout2212/p20_s00_N30.in,base,0,25.8773650666,start 0.004 K 8 warm 0.50 it 35740416 end 1.924
+holdout2212/p23_s00_N497.in,1,0,37.6693952041,"start 0.042 K 344 warm 0.00 it 2509568 end 1.997
+ trials 30 improved 0 delta 0.00000000000 started 1.98895"
+holdout2212/p23_s00_N497.in,base,0,37.5426302749,start 0.042 K 344 warm 0.00 it 2486016 end 1.993
+holdout2212/p06_s00_N497.in,1,0,39.0833934117,"start 0.040 K 304 warm 0.00 it 1841920 end 2.000
+ trials 0 improved 0 delta 0.00000000000 started 2.00005"
+holdout2212/p06_s00_N497.in,base,0,39.1213981106,start 0.039 K 304 warm 0.00 it 1753600 end 2.000
+holdout2212/p25_s00_N478.in,base,0,27.4667191527,start 0.996 K 64 warm 0.50 it 2076416 end 1.967
+holdout2212/p25_s00_N478.in,1,0,27.4707622490,"start 0.996 K 64 warm 0.50 it 2178816 end 1.997
+ trials 189 improved 0 delta 0.00000000000 started 1.96242"
+holdout2212/p15_s00_N493.in,base,0,36.5572235298,start 1.002 K 64 warm 0.50 it 1478144 end 1.991
+holdout2212/p15_s00_N493.in,1,0,36.5572235298,"start 1.001 K 64 warm 0.50 it 1530624 end 1.997
+ trials 18 improved 0 delta 0.00000000000 started 1.99346"
+holdout2212/p13_s00_N497.in,1,0,26.1590235448,"start 0.118 K 24 warm 0.50 it 7105024 end 1.996
+ trials 200 improved 0 delta 0.00000000000 started 1.96296"
+holdout2212/p13_s00_N497.in,base,0,26.1590235448,start 0.117 K 24 warm 0.50 it 7016448 end 1.964
+holdout2212/p08_s00_N332.in,base,0,39.3109862831,start 0.018 K 200 warm 0.00 it 1817344 end 1.954
+holdout2212/p08_s00_N332.in,1,0,39.2734186966,"start 0.018 K 200 warm 0.00 it 1720064 end 1.989
+ trials 200 improved 0 delta 0.00000000000 started 1.94752"
+holdout2212/p22_s00_N424.in,1,0,29.7528692161,"start 0.992 K 48 warm 0.50 it 1645056 end 1.981
+ trials 200 improved 0 delta 0.00000000000 started 1.94699"
+holdout2212/p22_s00_N424.in,base,0,29.7499782457,start 0.991 K 48 warm 0.50 it 1705984 end 1.947
+holdout2212/p01_s00_N335.in,1,0,48.4408763892,"start 1.002 K 96 warm 0.50 it 2116864 end 1.966
+ trials 200 improved 0 delta 0.00000000000 started 1.93798"
+holdout2212/p01_s00_N335.in,base,0,48.4398159685,start 1.003 K 96 warm 0.50 it 2087936 end 1.936
+holdout2212/p16_s00_N181.in,base,0,34.7592946730,start 0.005 K 72 warm 0.00 it 2698496 end 1.912
+holdout2212/p16_s00_N181.in,1,0,34.7592946730,"start 0.005 K 72 warm 0.00 it 2765568 end 1.932
+ trials 200 improved 0 delta 0.00000000000 started 1.91343"
+holdout2212/p11_s00_N240.in,1,0,47.7110904536,"start 0.008 K 104 warm 0.00 it 2274816 end 1.948
+ trials 200 improved 0 delta 0.00000000000 started 1.92378"
+holdout2212/p11_s00_N240.in,base,0,47.7110904536,start 0.008 K 104 warm 0.00 it 2278656 end 1.921

@@ -2,7 +2,7 @@ from pathlib import Path
 import csv,sys
 from decimal import Decimal as D
 folder=Path(__file__).resolve().parent
-src=(folder.parents[2]/'versions/v41.cpp').read_bytes().rstrip(b'\n')
+src=(folder.parents[2]/'versions/compact/v41.cpp').read_bytes().rstrip(b'\n')
 h=0
 for b in src: h=(h*31+b)&0xffffffff
 # Checksums over both source listings, copied from the browser with LF.

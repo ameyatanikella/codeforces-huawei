@@ -9,11 +9,11 @@ trap 'rm -rf -- "$BINDIR"' EXIT
 unset ROUTE_TL ROUTE_RNG LOG DOSE
 CXX="${CXX:-g++}"
 python3 pack.py
-cmp compact.cpp "$root/versions/v24.cpp"
-cmp release.cpp "$root/research/sources/solver_v24.cpp"
+cmp compact.cpp "$root/versions/compact/v24.cpp"
+cmp release.cpp "$root/research/sources/former_names/solver_v24.cpp"
 "$CXX" -O2 -std=c++17 "$root/scorer/local_scorer.cpp" -o "$BINDIR/score"
 for arm in v20 v23 v24;do
- "$CXX" -O3 -march=native -std=c++20 "$root/versions/$arm.cpp" -o "$BINDIR/$arm"
+ "$CXX" -O3 -march=native -std=c++20 "$root/versions/compact/$arm.cpp" -o "$BINDIR/$arm"
  for i in 1 2;do
   "$BINDIR/$arm" < "$root/research/tests/ex/ex$i.in" > "$BINDIR/s$i.out"
   "$BINDIR/score" "$root/research/tests/ex/ex$i.in" "$BINDIR/s$i.out"

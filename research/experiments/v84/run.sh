@@ -1,7 +1,7 @@
 set -e
 D=research/experiments/v84
 python3 $D/build.py
-clang++ -O3 -march=native -std=c++23 research/sources/solver_v84.cpp -o bin/v84
+clang++ -O3 -march=native -std=c++23 research/sources/former_names/solver_v84.cpp -o bin/v84
 runfam(){ bash research/experiments/v52/fam.sh "$@"; }
 runfam live84 bin/v84
 runfam dual84 bin/v84 "PRIOR=.82 LEARN=0"

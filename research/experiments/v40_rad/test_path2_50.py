@@ -1,7 +1,7 @@
 import subprocess, os, glob, math
 from concurrent.futures import ThreadPoolExecutor
 
-src = open("research/sources/solver_v39b.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v39b.cpp").read().replace("\r\n", "\n")
 
 # Apply 100%-exact speedups (csr + rejh + wpsimd + alignas(32)) + env knobs V_NOBRAID and V_CUT!
 src = src.replace("static vector<vector<int>>succ,pred;", """static vector<vector<int>>succ,pred;

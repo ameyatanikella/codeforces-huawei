@@ -1,7 +1,7 @@
 import subprocess
 from pathlib import Path
 
-BASE_SRC = Path('research/sources/solver_summit.cpp').read_text()
+BASE_SRC = Path('research/sources/former_names/solver_summit.cpp').read_text()
 
 def rep(s, a, b):
     assert s.count(a) == 1, f"Pattern not unique ({s.count(a)}): {a[:80]!r}"

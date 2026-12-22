@@ -3,7 +3,7 @@ set -euo pipefail
 mkdir -p /tmp/ic25
 python3 pack.py
 python3 trace.py
-g++ -std=c++20 -O3 -march=native -Wall ../../../versions/v24.cpp -o /tmp/ic25/legacy24
+g++ -std=c++20 -O3 -march=native -Wall ../../../versions/compact/v24.cpp -o /tmp/ic25/legacy24
 g++ -O1 -std=c++23 -march=native -Wall -fsanitize=address,undefined -fno-sanitize-recover=all verify.cpp -o /tmp/ic25/verify
 /tmp/ic25/verify 2>&1 |tee check.log
 grep -q '1200 small' check.log || exit 1

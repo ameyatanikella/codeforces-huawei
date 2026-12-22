@@ -24,4 +24,4 @@ s=s.replace(' menu.sample();menu.pack();',' library.init();menu.sample();menu.pa
 s=s.replace('budget*.97,elapsed()+budget*.068','budget*.979,elapsed()+budget*.105')
 s=s.replace('"WALK",.88','"WALK",.857')
 (d/'phase10.cpp').write_text(s)
-Path('research/sources/solver_relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)

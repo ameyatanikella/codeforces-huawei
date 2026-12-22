@@ -13,7 +13,7 @@ from pathlib import Path
 from . import HERE, OUT, RESEARCH, ROOT, SCORER, SCORER_HASH, sha, write_json
 
 ALIASES = {
-    "v20cf": RESEARCH / "sources/solver_v20_submit.cpp",
+    "v20cf": RESEARCH / "sources/former_names/solver_v20_submit.cpp",
     "v17q": RESEARCH / "experiments/research_time/solver_v17_quarter_submit.cpp",
     "v17d": RESEARCH / "experiments/research_family/solver_v17_densegate_submit.cpp",
 }
@@ -125,7 +125,7 @@ class Toolchain:
 def source(version):
     p = ALIASES.get(version)
     if not p:
-        p = Path(version) if version.endswith(".cpp") else ROOT / "versions" / (version + ".cpp")
+        p = Path(version) if version.endswith(".cpp") else ROOT / "versions/compact" / (version + ".cpp")
     if not p.is_file():
         raise ValueError("Cannot find C++ source " + str(p))
     return p.resolve()

@@ -21,6 +21,6 @@ for x,y in [(A,C),(B,C),(A,B)]:
  print('total gain gap W/L/T SE',sum(x.values()),sum(d),914-sum(x.values()),*[sum(k for k in l)for l in ([m>0 for m in d],[m<0 for m in d],[m==0 for m in d])],round(st.stdev(d)*5,4))
  print('largest',sorted([(float(t),i)for i,t in zip(I,d)],key=lambda q:-abs(q[0]))[:5])
 print('best-by-case',sum(max(x.get(i,0)for x in z.values())for i in I))
-with open('../../results/v25_official.csv','w')as f:
+with open('../../results/scorecards/v25_official.csv','w')as f:
  w=csv.writer(f);w.writerow('test v24 v25_g20 v25_g23 g20_minus_v24 g23_minus_v24 g20_minus_g23 g20_ms g23_ms g20_mb g23_mb best_recorded'.split())
  for i,t in zip(I,a):w.writerow([i,C[i],A[i],B[i],A[i]-C[i],B[i]-C[i],A[i]-B[i],t[0],t[3],t[1],t[4],max(x.get(i,0)for x in z.values())])

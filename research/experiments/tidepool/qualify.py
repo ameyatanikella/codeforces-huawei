@@ -14,9 +14,9 @@ def decide(tag,fresh):
   return n
 def run(n):
  subprocess.run(['bash',d/'pack.sh',n],check=True)
- p=Path('versions',n+'.cpp')
+ p=Path('versions/compact',n+'.cpp')
  if p.stat().st_size+p.read_bytes().count(b'\n')>65536:
-  subprocess.run(['python3',d/'squeeze.py','research/sources/solver_'+n+'.cpp',p],check=True)
+  subprocess.run(['python3',d/'squeeze.py','research/sources/former_names/solver_'+n+'.cpp',p],check=True)
   subprocess.run(['python3',d/'measure.py',n+'final:'+str(p)],check=True)
  def code(exe):
   return subprocess.check_output(['otool','-t','bin/stride/'+exe+'-cpu']).split(b'\n',1)[1]

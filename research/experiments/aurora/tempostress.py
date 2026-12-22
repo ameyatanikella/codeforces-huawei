@@ -2,7 +2,7 @@
 Both changes are diagnostic only. Keep the production watchdog.
 """
 from pathlib import Path
-s=Path('research/sources/solver_tempo.cpp').read_text()
+s=Path('research/sources/former_names/solver_tempo.cpp').read_text()
 def change(a,b):
  global s
  assert s.count(a)==1,a

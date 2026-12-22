@@ -1,4 +1,4 @@
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # Guard offerBest so invalid-window states from EAX can never corrupt BEST
 assert "static void offerBest(const State&s){" in src

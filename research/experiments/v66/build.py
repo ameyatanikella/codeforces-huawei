@@ -1,7 +1,7 @@
 from pathlib import Path
 d=Path('research/experiments/v66')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
-variant=Path('research/sources/solver_v64.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
+variant=Path('research/sources/former_names/solver_v64.cpp').read_text()
 s=s.replace('static void polish(State&s,double deadline){',variant[variant.index('struct Band{'):variant.index('static void polish(')].replace('struct Band{','struct Learned{').replace(' Band(){',' Learned(){')+'static void polish(State&s,double deadline){')
 s=s.replace('int main(){','''static void snapshot(State&s,RNG&r,bool dump){
  FILE*f=fopen(getenv(dump?"SNAP":"LOAD"),dump?"wb":"rb");

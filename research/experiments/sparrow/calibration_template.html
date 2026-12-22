@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routing · Judge calibration</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f3;color:#152d30;font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:auto;max-width:1140px;padding:34px 23px 72px}h1,h2,p{margin:0}h1{letter-spacing:-.044em;font-size:clamp(29px,4vw,43px);font-weight:670}h2{font-size:20px;letter-spacing:-.02em;margin:24px 0 9px}p{max-width:76ch;color:#446164}a{color:#006459}nav{display:flex;flex-wrap:wrap;gap:6px;margin:23px 0 13px}button{font:inherit;font-size:14px;color:inherit;border-radius:6px;border:1px solid #c3cecb;background:transparent;padding:8px 14px;cursor:pointer}button[aria-pressed=true]{background:#123c40;border-color:#123c40;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #c97f2e}header{font-size:12px;font-weight:650;letter-spacing:.1em;color:#007865;text-transform:uppercase}.sheet{background:white;border-radius:11px;border:1px solid #d6dfdd;overflow:hidden}.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dae3de}.kpis>div{padding:15px 20px;font-size:13px;color:#536565}.kpis b{font-size:29px;letter-spacing:-.025em;color:#153333;display:block;font-variant-numeric:tabular-nums}.chart{display:grid;grid-template-columns:3fr 2fr;align-items:center;padding:12px 22px 13px 8px;gap:21px}.chart h2{margin-top:0}.chart p{margin:11px 0;font-size:14px}svg{display:block;width:100%;height:auto;overflow:visible}text{font-size:12px;fill:#485f63}circle{stroke:#fff;stroke-width:1;fill:#157b73;opacity:.84}circle:hover,circle:focus{opacity:1;stroke:#163f42;fill:#ffb15b}#detail{font-variant-numeric:tabular-nums;color:#143936;background:#f0f5f3;border-left:3px solid #188578;padding:10px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}tr:not(:last-child){border-bottom:1px solid #e9eeea}th{background:#ecf1ee;color:#395456;font-size:12px}th,td{text-align:right;padding:9px 12px}th:first-child,td:first-child{text-align:left}tbody tr:hover,tr.current{background:#edfaf6}.scroll{overflow:auto}.links{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap}.caption{font-size:13px;margin:10px 0 14px}.red{color:#a25220}.green{color:#006e62}small{color:#556d70}select{font:inherit;background:white;border:1px solid #a4bcb4;color:#153333;border-radius:5px;padding:4px 8px}.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}.line h2{margin-bottom:0}
+@media(max-width:750px){body{padding:20px 12px}.kpis{grid-template-columns:repeat(2,1fr)}.kpis>div{padding:11px}.kpis b{font-size:25px}.chart{grid-template-columns:1fr;padding:14px}.chart p{font-size:13px}button{font-size:13px;padding:7px 9px}}
+</style>
+<header>2291 A &nbsp; / &nbsp; Preliminary score &nbsp; / &nbsp; 21 Dec 2026</header>
+<h1>Which local tests predict the judge?</h1>
+<p>These 24 releases came after the programs used to fit and select each rule. All results were already on record when this replay was designed. Each point represents one complete Codeforces submission.</p>
+<nav id="rules" aria-label="Forecast method"></nav>
+<div class="sheet">
+<div class="kpis" id="stats"></div>
+<div class="chart"><svg viewBox="0 0 525 362" id="plot" role="img" aria-label="Forecast against Codeforces total"></svg>
+<div><h2 id="headline">Results</h2><p id="text"></p><p id="detail" aria-live="polite"></p><p>The dashed line marks an exact prediction. Select a point to see the release and its error. A positive error means the forecast was too high.</p>
+<small>Reference scores &nbsp; Dunlin 913.965 · Kagu 914.101 · Kagu repeat 913.524</small></div></div></div>
+<h2>Same 24 releases, six ways to choose</h2>
+<div class="sheet scroll"><table><thead><tr><th>Method</th><th>Mean absolute error</th><th>Bias</th><th>Pairs</th><th>Gap ≥ 0.25</th><th>Top half</th><th>Top six gain</th></tr></thead><tbody id="models"></tbody></table></div>
+<p class="caption">* The combined-features model looked promising after inspecting the test. It needs a future check. Pair accuracy measures how often the rule picked the higher official score. Tied forecasts earn half a point. Top half compares the 12 strongest official runs with each other. Top six gain measures the official average of the six highest forecasts relative to all 24, splitting selection ties evenly.</p>
+<div class="line"><h2>Submission results</h2><label>Order by &nbsp;<select id="order"><option value="time">Release date</option><option value="pred">Forecast</option><option value="actual">Official score</option><option value="error">Largest error</option></select></label></div>
+<div class="sheet scroll"><table><thead><tr><th>Submission</th><th>Forecast</th><th>Official</th><th>Error</th><th>vs Dunlin</th><th>vs Kagu</th><th>vs repeat</th></tr></thead><tbody id="receipts"></tbody></table></div>
+<p class="caption">Wins / losses / ties compare unrounded scores on the same official test number. Totals use the displayed Codeforces score. The repeat used the same Kagu logic.</p>
+<h2>How the comparison works</h2>
+<p id="explain"></p>
+<div class="links"><a href="cf_backtest24.csv">Forecasts CSV</a><a href="cf_backtest_metrics.csv">Metrics CSV</a><a href="transfer95_plan.txt">Timed replay plan</a><a href="steps_plan.txt">Equal attempts plan</a><a href="audited_duels.txt">Corrected matchups</a><a href="dualbook.html">Full judge history</a></div>
+<script>
+const data=@@PAYLOAD@@;
+const $=id=>document.getElementById(id),num=x=>x.toFixed(3),signed=x=>(x>0?'+':'')+num(x),pct=x=>(100*x).toFixed(1)+'%',cap=n=>n[0].toUpperCase()+n.slice(1);
+const explains={explore:'This regularized regression uses local score, wins, rank, the magnitude of gains and losses, and a split by constraint density. Its ranking looked strong after the fact. Future submissions will test whether it holds up.',estimate:'The timed rule was chosen by the smallest mean absolute error on 26 earlier releases. Each solver ran on the same 25 generated inputs at a local budget calibrated against three Codeforces measurements.',simple:'The simplest forecast adds the local point difference over the two Dunlin trials to its official 913.965. This exposes the bias from using a high single score as the baseline.',avg:'This rule gives every release the same mean score from the earlier period. It provides a baseline for judging whether a more complicated forecast helps.',fixed:'The search used equal proposal counts per input, measured before the final polish. A linear rule converts mean rank against 41 older programs on 50 inputs into a forecast.',mix:'This rule gives equal weight to the timed forecast and the forecast based on the number of search attempts.'};
+let key='estimate';
+const describe=r=>{$('detail').textContent=cap(r.program)+'  ·  '+num(r[key])+' predicted, '+num(r.actual)+' official, '+signed(r[key]-r.actual)+' error.'};
+function table(){
+ const s=$('order').value,rows=data.rows.slice();
+ if(s!=='time')rows.sort((a,b)=>s==='error'?Math.abs(b[key]-b.actual)-Math.abs(a[key]-a.actual):s==='pred'?b[key]-a[key]:b.actual-a.actual);
+ $('receipts').innerHTML=rows.map(r=>'<tr><td><a target="_blank" rel="noopener" href="https://codeforces.com/contest/2291/submission/'+r.submission+'">'+cap(r.program)+'</a></td><td>'+num(r[key])+'</td><td><b>'+num(r.actual)+'</b></td><td class="'+(r[key]>r.actual?'red':'green')+'">'+signed(r[key]-r.actual)+'</td><td>'+r.dunlin+'</td><td>'+r.kagu+'</td><td>'+r.repeat+'</td></tr>').join('');
+}
+function draw(){
+ const v=data.metrics.find(m=>m.id===key),rows=data.rows;
+ $('stats').innerHTML=[['Mean absolute error',num(v.mae)],['Correct pairs',pct(v.pairs)],['Top half pairs',pct(v.tophalf)],['Top six gain',signed(v.top25_gain)]].map(([k,t])=>'<div>'+k+'<b>'+t+'</b></div>').join('');
+ $('headline').textContent=data.title[key];$('text').textContent=explains[key];
+ $('models').innerHTML=data.metrics.map(m=>'<tr class="'+(m.id===key?'current':'')+'"><td>'+data.title[m.id]+'</td><td>'+num(m.mae)+'</td><td>'+signed(m.bias)+'</td><td>'+pct(m.pairs)+'</td><td>'+pct(m.wide)+'</td><td>'+pct(m.tophalf)+'</td><td>'+signed(m.top25_gain)+'</td></tr>').join('');
+ const xs=rows.flatMap(r=>[r[key],r.actual]),lo=Math.floor(5*(Math.min(...xs)-.04))/5,hi=Math.ceil(5*(Math.max(...xs)+.04))/5;
+ const x=z=>74+427*(z-lo)/(hi-lo),y=z=>309-287*(z-lo)/(hi-lo);
+ let svg='';
+ for(let i=0;i<=5;i++){let n=lo+(hi-lo)*i/5;svg+='<path d="M74 '+y(n)+'H501 M'+x(n)+' 22V309" stroke="#d8e4de"/><text x="65" y="'+(y(n)+4)+'" text-anchor="end">'+n.toFixed(2)+'</text><text x="'+x(n)+'" y="328" text-anchor="middle">'+n.toFixed(2)+'</text>'}
+ svg+='<path d="M74 309L501 22" stroke="#9b6a45" stroke-dasharray="5 4"/><text x="278" y="353" text-anchor="middle">Forecast</text><text transform="translate(15,169) rotate(-90)" text-anchor="middle">Official score</text>';
+ $('plot').innerHTML=svg+rows.map((r,i)=>'<circle tabindex="0" aria-label="'+cap(r.program)+'" data-id="'+i+'" cx="'+x(r[key])+'" cy="'+y(r.actual)+'" r="5.5"><title>'+cap(r.program)+' · '+num(r.actual)+'</title></circle>').join('');
+ document.querySelectorAll('circle').forEach(c=>{c.onpointerenter=c.onfocus=c.onclick=()=>describe(rows[Number(c.dataset.id)])});
+ document.querySelectorAll('nav button').forEach(c=>c.setAttribute('aria-pressed',c.dataset.key===key));
+ describe(rows[rows.length-1]);table();
+}
+$('rules').innerHTML=Object.entries(data.title).map(([id,n])=>'<button data-key="'+id+'">'+n+'</button>').join('');
+$('rules').onclick=e=>{if(e.target.dataset.key){key=e.target.dataset.key;draw()}};
+$('order').onchange=table;
+$('explain').textContent='The timed replay used 95 published solvers, including two reference programs. The remaining 93 split into 43 for fitting, 26 for choosing a rule and 24 for evaluation. The equal-attempt forecast used 68 for fitting and 27 for evaluation. This page compares the 24 they share. The timed rule had an observed 90% absolute error cutoff of '+num(data.err)+' points. All inputs were generated independently of the hidden judge files. Closely related releases share code, so these comparisons provide limited evidence for small differences.';
+draw();
+</script></html>

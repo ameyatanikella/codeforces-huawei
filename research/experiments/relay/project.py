@@ -11,4 +11,4 @@ s=s.replace('  library.push(f);','''  if(how&&f>.4&&route.debt&&!(iterations&(ga
 s=s.replace(' if(trace)fprintf(stderr,"swaps ', ' if(trace)fprintf(stderr,"projects %d legal %d ",library.projects,library.legalized);\n if(trace)fprintf(stderr,"swaps ')
 s=s.replace('"WALK",.835','"WALK",.88')
 (d/'phase8.cpp').write_text(s)
-Path('research/sources/solver_relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)

@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import re,subprocess as sp,hashlib,os,random
 root=Path('bin/window39')
 d=Path('research/experiments/window39')
-v=Path('versions/v39c_width26.cpp').read_bytes()
+v=Path('versions/compact/v39c_width26.cpp').read_bytes()
 assert hashlib.sha256(v).hexdigest()==(d/'v39c.lock').read_text().strip()
 print('CRLF',len(v)+v.count(b'\n')-v.count(b'\r\n'),flush=True)
 assert len(v)+v.count(b'\n')<=65536
@@ -44,8 +44,8 @@ def build(cfg):
  f=root/(name+'.cpp');f.write_text(s)
  with (d/(name+'.build')).open('w') as o:
   sp.run(['clang++','-std=c++23','-march=native',*flags,f,'-o',root/name],stderr=o,check=True)
-src='research/sources/solver_v39c_width26.cpp'
-pack='versions/v39c_width26.cpp'
+src='research/sources/former_names/solver_v39c_width26.cpp'
+pack='versions/compact/v39c_width26.cpp'
 with ThreadPoolExecutor(5) as p:
  list(p.map(build,[('parity0',src,['-O3']),('parity1',pack,['-O3']),('v39c',pack,['-O3']),('trace',src,['-O3']),('san',pack,['-O2','-fsanitize=address,undefined','-fno-sanitize-recover=all'])]))
 def run(f):

@@ -1,0 +1,225 @@
+case,arm,seed,points,timing
+newsearch23/p02_s02_N406.in,rep,0,43.6536924156,start 0.023 K 192 warm 0.00 it 2334208 end 1.954
+newsearch23/p02_s02_N406.in,3,0,43.6869073727,"start 0.024 K 192 warm 0.00 it 2289408 end 1.957
+ attempts 104 gains 0 jumps 0"
+newsearch23/p02_s02_N406.in,2,0,43.6708703009,"start 0.022 K 192 warm 0.00 it 2317568 end 1.953
+ attempts 104 gains 1 jumps 1"
+newsearch23/p02_s02_N406.in,1,0,43.6243431927,"start 0.024 K 192 warm 0.00 it 2388224 end 1.954
+ attempts 104 gains 4 jumps 4"
+newsearch23/p02_s02_N406.in,base,0,43.6678974690,start 0.022 K 192 warm 0.00 it 2372352 end 1.952
+newsearch23/p23_s00_N497.in,3,0,36.0804298848,"start 0.045 K 328 warm 0.00 it 1979904 end 1.989
+ attempts 104 gains 0 jumps 3"
+newsearch23/p23_s00_N497.in,base,0,36.0764731779,start 0.040 K 328 warm 0.00 it 1966336 end 1.993
+newsearch23/p23_s00_N497.in,rep,0,35.9622343333,start 0.042 K 328 warm 0.00 it 1972736 end 1.992
+newsearch23/p23_s00_N497.in,2,0,36.0793942525,"start 0.043 K 328 warm 0.00 it 1969408 end 1.987
+ attempts 104 gains 10 jumps 3"
+newsearch23/p23_s00_N497.in,1,0,36.0935457908,"start 0.042 K 328 warm 0.00 it 2041088 end 1.980
+ attempts 104 gains 10 jumps 4"
+newsearch23/p06_s03_N497.in,1,0,38.1993560030,"start 0.048 K 304 warm 0.00 it 1601792 end 1.990
+ attempts 100 gains 9 jumps 7"
+newsearch23/p06_s03_N497.in,2,0,38.1087771128,"start 0.044 K 304 warm 0.00 it 1531392 end 2.000
+ attempts 103 gains 13 jumps 4"
+newsearch23/p06_s03_N497.in,3,0,38.0795218847,"start 0.042 K 304 warm 0.00 it 1768960 end 1.983
+ attempts 104 gains 4 jumps 6"
+newsearch23/p06_s03_N497.in,rep,0,38.2525311600,start 0.047 K 304 warm 0.00 it 1675776 end 1.986
+newsearch23/p06_s03_N497.in,base,0,38.2051575351,start 0.044 K 304 warm 0.00 it 1849088 end 1.984
+newsearch23/p10_s03_N497.in,3,0,37.8770869239,"start 0.042 K 320 warm 0.00 it 1940224 end 2.000
+ attempts 104 gains 0 jumps 3"
+newsearch23/p10_s03_N497.in,rep,0,37.8159037129,start 0.043 K 320 warm 0.00 it 2033920 end 2.000
+newsearch23/p10_s03_N497.in,1,0,37.8985679261,"start 0.045 K 320 warm 0.00 it 1793280 end 2.000
+ attempts 100 gains 3 jumps 3"
+newsearch23/p10_s03_N497.in,base,0,37.8596547513,start 0.042 K 320 warm 0.00 it 1994496 end 2.000
+newsearch23/p10_s03_N497.in,2,0,37.8804702929,"start 0.043 K 320 warm 0.00 it 1940736 end 2.000
+ attempts 100 gains 1 jumps 1"
+newsearch23/p17_s02_N406.in,1,0,33.7367584644,"start 0.023 K 160 warm 0.00 it 2120704 end 1.961
+ attempts 104 gains 5 jumps 2"
+newsearch23/p17_s02_N406.in,3,0,33.8258482968,"start 0.024 K 160 warm 0.00 it 2095616 end 1.963
+ attempts 104 gains 0 jumps 2"
+newsearch23/p17_s02_N406.in,2,0,33.7574512184,"start 0.022 K 160 warm 0.00 it 2115072 end 1.959
+ attempts 104 gains 6 jumps 1"
+newsearch23/p17_s02_N406.in,rep,0,33.8371049188,start 0.022 K 160 warm 0.00 it 2086912 end 1.960
+newsearch23/p17_s02_N406.in,base,0,33.7632962744,start 0.022 K 160 warm 0.00 it 2125824 end 1.958
+newsearch23/p06_s01_N497.in,base,0,37.8706628990,start 0.046 K 296 warm 0.00 it 1436160 end 1.988
+newsearch23/p06_s01_N497.in,2,0,37.7001155871,"start 0.045 K 296 warm 0.00 it 1568512 end 1.987
+ attempts 104 gains 8 jumps 8"
+newsearch23/p06_s01_N497.in,1,0,37.6764445439,"start 0.045 K 296 warm 0.00 it 1635072 end 1.983
+ attempts 100 gains 6 jumps 5"
+newsearch23/p06_s01_N497.in,rep,0,37.6383540752,start 0.045 K 296 warm 0.00 it 1505536 end 1.978
+newsearch23/p06_s01_N497.in,3,0,37.6860916359,"start 0.046 K 296 warm 0.00 it 1571072 end 1.989
+ attempts 104 gains 1 jumps 14"
+newsearch23/p10_s00_N497.in,base,0,37.5770316812,start 0.043 K 304 warm 0.00 it 2066176 end 2.000
+newsearch23/p10_s00_N497.in,1,0,37.5023625593,"start 0.042 K 304 warm 0.00 it 2182400 end 2.000
+ attempts 103 gains 3 jumps 3"
+newsearch23/p10_s00_N497.in,2,0,37.7035844818,"start 0.044 K 304 warm 0.00 it 1960704 end 2.000
+ attempts 100 gains 2 jumps 2"
+newsearch23/p10_s00_N497.in,rep,0,37.4977505017,start 0.042 K 304 warm 0.00 it 2134784 end 2.000
+newsearch23/p10_s00_N497.in,3,0,37.5573587162,"start 0.040 K 304 warm 0.00 it 2046976 end 2.000
+ attempts 103 gains 0 jumps 2"
+newsearch23/p10_s01_N497.in,3,0,37.8244352487,"start 0.042 K 296 warm 0.00 it 1939456 end 2.000
+ attempts 104 gains 0 jumps 0"
+newsearch23/p10_s01_N497.in,rep,0,37.7518298125,start 0.041 K 296 warm 0.00 it 1996544 end 1.991
+newsearch23/p10_s01_N497.in,2,0,37.7999590154,"start 0.041 K 296 warm 0.00 it 2026752 end 1.991
+ attempts 100 gains 0 jumps 0"
+newsearch23/p10_s01_N497.in,base,0,37.8228235882,start 0.043 K 296 warm 0.00 it 2055936 end 1.999
+newsearch23/p10_s01_N497.in,1,0,37.7808799806,"start 0.037 K 296 warm 0.00 it 1979648 end 1.991
+ attempts 101 gains 0 jumps 0"
+newsearch23/p04_s02_N335.in,rep,0,32.8911840973,start 0.015 K 128 warm 0.00 it 2541824 end 1.941
+newsearch23/p04_s02_N335.in,base,0,32.8989492142,start 0.015 K 128 warm 0.00 it 2561280 end 1.938
+newsearch23/p04_s02_N335.in,3,0,32.9311251369,"start 0.015 K 128 warm 0.00 it 2494720 end 1.940
+ attempts 104 gains 1 jumps 3"
+newsearch23/p04_s02_N335.in,2,0,32.9030195990,"start 0.015 K 128 warm 0.00 it 2558976 end 1.941
+ attempts 104 gains 3 jumps 3"
+newsearch23/p04_s02_N335.in,1,0,32.8800788095,"start 0.014 K 128 warm 0.00 it 2335232 end 1.938
+ attempts 104 gains 2 jumps 2"
+newsearch23/p06_s00_N497.in,rep,0,38.6795271339,start 0.041 K 320 warm 0.00 it 1769728 end 1.993
+newsearch23/p06_s00_N497.in,2,0,38.5635585170,"start 0.040 K 320 warm 0.00 it 1566464 end 1.986
+ attempts 104 gains 8 jumps 8"
+newsearch23/p06_s00_N497.in,3,0,38.6468365758,"start 0.043 K 320 warm 0.00 it 1648640 end 1.992
+ attempts 104 gains 0 jumps 9"
+newsearch23/p06_s00_N497.in,1,0,38.6501518678,"start 0.040 K 320 warm 0.00 it 1721088 end 1.987
+ attempts 95 gains 5 jumps 4"
+newsearch23/p06_s00_N497.in,base,0,38.6698572306,start 0.041 K 320 warm 0.00 it 1842432 end 1.999
+newsearch23/p02_s01_N406.in,1,0,44.0443978230,"start 0.024 K 176 warm 0.00 it 2154752 end 1.958
+ attempts 100 gains 1 jumps 1"
+newsearch23/p02_s01_N406.in,3,0,44.0208361247,"start 0.024 K 176 warm 0.00 it 2224640 end 1.956
+ attempts 104 gains 0 jumps 2"
+newsearch23/p02_s01_N406.in,base,0,44.0498784800,start 0.024 K 176 warm 0.00 it 2261504 end 1.955
+newsearch23/p02_s01_N406.in,rep,0,44.0146109484,start 0.023 K 176 warm 0.00 it 2260736 end 1.954
+newsearch23/p02_s01_N406.in,2,0,44.0498784800,"start 0.024 K 176 warm 0.00 it 2157568 end 1.958
+ attempts 104 gains 1 jumps 1"
+newsearch23/p10_s02_N497.in,rep,0,37.6942281617,start 0.042 K 320 warm 0.00 it 1972480 end 2.000
+newsearch23/p10_s02_N497.in,3,0,37.6132638697,"start 0.046 K 320 warm 0.00 it 1891072 end 2.000
+ attempts 104 gains 2 jumps 0"
+newsearch23/p10_s02_N497.in,base,0,37.6696337573,start 0.045 K 320 warm 0.00 it 1932800 end 2.000
+newsearch23/p10_s02_N497.in,2,0,37.6225892740,"start 0.045 K 320 warm 0.00 it 1742080 end 2.000
+ attempts 98 gains 6 jumps 0"
+newsearch23/p10_s02_N497.in,1,0,37.5967938617,"start 0.040 K 320 warm 0.00 it 1896192 end 2.000
+ attempts 101 gains 7 jumps 4"
+newsearch23/p23_s02_N497.in,rep,0,36.8937532363,start 0.044 K 328 warm 0.00 it 2156800 end 1.997
+newsearch23/p23_s02_N497.in,1,0,36.8085690664,"start 0.044 K 328 warm 0.00 it 2250240 end 1.988
+ attempts 103 gains 10 jumps 0"
+newsearch23/p23_s02_N497.in,2,0,36.9070908110,"start 0.045 K 328 warm 0.00 it 2168320 end 1.989
+ attempts 104 gains 7 jumps 1"
+newsearch23/p23_s02_N497.in,base,0,36.9183288323,start 0.045 K 328 warm 0.00 it 2261760 end 1.992
+newsearch23/p23_s02_N497.in,3,0,37.0260692047,"start 0.047 K 328 warm 0.00 it 2252800 end 1.989
+ attempts 100 gains 1 jumps 2"
+newsearch23/p04_s00_N335.in,2,0,36.9876787762,"start 0.016 K 152 warm 0.00 it 2525440 end 1.949
+ attempts 104 gains 2 jumps 1"
+newsearch23/p04_s00_N335.in,3,0,37.0061752545,"start 0.016 K 152 warm 0.00 it 2474240 end 1.940
+ attempts 104 gains 1 jumps 6"
+newsearch23/p04_s00_N335.in,1,0,36.9844879498,"start 0.017 K 152 warm 0.00 it 2505984 end 1.944
+ attempts 104 gains 2 jumps 2"
+newsearch23/p04_s00_N335.in,rep,0,36.9606365728,start 0.016 K 152 warm 0.00 it 2512896 end 1.945
+newsearch23/p04_s00_N335.in,base,0,37.0061752545,start 0.016 K 152 warm 0.00 it 2438912 end 1.940
+newsearch23/p17_s03_N406.in,2,0,32.3504692198,"start 0.022 K 144 warm 0.00 it 2494720 end 1.956
+ attempts 104 gains 2 jumps 0"
+newsearch23/p17_s03_N406.in,3,0,32.3491790967,"start 0.022 K 144 warm 0.00 it 2473984 end 1.956
+ attempts 104 gains 2 jumps 0"
+newsearch23/p17_s03_N406.in,base,0,32.3616789955,start 0.022 K 144 warm 0.00 it 2364928 end 1.957
+newsearch23/p17_s03_N406.in,1,0,32.3455425467,"start 0.022 K 144 warm 0.00 it 2530560 end 1.955
+ attempts 104 gains 2 jumps 1"
+newsearch23/p17_s03_N406.in,rep,0,32.3766990105,start 0.021 K 144 warm 0.00 it 2387456 end 1.952
+newsearch23/p02_s03_N406.in,rep,0,43.8417662640,start 0.023 K 176 warm 0.00 it 2337536 end 1.956
+newsearch23/p02_s03_N406.in,2,0,43.8551073245,"start 0.023 K 176 warm 0.00 it 2406656 end 1.956
+ attempts 104 gains 1 jumps 1"
+newsearch23/p02_s03_N406.in,base,0,43.8292517157,start 0.022 K 176 warm 0.00 it 2326784 end 1.953
+newsearch23/p02_s03_N406.in,1,0,43.8199084365,"start 0.022 K 176 warm 0.00 it 2189568 end 1.954
+ attempts 104 gains 4 jumps 4"
+newsearch23/p02_s03_N406.in,3,0,43.8349710946,"start 0.022 K 176 warm 0.00 it 2273536 end 1.992
+ attempts 104 gains 0 jumps 2"
+newsearch23/p17_s00_N406.in,2,0,32.9040992845,"start 0.022 K 160 warm 0.00 it 2377984 end 1.959
+ attempts 104 gains 5 jumps 4"
+newsearch23/p17_s00_N406.in,3,0,32.8314898202,"start 0.023 K 160 warm 0.00 it 2402048 end 1.958
+ attempts 104 gains 1 jumps 1"
+newsearch23/p17_s00_N406.in,rep,0,32.8179093126,start 0.022 K 160 warm 0.00 it 2284288 end 1.954
+newsearch23/p17_s00_N406.in,1,0,32.8779656199,"start 0.022 K 160 warm 0.00 it 2363904 end 1.958
+ attempts 104 gains 2 jumps 2"
+newsearch23/p17_s00_N406.in,base,0,32.8036423154,start 0.023 K 160 warm 0.00 it 2401280 end 1.955
+newsearch23/p08_s01_N332.in,base,0,38.5447482857,start 0.018 K 192 warm 0.00 it 1628672 end 1.940
+newsearch23/p08_s01_N332.in,rep,0,38.5608156112,start 0.019 K 192 warm 0.00 it 1551104 end 1.941
+newsearch23/p08_s01_N332.in,3,0,38.5615837166,"start 0.018 K 192 warm 0.00 it 1536768 end 1.943
+ attempts 104 gains 5 jumps 1"
+newsearch23/p08_s01_N332.in,2,0,38.5700717758,"start 0.018 K 192 warm 0.00 it 1520128 end 1.942
+ attempts 104 gains 3 jumps 1"
+newsearch23/p08_s01_N332.in,1,0,38.5728305881,"start 0.018 K 192 warm 0.00 it 1552896 end 1.942
+ attempts 98 gains 4 jumps 0"
+newsearch23/p23_s01_N497.in,1,0,38.2153414441,"start 0.048 K 352 warm 0.00 it 2369792 end 2.000
+ attempts 104 gains 3 jumps 3"
+newsearch23/p23_s01_N497.in,base,0,38.2481145955,start 0.047 K 352 warm 0.00 it 2426112 end 2.000
+newsearch23/p23_s01_N497.in,rep,0,38.2562530041,start 0.047 K 352 warm 0.00 it 2289920 end 2.000
+newsearch23/p23_s01_N497.in,2,0,38.3776887847,"start 0.044 K 352 warm 0.00 it 2163712 end 2.000
+ attempts 103 gains 2 jumps 2"
+newsearch23/p23_s01_N497.in,3,0,38.2139656782,"start 0.049 K 352 warm 0.00 it 2246400 end 1.992
+ attempts 104 gains 0 jumps 3"
+newsearch23/p04_s01_N335.in,rep,0,32.6283429141,start 0.016 K 136 warm 0.00 it 2574848 end 1.943
+newsearch23/p04_s01_N335.in,base,0,32.6225298416,start 0.016 K 136 warm 0.00 it 2449408 end 1.943
+newsearch23/p04_s01_N335.in,1,0,32.5239257142,"start 0.016 K 136 warm 0.00 it 2477824 end 1.942
+ attempts 104 gains 2 jumps 0"
+newsearch23/p04_s01_N335.in,2,0,32.6382564897,"start 0.016 K 136 warm 0.00 it 2421760 end 1.939
+ attempts 104 gains 8 jumps 1"
+newsearch23/p04_s01_N335.in,3,0,32.6354625091,"start 0.015 K 136 warm 0.00 it 2536704 end 1.940
+ attempts 104 gains 3 jumps 2"
+newsearch23/p23_s03_N497.in,base,0,36.3524564957,start 0.043 K 320 warm 0.00 it 2202368 end 1.988
+newsearch23/p23_s03_N497.in,2,0,36.4711645258,"start 0.041 K 320 warm 0.00 it 2203904 end 1.981
+ attempts 104 gains 2 jumps 0"
+newsearch23/p23_s03_N497.in,1,0,36.4833622601,"start 0.039 K 320 warm 0.00 it 2339072 end 1.986
+ attempts 104 gains 9 jumps 0"
+newsearch23/p23_s03_N497.in,3,0,36.5769478919,"start 0.041 K 320 warm 0.00 it 2213888 end 1.984
+ attempts 104 gains 0 jumps 4"
+newsearch23/p23_s03_N497.in,rep,0,36.5557187744,start 0.043 K 320 warm 0.00 it 2317568 end 1.982
+newsearch23/p08_s02_N332.in,2,0,39.9405946265,"start 0.017 K 208 warm 0.00 it 1779968 end 1.943
+ attempts 100 gains 1 jumps 1"
+newsearch23/p08_s02_N332.in,base,0,39.9420655223,start 0.017 K 208 warm 0.00 it 1768960 end 1.947
+newsearch23/p08_s02_N332.in,rep,0,39.9265220570,start 0.018 K 208 warm 0.00 it 1786112 end 1.944
+newsearch23/p08_s02_N332.in,3,0,39.9349098283,"start 0.017 K 208 warm 0.00 it 1721600 end 1.948
+ attempts 104 gains 0 jumps 9"
+newsearch23/p08_s02_N332.in,1,0,39.9508668698,"start 0.018 K 208 warm 0.00 it 1751808 end 1.944
+ attempts 100 gains 1 jumps 1"
+newsearch23/p08_s00_N332.in,rep,0,39.4095965669,start 0.017 K 192 warm 0.00 it 1674496 end 1.941
+newsearch23/p08_s00_N332.in,3,0,39.4037891085,"start 0.019 K 192 warm 0.00 it 1491456 end 1.944
+ attempts 104 gains 0 jumps 6"
+newsearch23/p08_s00_N332.in,1,0,39.4148414823,"start 0.019 K 192 warm 0.00 it 1586432 end 1.944
+ attempts 100 gains 1 jumps 1"
+newsearch23/p08_s00_N332.in,2,0,39.4044214440,"start 0.018 K 192 warm 0.00 it 1672960 end 1.943
+ attempts 88 gains 2 jumps 2"
+newsearch23/p08_s00_N332.in,base,0,39.4130886169,start 0.018 K 192 warm 0.00 it 1669888 end 1.941
+newsearch23/p04_s03_N335.in,3,0,32.3073078324,"start 0.015 K 128 warm 0.00 it 2349056 end 1.940
+ attempts 104 gains 2 jumps 3"
+newsearch23/p04_s03_N335.in,1,0,32.2622934195,"start 0.015 K 128 warm 0.00 it 2516224 end 1.942
+ attempts 103 gains 3 jumps 1"
+newsearch23/p04_s03_N335.in,2,0,32.3320670911,"start 0.014 K 128 warm 0.00 it 2399488 end 1.944
+ attempts 104 gains 3 jumps 3"
+newsearch23/p04_s03_N335.in,base,0,32.3255993363,start 0.015 K 128 warm 0.00 it 2633728 end 1.944
+newsearch23/p04_s03_N335.in,rep,0,32.3302579049,start 0.015 K 128 warm 0.00 it 2387200 end 1.940
+newsearch23/p17_s01_N406.in,1,0,32.6495652536,"start 0.022 K 152 warm 0.00 it 2424576 end 1.969
+ attempts 104 gains 3 jumps 3"
+newsearch23/p17_s01_N406.in,base,0,32.6615092249,start 0.021 K 152 warm 0.00 it 2354176 end 1.965
+newsearch23/p17_s01_N406.in,rep,0,32.6441042862,start 0.022 K 152 warm 0.00 it 2408960 end 1.965
+newsearch23/p17_s01_N406.in,2,0,32.6114010333,"start 0.022 K 152 warm 0.00 it 2410240 end 1.961
+ attempts 104 gains 3 jumps 1"
+newsearch23/p17_s01_N406.in,3,0,32.6015369093,"start 0.023 K 152 warm 0.00 it 2427904 end 1.961
+ attempts 104 gains 0 jumps 1"
+newsearch23/p02_s00_N406.in,rep,0,43.8834367113,start 0.023 K 176 warm 0.00 it 2235648 end 1.952
+newsearch23/p02_s00_N406.in,1,0,43.9263257554,"start 0.022 K 176 warm 0.00 it 2202880 end 1.956
+ attempts 104 gains 7 jumps 0"
+newsearch23/p02_s00_N406.in,2,0,43.9491405471,"start 0.024 K 176 warm 0.00 it 2272512 end 1.957
+ attempts 104 gains 7 jumps 0"
+newsearch23/p02_s00_N406.in,base,0,43.9421384686,start 0.023 K 176 warm 0.00 it 2344704 end 1.956
+newsearch23/p02_s00_N406.in,3,0,43.9410917519,"start 0.023 K 176 warm 0.00 it 2227968 end 1.953
+ attempts 104 gains 1 jumps 1"
+newsearch23/p08_s03_N332.in,base,0,39.1593490324,start 0.020 K 200 warm 0.00 it 1653760 end 1.945
+newsearch23/p08_s03_N332.in,3,0,39.1520601411,"start 0.018 K 200 warm 0.00 it 1512192 end 1.939
+ attempts 104 gains 0 jumps 4"
+newsearch23/p08_s03_N332.in,1,0,39.1537044605,"start 0.018 K 200 warm 0.00 it 1668864 end 1.943
+ attempts 104 gains 5 jumps 5"
+newsearch23/p08_s03_N332.in,rep,0,39.1430502330,start 0.017 K 200 warm 0.00 it 1605888 end 1.943
+newsearch23/p08_s03_N332.in,2,0,39.1517143808,"start 0.018 K 200 warm 0.00 it 1644032 end 1.943
+ attempts 104 gains 2 jumps 2"
+newsearch23/p06_s02_N497.in,3,0,38.5225575922,"start 0.040 K 312 warm 0.00 it 1761536 end 2.000
+ attempts 104 gains 0 jumps 11"
+newsearch23/p06_s02_N497.in,rep,0,38.5543479069,start 0.043 K 312 warm 0.00 it 1812736 end 1.987
+newsearch23/p06_s02_N497.in,base,0,38.5111161125,start 0.045 K 312 warm 0.00 it 1777408 end 1.992
+newsearch23/p06_s02_N497.in,2,0,38.4801613925,"start 0.040 K 312 warm 0.00 it 1732352 end 1.983
+ attempts 104 gains 8 jumps 8"
+newsearch23/p06_s02_N497.in,1,0,38.5054707091,"start 0.039 K 312 warm 0.00 it 1849088 end 1.985
+ attempts 100 gains 9 jumps 7"

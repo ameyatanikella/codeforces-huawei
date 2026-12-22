@@ -13,5 +13,5 @@ s=s.replace('int order[505],early[506],late[506],at[505],tmp[505];','int order[5
 s=s.replace('static double launch='+skip+';', 'constexpr double launch='+skip+';')
 s=s.replace('\n\n\n','\n\n')
 assert 'fprintf(stderr,' not in s
-file=Path('research/sources/solver_'+tag+'.cpp')
+file=Path('research/sources/former_names/solver_'+tag+'.cpp')
 assert not file.exists();file.write_text(s)

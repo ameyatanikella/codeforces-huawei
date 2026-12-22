@@ -21,11 +21,11 @@ The confirmation set has 25 profiles with four generated inputs per profile. The
 
 ```bash
 python3 "$D/build.py" release38:early:merge:conditional:mature:guard:direct:release
-cmp "$B/release38.cpp" versions/v38.cpp
-cmp "$B/release38_readable.cpp" research/sources/solver_v38.cpp
-wc -lc versions/v38.cpp
-cp versions/v38.cpp "$B/v38.cpp"
-cp research/sources/solver_v38.cpp "$B/v38_readable.cpp"
+cmp "$B/release38.cpp" versions/compact/v38.cpp
+cmp "$B/release38_readable.cpp" research/sources/unreleased/solver_v38.cpp
+wc -lc versions/compact/v38.cpp
+cp versions/compact/v38.cpp "$B/v38.cpp"
+cp research/sources/unreleased/solver_v38.cpp "$B/v38_readable.cpp"
 bash "$D/compile.sh" v38 v38_readable
 python3 "$D/check.py" "$B/v38_readable.cpp"
 python3 "$D/verify.py" "$B/v38_readable.cpp" "$B/v38.cpp" "$B/later.cpp"

@@ -49,5 +49,5 @@ rep(' closeWindows();\n offerBest(s);',''' if(part>=0&&win.total)project(s,80,ta
  offerBest(s);''')
 rep('anneal(cur,rng,TL*(N<50?.962:cutoff),.7);','anneal(cur,rng,TL*(N<50?.962:cutoff),TL*.956,.7);')
 rep('    const double f=.949;', '    const double f=.968;')
-Path('../../sources/solver_v35b.cpp').write_text(s)
-Path('../../../versions/v35b.cpp').write_text(pack(s))
+Path('../../sources/former_names/solver_v35b.cpp').write_text(s)
+Path('../../../versions/compact/v35b.cpp').write_text(pack(s))

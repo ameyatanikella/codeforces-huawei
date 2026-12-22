@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 bash shortlist37.sh crown37
 test "$(tail -1 ../v37/crown37_proof.log)" = 'Panel candidate passed'
 python3 - <<'PY'

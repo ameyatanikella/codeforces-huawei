@@ -1,5 +1,5 @@
 from build import *
-sp=Path('research/sources/solver_spinnaker.cpp').read_text()
+sp=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 def screen(s,mode):
  a=s.index('   if(d+coin+pressure*old<=0){rescue(0);continue;}')
  b=s.index('   if(!(m.type==2?fourPrec',a)

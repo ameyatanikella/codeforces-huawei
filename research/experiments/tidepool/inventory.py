@@ -1,7 +1,7 @@
 from pathlib import Path
 import csv,re,hashlib,difflib
 out=Path(__file__).parent
-names=[Path('versions/summit.cpp'),Path('versions/eddy.cpp'),Path('versions/tempo.cpp')]
+names=[Path('versions/compact/summit.cpp'),Path('versions/compact/eddy.cpp'),Path('versions/compact/tempo.cpp')]
 files=sorted((p for p in Path('..').glob('*.cpp')if re.search('Trellis|ROUTE_TL|Qsum',p.read_text(errors='replace'))),key=lambda p:p.stat().st_mtime)
 def tokens(s):
  d=dict(re.findall(r'^#define (\w+) (.*)$',s,re.M))
@@ -15,7 +15,7 @@ def inventory():
  from extract import align
  paths=names+files
  allfiles={};known={}
- for p in Path('versions').glob('*.cpp'):known[hashlib.sha256(p.read_bytes()).hexdigest()]=p.name
+ for p in Path('versions/compact').glob('*.cpp'):known[hashlib.sha256(p.read_bytes()).hexdigest()]=p.name
  ref=tokens(names[0].read_text())
  df=out/'downloads';df.mkdir(exist_ok=True)
  with (out/'inventory.csv').open('w',newline='')as log:

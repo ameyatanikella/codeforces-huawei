@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_flotilla.cpp').read_text()
+s=Path('research/sources/former_names/solver_flotilla.cpp').read_text()
 i=s.index(' int m=1+r.range(4),a[36]')
 j=s.index(' for(int h=0;h<n;h++){',i)
 s=s[:i]+''' // Select two neighborhoods around a promising connection. Within
@@ -31,4 +31,4 @@ s=s[:i]+''' // Select two neighborhoods around a promising connection. Within
  vector<double>v(n*n,-1e9);
 '''+s[j:]
 s=s.replace('shock[r.range(65536)]/invT','1.35*shock[r.range(65536)]/invT')
-Path('research/sources/solver_armada.cpp').write_text(s)
+Path('research/sources/former_names/solver_armada.cpp').write_text(s)

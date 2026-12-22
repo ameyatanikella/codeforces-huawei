@@ -1,0 +1,5 @@
+type | edf: mean diff ±se, best, run sd | s1: mean diff ±se, best, run sd | fast3a: mean diff ±se, best, run sd
+z | +0.0000±0.0121 best +0.055 sd 0.055 | +0.0373±0.0109 best +0.086 sd 0.049 | +0.0550±0.0116 best +0.105 sd 0.054
+all edf: +0.00±0.30 per 25 such cases (24 cases)
+all s1: +0.93±0.27 per 25 such cases (24 cases)
+all fast3a: +1.38±0.29 per 25 such cases (24 cases)

@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v58')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s[:s.index(' vector<pair<string,vector<int>>>seeds;')]+''' FILE* f=fopen(getenv("PROBE"),"r");vector<int>p(N);
  for(int&u:p){fscanf(f,"%d",&u);--u;}
  State s;s.init(p);double old=s.F();edgePrices(s.invQG);initQ(10);

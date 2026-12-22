@@ -2,7 +2,7 @@
 """Batch 15 (100-case dev screen): net.p-guided Band, 6K-ideal early-start Trellis, low-lock exploration, and balanced stacks."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 OUT = "research/experiments/v39_fresh/batch15"
 os.makedirs(OUT, exist_ok=True)
 

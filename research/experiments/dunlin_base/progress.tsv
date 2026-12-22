@@ -1,0 +1,10 @@
+utc	name	event
+07:12:20	dunlin04	403030285 G++23 14.2
+07:18:15	dunlin04	913.758 8/14/3 vs Dunlin
+07:18:27	dunlin05	403031004 G++23 14.2
+07:24:53	dunlin05	913.752 7/14/4 vs Dunlin
+07:25:05	dunlin00	403031760 exact control G++23
+07:26:52	dunlin00	Skipped. Previous same submission found.
+07:29:20	dunlin00a	403032211 G++23 machine-code match on local platform
+07:34:26	dunlin00a	913.742 8/15/2 vs original Dunlin
+07:35:15	spoonbillb	403032816 same compiler and scalar-width check

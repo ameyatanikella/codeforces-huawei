@@ -4,11 +4,11 @@ cd "$(dirname "$0")"
 export BINDIR="${BINDIR:-/tmp/ic23}/default_verify"
 mkdir -p "$BINDIR"
 unset ROUTE_TL ROUTE_RNG LOG DOSE
-cmp ../../../versions/v23.cpp ready.cpp
-cmp ../../../versions/v20.cpp ../../../v20.cpp
+cmp ../../../versions/compact/v23.cpp ready.cpp
+cmp ../../../versions/compact/v20.cpp ../../../v20.cpp
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$BINDIR/score"
 for a in v20 v22 v23; do
- g++ -O3 -march=native -std=c++20 -Wall ../../../versions/"$a".cpp -o "$BINDIR/$a"
+ g++ -O3 -march=native -std=c++20 -Wall ../../../versions/compact/"$a".cpp -o "$BINDIR/$a"
  "$BINDIR/$a" <../../tests/ex/ex1.in >"$BINDIR/sample.out"
  "$BINDIR/score" ../../tests/ex/ex1.in "$BINDIR/sample.out" | grep 'valid: yes'
 done

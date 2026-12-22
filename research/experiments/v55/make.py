@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s[:s.index('// A beam over arbitrary')]+Path('research/experiments/v55/dp.inc').read_text()+s[s.index('static void polish(State&s,double deadline){'):]
 s=s.replace('    static Band w;\n    w.apply(cur,rng,TL*.98);','    frontierDP(cur,TL*.98,2048);')
 s=s.replace(' vector<pair<string,vector<int>>>seeds;', ''' if(getenv("PROBE")){

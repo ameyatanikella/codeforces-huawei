@@ -1,0 +1,42 @@
+{
+ "arm": "pathlk32",
+ "created": "2026-12-21T15:55:55.479106+00:00",
+ "status_at_creation": "pending",
+ "source": "0d99a88b4b4823a057aa1820303d72b046ec8baa2ba19c519d85fc5f84d9f5c8",
+ "panels": {
+  "lkmatched_21": {
+   "index": "9f12f72abc80e9c84b07ed1843dcd6ede67866609b59c1cd6fcd865dbf456912",
+   "table": "f779aa95a52b925ee0156ef1b437d201838f1c23a9b2d8b6beb111f3468b4964"
+  },
+  "lkbelief_a": {
+   "index": "1396642e5e8e663118c0c6c10098a658f4476af513fb7b33cfe5db55549065b6",
+   "table": "cb1be471a269aed871443616931ea3c49f9ea1f0a0ab155b0899aba9efe87cd0"
+  },
+  "lkpair_17": {
+   "index": "74ff02dfcc4da9fe92ad0ec018914d2768bb160e2de14331e18d8dccc76cf2db",
+   "table": "e48b39c07d7458008fd9b2afa8c292fa526709b1735fc93134eddead50dbaa28"
+  },
+  "lkmix_a": {
+   "index": "b68645ff024f68393fbe548e6401ac03e4e959e5ef1726490a6d0d913db2d671",
+   "table": "a2260199919e54fd982941ed0f34e8622599c6dbe28a1876347e79fa345b67fe"
+  },
+  "lkmatched_22": {
+   "index": "da84d72eead999f522e51a440a3e7219451a3a9863327e1436c02c00750acc03",
+   "table": "d14b73e31bdf2eca8f71b5e7499e49ad36ab8b80acbdea5959f8ea9457ae8c46"
+  }
+ },
+ "estimate": {
+  "points": 0.11528784740334311,
+  "scaled": 0.12400337001545751,
+  "vote": 0.128,
+  "dunlin": 0.07553078258000881,
+  "spoonbill": 0.18800089074001036,
+  "grouped": 0.08233186889001018,
+  "families": 125,
+  "inputs": 125,
+  "se": 0.061117055196770693,
+  "drop": 0.046542505284732354,
+  "positive": 71,
+  "negative": 46
+ }
+}

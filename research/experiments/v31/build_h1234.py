@@ -1,7 +1,7 @@
 from pathlib import Path
 
 # Start from solver_v27.cpp + v27b's exact 4 speedups (identical behavior to bin/v27b!)
-base = Path('research/sources/solver_v27.cpp').read_text()
+base = Path('research/sources/former_names/solver_v27.cpp').read_text()
 
 def make_v27b(s):
     s = s.replace(

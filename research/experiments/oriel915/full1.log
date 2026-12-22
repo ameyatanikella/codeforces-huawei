@@ -1,0 +1,20 @@
+after single-letter aliases local_surge 63752
+kagu baseline b5b8dd6ebadc881de845b45e4d28f681284ddee76bacaa6d670eee30fd040715
+dunlin baseline f48bc68bf07f2f3f5935b5c723fe6623f3aa5f3571741de7ce15bfb89d58adfa
+local_surge bytes (CRLF) 63829 sha256 1314e701eadeef6e278ace3cb9663fe185861d5142bed5ff98d660a47bd559ac
+surge packed
+full1 300 jobs + 0 cached
+200 144.9 sec
+Done 214.67 s 0 invalid
+vs kagu                  count    +/25    SE    W/L  med*25   min/max
+              dunlin                100  -0.030 0.083  39/ 50  -0.002 -0.104/+0.110
+              surge                 100  +0.267 0.095  49/ 37  +0.000 -0.078/+0.156
+mix807531/    dunlin                 50  +0.002 0.097  16/ 23  +0.000 -0.054/+0.110
+mix807531/    surge                  50  +0.091 0.103  16/ 20  +0.000 -0.050/+0.156
+stress291635/ dunlin                 50  -0.062 0.135  23/ 27  -0.055 -0.104/+0.083
+stress291635/ surge                  50  +0.443 0.157  33/ 17  +0.340 -0.078/+0.129
+surge vs baseline  N    mean SE SE-cluster   CI95     trim8% ex-max median win
+kagu       ALL   100  0.267 0.095 0.094 [+0.080,+0.453] +0.151 +0.230 +0.000 49.0%
+kagu       400+   76  0.327 0.122 0.120 [+0.088,+0.566] +0.205 +0.279 +0.088 51.3%
+dunlin     ALL   100  0.297 0.074 0.075 [+0.149,+0.444] +0.248 +0.273 +0.211 60.0%
+dunlin     400+   76  0.366 0.092 0.089 [+0.187,+0.546] +0.317 +0.337 +0.323 65.8%

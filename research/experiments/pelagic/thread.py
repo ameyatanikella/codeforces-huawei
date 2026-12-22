@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 a=s.index('// Take a candidate arc')
 b=s.index('struct Drift',a)
 s=s[:a]+'''// Withdraw scattered vertices, then reinsert them jointly in every
@@ -89,4 +89,4 @@ s=s[:a]+'''   if(soft&&frac>.35&&!(iters&8191))accepted+=threadRoute(s,win,rng,p
 '''+s[b:]
 if name=='loomx':s=s.replace('K=4,H=1<<K','K=5,H=1<<K').replace('40+r.range(100)','16+r.range(48)').replace('frac>.35&&!(iters&8191)','frac>.45&&!(iters&16383)')
 if name=='shuttlex':s=s.replace('K=4,H=1<<K','K=3,H=1<<K').replace('40+r.range(100)','80+r.range(240)').replace('t<10;t++){\n   int i=l+r.range(len)','t<5;t++){\n   int i=l+r.range(len)')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

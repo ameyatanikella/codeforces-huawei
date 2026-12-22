@@ -7,9 +7,9 @@ sys.path.insert(0,str(here.parent/'v38_reconnect'))
 import build as base
 from packseq import solve
 out=root/'bin/v38_reconnect'
-original=(root/'research/sources/solver_v38_original.cpp').read_text()
+original=(root/'research/sources/former_names/solver_v38_original.cpp').read_text()
 assert hashlib.sha256(original.encode()).hexdigest()=='30079fa28fd5a097f52b5d568264dc2f1328be4afb95aa302052d83a534f0079'
-assert hashlib.sha256((root/'versions/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
+assert hashlib.sha256((root/'versions/compact/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
 rep=base.rep
 def generate(arg):
     tag,*flags=arg.split(':')

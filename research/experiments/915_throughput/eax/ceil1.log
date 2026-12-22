@@ -1,0 +1,9 @@
+sparse_s02_N406 [UNITS=30 T0=.02 T1=.005 P1=.4] 745k kicks, kept 79.4%, per kick: 132.3 scans 21.5 gap scans 3.55 exact 3.29 applied; instr per kick 1005556; viol 4 points 36.1451 | points: 36.1451191825 
+sparse_s02_N406 [UNITS=30 T0=.1 T1=.02 P1=.4] 728k kicks, kept 82.6%, per kick: 134.7 scans 22.0 gap scans 3.57 exact 3.38 applied; instr per kick 1029405; viol 9 points 36.3312 | points: 36.3312173295 
+sparse_s02_N406 [UNITS=30 T0=.05 T1=.01 P1=.4] 821k kicks, kept 79.5%, per kick: 119.5 scans 20.8 gap scans 3.47 exact 3.16 applied; instr per kick 913102; viol 10 points 36.0731 | points: 36.0730915239 
+h000_N478 [UNITS=30 T0=.02 T1=.005 P1=.4] 464k kicks, kept 76.8%, per kick: 174.1 scans 24.7 gap scans 3.63 exact 3.54 applied; instr per kick 1615488; viol 5 points 39.7186 | points: 39.7186410199 
+h000_N478 [UNITS=30 T0=.05 T1=.01 P1=.4] 404k kicks, kept 77.7%, per kick: 191.4 scans 24.2 gap scans 3.58 exact 3.47 applied; instr per kick 1855995; viol 19 points 39.8091 | points: 39.8090769799 
+basic_s01_N497 [UNITS=30 T0=.02 T1=.005 P1=.4] 371k kicks, kept 77.5%, per kick: 193.6 scans 23.7 gap scans 3.60 exact 3.41 applied; instr per kick 2017691; viol 12 points 40.6391 | points: 40.6390723108 
+h000_N478 [UNITS=30 T0=.1 T1=.02 P1=.4] 409k kicks, kept 76.5%, per kick: 187.1 scans 24.3 gap scans 3.60 exact 3.48 applied; instr per kick 1832200; viol 28 points 39.7734 | points: 39.7734286165 
+basic_s01_N497 [UNITS=30 T0=.1 T1=.02 P1=.4] 367k kicks, kept 75.2%, per kick: 188.3 scans 22.4 gap scans 3.47 exact 3.21 applied; instr per kick 2041950; viol 0 points 40.7442 | points: 40.7441527861 
+basic_s01_N497 [UNITS=30 T0=.05 T1=.01 P1=.4] 336k kicks, kept 74.1%, per kick: 199.0 scans 22.9 gap scans 3.49 exact 3.23 applied; instr per kick 2228323; viol 15 points 40.5074 | points: 40.5073521175 

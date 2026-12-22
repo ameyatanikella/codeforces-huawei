@@ -1,0 +1,26 @@
+Second retrospective transfer check, December 21.
+Use all 31 complete releases outside the first series that have recorded
+submission IDs, displayed totals and matching source checksums in the
+other three available receipts. Omit entries without a recorded hash.
+Their previous verdicts were visible. None were used to fit or select
+the earlier prediction rules. Do not optimize against their verdicts.
+Use Bayfield sibling 0, seed 12345, all seven controls in the same shuffled
+batch. Preserve the ratio of the published clocks. The 69 earlier programs
+remain the reference pool for computing rank and scale. Generate the
+forecasts before running the comparison and store them for verification.
+The hypothesis under examination is that the combined-features forecast
+(joint) can rank programs in a different release series, including within
+the upper half. Compare to the historical-mean rule, Dunlin plus local
+gain, the calibrated local sum, the earlier primary rule and win shares.
+Primary statistic for this study is correctly ordered pairs. Include
+absolute errors, average of the selected upper quarter, and results for
+the largest series, keeping its original chronological order.
+
+Separate check on the same 31 programs at the fixed number of proposals,
+specified while the timed replay is still running. No new method choice.
+Use step rank against the first 41 reference solvers on Lagoon and Mesa,
+fixed historical mapping and the earlier half-and-half average. Require
+the archived readable programs and compact ones to match under token
+substitution. Use the previously specified two cohorts (all, Meridian).
+The external list is fixed to the three chosen *main* receipt files.
+The auxiliary prior.tsv contains two other runs, excluded from this list.

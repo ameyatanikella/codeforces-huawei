@@ -1,6 +1,6 @@
 # Compare a fixed rule on untouched data before promoting it. This variant
 # uses one common engine. Input span is measured before window propagation.
-s=Path('research/sources/solver_updraft.cpp').read_text()
+s=Path('research/sources/former_names/solver_updraft.cpp').read_text()
 sub('static void anneal(','''// A longer unconstrained range exposes many more plausible link choices.
 // Give the wider schedules more starts and a longer mixing phase.
 static bool broad;

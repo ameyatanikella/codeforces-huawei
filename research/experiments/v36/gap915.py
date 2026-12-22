@@ -24,7 +24,7 @@ def split_labels(p,q):
     assert sum(sizes)==broken
     return dict(jobs=len(p),broken=broken,longest=max(sizes,default=0),cycles=len(sizes),flipped=sum(i!=x for i,x in enumerate(idx)),max_shift=max(abs(i-x)for i,x in enumerate(idx)))
 def calc(tag):
-    plan,rows=read_panel(tag); assert [r['source_sha']for r in plan['arms']if r['name']=='v36d']==[sha(Path('../../../versions/v36d.cpp'))]
+    plan,rows=read_panel(tag); assert [r['source_sha']for r in plan['arms']if r['name']=='v36d']==[sha(Path('../../../versions/compact/v36d.cpp'))]
     folder=OUT/'runs'/tag
     data=co.defaultdict(dict)
     for r in rows:

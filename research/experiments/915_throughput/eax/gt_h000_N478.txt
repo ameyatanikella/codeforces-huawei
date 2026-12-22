@@ -1,0 +1,1 @@
+h000_N478.in slots 184 evals 48 | mean rank 2.75 top1 48.4% top5 88.5% top8 94.8% mean odds 0.259 mean log -1.681 total odds 477.00 | instr 2.83e+09

@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_freeprefix.cpp').read_text()
+s=Path('research/sources/former_names/solver_freeprefix.cpp').read_text()
 s=s.replace('static vector<int>assignment(', 'static double uDual[506],vDual[506];\nstatic vector<int>assignment(')
 s=s.replace(' return p;\n}\nstatic vector<int>cycleCoverPath', ''' for(int i=0;i<n;i++)uDual[i]=-u[i+1],vDual[i]=-v[i+1];
  return p;

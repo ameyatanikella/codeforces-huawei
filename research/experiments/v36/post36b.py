@@ -35,6 +35,6 @@ for name in ['guardfresh','graphredo']:
   d=local(name,'guardpacked',c)
   print(name,c,'sum',sum(d.values()),'r',round(st.correlation(vec(d),vec(y)),4),'MAE',round(st.mean(abs(e)for e in delta(d,y).values()),5),'zero',round(st.mean(abs(e)for e in y.values()),5))
   samples.append((name+'_vs_'+c,d))
-with open('../../results/v36b_official.csv','w',newline='')as f:
+with open('../../results/scorecards/v36b_official.csv','w',newline='')as f:
  w=csv.writer(f);w.writerow(['test',*controls,*[v+'_'+stat for v in labels for stat in ['points','ms','MB']],'mean_b_vs_v27b','mean_b_vs_v36','mean_36_vs_v27b',*[z for z,_ in samples]])
  for k in ids:w.writerow([k,*[score(a,k)for a in controls],*[x for v in labels for x in results[v][k]],g[k],m[k],h[k],*[d[k]for _,d in samples]])

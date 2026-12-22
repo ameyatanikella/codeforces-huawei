@@ -27,9 +27,9 @@ p=Path('peak_guardpacked.log').read_text()
 rss=int(re.search(r'(\d+)\s+maximum resident set size',p)[1])
 wall=float(re.search(r'([.0-9]+)\s+real',p)[1])
 assert 'valid: yes' in p and rss<256*1048576 and wall<5
-report=f'A separate default-time run of the exact compact binary on the 497-agent third standard case used {rss:,} bytes peak RSS in {wall:.2f} seconds by `/usr/bin/time -l`. Its output passed the scorer. The SHA-256 of the submission is `{hashlib.sha256(Path("../../../versions/v36b.cpp").read_bytes()).hexdigest()}`.'
+report=f'A separate default-time run of the exact compact binary on the 497-agent third standard case used {rss:,} bytes peak RSS in {wall:.2f} seconds by `/usr/bin/time -l`. Its output passed the scorer. The SHA-256 of the submission is `{hashlib.sha256(Path("../../../versions/compact/v36b.cpp").read_bytes()).hexdigest()}`.'
 doc=raw.replace('TABLE','\n'.join(table)).replace('PEAK',report).replace('Seventy larger sanitizer','Seventy end-to-end sanitizer')
-Path('../../results/v36b_analysis.md').write_text(doc)
+Path('../../results/analyses/v36b_analysis.md').write_text(doc)
 print(*table,sep='\n')
 
 # Include user-reported results when rebuilding notes in the working tree.

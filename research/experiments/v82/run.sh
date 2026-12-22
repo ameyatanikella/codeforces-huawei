@@ -1,7 +1,7 @@
 set -e
 D=research/experiments/v82
 python3 $D/build.py
-clang++ -O3 -march=native -std=c++23 research/sources/solver_v82.cpp -o bin/v82
+clang++ -O3 -march=native -std=c++23 research/sources/former_names/solver_v82.cpp -o bin/v82
 for f in bin/cf_local/cases/s1217a/p{03,05,10,23}_s00*.in;do
  CHECK82=1 ROUTE_TL=.5 bin/v82 < "$f" >bin/check82.out
  bin/scorer "$f" bin/check82.out |head -1

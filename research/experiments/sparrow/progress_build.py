@@ -4,7 +4,7 @@ from pathlib import Path
 import csv,sys,subprocess,os
 b=Path('bin/sparrow');d=Path(__file__).parent
 def tagged(k):
- z=Path('research/sources/solver_'+k+'.cpp').read_text()
+ z=Path('research/sources/former_names/solver_'+k+'.cpp').read_text()
  operations=[]
  def sub(a,t):
   nonlocal z
@@ -17,7 +17,7 @@ def tagged(k):
  sub('const vector<int>&out=','labProgress.show();\n const vector<int>&out=')
  x=z
  for a,t in reversed(operations):x=x.replace(t,a)
- assert x==Path('research/sources/solver_'+k+'.cpp').read_text()
+ assert x==Path('research/sources/former_names/solver_'+k+'.cpp').read_text()
  return z
 def sources(n):
  return [l.split()[1]for l in (d/'runs.tsv').read_text().splitlines()][:n]

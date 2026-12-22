@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 s=s[:s.index('static void exactBitmaskDP')]+s[s.index('static bool smallSearch'):]
 s=s.replace('if(N<=15||elapsed()>=deadline)return;', 'if(elapsed()>=deadline)return;').replace('if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));\n  else exactWindowDP','exactWindowDP')
 i=s.index('static void anneal(')
@@ -59,4 +59,4 @@ static bool fleet(State&s,WindowPenalty&w,RNG&r,double invT,double price,double 
 
 '''+s[i:]
 s=s.replace('   if(soft&&frac>=archStart','   if(soft&&frac>.2&&!(iters&8191))accepted+=fleet(s,win,pivotRng,invT,price,pressure);\n   if(soft&&frac>=archStart')
-Path('research/sources/solver_flotilla.cpp').write_text(s)
+Path('research/sources/former_names/solver_flotilla.cpp').write_text(s)

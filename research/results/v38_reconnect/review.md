@@ -1,10 +1,10 @@
 # v38 review
 
-The official target of 915 is 2.27636 above [v36d on GNU G++20](../v36d_analysis.md). This review predates the [four v38 judge runs](../v38_followup.md). A local model has a different baseline from the judge, so the useful comparison is the difference on matched inputs.
+The official target of 915 is 2.27636 above [v36d on GNU G++20](../analyses/v36d_analysis.md). This review predates the [four v38 judge runs](../analyses/v38_followup.md). A local model has a different baseline from the judge, so the useful comparison is the difference on matched inputs.
 
 ## Original trials
 
-The [draft](../../experiments/v38/solver_v38_inj.cpp) adds early merges to [v36d](../../sources/solver_v36d.cpp). It merges the observed feasible prefix sets from 40% of the main walk onward at 10% intervals. The [other experiments](../../experiments/v38/) test short reheats, changes to snapshot selection, extra frontier search, and the time split. Only the first three screens and one confirmation had archived paired scores when this review began.
+The [draft](../../experiments/v38/solver_v38_inj.cpp) adds early merges to [v36d](../../sources/solver_v46.cpp). It merges the observed feasible prefix sets from 40% of the main walk onward at 10% intervals. The [other experiments](../../experiments/v38/) test short reheats, changes to snapshot selection, extra frontier search, and the time split. Only the first three screens and one confirmation had archived paired scores when this review began.
 
 | Trial | Variant | Cases | Change per 25 | 95% profile interval |
 |---|---|---:|---:|---:|

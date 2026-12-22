@@ -1,0 +1,9 @@
+basic_s01_N497.in: pool of 16, best 41.2497 points, others 41.2497 41.0614 41.1552 41.1744 40.9919 41.1140 41.0978 41.1378 41.1410 41.0906 41.1758 41.1695 41.1386 41.1928 41.0856 41.1281; link unit 0.001463 = 0.0603 points
+reference value in link units 336.377; pool linear minus true: 0.000 -0.037 -0.092 0.242 -0.093 0.068 -0.136 -0.226 -0.096 -0.032 0.036 -0.002 -0.185 0.015 0.070 0.046
+beta 5: 18 steps, 19 evals, smooth +151.186 hard +42.861 sum|visits-1| 0.36  0.5s
+beta 10: 24 steps, 44 evals, smooth +52.046 hard +24.700 sum|visits-1| 0.98  1.2s
+beta 20: 38 steps, 83 evals, smooth +26.382 hard +19.663 sum|visits-1| 0.87  2.3s
+beta 40: 45 steps, 129 evals, smooth +20.072 hard +18.211 sum|visits-1| 0.94  3.6s
+beta 80: 82 steps, 215 evals, smooth +18.304 hard +17.662 sum|visits-1| 0.93  5.8s
+beta 160: 78 steps, 297 evals, smooth +17.704 hard +17.437 sum|visits-1| 0.96  7.8s
+bound: 17.437 link units above the best route = 1.0521 points; relaxed path misses 155 agents

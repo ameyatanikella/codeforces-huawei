@@ -6,9 +6,9 @@ root=exp.parents[2];Z={}
 def add(p,k=None):
  assert p.is_file(),p
  Z[str((p if k is None else k).relative_to(root))]=p
-for x in ('v20','v27b','v33b','v33c','v34'):add(root/'versions'/(x+'.cpp'))
+for x in ('v20','v27b','v33b','v33c','v34'):add(root/'versions/compact'/(x+'.cpp'))
 add(root/'scorer/local_scorer.cpp')
-for x in ['solver_v27b.cpp','solver_v34.cpp']:add(root/'research/sources'/x)
+for x in ['solver_v27b.cpp','solver_v34.cpp']:add(root/'research/sources/former_names'/x)
 for x in ['official_results.csv','v33_judge_scorecard.csv','v34_analysis.md','v34_holdout.csv','v34_comparison.csv']+[v+'_default_time.csv'for v in 'v23 v24 v25 v26b v27b v33b v33c'.split()]:add(root/'research/results'/x)
 for p in (root/'research/tests/ex').glob('*.in'):add(p)
 for t in 'prec plant risk rand cost'.split():

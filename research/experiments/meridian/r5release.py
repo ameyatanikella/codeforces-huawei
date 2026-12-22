@@ -5,7 +5,7 @@ from hashlib import sha256
 from same48 import verify
 import re
 def selection():
- p=Path('research/sources/solver_apexr5_ej.cpp')
+ p=Path('research/sources/former_names/solver_apexr5_ej.cpp')
  assert sha256(p.read_bytes()).hexdigest()=='c57b447d36fb3f8817cb365b96138ece755ca3b81bbcb3ee33f27143d9f3e1d4'
  z,n=re.subn(r'#ifdef ULTRA_CACHE\n(.*?)#else\n.*?#endif\n',r'\1',p.read_text(),flags=re.S)
  assert n==8

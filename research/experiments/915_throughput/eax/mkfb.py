@@ -1,0 +1,5 @@
+s=open('gtest2.cpp').read().replace('#include "guide2.h"\nstatic Guide G;','#include "guide3.h"\n#include "fbeam.h"')
+a=s.index(' int R=opt("R",6)')
+s=s[:a]+' '+open('fb_body.txt').read()
+s=s.replace('QQ+=llround(q*1000);','QQ+=llround(q*1000);extra+=(double)po*o;').replace('static double INV_B;','static double INV_B,extra=0;')
+open('fb.cpp','w').write(s)

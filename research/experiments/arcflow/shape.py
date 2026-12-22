@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/arcflow')
-s=Path('research/sources/solver_timeflow.cpp').read_text()
+s=Path('research/sources/former_names/solver_timeflow.cpp').read_text()
 s=s.replace('static State BEST;', '''static bool altered=false;
 static vector<uint32_t> original;
 static State BEST;''')
@@ -30,4 +30,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&frac>=nextTick){
    if(soft&&dual.mode''')
 s=s.replace('   if(mainPass&&shortlist&&frac>=nextMerge', '   if(!altered&&mainPass&&shortlist&&frac>=nextMerge')
 s=s.replace('\n closeWindows();\n offerBest(s);','\n if(altered)guidePrice(0.);\n closeWindows();\n offerBest(s);')
-Path('research/sources/solver_flowprior.cpp').write_text(s)
+Path('research/sources/former_names/solver_flowprior.cpp').write_text(s)

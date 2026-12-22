@@ -3,7 +3,7 @@ import subprocess as sp,sys
 from concurrent.futures import ThreadPoolExecutor
 tag='v39c_width26' if sys.argv[1]=='v39c' else sys.argv[1]
 d=Path('bin/window39')
-s=Path('research/sources/solver_'+tag+'.cpp').read_text()
+s=Path('research/sources/former_names/solver_'+tag+'.cpp').read_text()
 q=s.index('static void exactWindowDP')
 tail=s.index('int main()',q)
 a=s[q:tail].replace('if(maxC>20)return;','').replace('if(maxC>26)return;','')

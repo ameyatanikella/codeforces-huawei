@@ -1,7 +1,7 @@
 from http.server import BaseHTTPRequestHandler,HTTPServer
 from pathlib import Path
 from html import escape
-s=Path('versions/v79.cpp').read_text()
+s=Path('versions/compact/v79.cpp').read_text()
 i=Path('bin/cf_local/cases/s1217a/p07_s00_N87.in').read_text()
 class Page(BaseHTTPRequestHandler):
  def do_GET(self):

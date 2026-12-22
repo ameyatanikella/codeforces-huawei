@@ -9,7 +9,7 @@ d=Path(__file__).parent
 catalog=d/'compilers.tsv'
 def add(name,mode,sid,display,fprint):
  assert mode in ('g20','g23')
- body=Path('versions',name+'.cpp').read_bytes()
+ body=Path('versions/compact',name+'.cpp').read_bytes()
  h=0
  for a in b''.join(body.split()):h=(h*31+a)&0xffffffff
  assert int(fprint)==h
@@ -37,7 +37,7 @@ def checklist():
  with Path('research/results/official_results.csv').open()as f:ledger=list(csv.DictReader(f))
  for text in catalog.read_text().splitlines():
   sid,name,mode,key,score,ms,mb,h,ref=text.split()
-  body=Path('versions',name+'.cpp').read_bytes()
+  body=Path('versions/compact',name+'.cpp').read_bytes()
   assert hashlib.sha256(body).hexdigest()==h
   rows=[a for a in ledger if a['version']==key]
   raw=list(csv.DictReader((d/(sid+'.csv')).open()))

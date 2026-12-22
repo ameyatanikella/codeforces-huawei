@@ -10,7 +10,7 @@ def main(record,append=False):
  head,*lines=Path(record).read_text().strip().splitlines()
  label,sid,shown,checksum=head.split()
  assert label.startswith('v46') and label.endswith('_g23') and sid.isnumeric()
- file=Path('versions/'+label.split('_')[0]+'.cpp')
+ file=Path('versions/compact/'+label.split('_')[0]+'.cpp')
  assert digest(file.read_text().rstrip())[2]==checksum
  assert len(lines)==25
  rows=[[label,str(i),*s.split()] for i,s in enumerate(lines,1)]

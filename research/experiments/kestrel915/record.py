@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,csv,hashlib,fcntl,io
 d=Path(__file__).parent
 name,number,total,ms,kb=sys.argv[1:]
-raw=Path('versions',name+'.cpp').read_bytes()
+raw=Path('versions/compact',name+'.cpp').read_bytes()
 digest=hashlib.sha256(raw).hexdigest()
 assert any(r[0]==name and r[-1]==digest for r in csv.reader((d/'smoke.tsv').open(),delimiter='\t'))
 new=[r.split(',')for r in sys.stdin.read().strip().split()]

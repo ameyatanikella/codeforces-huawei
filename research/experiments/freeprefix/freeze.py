@@ -1,7 +1,7 @@
 from pathlib import Path
 import re
 D=Path(__file__).parent
-s=Path('research/sources/solver_finitecredit.cpp').read_text()
+s=Path('research/sources/former_names/solver_finitecredit.cpp').read_text()
 def drop(a,b,token=''):
  global s
  i=s.index(a);j=s.index(b,i)
@@ -30,4 +30,4 @@ s=s.replace(' for(int i=0;i<cells;i++)balance[i]=unit*.18;', ' for(int i=0;i<cel
 s=s.replace(' // The widening gate',' // The widening gate')
 s=s.replace('    int keep=4096;', '    int keep=4096;')
 assert 'else exactWindowDP' in s and 'anneal(' not in s and 'if(share)' not in s
-Path('research/sources/solver_reservoir.cpp').write_text(s)
+Path('research/sources/former_names/solver_reservoir.cpp').write_text(s)

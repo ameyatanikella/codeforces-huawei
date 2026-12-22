@@ -1,6 +1,6 @@
 # Routing experiments based on original v38
 
-[Scorecard](../../results/v44_analysis.md) · [Source change](relative_to_original.diff) · [Dual bound](dual.md) · [Fixed-work design](stepmeta.md)
+[Scorecard](../../results/analyses/v44_analysis.md) · [Source change](relative_to_original.diff) · [Dual bound](dual.md) · [Fixed-work design](stepmeta.md)
 
 All commands below run at repository root. The published v44 is tagged `cachedCompass` in the raw measurements. It evaluates multiple block lengths at a sampled cut. It uses the original window checks on every continuation. The code in `compass.inc` plus the edits in `compass.py` produce the new proposal. `produce.py` and `pack.py` generate compact source from the locked original and check expansion against the readable program.
 
@@ -10,7 +10,7 @@ B=bin/v44_study
 R=research/results/v44
 shasum -a 256 -c "$R/controls.sha256"
 python3 "$D/produce.py" cachedCompass
-cmp versions/v44.cpp "$B/cachedCompass.cpp"
+cmp versions/compact/v44.cpp "$B/cachedCompass.cpp"
 python3 "$D/same.py" "$B/cachedCompass.cpp"
 bash "$D/compile.sh" scorer v38_original v36d cachedCompass
 bash "$D/check_release.sh" v44

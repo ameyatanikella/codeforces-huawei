@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('versions/v65_g17.cpp').read_text()
+s=Path('versions/compact/v65_g17.cpp').read_text()
 s='// Fixed-work performance probe only. Do not submit.\n'+s[s.index('#include'):]
 s=s[:s.index('#if defined(_WIN32)')]+'''static unsigned steps;
 static double elapsed(){return ++steps*(4.75/17000.0);}

@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-def get(n):return Path('research/sources/solver_'+n+'.cpp').read_text()
+def get(n):return Path('research/sources/former_names/solver_'+n+'.cpp').read_text()
 s=get('riverx' if name!='drifterx' else 'streamx')
 if name!='deltax':
  t=get('triadx')
@@ -16,7 +16,7 @@ if name in ('deltax','drifterx'):
  a='   if(soft&&frac>.45&&!(iters'
  b='   if(soft&&dual.mode'
  s=s[:s.index('   if(soft&&frac>=archStart')]+t[t.index(a):t.index(b,t.index(a))]+s[s.index(b):]
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)
 s=s.replace('#if defined(_WIN32) || defined(MOCK_WIN)\n','')
 s=s[:s.index('#else\n#include <sys/resource.h>')]+s[s.index('static double elapsed()'):]
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

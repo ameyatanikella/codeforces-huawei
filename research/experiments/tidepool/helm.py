@@ -1,5 +1,5 @@
 from build import *
-sp=Path('research/sources/solver_spinnaker.cpp').read_text()
+sp=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 def incoming(t):
  t=replace(t,' int next[505][16];',' int next[505][16],incoming[505][16];')
  return replace(t,' void indexRows(){',''' void indexRows(){

@@ -48,7 +48,7 @@ A timer can reproduce average work and a generator can reproduce baseline diffic
 |---|---:|---:|---:|---:|---:|---:|---:|
 | core01 | 100 | +0.738 | +0.702 | 0.0525 | 0.0514 | -0.225 | 0 |
 
-The core01 row used model A before the generator comparison. Keep the earlier 25-case default run separate. [The solver report](../v36c_analysis.md) gives its compiler results and release checks.
+The core01 row used model A before the generator comparison. Keep the earlier 25-case default run separate. [The solver report](../analyses/v36c_analysis.md) gives its compiler results and release checks.
 
 ## v36d cross-check
 
@@ -59,7 +59,7 @@ The core01 row used model A before the generator comparison. Keep the earlier 25
 | shh36d | v36d-v27b | 25 | -32.651 | +0.670 | 1.3838 | 0.0615 | 0.361 | 1 |
 | shh36d | v36d-v36c | 25 | -33.329 | -0.032 | 1.3564 | 0.0274 | 0.114 | 1 |
 
-The two compiler runs are paired observations on each official case. Neither v36d run entered the selection. All submitted runs and their uncertainty are in [the v36d report](../v36d_analysis.md).
+The two compiler runs are paired observations on each official case. Neither v36d run entered the selection. All submitted runs and their uncertainty are in [the v36d report](../analyses/v36d_analysis.md).
 
 ## Reproduction
 

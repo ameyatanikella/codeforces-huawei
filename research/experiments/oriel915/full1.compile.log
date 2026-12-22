@@ -1,0 +1,7 @@
+bytes lines CRLF definitions 65379 62 65441 5
+local_surge 41843 preprocessed tokens matched after restoring names
+after single-letter aliases local_surge 63752
+kagu baseline b5b8dd6ebadc881de845b45e4d28f681284ddee76bacaa6d670eee30fd040715
+dunlin baseline f48bc68bf07f2f3f5935b5c723fe6623f3aa5f3571741de7ce15bfb89d58adfa
+local_surge bytes (CRLF) 63829 sha256 1314e701eadeef6e278ace3cb9663fe185861d5142bed5ff98d660a47bd559ac
+surge packed

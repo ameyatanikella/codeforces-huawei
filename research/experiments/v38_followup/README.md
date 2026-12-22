@@ -8,11 +8,11 @@ D=research/experiments/v38_reconnect
 B=bin/v38_reconnect
 python3 "$F/report.py"
 python3 "$D/build.py" later:early:merge:conditional:mature:guard:release o38obs:early:merge:conditional:mature:guard:stats n38obs:early:merge:conditional:mature:guard:direct:stats
-cmp "$B/later.cpp" versions/v38_original.cpp
-cp versions/v38.cpp "$B/v38.cpp"
+cmp "$B/later.cpp" versions/compact/v38_original.cpp
+cp versions/compact/v38.cpp "$B/v38.cpp"
 python3 "$F/build.py" q38:quick:stats m38:miss:stats f38:fast:stats i38:income:stats v38b:fast:checked:release fx38:fast:checked:quick:income:release
-cmp versions/v38b.cpp "$B/v38b.cpp"
-cmp research/sources/solver_v38b.cpp "$B/v38b_readable.cpp"
+cmp versions/compact/v38b.cpp "$B/v38b.cpp"
+cmp research/sources/unreleased/solver_v38b.cpp "$B/v38b_readable.cpp"
 bash "$D/compile.sh" scorer v36d later v38 o38obs n38obs q38 m38 f38 i38 v38b v38b_readable fx38
 ```
 

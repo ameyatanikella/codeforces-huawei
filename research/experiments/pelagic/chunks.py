@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 a=s.index('// Take a candidate arc')
 b=s.index('struct Drift',a)
 s=s[:a]+'''// Choose a connected span, split it at costly joints, and find the
@@ -81,4 +81,4 @@ s=s[:a]+'''   if(soft&&frac>.25&&!(iters&1023))accepted+=scramble(s,win,rng,invT
 '''+s[b:]
 if name=='sloopx':s=s.replace('K=7,H','K=8,H').replace('r.range(42)','r.range(20)').replace('iters&1023','iters&2047')
 if name=='brigx':s=s.replace('K=7,H','K=6,H').replace('r.range(42)','r.range(86)').replace('iters&1023','iters&511')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

@@ -44,7 +44,7 @@ av={i:(score(A,i)+score(B,i))/2 for i in ids}
 d={i:av[i]-score('v27b',i)for i in ids}
 y={i:av[i]-r0[i]for i in ids}
 print('Average',sum(av.values()),sum(d.values()),'vs other 13 medians',sum(y.values()))
-p=Path('../../results/v36_official.csv')
+p=Path('../../results/scorecards/v36_official.csv')
 with p.open('w')as f:
  o=csv.writer(f);o.writerow('test v27b v35b v36_g23 delta23 ms23 MB23 v36_g20 delta20 ms20 MB20 paired_mean_delta other_13_median mean_minus_median modeled_N shh_delta coast_mean_delta'.split())
  for i in ids:o.writerow([i,score('v27b',i),score('v35b',i),*[x for v in labels for x in [score(v,i),score(v,i)-score('v27b',i),*results[v][i][1:]]],d[i],r0[i],y[i],q[str(i)]['N'],h[i],k[i]])

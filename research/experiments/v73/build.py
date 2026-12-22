@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('  copy_n(s.p.data(),N,p[n++]);','''  auto a=p[n++];
   copy_n(s.p.data(),N,a);
   static int rounds=atoi(envs("PASSES","1"));
@@ -32,4 +32,4 @@ s=s.replace('  copy_n(s.p.data(),N,p[n++]);','''  auto a=p[n++];
    }
    if(!changed)break;
   }''')
-Path('research/sources/solver_v73.cpp').write_text(s)
+Path('research/sources/former_names/solver_v73.cpp').write_text(s)

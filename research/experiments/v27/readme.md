@@ -1,6 +1,6 @@
 # Reproducing the v27 comparison
 
-Start in an extracted copy. Keep the original evidence archive unchanged. The submission candidates are versions/v27.cpp and versions/v27b.cpp. The readable versions are research/sources/solver_v27.cpp and research/sources/solver_v27b.cpp. The v26b control is the submitted solver associated with the 911.5375963054 result. The results directory contains the official log and the report.
+Start in an extracted copy. Keep the original evidence archive unchanged. The submission candidates are versions/compact/v27.cpp and versions/compact/v27b.cpp. The readable versions are research/sources/solver_v27.cpp and research/sources/solver_v28.cpp. The v26b control is the submitted solver associated with the 911.5375963054 result. The results directory contains the official log and the report.
 
 ## Check the saved evidence
 
@@ -44,7 +44,7 @@ Use 25255 for the v25 axes seed and 26266 for v26. Run individual groups with `b
 
 ## Faster follow-up
 
-The second candidate is versions/v27b.cpp. It uses the v27 search with optimized state updates. The packfast.py script generates the compact version and its readable counterpart from release.cpp. The full replay also runs fast.sh for the second confirmation. Use the ordersfast folder and standardfast.csv for its 75 saved orders. statsfast.log reports differences relative to v27b as the last arm. The followup.log file stores groups 14 through 16, after the first candidate was fixed.
+The second candidate is versions/compact/v27b.cpp. It uses the v27 search with optimized state updates. The packfast.py script generates the compact version and its readable counterpart from release.cpp. The full replay also runs fast.sh for the second confirmation. Use the ordersfast folder and standardfast.csv for its 75 saved orders. statsfast.log reports differences relative to v27b as the last arm. The followup.log file stores groups 14 through 16, after the first candidate was fixed.
 
 To rerun the speed diagnostics, prepare the two development pools, run compiler.sh and standards.py to create the reference throughput binary, and then run the following commands.
 

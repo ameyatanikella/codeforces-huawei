@@ -8,7 +8,7 @@ from cfbench.effects import measure
 
 def evaluate(tags,arms=None,label=None):
     data=[(t,*read_panel(t))for t in tags]
-    digest=sha(ROOT/'versions/v36d.cpp')
+    digest=sha(ROOT/'versions/compact/v36d.cpp')
     assert digest==sha(Path('release/v36d.cpp'))=='34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372'
     for t,p,rows in data:
         identities={x['name']:x['source_sha'] for x in p['arms']}

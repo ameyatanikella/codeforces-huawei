@@ -1,0 +1,15 @@
+Select the five treatments using earlier standalone pilots only. The
+100 new factorial inputs have separate seeds and different parameters.
+Use the coalescence test Terrace 257 with the earliest update omitted.
+Yoke 3 vs 129 already have results on Bayfield and Headland. Compare
+their mean paired difference against D on the respective balanced tests
+all the way through Narrows 0, and use the higher one for this study.
+Use the median of paired means against the candidate binary's zero
+mode, the two timed Dunlins, and the two timed Kagus for each of the
+three dedicated screening studies. Within Pentad, Thermal and Timetable
+select by that statistic, omitting the control. This can overestimate
+the selected effect, hence the new cases and the reversal test. Run
+at 3.39 seconds, including the whole solution. Controls comprise two
+Dunlins, two Kagus, two v38 originals, v36d and the zero-switch program.
+Use seed 12345 across variants. The corner cases for implementing the
+centered scan and exact block preservation are checked by twill_verify.

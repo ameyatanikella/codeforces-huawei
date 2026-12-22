@@ -4,12 +4,12 @@ Retain a wall watchdog and the same hard wall path for ROUTE_TL."""
 from pathlib import Path
 import sys,subprocess
 d=Path('bin/stride')
-c=Path('research/sources/solver_cove.cpp').read_text()
+c=Path('research/sources/former_names/solver_cove.cpp').read_text()
 s=c.replace('return max(used,wall*(4.75/5.8));','''// The hard CPU target stays at 4.75 s. Under time sharing, still
  // make progress at half the wall rate even if a CPU sample stalls.
  return max(used,.5*wall);''')
 assert s!=c and s[s.index('struct RNG'):]==c[c.index('struct RNG'):]
-t=Path('research/sources/solver_tempo.cpp')
+t=Path('research/sources/former_names/solver_tempo.cpp')
 if t.exists():assert t.read_text()==s
 else:t.write_text(s)
 for name,source in [('cove',c),('tempo',s)]:

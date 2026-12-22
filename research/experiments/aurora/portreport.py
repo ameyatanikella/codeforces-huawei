@@ -17,7 +17,7 @@ def recent():
    if label=='gemini':base=a
    lag=[int(r['time_ms'])for r in v]
    dv=[p-q for p,q in zip(a,base)]
-   src=Path('versions',v[0]['version'][:-4]+'.cpp').read_bytes()
+   src=Path('versions/compact',v[0]['version'][:-4]+'.cpp').read_bytes()
    size=len(src)+src.count(b'\n')
    assert size<=65536
    w.writerow([label,k,sum(a),sum(round(t,3)for t in a),len(a),sum(dv)/25,sum(t>0 for t in dv),dv.count(0),sum(t<0 for t in dv),min(lag),max(lag),max(int(r['mem_mb'])for r in v),size])

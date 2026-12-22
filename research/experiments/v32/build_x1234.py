@@ -1,6 +1,6 @@
 from pathlib import Path
 
-base = Path('research/sources/solver_v27b.cpp').read_text()
+base = Path('research/sources/former_names/solver_v27b.cpp').read_text()
 
 # --- X1: 4x more global O(N) Gibbs heatBath (GRate=64) + cut weak braid/four in half (mode=1) + junction in heatBath ---
 x1 = base

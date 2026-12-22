@@ -1,0 +1,8 @@
+01,02,03 all screened then discarded on the independent two panels after scoring the exact files.
+Next experiment tests (a) reserving one backtracking attempt along the
+chain by comparing candidate quality at successive depths, (b) using
+the final route instead of the first local step as a source for future
+repairs. Decide.order selects one mode from each and both together are
+the third arm. Holdout uses previously untested sibling 1 on three and
+four. Report each paired result vs Dunlin and the distribution for the
+exact Dunlin source (base) as compiled with readable names.

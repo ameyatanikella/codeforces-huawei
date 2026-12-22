@@ -1,0 +1,17 @@
+sparse_s02_N406.in: pool of 16, best 36.6601 points, others 36.6601 36.4897 36.4464 36.5616 36.4605 36.3206 36.5551 36.6071 36.4856 36.5166 36.5520 36.5404 36.3805 36.5677 36.5393 36.4792; link unit 0.001903 = 0.0698 points
+reference value in link units 222.957; pool linear minus true: 0.000 0.060 -0.220 -0.190 -0.005 0.134 0.090 -0.118 -0.087 -0.080 0.077 -0.024 0.087 -0.180 0.024 0.155
+it 0 beta 4.0 smooth bound +193.250 hard +76.277 (best +76.277)  sum|visits-1| 239.10  0.02s
+it 33 beta 6.1 smooth bound +75.256 hard +30.086 (best +30.086)  sum|visits-1| 21.57  0.32s
+it 66 beta 9.4 smooth bound +54.320 hard +40.531 (best +30.086)  sum|visits-1| 154.46  0.60s
+it 99 beta 14.2 smooth bound +56.777 hard +53.031 (best +30.086)  sum|visits-1| 419.98  0.92s
+it 132 beta 22.1 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  1.20s
+it 165 beta 33.4 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  1.52s
+it 198 beta 51.9 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  1.80s
+it 231 beta 78.5 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  2.14s
+it 264 beta 121.9 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  2.44s
+it 297 beta 150.0 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  2.68s
+it 330 beta 150.0 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  2.96s
+it 363 beta 150.0 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  3.24s
+it 396 beta 150.0 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  3.50s
+it 399 beta 150.0 smooth bound +nan hard +69.714 (best +30.086)  sum|visits-1| nan  3.53s
+bound: 30.086 link units above the best route = 2.0990 points; relaxed path misses 304 agents

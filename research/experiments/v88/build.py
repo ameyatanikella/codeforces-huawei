@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static LinkHistory recent;', '''static LinkHistory recent;
 struct Archive{
  int link[505][12]={},len[505]={},now[505],used=0;
@@ -45,4 +45,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&!(iters&(step-1)))histQ.reme
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE88"))fprintf(stderr,"%ld %ld %d %d\\n",iters,accepted,histQ.used,histQ.n);
  BADN=0;
 }''')
-Path('research/sources/solver_v88.cpp').write_text(s)
+Path('research/sources/former_names/solver_v88.cpp').write_text(s)
