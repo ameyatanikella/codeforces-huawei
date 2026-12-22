@@ -1,0 +1,14 @@
+small_s00_N3 points 41.2419 [W100 41.0446] [W1000 41.2313] [W10000 41.2419]  made 3.66M tr
+tightwin_s01 points 35.4531 [W100 35.3369] [W1000 35.4531] [W10000 35.4531]  made 5.38M tr
+small_s02_N3 points 41.1305 [W100 40.8990] [W1000 41.0643] [W10000 41.1305]  made 3.67M tr
+small_s01_N3 points 41.5568 [W100 41.3816] [W1000 41.4641] [W10000 41.5568]  made 3.64M tr
+tightwin_s02 points 34.8211 [W100 34.6978] [W1000 34.7827] [W10000 34.8211]  made 5.41M tr
+tightwin_s00 points 35.5025 [W100 35.3321] [W1000 35.4789] [W10000 35.5025]  made 5.35M tr
+tightcost_s0 points 34.0272 [W100 33.9476] [W1000 34.0042] [W10000 34.0272]  made 4.46M tr
+dense_s02_N4 points 37.6134 [W100 37.1014] [W1000 37.5970] [W10000 37.6134]  made 4.94M tr
+tightcost_s0 points 34.0657 [W100 33.9653] [W1000 33.9877] [W10000 34.0657]  made 4.47M tr
+tightcost_s0 points 33.8624 [W100 33.3956] [W1000 33.7703] [W10000 33.8624]  made 4.49M tr
+sparse_s01_N points 37.1707 [W100 36.8763] [W1000 37.1360] [W10000 37.1707]  made 4.48M tr
+dense_s01_N4 points 38.1825 [W100 37.8799] [W1000 38.1333] [W10000 38.1825]  made 4.94M tr
+sparse_s00_N points 36.8705 [W100 36.3177] [W1000 36.7925] [W10000 36.8705]  made 4.44M tr
+sparse_s02_N points 36.6189 [W100 35.9473] [W1000 36.5724] [W10000 36.6189]  made 4.44M tr

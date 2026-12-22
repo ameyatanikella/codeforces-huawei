@@ -1,7 +1,7 @@
 set -eu
 d=research/experiments/landfall
 nm=$1
-clang++ -std=c++23 -march=native -O3 -DMOCK_WIN versions/$nm.cpp -o bin/stride/${nm}mock
+clang++ -std=c++23 -march=native -O3 -DMOCK_WIN versions/compact/$nm.cpp -o bin/stride/${nm}mock
 while [ ! -s $d/$2.csv ];do sleep 2;done
 python3 research/experiments/stride/releasecheck.py ${nm}mock
 python3 $d/four.py ${nm}guard bills 4.0 $nm:${nm}mock

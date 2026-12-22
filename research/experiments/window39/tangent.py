@@ -2,7 +2,7 @@
 import subprocess as sp,re
 from pathlib import Path
 d=Path('bin/window39')
-s=Path('research/sources/solver_v39b.cpp').read_text()
+s=Path('research/sources/former_names/solver_v39b.cpp').read_text()
 s=s.replace('  considerRoute(s,p);','''  if(!validOrder(p)||price!=1.0||c>B)abort();
   double gain,risk;fullGE(p,gain,risk);
   const double x0=1/slope;

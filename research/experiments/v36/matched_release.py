@@ -6,7 +6,7 @@ from confirmation import (ROOT,OUT,HERE,RESEARCH,registry,sha,make,controls,read
 from precision36 import estimate
 
 def hashes(builds):
-    a={x:sha(ROOT/'versions'/(x+'.cpp'))for x in controls}
+    a={x:sha(ROOT/'versions/compact'/(x+'.cpp'))for x in controls}
     a.update({x:make(x,check=True)[0]['sha256']for x in builds})
     assert len(set(a.values()))==len(a)
     return a

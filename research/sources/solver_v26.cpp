@@ -1514,6 +1514,8 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  oldKey[depth]={s.cost,s.Gi,s.Ei};
 
  auto no=[](int){return false;};
+ // The production caller in v26b prechecks precedence.
+ // Only the internal tests inject an invalid first rotation.
  // The second rotation must put all offending X vertices to
  // the left of all offending Y vertices. Track their extremes.
  int loX=N,hiX=-1,loY=N,hiY=-1;
@@ -1818,12 +1820,6 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    int diff=win.delta(s,m,old,reject);
    if(diff==WindowPenalty::forbidden||reject(diff))continue;
    if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m))){
-    if(!m.type&&int(rng.s>>38&15)<4){
-     prevDepth=fraction>=origin?layers:0;
-     if(chainStep(s,win,m,d+coin,price,pressure,prevDepth)){
-      ++accepted;if(!win.total)offerBest(s);continue;
-     }
-    }
     if(!m.type&&int(rng.s>>50&15)<liftR&&lift(s,m,win,coin,price,pressure,rng)){
      accepted++;if(!win.total)offerBest(s);
     }
@@ -2737,7 +2733,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v26. One instance per process.
+// Multi-Agent Collaboration Routing v26b. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();

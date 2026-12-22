@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/arcflow')
-s=Path('research/sources/solver_channel.cpp').read_text()
+s=Path('research/sources/former_names/solver_channel.cpp').read_text()
 s=s.replace('static int useMap;', '''static int useMap;
 static float positionMass[505][505][24],spread[505];
 static double orient,offsetMass;
@@ -24,4 +24,4 @@ s=s.replace('  int entry=((penV<=penU?2:1)<<16)|v;', '''  auto *q=positionMass[u
   double toU=q[posBin[i]],toV=q[posBin[j]];
   int entry=((penV-penU<=orient*model.unit*(toU-toV)?2:1)<<16)|v;''')
 s=s.replace('if(useMap&2)value+=amp*priorLink[u][v];','''if(useMap&2)value+=amp*priorLink[u][v]+offsetMass*(max(toU,toV)-.45*spread[v]);''')
-Path('research/sources/solver_conditional.cpp').write_text(s)
+Path('research/sources/former_names/solver_conditional.cpp').write_text(s)

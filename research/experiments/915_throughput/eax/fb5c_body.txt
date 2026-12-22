@@ -1,0 +1,18 @@
+double b0=instr();static Guide G;static Beam B;B.init();double bt=opt("BETA",15);vector<int> ws;{string s=getenv("WS")?getenv("WS"):"100,1000";stringstream ss(s);string x;while(getline(ss,x,','))ws.push_back(stoi(x));}
+ B.occ=opt("OCC",.8);B.wbe=opt("WB",1);B.wlam=opt("WL",1);B.eps=opt("EPS",1e-4);B.resolveEvery=opt("RE",40);B.RQ=opt("RQ",0);B.RR=opt("RR",1);B.RS=opt("RS",5);B.RT=opt("RTOL",3);B.soft=opt("SOFT",1);
+
+ vector<int> r0;double s0=-1;{ifstream uf(getenv("ROUTE"));string ln;getline(uf,ln);istringstream is(ln);int x;while(is>>x)r0.push_back(x-1);}
+ auto score=[&](const vector<int>&r){double g=0,e=0,t=L0,co=extra;for(int k=0;k<N;k++){if(k)g+=sv(r[k-1],r[k]),e+=rv(r[k-1],r[k]);co+=t*PIN[r[k]];t+=O[r[k]];}return co>Bud?-1.:(QQ*.001+g)/(QQ*.001+100.*(N-1))*100*exp(-co*INV_B-.002*e);};
+ s0=score(r0);const int D=opt("D",30);const double FR=opt("FREE",0);mt19937 rg((int)opt("SEED",1));
+ {vector<int> pos(N);for(int k=0;k<N;k++)pos[r0[k]]=k;vector<char> fr(N);for(int j=0;j<N;j++)fr[j]=rg()%1000<FR*1000;
+  for(int j=0;j<N;j++)if(!fr[j])lo[j]=max(lo[j],pos[j]-D),hi[j]=min(hi[j],pos[j]+D);p=r0;double g=0;for(int k=1;k<N;k++)g+=sv(r0[k-1],r0[k]);iq=1/(QQ*.001+g);
+  // precedence again with the new windows
+  vector<int> deg(N),o;for(int x=0;x<N;x++)deg[x]=pred_[x].size();for(int x=0;x<N;x++)if(!deg[x])o.push_back(x);for(size_t i=0;i<o.size();i++)for(int y:succ[o[i]]){lo[y]=max(lo[y],lo[o[i]]+1);if(!--deg[y])o.push_back(y);}for(int i=N-1;i>=0;i--)for(int y:succ[o[i]])hi[o[i]]=min(hi[o[i]],hi[y]-1);}
+ vector<int> br;double best=-1;string info;double gi=0;
+ G.CLIP=opt("CLIP",50);for(size_t pass=0;pass<ws.size();pass++){
+  G.mu=opt("MU",1);if(!pass){G.start(iq);G.curves(p.data());}else{G.curves(B.freeRoute.data());G.k0=-1;fill_n(G.want,N,1.);G.rescale(1/(QQ*.001+B.bestG));}
+  G.setBeta(bt);double c0=instr();G.sweep(pass?opt("R2",3):opt("R",6),opt("STEPS",12),opt("TOL",8),opt("DAMP",.6));gi+=instr()-c0;
+  B.go(G,ws[pass]);for(int w=ws[pass];B.best<0&&B.freeRoute.empty()&&w<30000;)B.go(G,w*=10);char bf[200];snprintf(bf,200,"[W%d %.4f] ",ws[pass],B.best);info+=bf;if(B.best>best)best=B.best,br=B.route;if(B.freeRoute.empty())break;}
+ fprintf(stderr,"input %.4f change %+.4f K %d ",s0,best-s0,G.K);fprintf(stderr,"%s points %.4f %s made %.2fM tried %.2fM dups %.2fM evals %d instr total %.2e\n",string(v[1]).substr(string(v[1]).rfind('/')+1,12).c_str(),best,info.c_str(),B.made/1e6,B.tried/1e6,B.dups/1e6,G.evals,instr()-b0);
+ for(int x:br)printf("%d ",x+1);puts("");
+}

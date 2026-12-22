@@ -6,7 +6,7 @@ from cfbench.reference import with_reference,common_reference
 from cfbench.effects import measure
 from cfbench.runner import stats
 root=Path('../../..')
-ref=sha(root/'versions/v36d.cpp')
+ref=sha(root/'versions/compact/v36d.cpp')
 assert ref=='34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372'
 assert with_reference(['v37'])==(['v36d','v37'],'v36d')
 assert with_reference(['v36d','v37'])==(['v36d','v37'],'v36d')

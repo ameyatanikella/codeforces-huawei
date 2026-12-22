@@ -44,14 +44,14 @@ static double elapsed(){
   lastWall=wall;
  }
  double cpu=lastCPU+(wall-lastWall);
- return max(cpu,wall*(4.75/4.82));
+ return max(cpu,wall*(4.75/4.92));
 }
 #else
 static double elapsed(){
  double wall=chrono::duration<double>(chrono::steady_clock::now()-T_START).count();
  if(!CPU_BUDGET)return wall;
  double cpu=double(clock()-CPU_START)/CLOCKS_PER_SEC;
- return max(cpu,wall*(4.75/4.82));
+ return max(cpu,wall*(4.75/4.92));
 }
 #endif
 struct RNG{
@@ -205,8 +205,6 @@ static bool validOrder(const vector<int>&p){
  }
  return true;
 }
-struct Data{int o,p;int16_t e,l;};
-static Data data0[505];
 static vector<int>topo;
 static int ANC_W=0;
 static vector<uint64_t>ANC_BS,DESC_BS;
@@ -823,50 +821,11 @@ static void slotPrices(){
  }
 }
 
-// For placing u at cut k, the part of its interaction bill that varies
-// with k is PO[k]*PIN[u] - PP[k]*O[u]. Its own pair cancels when crossed.
-// Summarize the cheapest position in each band for either role in a link.
-// Distance to a live legal slot and displacement are proposal costs only.
-struct LivePrice{
- alignas(32) short left[505][16],right[505][16];
- double factor=0;
- void reset(const State&s,double strength,double anchor){
-  double unit=.001+38*min(.01,s.invQG);
-  factor=unit*strength/1024;
-  for(int u=0;u<N;u++){
-   int x=s.pos[u],l=lo[u],h=hi[u];
-   for(int v:pred[u])l=max(l,s.pos[v]+1);
-   for(int v:succ[u])h=min(h,s.pos[v]-1);
-   if(l>h)l=h=x;
-   double t[505],best=1.e30;
-   for(int k=0;k<N;k++){
-    int j=clamp(k,l,h);
-    t[k]=(s.PO[j]*PIN[u]-s.PP[j]*O[u])*INV_B+
-         unit*(anchor*abs(k-x)/N+.13*abs(j-k));
-    best=min(best,t[k]);
-   }
-   auto a=left[u],b=right[u];
-   fill_n(a,16,short(16000));fill_n(b,16,short(16000));
-   for(int k=0;k<N;k++){
-    short z=short(min(16000.,(t[k]-best)*(1024/unit)));
-    int i=k*16/N,j=max(0,k-1)*16/N;
-    a[i]=min(a[i],z);b[j]=min(b[j],z);
-   }
-  }
- }
- double charge(int u,int v)const{
-  if(!factor)return 0.;
-  int z=3072;
-  for(int k=0;k<16;k++)z=min(z,left[u][k]+right[v][k]);
-  return z*factor;
- }
-} bandPrice;
-
 static void edgePrices(double t){
  alpha=.72;bPrice=.55;gammaX=.48;
  depth=4;
  for(int u=0;u<N;++u)for(int v=0;v<N;++v)
-  weight[u][v]=canBeAdj(u,v)?sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]-bandPrice.charge(u,v):-1e9;
+  weight[u][v]=canBeAdj(u,v)?sv(u,v)*t-.002*rv(u,v)-toll*tax[u][v]:-1e9;
  for(int pass=0;pass<depth;++pass){
   for(int i=0;i<N;++i){
    double best=-1e6,second=best;
@@ -1588,35 +1547,6 @@ static int dead[505][505];
 
 static int nextK,stepK;
 
-static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
- if(w.freeAll){applyMove(s,m);return;}
-
- int *p=s.p.data()+m.a,x=m.b-m.a,y=m.c+1-m.b,t[505];
- if(x<y){
-  memcpy(t,p,sizeof(int)*x);memmove(p,p+x,sizeof(int)*y);memcpy(p+y,t,sizeof(int)*x);
- }else{
-  memcpy(t,p+x,sizeof(int)*y);memmove(p+y,p,sizeof(int)*x);memcpy(p,t,sizeof(int)*y);
- }
-
- int was=w.total;
- w.total+=diff;
- ll o=s.PO[m.a],r=s.PP[m.a];
- for(int k=m.a;k<=m.c;k++){
-  int v=s.p[k];auto&z=data0[v];s.pos[v]=k;
-  s.PO[k+1]=o+=z.o;
-  s.PP[k+1]=r+=z.p;
-  int l=w.LOK[k]=z.e-k,h=w.HIK[k]=k-z.l,b=w.weight[k]=w.multiplier[v];
-  w.D[k]=b*max(0,max(l,h));
- }
- if(w.total){
-  if(!was)fill(w.prefix+1,w.prefix+m.a+1,0);
-  int start=w.prefix[m.a];
-  for(int k=m.a;k<=m.c;k++)w.prefix[k+1]=start+=w.D[k];
-  if(!was)fill(w.prefix+m.c+2,w.prefix+N+1,start);
-  else if(diff)for(int k=m.c+2;k<=N;k++)w.prefix[k]+=diff;
- }
- s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
-}
 static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
  int old=w.before(m);
  oldKey[depth]={s.cost,s.Gi,s.Ei};
@@ -1624,7 +1554,7 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
  auto no=[](int){return false;};
  int v=w.delta(s,m,old,no);
  if(v==w.forbidden)return false;
- turn(s,w,m,v);room-=v*pressure;
+ applyMove(s,m);w.update(s,m,v);room-=v*pressure;
  int cuts[3]={m.a,m.a+m.c+1-m.b,m.c+1};
  int g=-1;double low=1e5;
  for(int k:cuts)if(k&&k<N){
@@ -1649,7 +1579,6 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
   int span=limit+n;
   int trials=span?nextK:0;
   int z0=0,len=1;
-  int a0=s.p[g-1],b0=s.p[g];uint32_t old=junction[a0][b0];
   for(int t=0;t<trials;t+=2){
    int z=limit==n?(z0>>1)+((z0&1)?limit:0):z0;
    int i=g,j=g;
@@ -1659,12 +1588,13 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
    if(++z0==span)z0=0,++len;
    if(i==j||i==j+1)continue;
    int a=min(i,j),b=max(i,j);
-   int xi=i==g?a0:s.p[i-1],yi=i==g?b0:i==N?N:s.p[i],xj=j==g?a0:j?s.p[j-1]:N,yj=j==g?b0:s.p[j];
-   uint32_t one=junction[xi][yj],two=old+(i==g?junction[xj][yj]:junction[xi][yi]);
+   int xi=s.p[i-1],yi=i==N?N:s.p[i],xj=j?s.p[j-1]:N,yj=s.p[j];
+   uint32_t one=junction[xi][yj],two=junction[xi][yi]+junction[xj][yj];
    ll po=s.PO[i],pp=s.PP[i],O2=s.PO[j]-po,P2=s.PP[j]-pp;
-   int k0=i>j?max(a+1,b-gap):max(0,a-gap),k1=i>j?min(b-1,a+gap):min(N,b+gap);
    for(int side=0;side<2;side++){
-    int k=side?k1:k0;
+    int k;
+    if(i>j)k=side?min(b-1,a+gap):max(a+1,b-gap);
+    else k=side?min(N,b+gap):max(0,a-gap);
     if(k==a||k==b)continue;
     Move h;
     int L=h.a=min(a,k),D=max(b,k),C=h.b=a+b+k-L-D;h.c=D-1;
@@ -1689,7 +1619,7 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
    if(ix<=prevDepth)continue;
    if(gain>0){
     if(!precedenceBlock(s,h))continue;
-    turn(s,w,h,p);return true;
+    applyMove(s,h);w.update(s,h,p);return true;
    }
    // Treat one transition as provisional. Compare it with the price
    // of freeing both endpoints. This credit orders partial routes only.
@@ -1718,7 +1648,7 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
   }
  }
  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
- turn(s,w,inv,-v);return false;
+ applyMove(s,inv);w.update(s,inv,-v);return false;
 }
 
 // Track connections that persist across evenly spaced snapshots.
@@ -1742,57 +1672,45 @@ struct Survival{
 // is admitted if it grows one such ideal into another by exactly one job.
 struct Trellis{
  using U64=uint64_t;
- static constexpr int M=3841,H=8192,K=12288,J=4096;
+ static constexpr int M=2048,H=8192,K=6400;
  struct Arc{short v,prev;};
  struct Front{int tail,next;double score;};
- struct Set{U64 key;int head;ll tokens;U64 sig;};
+ struct Set{U64 key;int head;ll tokens;};
  struct Map{
   Set cells[M+1];int count=0;
   int row[H]={};
-  int16_t first[4][J],next[4][M+1];
-  void init(){count=0;memset(row,0,sizeof(row));memset(first,0,sizeof first);}
+  void init(){count=0;memset(row,0,sizeof(row));}
   int slot(U64 x){
    unsigned g=(x*0x9e3779b97f4a7c15ull)>>(64-13);
    while(row[g]&&cells[row[g]].key!=x)g=(g+1)&(H-1);
    return g;
   }
-  int add(U64 x,U64 sig=0){
+  int add(U64 x){
    int&i=row[slot(x)];
-   if(!i){
-    i=++count;cells[i]={x,-1,0,sig};
-    for(int b=0;b<4;b++){
-     auto &w=first[b][(sig>>(b*12))&(J-1)];
-     next[b][i]=w;w=i;
-    }
-   }
+   if(!i){i=++count;cells[i]={x,-1,0};}
    return i;
   }
  } tables[2];
  Front line[2][K];
  Arc choice[505][K];
  int16_t p[M][505];
- U64 key[512],bits[M],tag[505],trace[M];
- // For a one-element difference, one of four hashes is invariant.
- // Its bucket generates all possible arrivals for that element's
- // group. The full signature checks them before the DP relaxation.
- int n=0;
- int size=3840;
+ U64 key[505],bits[M];
+ int a[505],b[505],n=0;
+ int size=1540;
  double start=0.283,next=start;
 
- Trellis(){RNG r(93979);
-  for(int z=0;z<512;z++){
-   key[z]=(r.next()&~511ull)|z;
-   if(z<505)tag[z]=r.next()&~(U64(J-1)<<((z&3)*12));
-  }
- }
+ Trellis(){RNG r(93979);for(U64&x:key)x=r.next();}
  void save(const State&s,double frac){
   if(frac<next||n>=size||n>=M-1)return;
   copy_n(s.p.data(),N,p[n++]);
   next+=(.985-start)/size;
  }
- void solve(State&s,double stop,int offset=0){
-  copy_n(s.p.data(),N,p[n]);int r=n+1-offset;
-  fill_n(bits,r,0);fill_n(trace,r,0);
+ void solve(State&s,double stop){
+  copy_n(s.p.data(),N,p[n]);int r=n+1;
+  fill_n(a,N,N);fill_n(b,N,0);fill_n(bits,r,0);
+  for(int j=0;j<r;j++)for(int k=0;k<N;k++){
+   int v=p[j][k];a[v]=min(a[v],k);b[v]=max(b[v],k);
+  }
   Map*x=tables,*y=tables+1;
   Front*u=line[0],*v=line[1];x->init();
   x->cells[x->add(0)].head=0;u[0]={N,-1,0};
@@ -1800,25 +1718,30 @@ struct Trellis{
   double best=1e-12;int end=-1,idx=-1;
   double carry=0;
   auto w=[&](int a,int b){uint32_t h=junction[a][b];return (h&524287)*slope-(h>>19)*.000002;};
-  int by[M];
+  int eligible[505];int by[M];
   for(int k=0;k<N;k++){
    if(!(k&3)&&elapsed()>stop)break;
    y->init();
+   int m=0;
    for(int j=0;j<r;j++){
-    int v=p[j+offset][k];bits[j]^=key[v];
-    trace[j]^=tag[v];by[j]=y->add(bits[j],trace[j]);
+    int v=p[j][k];bits[j]^=key[v];
+    by[j]=y->add(bits[j]);
    }
-
+   for(int j=0;j<N;j++)if(lo[j]<=k&&k<=hi[j]&&a[j]<=k&&k<=b[j])eligible[m++]=j;
    int q=0;
    int ref=s.p[k],prior=k?s.p[k-1]:N;
    carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;
    for(int h=1;h<=x->count;h++){
     Set&from=x->cells[h];if(from.head<0)continue;
 
-    for(int b=0;b<4;b++)for(int t=y->first[b][(from.sig>>(12*b))&(J-1)];t;t=y->next[b][t]){
+    for(int j=0;j<m;j++){
 
-     U64 diff=from.key^y->cells[t].key;int z=diff&511;
-     if((z&3)!=b||z>=N||diff!=key[z]||lo[z]>k||hi[z]<k)continue;
+     int z=eligible[j];
+     U64 tag=from.key^key[z];
+     int t=y->row[y->slot(tag)];
+     if(!t)continue;
+     // XOR can remove z. The other set is a layer larger, so this
+     // cannot be a removal if its membership signature is unambiguous.
      double val=-1e30;int arg=0;
      for(int i=from.head;i>=0;i=u[i].next){
       double f=u[i].score+w(u[i].tail,z);
@@ -1828,7 +1751,7 @@ struct Trellis{
      Set&to=y->cells[t];to.tokens=from.tokens+O[z];
      if(q>=K)continue;
      choice[k][q]={(short)z,(short)arg};v[q]={z,to.head,val};to.head=q;
-     if(t==by[r-1]){
+     if(t==by[n]){
       int last=k+1<N?s.p[k+1]:N;
       double f=val-carry+w(z,last)-w(ref,last);
       if(f>best)best=f,end=k,idx=q;
@@ -1849,129 +1772,6 @@ struct Trellis{
 static Trellis net;
 // Collect order ideals during a single walk. Measure both accepted
 // transitions and the number of distinct changed successors per batch.
-// A sample tracks novelty among actual successor changes. The one-way
-// transition expands the neighborhood when turnover ceases to add options.
-struct Flow{
- uint64_t known[505][8]={};
- int16_t prev[505]={},place[505]={};
- int periods=0;
- double turn=1.,nov=1.,response=1.,switched=-1.;
- void observe(const State&s,double fraction){
-  int dif=0,add=0,dist=0;
-  for(int k=0;k<N;k++){
-   int u=s.p[k],v=k==N-1?N:s.p[k+1];
-   uint64_t &row=known[u][v/64],h=1ULL<<(v&63);
-   dif+=v!=prev[u];add+=!(row&h);row|=h;
-   dist+=min(12,abs(place[u]-k));
-   place[u]=k;prev[u]=v;
-  }
-  if(++periods==1)return;
-  double z=dif+.03*N;
-  turn+=.2*(double(dif)/N-turn);
-  nov+=.2*(add/z-nov);
-  double movement=clamp(dist/(9.*z)-(1.23-.46*fraction),-.55,.55);
-  response=exp(0.5625*movement);
-  double detect=nov;
-  if(switched<0&&fraction<origin&&fraction>=.18&&detect<0.07){
-   switched=fraction;origin=fraction;
-  }
- }
-} flow;
-// Enumerate the two boundaries of a new join at a fixed slot h.
-// A B | C D  ->  B A | D C. The bill, precedences and window charges
-// on opposite sides are independent. Only the new central join couples
-// the two rotations. Use an upper bound for the concave quality term.
-struct Pivot{
- int mode=1,extent=12,outer=5;
- int every=2048,bias=5;
- double heat=.35,start=.28;
- struct Option{ll cost;double key;int cut,gain,risk,diff;};
- struct List{
-  Option a[16];int n,edge;
-  void put(Option q){
-   int j=n++;while(j&&a[j-1].key<q.key)a[j]=a[j-1],--j;
-   a[j]=q;
-  }
- };
- struct Pick{Move m;int mid=0,diff=0;double value=0,key=0;};
- static double jitter(double amp,unsigned seed,int u,int v){
-  return amp*shock[((seed^unsigned(u*509+v))*0x9e3779b9u)>>16];
- }
- bool choose(const State&s,const WindowPenalty&w,int h,double price,double pressure,double coin,double scatter,unsigned seed,Pick&ans){
-  List left[41],right[41];int sizes[2]={};
-  const double slope=s.invQG*.001;
-  const bool clean=Qsum+s.G>=1.;
-  const int f=s.p[h-1],t=s.p[h];
-  unsigned base=junction[f][t];
-  for(int side=0;side<2;side++){
-   int n=side?N-h:h;
-   auto groups=side?right:left;
-   for(int shift=0;shift<=min(n-1,extent);shift++){
-    int i=side?h+shift:h-shift;
-    int u=side?s.p[i]:s.p[i-1];
-    if(WindowPenalty::distance(u,h-1+side)>8||(!shift&&mode==2))continue;
-    auto&q=groups[sizes[side]];q.n=0;q.edge=u;
-    if(!shift)q.put({0,0,h,0,0,0});
-    else for(int len=1;len<=min(n-shift,outer);len++){
-     int c=side?i+len:i-len;
-     Move m;m.a=side?h:c;m.b=i;m.c=(side?c:h)-1;
-     if(!precedenceBlock(s,m))break;
-     int diff=w.delta(s,m,w.before(m),[](int){return false;});
-     if(diff==w.forbidden)continue;
-     int p=c?s.p[c-1]:N,d=c<N?s.p[c]:N;
-     unsigned old=junction[p][d]+junction[s.p[i-1]][s.p[i]];
-     unsigned fresh=side?junction[p][t]+junction[s.p[i-1]][d]:junction[p][s.p[i]]+junction[f][d];
-     int g=int(fresh&524287)-int(old&524287),r=int(fresh>>19)-int(old>>19);
-     ll money=(s.PO[m.c+1]-s.PO[i])*(s.PP[i]-s.PP[m.a])-
-              (s.PP[m.c+1]-s.PP[i])*(s.PO[i]-s.PO[m.a]);
-     q.put({money,g*slope-r*.000002-money*price*INV_B-diff*pressure,c,g,r,diff});
-    }
-    if(q.n)++sizes[side];
-   }
-  }
-  for(int a=0;a<sizes[0];a++)for(int b=0;b<sizes[1];b++){
-   auto&x=left[a];auto&y=right[b];int u=x.edge,v=y.edge;
-   if((u==f&&v==t)||(mode==3&&u!=f&&v!=t))continue;
-   unsigned e=junction[u][v];
-   int g=int(e&524287)-int(base&524287),r=int(e>>19)-int(base>>19);
-   double center=g*slope-r*.000002+coin;
-   double noise=jitter(scatter,seed,u,v);
-   double cutoff=max(0.,ans.key-noise)-center-1.e-12;
-   for(int i=0;i<x.n;i++){
-    auto&l=x.a[i];if(clean&&l.key+y.a[0].key<cutoff)break;
-    for(int j=0;j<y.n;j++){
-     auto&z=y.a[j];if(clean&&l.key+z.key<cutoff)break;
-     Move m;m.a=l.cut;m.c=z.cut-1;m.b=s.pos[u]+1;m.j=s.pos[v];
-     m.dGi=g+l.gain+z.gain;m.dEi=r+l.risk+z.risk;m.dC=l.cost+z.cost;
-     int diff=l.diff+z.diff;
-     double d=deltaF(s,m,1,price)-pressure*diff;
-     if(d+coin<=0)continue;
-     double total=d+coin+noise;
-     if(total>ans.key)ans={m,h,diff,d,total},cutoff=max(0.,ans.key-noise)-center-1.e-12;
-    }
-   }
-  }
-  return ans.mid!=0;
- }
- static void apply(State&s,WindowPenalty&w,const Pick&ans){
-  auto&m=ans.m;int h=ans.mid;
-  auto b=s.p.begin();
-  if(m.b<h)rotate(b+m.a,b+m.b,b+h);
-  if(m.j>h)rotate(b+h,b+m.j,b+m.c+1);
-  s.rebuild(m.a,m.c);s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
-  w.update(s,m,ans.diff);
- }
- bool drive(State&s,WindowPenalty&w,RNG&r,double invT,double price,double pressure){
-  int h=1+r.range(N-1);
-  if(BADN&&r.range(8)<bias)h=min(N-1,s.pos[BADA[r.range(BADN)]]+1);
-  Pick a;
-  unsigned seed=r.next();
-  if(!choose(s,w,h,price,pressure,coins[seed&4095]/invT,heat/invT,seed,a))return false;
-  apply(s,w,a);if(!w.total)offerBest(s);
-  return true;
- }
-};
-
 static void anneal(State&s,RNG&rng,double deadline,double heat=1.0,double mu0=0.0){
 
  if(heat>.5&&N>=50)edgePrices(1.0/max(1.0,Qsum+s.G));
@@ -1995,9 +1795,9 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;recovery=2.18;
- nextK=30;stepK=5;origin=.34;
+ nextK=30;stepK=5;origin=0.469;
 
- const double grantW=0.76,gateW=1,radiusW=1.5;
+ const double grantW=0.76,startCredit=origin+.01,gateW=1,radiusW=1.5;
  const int freq=8;
 
  caution=.6;timeoutR=17;
@@ -2005,7 +1805,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
  double fraction=0;
- const double ramp=lose*1.875,pivot=.018;
+ const double ramp=lose*1.875,pivot=0.048;
 
  const int liftR=7;
  maxBlock=4;extendC=6;
@@ -2057,80 +1857,14 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
   offerBest(s);
  }
  ;
- // Try the most recent prefix sets while the walk can still build on a gain.
- double repricing=.12;
- const double liveStrength=0.22,stayPrice=0.2,refreshRate=0.25;
- double nextMerge=.625;
- static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
  for(;;iters++){
   if((iters&255)==0){
    double t=elapsed();
    tick=1+timeoutR+int(iters>>10);
    if(t>deadline)break;
    double frac=(t-start)*invDur;fraction=frac;
-   if(soft&&liveStrength&&frac>=repricing&&frac<.92){
-    repricing=frac+max(.035,refreshRate);
-    bandPrice.reset(s,liveStrength,stayPrice);
-    edgePrices(1./max(1.,Qsum+s.G));
-  static constexpr double h_temp=0.045;
-  static constexpr double h_amount=0.8;
-  static constexpr double h_lock=0.05;
-  static constexpr double h_alive=0.08;
-  static constexpr int h_cycles=6;
-  static constexpr double h_rent=0.0;
-    // A soft one-to-one assignment accounts for competition at both
-    // endpoints. The ridge leaves capacity for the two ends of a path.
-    const double unit=.001+38*min(.01,s.invQG),eps=unit*h_temp;
-    static double z[505][505];
-    double a[505],b[505];
-    fill_n(b,N,1.);
-    for(int i=0;i<N;i++)for(int j=0;j<N;j++){
-     bool keep=s.at(s.pos[i]+1)==j;
-     if(keep)weight[i][j]-=h_alive*unit;
-     double v=(weight[i][j]-res[i]-bid[j])/eps;
-     z[i][j]=v< -14?0:exp(min(10.,v));
-    }
-    for(int r=0;r<h_cycles;r++){
-     double c[505];
-     fill_n(c,N,h_lock);
-     for(int i=0;i<N;i++){
-      double d=h_lock;
-      for(int j=0;j<N;j++)d+=z[i][j]*b[j];
-      a[i]=1/d;
-      for(int j=0;j<N;j++)c[j]+=z[i][j]*a[i];
-     }
-     for(int j=0;j<N;j++)b[j]=1/c[j];
-    }
-    for(int i=0;i<N;i++){
-     res[i]-=h_amount*eps*log(a[i]);
-     bid[i]-=h_amount*eps*log(b[i]);
-    }
-    rent=h_rent+.05;
-    makeCandidates();
-    prepareIncoming();
-    for(int a=0;a<N;a++){rerank(s,a);fillQ(a,shortlist);}
-   }
-   if(soft&&dual.mode&&frac>=dual.start&&frac<.982&&!(iters&(dual.every-1))
-       &&dual.drive(s,win,pivotRng,invT,price,pressure))++accepted;
    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
-   if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
    if(mainPass&&shortlist)net.save(s,frac);
-   if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
-    nextMerge+=.085;
-    State b=BEST;
-    double f=BEST_F;
-    net.solve(b,deadline,max(0,net.n-960));
-    // Keep any better legal answer. Only restart from it if it
-    // also beats the current walk under the current search prices.
-    if(BEST_F>f+1e-12&&BEST_F-s.F()+pressure*win.total>(price-1)*(BEST.cost-s.cost)*INV_B){
-     s=BEST;
-     if(soft){
-      // The incumbent is legal. No prefix charge survives this replacement.
-      win.total=0;
-      win.init(s);
-     }
-    }
-   }
    if(N>=20&&(iters&16383)==0){
     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
      BESTV[a]=-1e9;
@@ -2184,7 +1918,6 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
 
     double goal=N*(1-exp(-kept*target*8192/N));
     double ratio=changes/(goal+.02);
-    if(mainPass&&shortlist)ratio*=flow.response;
     if(ema<0)ema=ratio;
     ema+=(ratio-ema)*rho;
     double step=clamp(-lambda*log(.025+live*ema+(1-live)*rate/(target+1e-6)),-.06,.06);
@@ -2217,7 +1950,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
     // A single poor link can dominate the first move. Screen the
     // retained part against a dual estimate. Neither this estimate
     // nor the extra screening allowance enters the acceptance test.
-    if(fraction>=origin+.01&&d+grant<=bump&&int((rng.s>>34)&15)<freq){
+    if(fraction>=startCredit&&d+grant<=bump&&int((rng.s>>34)&15)<freq){
      if(d+grant+radiusW*scal<=bump)return;
      auto loss=[&](int a,int b){
       if(a<0||b>=N)return 0.;
@@ -2247,7 +1980,8 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
     }
     continue;
    }
-   if(!m.type)turn(s,win,m,diff);else{applyMove(s,m);win.update(s,m,diff);}
+   applyMove(s,m);
+   win.update(s,m,diff);
   }
   else{
    if(d<0&&d+(carry>=0?carry:coins[rng.next()&4095]/invT)<=0)continue;
@@ -2904,7 +2638,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v43. One instance per process.
+// Multi-Agent Collaboration Routing v36. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2951,7 +2685,6 @@ int main(){
  U=Qsum+100.0*(N-1);
  INV_B=1.0/(double)B;
  propagateWindows();
- for(int i=0;i<N;i++)data0[i]={int(O[i]),int(PIN[i]),int16_t(lo[i]),int16_t(hi[i])};
  double maxRowS=0;
  for(int a=0;a<N;a++){
   double m=0;
@@ -3035,14 +2768,14 @@ int main(){
   offerBest(cur);
 
   {
-   double cutoff=.82;
+   double cutoff=0.788;
 
    anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
    cur=BEST.p.empty()?cur:BEST;
 
    if(N>=50&&!BEST.p.empty()){
     double tm=elapsed();
-    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
+    if(net.n)net.solve(cur,min(TL*.945,tm+TL*.028));
     static Band w;
     w.apply(cur,rng,TL*.98);
    }

@@ -1,5 +1,5 @@
 from pathlib import Path
-src=Path('research/sources/solver_v38_original.cpp').read_text()
+src=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 D=Path(__file__).parent
 def change(a,b,s=''):
  global src
@@ -16,5 +16,5 @@ change('   for(int pass=0;pass<8&&cur.cost>B','  State s=BEST.p.empty()?cur:BEST
 ''')
 src=src.replace('Multi-Agent Collaboration Routing v38.','Full-prefix beam.')
 assert 'anneal(' not in src and 'chainStep(' not in src
-Path('research/sources/solver_freeprefix.cpp').write_text(src)
+Path('research/sources/former_names/solver_freeprefix.cpp').write_text(src)
 print(len(src))

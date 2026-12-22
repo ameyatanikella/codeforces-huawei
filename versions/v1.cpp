@@ -1,24 +1,11 @@
-// Multi-Agent Collaboration Routing: constrained ordering solver.
+// v1
+// Created 2026-12-08 23:17.
+// Official score: none recorded.
 //
-// Maximises log Points = log(Q+G) - Cost/B - 0.002 E  over permutations that
-// respect precedence edges, position windows and the budget Cost <= B.
-//
-// Tools (each can be switched off for experiments through environment variables):
-//   * window propagation through the precedence DAG (deadline modification)
-//   * earliest-deadline-first feasibility test, used to repair any desired order
-//   * seeds: Smith-ratio list, Sidney decomposition (max-ratio closures via min cut),
-//            greedy nearest neighbour on edge weights, and an assignment-relaxation
-//            cycle cover joined by globally best patching ("joint cycle opening")
-//   * annealing with O(1) deltas: block exchanges (Or-opt) and long-range swaps
-//   * optional replica-exchange (parallel tempering) instead of a single cooling run
-//
-// Environment (all optional; defaults are the submission settings):
-//   ROUTE_TL     total wall-clock seconds (default 4.3)
-//   ROUTE_SEED   all | edf | sidney | nn | cc       (default all)
-//   ROUTE_MODE   anneal | temper | none             (default anneal)
-//   ROUTE_BLOCK  1 = block moves + swaps, 0 = single-element moves only (default 1)
-//   ROUTE_RNG    random seed (default fixed)
-//   ROUTE_VERBOSE 1 = diagnostics on stderr
+// Orders N agents to maximise log(quality + link gain) - cost / budget - 0.002 * risk,
+// subject to precedence, position windows and the budget.
+// Submit versions/compact/v1.cpp, not this readable copy.
+
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -32,27 +19,65 @@
 #include <queue>
 #include <string>
 #include <vector>
+
+// Multi-Agent Collaboration Routing: constrained ordering solver.
+// Maximises log Points = log(Q+G) - Cost/B - 0.002 E  over permutations that
+// respect precedence edges, position windows and the budget Cost <= B.
+// Tools (each can be switched off for experiments through environment variables):
+//   * window propagation through the precedence DAG (deadline modification)
+//   * earliest-deadline-first feasibility test, used to repair any desired order
+//   * seeds: Smith-ratio list, Sidney decomposition (max-ratio closures via min cut),
+//            greedy nearest neighbour on edge weights, and an assignment-relaxation
+//            cycle cover joined by globally best patching ("joint cycle opening")
+//   * annealing with O(1) deltas: block exchanges (Or-opt) and long-range swaps
+//   * optional replica-exchange (parallel tempering) instead of a single cooling run
+// Environment (all optional; defaults are the submission settings):
+//   ROUTE_TL     total wall-clock seconds (default 4.3)
+//   ROUTE_SEED   all | edf | sidney | nn | cc       (default all)
+//   ROUTE_MODE   anneal | temper | none             (default anneal)
+//   ROUTE_BLOCK  1 = block moves + swaps, 0 = single-element moves only (default 1)
+//   ROUTE_RNG    random seed (default fixed)
+//   ROUTE_VERBOSE 1 = diagnostics on stderr
 using namespace std;
 using ll = long long;
-
 // ---------------------------------------------------------------- utilities
 static chrono::steady_clock::time_point T_START;
-static double elapsed() { return chrono::duration<double>(chrono::steady_clock::now() - T_START).count(); }
 
+// Time used so far, in seconds.
+static double elapsed() {
+    return chrono::duration<double>(chrono::steady_clock::now() - T_START).count();
+}
+
+// Small xorshift random number generator.
 struct RNG {
     uint64_t s;
+
     explicit RNG(uint64_t x) : s(x ? x : 88172645463325252ULL) {}
-    uint64_t next() { s ^= s << 13; s ^= s >> 7; s ^= s << 17; return s; }
+
+    uint64_t next() {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        return s;
+    }
+
     double uni() { return (next() >> 11) * (1.0 / 9007199254740992.0); }
+
     int range(int n) { return (int)(next() % (uint64_t)n); }
 };
 
-static const char* envs(const char* k, const char* d) { const char* v = getenv(k); return v ? v : d; }
-static bool VERBOSE = false;
+// Read an environment variable, or fall back to a default.
+static const char* envs(const char* k, const char* d) {
+    const char* v = getenv(k);
+    return v ? v : d;
+}
 
+static bool VERBOSE = false;
 // ---------------------------------------------------------------- input
 static vector<char> IN;
 static size_t IP = 0;
+
+// Load all of stdin into the buffer IN.
 static void readAll() {
     IN.resize(1 << 22);
     size_t len = 0;
@@ -65,13 +90,20 @@ static void readAll() {
     IN.resize(len);
     IN.push_back(0);
 }
-static void skipWs() { while (IN[IP] && (IN[IP] == ' ' || IN[IP] == '\n' || IN[IP] == '\r' || IN[IP] == '\t' || IN[IP] == '\v' || IN[IP] == '\f')) IP++; }
+
+static void skipWs() {
+    while (IN[IP] && (IN[IP] == ' ' || IN[IP] == '\n' || IN[IP] == '\r' || IN[IP] == '\t' || IN[IP] == '\v' ||
+                      IN[IP] == '\f'))
+        IP++;
+}
+
 static ll readInt() {
     skipWs();
     ll v = 0;
     while (IN[IP] >= '0' && IN[IP] <= '9') v = v * 10 + (IN[IP++] - '0');
     return v;
 }
+
 static double readReal() {
     skipWs();
     double v = 0;
@@ -79,7 +111,10 @@ static double readReal() {
     if (IN[IP] == '.') {
         IP++;
         double f = 0.1;
-        while (IN[IP] >= '0' && IN[IP] <= '9') { v += (IN[IP++] - '0') * f; f *= 0.1; }
+        while (IN[IP] >= '0' && IN[IP] <= '9') {
+            v += (IN[IP++] - '0') * f;
+            f *= 0.1;
+        }
     }
     return v;
 }
@@ -89,28 +124,51 @@ static int N;
 static ll L0, B;
 static vector<double> Qv;
 static vector<ll> O, PIN, POUT;
-static vector<double> S, R;            // flattened N*N
+static vector<double> S, R;  // flattened N*N
 static vector<vector<int>> succ, pred;
-static vector<int> lo, hi;              // 0-indexed position windows (propagated)
+static vector<int> lo, hi;  // 0-indexed position windows (propagated)
 static double Qsum, U;
 
-static inline double sv(int a, int b) { return (a < 0 || b < 0) ? 0.0 : S[(size_t)a * N + b]; }
-static inline double rv(int a, int b) { return (a < 0 || b < 0) ? 0.0 : R[(size_t)a * N + b]; }
-static inline double logq(double G) { return U == 0 ? 0.0 : log(max(Qsum + G, 1e-12)); }
+static inline double sv(int a, int b) {
+    return (a < 0 || b < 0) ? 0.0 : S[(size_t)a * N + b];
+}
 
+static inline double rv(int a, int b) {
+    return (a < 0 || b < 0) ? 0.0 : R[(size_t)a * N + b];
+}
+
+// Log of total quality plus link gain G.
+static inline double logq(double G) {
+    return U == 0 ? 0.0 : log(max(Qsum + G, 1e-12));
+}
+
+// Token cost of a complete order, computed from scratch.
 static ll fullCost(const vector<int>& p) {
     ll ctx = L0, c = 0;
-    for (int a : p) { c += PIN[a] * ctx + POUT[a] * O[a]; ctx += O[a]; }
+    for (int a : p) {
+        c += PIN[a] * ctx + POUT[a] * O[a];
+        ctx += O[a];
+    }
     return c;
 }
+
+// Total gain and risk over all neighbouring pairs of an order.
 static void fullGE(const vector<int>& p, double& G, double& E) {
     G = E = 0;
-    for (int k = 0; k + 1 < N; k++) { G += sv(p[k], p[k + 1]); E += rv(p[k], p[k + 1]); }
+    for (int k = 0; k + 1 < N; k++) {
+        G += sv(p[k], p[k + 1]);
+        E += rv(p[k], p[k + 1]);
+    }
 }
+
+// Log score of a complete order. This is the value the solver maximises.
 static double scoreF(const vector<int>& p) {
-    double G, E; fullGE(p, G, E);
+    double G, E;
+    fullGE(p, G, E);
     return logq(G) - (double)fullCost(p) / (double)B - 0.002 * E;
 }
+
+// Check that p is a permutation that respects position windows and precedence.
 static bool validOrder(const vector<int>& p) {
     if ((int)p.size() != N) return false;
     vector<int> pos(N, -1);
@@ -120,7 +178,8 @@ static bool validOrder(const vector<int>& p) {
     }
     for (int u = 0; u < N; u++) {
         if (pos[u] < lo[u] || pos[u] > hi[u]) return false;
-        for (int v : succ[u]) if (pos[u] >= pos[v]) return false;
+        for (int v : succ[u])
+            if (pos[u] >= pos[v]) return false;
     }
     return true;
 }
@@ -129,15 +188,22 @@ static bool validOrder(const vector<int>& p) {
 // lo[v] >= lo[u]+1 and hi[u] <= hi[v]-1 along edges, plus counting bounds:
 // the descendants of u with deadline <= t must fit in (pos(u), t].
 static vector<int> topo;
+
+// Sort the precedence graph, then tighten each agent's allowed positions [lo, hi].
 static void propagateWindows() {
     vector<int> indeg(N, 0);
-    for (int u = 0; u < N; u++) for (int v : succ[u]) indeg[v]++;
+    for (int u = 0; u < N; u++)
+        for (int v : succ[u]) indeg[v]++;
     topo.clear();
     vector<int> st;
-    for (int u = 0; u < N; u++) if (!indeg[u]) st.push_back(u);
+    for (int u = 0; u < N; u++)
+        if (!indeg[u]) st.push_back(u);
     while (!st.empty()) {
-        int u = st.back(); st.pop_back(); topo.push_back(u);
-        for (int v : succ[u]) if (--indeg[v] == 0) st.push_back(v);
+        int u = st.back();
+        st.pop_back();
+        topo.push_back(u);
+        for (int v : succ[u])
+            if (--indeg[v] == 0) st.push_back(v);
     }
     // descendant / ancestor bitsets
     int W = (N + 63) / 64;
@@ -160,13 +226,17 @@ static void propagateWindows() {
         vector<int> out;
         for (int w = 0; w < W; w++) {
             uint64_t x = bs[(size_t)u * W + w];
-            while (x) { int b = __builtin_ctzll(x); out.push_back(w * 64 + b); x &= x - 1; }
+            while (x) {
+                int b = __builtin_ctzll(x);
+                out.push_back(w * 64 + b);
+                x &= x - 1;
+            }
         }
         return out;
     };
     for (int round = 0; round < 4; round++) {
         bool changed = false;
-        for (int i = N - 1; i >= 0; i--) {     // deadlines, reverse topological
+        for (int i = N - 1; i >= 0; i--) {  // deadlines, reverse topological
             int u = topo[i];
             vector<int> d = members(desc, u);
             if (d.empty()) continue;
@@ -178,9 +248,12 @@ static void propagateWindows() {
                 // the k+1 descendants with the smallest deadlines need positions in (pos(u), hs[k]]
                 best = min(best, hs[k] - (int)(k + 1));
             }
-            if (best < hi[u]) { hi[u] = best; changed = true; }
+            if (best < hi[u]) {
+                hi[u] = best;
+                changed = true;
+            }
         }
-        for (int i = 0; i < N; i++) {           // release times, topological
+        for (int i = 0; i < N; i++) {  // release times, topological
             int v = topo[i];
             vector<int> a = members(anc, v);
             if (a.empty()) continue;
@@ -189,7 +262,10 @@ static void propagateWindows() {
             sort(ls.rbegin(), ls.rend());
             int best = lo[v];
             for (size_t k = 0; k < ls.size(); k++) best = max(best, ls[k] + (int)(k + 1));
-            if (best > lo[v]) { lo[v] = best; changed = true; }
+            if (best > lo[v]) {
+                lo[v] = best;
+                changed = true;
+            }
         }
         if (!changed) break;
     }
@@ -200,22 +276,29 @@ static void propagateWindows() {
 // in positions [0,start). Returns true if every remaining job meets its window.
 static bool edfFrom(const vector<char>& placed, int start, vector<int>* out = nullptr) {
     vector<int> indeg(N, 0);
-    for (int u = 0; u < N; u++) if (!placed[u]) for (int v : succ[u]) indeg[v]++;
+    for (int u = 0; u < N; u++)
+        if (!placed[u])
+            for (int v : succ[u]) indeg[v]++;
     vector<vector<int>> bucket(N + 1);
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> ready;
     auto release = [&](int v, int k) {
-        if (lo[v] <= k) ready.push({hi[v], v});
-        else bucket[lo[v]].push_back(v);
+        if (lo[v] <= k)
+            ready.push({hi[v], v});
+        else
+            bucket[lo[v]].push_back(v);
     };
-    for (int u = 0; u < N; u++) if (!placed[u] && indeg[u] == 0) release(u, start);
+    for (int u = 0; u < N; u++)
+        if (!placed[u] && indeg[u] == 0) release(u, start);
     for (int k = start; k < N; k++) {
         for (int v : bucket[k]) ready.push({hi[v], v});
         bucket[k].clear();
         if (ready.empty()) return false;
-        auto [h, v] = ready.top(); ready.pop();
+        auto [h, v] = ready.top();
+        ready.pop();
         if (h < k) return false;
         if (out) out->push_back(v);
-        for (int w : succ[v]) if (--indeg[w] == 0) release(w, k + 1);
+        for (int w : succ[v])
+            if (--indeg[w] == 0) release(w, k + 1);
     }
     return true;
 }
@@ -229,21 +312,30 @@ static vector<int> scheduleBy(const function<double(int, int)>& prio, int tries)
     int last = -1;
     for (int k = 0; k < N; k++) {
         vector<int> cand;
-        for (int v = 0; v < N; v++) if (!placed[v] && predLeft[v] == 0 && lo[v] <= k && hi[v] >= k) cand.push_back(v);
+        for (int v = 0; v < N; v++)
+            if (!placed[v] && predLeft[v] == 0 && lo[v] <= k && hi[v] >= k) cand.push_back(v);
         if (cand.empty()) return {};
         vector<pair<double, int>> sc;
         for (int v : cand) sc.push_back({prio(last, v), v});
-        sort(sc.begin(), sc.end(), [](auto& a, auto& b) { return a.first != b.first ? a.first > b.first : a.second < b.second; });
+        sort(sc.begin(), sc.end(),
+             [](auto& a, auto& b) { return a.first != b.first ? a.first > b.first : a.second < b.second; });
         int chosen = -1;
         for (int t = 0; t < (int)sc.size() && t < tries; t++) {
             int v = sc[t].second;
             placed[v] = 1;
-            if (edfFrom(placed, k + 1)) { chosen = v; break; }
+            if (edfFrom(placed, k + 1)) {
+                chosen = v;
+                break;
+            }
             placed[v] = 0;
         }
-        if (chosen < 0) {   // earliest deadline keeps a feasible state feasible
+        if (chosen < 0) {  // earliest deadline keeps a feasible state feasible
             int bestH = INT32_MAX;
-            for (int v : cand) if (hi[v] < bestH) { bestH = hi[v]; chosen = v; }
+            for (int v : cand)
+                if (hi[v] < bestH) {
+                    bestH = hi[v];
+                    chosen = v;
+                }
             placed[chosen] = 1;
         }
         order.push_back(chosen);
@@ -252,6 +344,8 @@ static vector<int> scheduleBy(const function<double(int, int)>& prio, int tries)
     }
     return order;
 }
+
+// Find a feasible order that stays close to the desired one.
 static vector<int> repairToward(const vector<int>& desired, int tries) {
     vector<int> rank(N);
     for (int k = 0; k < N; k++) rank[desired[k]] = k;
@@ -260,40 +354,83 @@ static vector<int> repairToward(const vector<int>& desired, int tries) {
 
 // ---------------------------------------------------------------- edge weights for seeds
 static double QG_EST = 1.0;
-static inline double wEdge(int a, int b) { return sv(a, b) - 0.002 * QG_EST * rv(a, b); }
-static double smithRatio(int v) { return O[v] == 0 ? 1e18 : (double)PIN[v] / (double)O[v]; }
+
+// Estimated score value of placing b directly after a.
+static inline double wEdge(int a, int b) {
+    return sv(a, b) - 0.002 * QG_EST * rv(a, b);
+}
+
+// Input price per output token. Agents with a high ratio are cheaper to run early.
+static double smithRatio(int v) {
+    return O[v] == 0 ? 1e18 : (double)PIN[v] / (double)O[v];
+}
 
 // ---------------------------------------------------------------- Sidney decomposition
 struct Dinic {
-    struct E { int to; double cap; int rev; };
-    vector<vector<E>> g; vector<int> lvl, it;
+    struct E {
+        int to;
+        double cap;
+        int rev;
+    };
+
+    vector<vector<E>> g;
+    vector<int> lvl, it;
+
     explicit Dinic(int n) : g(n), lvl(n), it(n) {}
-    void add(int a, int b, double c) { g[a].push_back({b, c, (int)g[b].size()}); g[b].push_back({a, 0, (int)g[a].size() - 1}); }
+
+    void add(int a, int b, double c) {
+        g[a].push_back({b, c, (int)g[b].size()});
+        g[b].push_back({a, 0, (int)g[a].size() - 1});
+    }
+
     bool bfs(int s, int t) {
-        fill(lvl.begin(), lvl.end(), -1); lvl[s] = 0;
+        fill(lvl.begin(), lvl.end(), -1);
+        lvl[s] = 0;
         vector<int> q{s};
-        for (size_t i = 0; i < q.size(); i++) for (auto& e : g[q[i]]) if (e.cap > 1e-12 && lvl[e.to] < 0) { lvl[e.to] = lvl[q[i]] + 1; q.push_back(e.to); }
+        for (size_t i = 0; i < q.size(); i++)
+            for (auto& e : g[q[i]])
+                if (e.cap > 1e-12 && lvl[e.to] < 0) {
+                    lvl[e.to] = lvl[q[i]] + 1;
+                    q.push_back(e.to);
+                }
         return lvl[t] >= 0;
     }
+
     double dfs(int v, int t, double f) {
         if (v == t) return f;
         for (int& i = it[v]; i < (int)g[v].size(); i++) {
             E& e = g[v][i];
             if (e.cap > 1e-12 && lvl[e.to] == lvl[v] + 1) {
                 double d = dfs(e.to, t, min(f, e.cap));
-                if (d > 1e-12) { e.cap -= d; g[e.to][e.rev].cap += d; return d; }
+                if (d > 1e-12) {
+                    e.cap -= d;
+                    g[e.to][e.rev].cap += d;
+                    return d;
+                }
             }
         }
         return 0;
     }
+
     double flow(int s, int t) {
         double f = 0;
-        while (bfs(s, t)) { fill(it.begin(), it.end(), 0); while (double d = dfs(s, t, 1e300)) f += d; }
+        while (bfs(s, t)) {
+            fill(it.begin(), it.end(), 0);
+            while (double d = dfs(s, t, 1e300)) f += d;
+        }
         return f;
     }
+
     vector<char> sourceSide(int s) {
-        vector<char> seen(g.size(), 0); vector<int> q{s}; seen[s] = 1;
-        for (size_t i = 0; i < q.size(); i++) for (auto& e : g[q[i]]) if (e.cap > 1e-12 && !seen[e.to]) { seen[e.to] = 1; q.push_back(e.to); }
+        vector<char> seen(g.size(), 0);
+        vector<int> q{s};
+        seen[s] = 1;
+        for (size_t i = 0; i < q.size(); i++)
+            for (auto& e : g[q[i]])
+                if (e.cap > 1e-12 && !seen[e.to]) {
+                    seen[e.to] = 1;
+                    q.push_back(e.to);
+                }
         return seen;
     }
 };
@@ -301,17 +438,25 @@ struct Dinic {
 // Smith list order restricted to `inSet`, respecting precedence inside it.
 static vector<int> smithWithin(const vector<char>& inSet) {
     vector<int> left(N, 0);
-    for (int v = 0; v < N; v++) if (inSet[v]) for (int u : pred[v]) if (inSet[u]) left[v]++;
+    for (int v = 0; v < N; v++)
+        if (inSet[v])
+            for (int u : pred[v])
+                if (inSet[u]) left[v]++;
     priority_queue<pair<double, int>> pq;
-    for (int v = 0; v < N; v++) if (inSet[v] && !left[v]) pq.push({smithRatio(v), -v});
+    for (int v = 0; v < N; v++)
+        if (inSet[v] && !left[v]) pq.push({smithRatio(v), -v});
     vector<int> out;
     while (!pq.empty()) {
-        int v = -pq.top().second; pq.pop(); out.push_back(v);
-        for (int w : succ[v]) if (inSet[w] && --left[w] == 0) pq.push({smithRatio(w), -w});
+        int v = -pq.top().second;
+        pq.pop();
+        out.push_back(v);
+        for (int w : succ[v])
+            if (inSet[w] && --left[w] == 0) pq.push({smithRatio(w), -w});
     }
     return out;
 }
 
+// Low-cost seed order: repeatedly split off the best-ratio group with a minimum cut.
 static vector<int> sidneyOrder(double deadline) {
     vector<char> rem(N, 1);
     int remCount = N;
@@ -319,44 +464,80 @@ static vector<int> sidneyOrder(double deadline) {
     while (remCount > 0 && elapsed() < deadline) {
         // available = no remaining predecessors
         vector<int> avail;
-        for (int v = 0; v < N; v++) if (rem[v]) {
-            bool ok = true;
-            for (int u : pred[v]) if (rem[u]) { ok = false; break; }
-            if (ok) avail.push_back(v);
-        }
+        for (int v = 0; v < N; v++)
+            if (rem[v]) {
+                bool ok = true;
+                for (int u : pred[v])
+                    if (rem[u]) {
+                        ok = false;
+                        break;
+                    }
+                if (ok) avail.push_back(v);
+            }
         int zero = -1;
-        for (int v : avail) if (O[v] == 0) { zero = v; break; }
-        if (zero >= 0) { out.push_back(zero); rem[zero] = 0; remCount--; continue; }
+        for (int v : avail)
+            if (O[v] == 0) {
+                zero = v;
+                break;
+            }
+        if (zero >= 0) {
+            out.push_back(zero);
+            rem[zero] = 0;
+            remCount--;
+            continue;
+        }
         int bestV = avail[0];
-        for (int v : avail) if (smithRatio(v) > smithRatio(bestV)) bestV = v;
-        vector<char> A(N, 0); A[bestV] = 1;
+        for (int v : avail)
+            if (smithRatio(v) > smithRatio(bestV)) bestV = v;
+        vector<char> A(N, 0);
+        A[bestV] = 1;
         double lambda = smithRatio(bestV);
         double scale = 1;
-        for (int v = 0; v < N; v++) if (rem[v]) scale += PIN[v] + lambda * O[v];
+        for (int v = 0; v < N; v++)
+            if (rem[v]) scale += PIN[v] + lambda * O[v];
         for (int iter = 0; iter < 40; iter++) {
             int s = N, t = N + 1;
             Dinic d(N + 2);
             double pos = 0;
-            for (int v = 0; v < N; v++) if (rem[v]) {
-                double w = PIN[v] - lambda * O[v];
-                if (w > 0) { d.add(s, v, w); pos += w; } else if (w < 0) d.add(v, t, -w);
-                for (int u : pred[v]) if (rem[u]) d.add(v, u, 1e300);
-            }
+            for (int v = 0; v < N; v++)
+                if (rem[v]) {
+                    double w = PIN[v] - lambda * O[v];
+                    if (w > 0) {
+                        d.add(s, v, w);
+                        pos += w;
+                    } else if (w < 0)
+                        d.add(v, t, -w);
+                    for (int u : pred[v])
+                        if (rem[u]) d.add(v, u, 1e300);
+                }
             double f = d.flow(s, t);
             if (pos - f <= 1e-9 * scale) break;
             vector<char> side = d.sourceSide(s);
-            double sp = 0, so = 0; int cnt = 0;
+            double sp = 0, so = 0;
+            int cnt = 0;
             vector<char> C(N, 0);
-            for (int v = 0; v < N; v++) if (rem[v] && side[v]) { C[v] = 1; sp += PIN[v]; so += O[v]; cnt++; }
+            for (int v = 0; v < N; v++)
+                if (rem[v] && side[v]) {
+                    C[v] = 1;
+                    sp += PIN[v];
+                    so += O[v];
+                    cnt++;
+                }
             if (!cnt || so <= 0) break;
             double nl = sp / so;
             if (nl <= lambda * (1 + 1e-12)) break;
-            lambda = nl; A = C;
+            lambda = nl;
+            A = C;
         }
         vector<int> part = smithWithin(A);
-        for (int v : part) { out.push_back(v); rem[v] = 0; remCount--; }
+        for (int v : part) {
+            out.push_back(v);
+            rem[v] = 0;
+            remCount--;
+        }
     }
-    if (remCount > 0) for (int v : smithWithin(rem)) out.push_back(v);
+    if (remCount > 0)
+        for (int v : smithWithin(rem)) out.push_back(v);
     return out;
 }
 
@@ -371,16 +552,21 @@ static vector<int> cycleCoverPath(double& coverBound) {
     vector<vector<char>> isAnc(N, vector<char>(N, 0));
     for (int i = 0; i < N; i++) {
         int v = topo[i];
-        for (int u : pred[v]) { isAnc[v][u] = 1; for (int x = 0; x < N; x++) if (isAnc[u][x]) isAnc[v][x] = 1; }
+        for (int u : pred[v]) {
+            isAnc[v][u] = 1;
+            for (int x = 0; x < N; x++)
+                if (isAnc[u][x]) isAnc[v][x] = 1;
+        }
     }
-    for (int a = 0; a < N; a++) for (int b = 0; b < N; b++) {
-        if (a == b || isAnc[a][b]) continue;
-        if (max(lo[a], lo[b] - 1) > min(hi[a], hi[b] - 1)) continue;
-        w[(size_t)a * n + b] = wEdge(a, b);
-    }
+    for (int a = 0; a < N; a++)
+        for (int b = 0; b < N; b++) {
+            if (a == b || isAnc[a][b]) continue;
+            if (max(lo[a], lo[b] - 1) > min(hi[a], hi[b] - 1)) continue;
+            w[(size_t)a * n + b] = wEdge(a, b);
+        }
     for (int v = 0; v < N; v++) {
-        if (lo[v] == 0) w[(size_t)N * n + v] = 0;          // dummy -> v : v is first
-        if (hi[v] == N - 1) w[(size_t)v * n + N] = 0;      // v -> dummy : v is last
+        if (lo[v] == 0) w[(size_t)N * n + v] = 0;      // dummy -> v : v is first
+        if (hi[v] == N - 1) w[(size_t)v * n + N] = 0;  // v -> dummy : v is last
     }
     // Hungarian (minimisation of -w), 1-indexed, O(n^3)
     const double INF = 1e18;
@@ -388,20 +574,40 @@ static vector<int> cycleCoverPath(double& coverBound) {
     vector<int> p(n + 1, 0), way(n + 1, 0);
     vector<char> used(n + 1);
     for (int i = 1; i <= n; i++) {
-        p[0] = i; int j0 = 0;
-        fill(minv.begin(), minv.end(), INF); fill(used.begin(), used.end(), 0);
+        p[0] = i;
+        int j0 = 0;
+        fill(minv.begin(), minv.end(), INF);
+        fill(used.begin(), used.end(), 0);
         do {
-            used[j0] = 1; int i0 = p[j0], j1 = 0; double delta = INF;
+            used[j0] = 1;
+            int i0 = p[j0], j1 = 0;
+            double delta = INF;
             const double* row = &w[(size_t)(i0 - 1) * n];
-            for (int j = 1; j <= n; j++) if (!used[j]) {
-                double cur = -row[j - 1] - u[i0] - v[j];
-                if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
-                if (minv[j] < delta) { delta = minv[j]; j1 = j; }
-            }
-            for (int j = 0; j <= n; j++) if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+            for (int j = 1; j <= n; j++)
+                if (!used[j]) {
+                    double cur = -row[j - 1] - u[i0] - v[j];
+                    if (cur < minv[j]) {
+                        minv[j] = cur;
+                        way[j] = j0;
+                    }
+                    if (minv[j] < delta) {
+                        delta = minv[j];
+                        j1 = j;
+                    }
+                }
+            for (int j = 0; j <= n; j++)
+                if (used[j]) {
+                    u[p[j]] += delta;
+                    v[j] -= delta;
+                } else
+                    minv[j] -= delta;
             j0 = j1;
         } while (p[j0] != 0);
-        do { int j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+        do {
+            int j1 = way[j0];
+            p[j0] = p[j1];
+            j0 = j1;
+        } while (j0);
     }
     vector<int> nxt(n);
     for (int j = 1; j <= n; j++) nxt[p[j] - 1] = j - 1;
@@ -410,19 +616,35 @@ static vector<int> cycleCoverPath(double& coverBound) {
     // joint cycle opening: repeatedly apply the best 2-exchange that merges two cycles
     vector<int> cyc(n, -1);
     auto label = [&]() {
-        fill(cyc.begin(), cyc.end(), -1); int c = 0;
-        for (int s = 0; s < n; s++) if (cyc[s] < 0) { int x = s; while (cyc[x] < 0) { cyc[x] = c; x = nxt[x]; } c++; }
+        fill(cyc.begin(), cyc.end(), -1);
+        int c = 0;
+        for (int s = 0; s < n; s++)
+            if (cyc[s] < 0) {
+                int x = s;
+                while (cyc[x] < 0) {
+                    cyc[x] = c;
+                    x = nxt[x];
+                }
+                c++;
+            }
         return c;
     };
     int ncyc = label();
     while (ncyc > 1) {
-        double best = -INF; int ba = -1, bb = -1;
+        double best = -INF;
+        int ba = -1, bb = -1;
         for (int a = 0; a < n; a++) {
             double wa = w[(size_t)a * n + nxt[a]];
-            for (int b = a + 1; b < n; b++) if (cyc[a] != cyc[b]) {
-                double g = w[(size_t)a * n + nxt[b]] + w[(size_t)b * n + nxt[a]] - wa - w[(size_t)b * n + nxt[b]];
-                if (g > best) { best = g; ba = a; bb = b; }
-            }
+            for (int b = a + 1; b < n; b++)
+                if (cyc[a] != cyc[b]) {
+                    double g = w[(size_t)a * n + nxt[b]] + w[(size_t)b * n + nxt[a]] - wa -
+                               w[(size_t)b * n + nxt[b]];
+                    if (g > best) {
+                        best = g;
+                        ba = a;
+                        bb = b;
+                    }
+                }
         }
         swap(nxt[ba], nxt[bb]);
         ncyc = label();
@@ -435,21 +657,39 @@ static vector<int> cycleCoverPath(double& coverBound) {
 // ---------------------------------------------------------------- annealing state
 struct State {
     vector<int> p, pos;
-    vector<ll> PO, PP;   // PO[k] = sum of O over p[0..k-1]; PP likewise for p_in
-    ll cost = 0; double G = 0, E = 0;
+    vector<ll> PO, PP;  // PO[k] = sum of O over p[0..k-1]; PP likewise for p_in
+    ll cost = 0;
+    double G = 0, E = 0;
+
     void init(const vector<int>& perm) {
-        p = perm; pos.assign(N, 0); PO.assign(N + 1, 0); PP.assign(N + 1, 0);
+        p = perm;
+        pos.assign(N, 0);
+        PO.assign(N + 1, 0);
+        PP.assign(N + 1, 0);
         rebuild(0, N - 1);
-        cost = fullCost(p); fullGE(p, G, E);
+        cost = fullCost(p);
+        fullGE(p, G, E);
     }
+
     void rebuild(int a, int c) {
-        for (int k = a; k <= c; k++) { pos[p[k]] = k; PO[k + 1] = PO[k] + O[p[k]]; PP[k + 1] = PP[k] + PIN[p[k]]; }
+        for (int k = a; k <= c; k++) {
+            pos[p[k]] = k;
+            PO[k + 1] = PO[k] + O[p[k]];
+            PP[k + 1] = PP[k] + PIN[p[k]];
+        }
     }
+
     double F() const { return logq(G) - (double)cost / (double)B - 0.002 * E; }
+
     int at(int k) const { return (k < 0 || k >= N) ? -1 : p[k]; }
 };
 
-struct Move { int type, a, b, c; double dG, dE; ll dC; };
+// A candidate change to the order and its effect on cost, gain and risk.
+struct Move {
+    int type, a, b, c;
+    double dG, dE;
+    ll dC;
+};
 
 // block exchange: A = [a, b-1], Bk = [b, c]  ->  Bk then A
 static inline void deltaBlock(const State& s, Move& m) {
@@ -460,21 +700,35 @@ static inline void deltaBlock(const State& s, Move& m) {
     ll OA = s.PO[b] - s.PO[a], PA = s.PP[b] - s.PP[a], OB = s.PO[c + 1] - s.PO[b], PB = s.PP[c + 1] - s.PP[b];
     m.dC = OB * PA - OA * PB;
 }
+
+// Check position windows and precedence for a block exchange.
 static inline bool feasibleBlock(const State& s, const Move& m) {
     int a = m.a, b = m.b, c = m.c, lenA = b - a, lenB = c - b + 1;
-    for (int k = a; k < b; k++) if (k + lenB > hi[s.p[k]]) return false;
-    for (int k = b; k <= c; k++) if (k - lenA < lo[s.p[k]]) return false;
+    for (int k = a; k < b; k++)
+        if (k + lenB > hi[s.p[k]]) return false;
+    for (int k = b; k <= c; k++)
+        if (k - lenA < lo[s.p[k]]) return false;
     if (lenA <= lenB) {
-        for (int k = a; k < b; k++) for (int y : succ[s.p[k]]) { int q = s.pos[y]; if (q >= b && q <= c) return false; }
+        for (int k = a; k < b; k++)
+            for (int y : succ[s.p[k]]) {
+                int q = s.pos[y];
+                if (q >= b && q <= c) return false;
+            }
     } else {
-        for (int k = b; k <= c; k++) for (int x : pred[s.p[k]]) { int q = s.pos[x]; if (q >= a && q < b) return false; }
+        for (int k = b; k <= c; k++)
+            for (int x : pred[s.p[k]]) {
+                int q = s.pos[x];
+                if (q >= a && q < b) return false;
+            }
     }
     return true;
 }
+
 static inline void applyBlock(State& s, const Move& m) {
     rotate(s.p.begin() + m.a, s.p.begin() + m.b, s.p.begin() + m.c + 1);
     s.rebuild(m.a, m.c);
 }
+
 // swap of positions a < c with c - a >= 2
 static inline void deltaSwap(const State& s, Move& m) {
     int p1 = m.a, p2 = m.c;
@@ -484,50 +738,82 @@ static inline void deltaSwap(const State& s, Move& m) {
     ll OM = s.PO[p2] - s.PO[p1 + 1], PM = s.PP[p2] - s.PP[p1 + 1];
     m.dC = (O[y] - O[x]) * PM + O[y] * PIN[x] + OM * PIN[x] - O[x] * PIN[y] - OM * PIN[y];
 }
+
+// Check position windows and precedence for a swap.
 static inline bool feasibleSwap(const State& s, const Move& m) {
     int p1 = m.a, p2 = m.c, x = s.p[p1], y = s.p[p2];
     if (hi[x] < p2 || lo[y] > p1) return false;
-    for (int z : succ[x]) { int q = s.pos[z]; if (q > p1 && q <= p2) return false; }
-    for (int z : pred[y]) { int q = s.pos[z]; if (q >= p1 && q < p2) return false; }
+    for (int z : succ[x]) {
+        int q = s.pos[z];
+        if (q > p1 && q <= p2) return false;
+    }
+    for (int z : pred[y]) {
+        int q = s.pos[z];
+        if (q >= p1 && q < p2) return false;
+    }
     return true;
 }
+
 static inline void applySwap(State& s, const Move& m) {
     swap(s.p[m.a], s.p[m.c]);
     s.rebuild(m.a, m.c);
 }
 
 static bool BLOCK_MOVES = true;
+
 static int pickDist(RNG& rng) {
     if (N <= 1) return 1;
     if (rng.uni() < 0.8) return 1 + rng.range(min(N - 1, 12));
     return 1 + rng.range(N - 1);
 }
+
+// Draw a random candidate move.
 static bool propose(const State& s, RNG& rng, Move& m) {
     if (BLOCK_MOVES && N >= 3 && rng.uni() < 0.25) {
         int p1 = rng.range(N), d = 1 + pickDist(rng), p2 = p1 + d;
         if (p2 >= N) return false;
-        m.type = 1; m.a = p1; m.c = p2; m.b = -1;
+        m.type = 1;
+        m.a = p1;
+        m.c = p2;
+        m.b = -1;
         deltaSwap(s, m);
         return true;
     }
     int len = 1;
-    if (BLOCK_MOVES) { double r = rng.uni(); len = r < 0.55 ? 1 : r < 0.8 ? 2 : r < 0.92 ? 3 : 4 + rng.range(5); }
+    if (BLOCK_MOVES) {
+        double r = rng.uni();
+        len = r < 0.55 ? 1 : r < 0.8 ? 2 : r < 0.92 ? 3 : 4 + rng.range(5);
+    }
     int d = pickDist(rng), i = rng.range(N);
     m.type = 0;
-    if (rng.uni() < 0.5) {   // move block [i, i+len-1] forward past d elements
-        m.a = i; m.b = i + len; m.c = m.b + d - 1;
-    } else {                 // move block [i, i+len-1] backward past d elements
-        m.b = i; m.c = i + len - 1; m.a = i - d;
+    if (rng.uni() < 0.5) {  // move block [i, i+len-1] forward past d elements
+        m.a = i;
+        m.b = i + len;
+        m.c = m.b + d - 1;
+    } else {  // move block [i, i+len-1] backward past d elements
+        m.b = i;
+        m.c = i + len - 1;
+        m.a = i - d;
     }
     if (m.a < 0 || m.b <= m.a || m.c < m.b || m.c >= N) return false;
     deltaBlock(s, m);
     return true;
 }
-static inline bool feasibleMove(const State& s, const Move& m) { return m.type == 0 ? feasibleBlock(s, m) : feasibleSwap(s, m); }
-static inline void applyMove(State& s, const Move& m) {
-    if (m.type == 0) applyBlock(s, m); else applySwap(s, m);
-    s.cost += m.dC; s.G += m.dG; s.E += m.dE;
+
+static inline bool feasibleMove(const State& s, const Move& m) {
+    return m.type == 0 ? feasibleBlock(s, m) : feasibleSwap(s, m);
 }
+
+static inline void applyMove(State& s, const Move& m) {
+    if (m.type == 0)
+        applyBlock(s, m);
+    else
+        applySwap(s, m);
+    s.cost += m.dC;
+    s.G += m.dG;
+    s.E += m.dE;
+}
+
 // change in the objective; phase 0 = minimise cost only (budget repair), phase 1 = full score
 static inline double deltaF(const State& s, const Move& m, int phase) {
     if (phase == 0) return -(double)m.dC / (double)B;
@@ -538,22 +824,31 @@ static inline double deltaF(const State& s, const Move& m, int phase) {
 
 // Estimate a starting temperature from the typical size of worsening moves.
 static double estimateT0(const State& s, RNG& rng, int phase) {
-    double sum = 0; int cnt = 0;
+    double sum = 0;
+    int cnt = 0;
     for (int it = 0; it < 4000 && cnt < 600; it++) {
         Move m;
         if (!propose(s, rng, m)) continue;
         double d = deltaF(s, m, phase);
-        if (d < 0 && isfinite(d)) { sum += -d; cnt++; }
+        if (d < 0 && isfinite(d)) {
+            sum += -d;
+            cnt++;
+        }
     }
     return cnt ? (sum / cnt) / 0.9 : 1e-6;
 }
 
 static State BEST;
 static double BEST_F = -numeric_limits<double>::infinity();
+
+// Record the order if it is within budget and beats the best so far.
 static void offerBest(const State& s) {
     if (s.cost > B) return;
     double f = s.F();
-    if (f > BEST_F) { BEST_F = f; BEST = s; }
+    if (f > BEST_F) {
+        BEST_F = f;
+        BEST = s;
+    }
 }
 
 // Budget repair: anneal on cost alone until Cost <= B.
@@ -576,6 +871,7 @@ static void budgetPhase(State& s, RNG& rng, double deadline) {
     }
 }
 
+// Main simulated annealing search.
 static void anneal(State& s, RNG& rng, double deadline) {
     double T0 = estimateT0(s, rng, 1), Tend = T0 * 1e-4, T = T0;
     double start = elapsed();
@@ -626,7 +922,10 @@ static void temper(const State& s0, RNG& rng, double deadline) {
         }
         for (int k = (sweeps & 1); k + 1 < K; k += 2) {
             double a = (1.0 / Tk[k] - 1.0 / Tk[k + 1]) * (rep[k + 1].F() - rep[k].F());
-            if (a >= 0 || rng.uni() < exp(a)) { swap(rep[k], rep[k + 1]); swapsAcc++; }
+            if (a >= 0 || rng.uni() < exp(a)) {
+                swap(rep[k], rep[k + 1]);
+                swapsAcc++;
+            }
         }
         sweeps++;
     }
@@ -655,13 +954,24 @@ static void polish(State& s, double deadline) {
             for (int len = 1; len <= 3; len++) {
                 for (int dir = 0; dir < 2; dir++) {
                     for (int d = 1; d < N; d++) {
-                        Move m; m.type = 0;
-                        if (dir == 0) { m.a = a; m.b = a + len; m.c = m.b + d - 1; }
-                        else { m.b = a; m.c = a + len - 1; m.a = a - d; }
+                        Move m;
+                        m.type = 0;
+                        if (dir == 0) {
+                            m.a = a;
+                            m.b = a + len;
+                            m.c = m.b + d - 1;
+                        } else {
+                            m.b = a;
+                            m.c = a + len - 1;
+                            m.a = a - d;
+                        }
                         if (m.a < 0 || m.c >= N || m.b > m.c) break;
                         deltaBlock(s, m);
                         double df = deltaF(s, m, 1);
-                        if (df > 1e-12 && feasibleMove(s, m)) { applyMove(s, m); improved = true; }
+                        if (df > 1e-12 && feasibleMove(s, m)) {
+                            applyMove(s, m);
+                            improved = true;
+                        }
                     }
                 }
             }
@@ -678,67 +988,119 @@ int main() {
     BLOCK_MOVES = atoi(envs("ROUTE_BLOCK", "1")) != 0;
     VERBOSE = atoi(envs("ROUTE_VERBOSE", "0")) != 0;
     RNG rng(strtoull(envs("ROUTE_RNG", "12345"), nullptr, 10) * 2654435761ULL + 1);
-
     readAll();
-    N = (int)readInt(); L0 = readInt(); B = readInt();
-    Qv.resize(N); O.resize(N); PIN.resize(N); POUT.resize(N);
+    N = (int)readInt();
+    L0 = readInt();
+    B = readInt();
+    Qv.resize(N);
+    O.resize(N);
+    PIN.resize(N);
+    POUT.resize(N);
     Qsum = 0;
-    for (int i = 0; i < N; i++) { Qv[i] = readReal(); O[i] = readInt(); PIN[i] = readInt(); POUT[i] = readInt(); Qsum += Qv[i]; }
-    S.resize((size_t)N * N); R.resize((size_t)N * N);
+    for (int i = 0; i < N; i++) {
+        Qv[i] = readReal();
+        O[i] = readInt();
+        PIN[i] = readInt();
+        POUT[i] = readInt();
+        Qsum += Qv[i];
+    }
+    S.resize((size_t)N * N);
+    R.resize((size_t)N * N);
     for (size_t i = 0; i < (size_t)N * N; i++) S[i] = readReal();
     for (size_t i = 0; i < (size_t)N * N; i++) R[i] = readReal();
     int M = (int)readInt();
-    succ.assign(N, {}); pred.assign(N, {});
-    for (int e = 0; e < M; e++) { int u = (int)readInt() - 1, v = (int)readInt() - 1; succ[u].push_back(v); pred[v].push_back(u); }
-    lo.resize(N); hi.resize(N);
-    for (int i = 0; i < N; i++) { lo[i] = (int)readInt() - 1; hi[i] = (int)readInt() - 1; }
+    succ.assign(N, {});
+    pred.assign(N, {});
+    for (int e = 0; e < M; e++) {
+        int u = (int)readInt() - 1, v = (int)readInt() - 1;
+        succ[u].push_back(v);
+        pred[v].push_back(u);
+    }
+    lo.resize(N);
+    hi.resize(N);
+    for (int i = 0; i < N; i++) {
+        lo[i] = (int)readInt() - 1;
+        hi[i] = (int)readInt() - 1;
+    }
     U = Qsum + 100.0 * (N - 1);
-
     propagateWindows();
-
     // ---- seeds
     double maxRowS = 0;
-    for (int a = 0; a < N; a++) { double m = 0; for (int b = 0; b < N; b++) m = max(m, sv(a, b)); maxRowS += m; }
+    for (int a = 0; a < N; a++) {
+        double m = 0;
+        for (int b = 0; b < N; b++) m = max(m, sv(a, b));
+        maxRowS += m;
+    }
     QG_EST = max(1.0, Qsum + 0.7 * maxRowS);
-
     vector<pair<string, vector<int>>> seeds;
     auto want = [&](const string& name) { return seedMode == "all" || seedMode == name; };
     const int TRIES = 4;
     vector<int> edf = scheduleBy([](int, int v) { return smithRatio(v); }, TRIES);
-    if (edf.empty() || !validOrder(edf)) {   // plain EDF as a last resort
-        vector<char> none(N, 0); edf.clear(); edfFrom(none, 0, &edf);
+    if (edf.empty() || !validOrder(edf)) {  // plain EDF as a last resort
+        vector<char> none(N, 0);
+        edf.clear();
+        edfFrom(none, 0, &edf);
     }
     seeds.push_back({"edf", edf});
-    if (want("sidney") && N > 1) seeds.push_back({"sidney", repairToward(sidneyOrder(min(TL * 0.15, elapsed() + 0.6)), TRIES)});
-    if (want("nn") && N > 1) seeds.push_back({"nn", scheduleBy([](int last, int v) { return last < 0 ? 1e-9 * smithRatio(v) : wEdge(last, v); }, TRIES)});
+    if (want("sidney") && N > 1)
+        seeds.push_back({"sidney", repairToward(sidneyOrder(min(TL * 0.15, elapsed() + 0.6)), TRIES)});
+    if (want("nn") && N > 1)
+        seeds.push_back(
+            {"nn",
+             scheduleBy([](int last, int v) { return last < 0 ? 1e-9 * smithRatio(v) : wEdge(last, v); },
+                        TRIES)});
     double coverBound = 0;
-    if (want("cc") && N > 1 && N <= 600) seeds.push_back({"cc", repairToward(cycleCoverPath(coverBound), TRIES)});
-
-    State cur; bool have = false; string chosen;
-    double bestSeedF = -numeric_limits<double>::infinity(); ll bestSeedCost = numeric_limits<ll>::max();
+    if (want("cc") && N > 1 && N <= 600)
+        seeds.push_back({"cc", repairToward(cycleCoverPath(coverBound), TRIES)});
+    State cur;
+    bool have = false;
+    string chosen;
+    double bestSeedF = -numeric_limits<double>::infinity();
+    ll bestSeedCost = numeric_limits<ll>::max();
     for (auto& [name, p] : seeds) {
         if (seedMode != "all" && name != seedMode) continue;
-        if (!validOrder(p)) { if (VERBOSE) fprintf(stderr, "seed %s invalid\n", name.c_str()); continue; }
-        ll c = fullCost(p); double f = scoreF(p);
+        if (!validOrder(p)) {
+            if (VERBOSE) fprintf(stderr, "seed %s invalid\n", name.c_str());
+            continue;
+        }
+        ll c = fullCost(p);
+        double f = scoreF(p);
         if (VERBOSE) fprintf(stderr, "seed %-7s F=%.6f cost/B=%.4f\n", name.c_str(), f, (double)c / B);
-        bool better = !have || (c <= B && (bestSeedCost > B || f > bestSeedF)) || (c > B && bestSeedCost > B && c < bestSeedCost);
-        if (better) { cur.init(p); have = true; chosen = name; bestSeedF = f; bestSeedCost = c; }
+        bool better = !have || (c <= B && (bestSeedCost > B || f > bestSeedF)) ||
+                      (c > B && bestSeedCost > B && c < bestSeedCost);
+        if (better) {
+            cur.init(p);
+            have = true;
+            chosen = name;
+            bestSeedF = f;
+            bestSeedCost = c;
+        }
     }
-    if (!have) { cur.init(edf); chosen = "edf"; }
-    if (VERBOSE) fprintf(stderr, "chosen seed %s; cycle-cover bound (x1/QG) %.3f\n", chosen.c_str(), coverBound);
-
+    if (!have) {
+        cur.init(edf);
+        chosen = "edf";
+    }
+    if (VERBOSE)
+        fprintf(stderr, "chosen seed %s; cycle-cover bound (x1/QG) %.3f\n", chosen.c_str(), coverBound);
     if (N >= 2) {
         if (cur.cost > B) budgetPhase(cur, rng, TL * 0.5);
         offerBest(cur);
-        if (mode == "anneal") anneal(cur, rng, TL * 0.93);
-        else if (mode == "temper") temper(cur, rng, TL * 0.93);
+        if (mode == "anneal")
+            anneal(cur, rng, TL * 0.93);
+        else if (mode == "temper")
+            temper(cur, rng, TL * 0.93);
         State s = BEST.p.empty() ? cur : BEST;
         polish(s, TL);
     }
     const vector<int>& out = BEST.p.empty() ? cur.p : BEST.p;
     string buf;
-    for (int k = 0; k < N; k++) { buf += to_string(out[k] + 1); buf += k + 1 < N ? ' ' : '\n'; }
+    for (int k = 0; k < N; k++) {
+        buf += to_string(out[k] + 1);
+        buf += k + 1 < N ? ' ' : '\n';
+    }
     fputs(buf.c_str(), stdout);
-    if (VERBOSE) fprintf(stderr, "final F=%.6f points~%.6f time=%.2f\n", BEST_F, 100.0 * exp(BEST_F) * (U > 0 ? 1.0 / U : 1.0), elapsed());
+    if (VERBOSE)
+        fprintf(stderr, "final F=%.6f points~%.6f time=%.2f\n", BEST_F,
+                100.0 * exp(BEST_F) * (U > 0 ? 1.0 / U : 1.0), elapsed());
     return 0;
 }

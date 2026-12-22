@@ -1,0 +1,19 @@
+tightwin_s00_N497.in: pool of 3, best 35.4967 points, others 35.4967 35.4951 35.4951; link unit 0.001536 = 0.0545 points
+reference value in link units 293.271; pool linear minus true: -0.000 0.077 0.077
+   raw link value         mean rank  3.85 | in top 1:29.2% 2:50.0% 3:63.7% 5:77.8% 8:90.3% 12:95.8% 16:98.4% 24:99.6%
+   path marginal          mean rank  2.35 | in top 1:51.6% 2:73.0% 3:82.9% 5:90.7% 8:97.2% 12:99.0% 16:99.8% 24:100.0%
+   arcs per agent with marginal >.1 2.7  >.01 13.4  >.001 29.4
+beta 5: 31 steps, 33 evals, smooth +94.176 hard +26.690 sum|visits-1| 0.93  0.3s
+   path marginal          mean rank  2.11 | in top 1:58.5% 2:78.0% 3:86.1% 5:93.1% 8:97.2% 12:99.8% 16:100.0% 24:100.0%
+   arcs per agent with marginal >.1 2.7  >.01 7.6  >.001 13.8
+beta 10: 21 steps, 56 evals, smooth +33.039 hard +16.003 sum|visits-1| 0.92  0.5s
+   path marginal          mean rank  2.02 | in top 1:60.9% 2:78.6% 3:86.1% 5:93.5% 8:98.0% 12:99.6% 16:100.0% 24:100.0%
+   arcs per agent with marginal >.1 2.6  >.01 4.9  >.001 7.3
+beta 20: 37 steps, 95 evals, smooth +17.422 hard +12.453 sum|visits-1| 0.96  0.8s
+   path marginal          mean rank  2.04 | in top 1:60.7% 2:78.8% 3:86.1% 5:93.3% 8:97.8% 12:99.4% 16:100.0% 24:100.0%
+   arcs per agent with marginal >.1 2.5  >.01 3.9  >.001 4.9
+beta 40: 135 steps, 236 evals, smooth +12.985 hard +11.202 sum|visits-1| 0.90  2.1s
+   path marginal          mean rank  2.06 | in top 1:60.7% 2:78.2% 3:86.1% 5:93.5% 8:97.8% 12:99.2% 16:100.0% 24:100.0%
+   arcs per agent with marginal >.1 2.4  >.01 3.5  >.001 4.0
+beta 80: 73 steps, 312 evals, smooth +11.450 hard +10.729 sum|visits-1| 0.97  2.8s
+bound: 10.729 link units above the best route = 0.5852 points; relaxed path misses 106 agents

@@ -9,4 +9,4 @@ s=(d/'phase6.cpp').read_text().replace(' while(true){\n  double f=(elapsed()-sta
   if(quench>0&&f>1-quench)temperature*=max(.13,(1-f)/quench);''')
 s=s.replace('  if(!shift){menu.update(++idx);if(idx==n)idx=0;}','  if(!shift){menu.update(++idx);if(idx==n)idx=0;}')
 (d/'phase7.cpp').write_text(s)
-Path('research/sources/solver_relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)

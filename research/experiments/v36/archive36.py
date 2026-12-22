@@ -4,9 +4,9 @@ from pathlib import Path
 exp=Path(__file__).resolve().parent;D=Path(os.environ['D'])
 root=exp.parents[2];target=root/'research/evidence/v36_evidence.zip'
 def collect(files):
- for pat in '''v20.cpp versions/v20.cpp versions/v27b.cpp versions/v36.cpp
- research/sources/solver_v27b.cpp research/sources/solver_v36.cpp scorer/local_scorer.cpp
- research/results/official_results.csv research/results/v36_analysis.md research/results/v36_default_time.csv research/results/v36_official.csv research/results/v35b_official.csv
+ for pat in '''v20.cpp versions/compact/v20.cpp versions/compact/v27b.cpp versions/compact/v36.cpp
+ research/sources/former_names/solver_v27b.cpp research/sources/former_names/solver_v36.cpp scorer/local_scorer.cpp
+ research/results/official_results.csv research/results/analyses/v36_analysis.md research/results/scorecards/v36_default_time.csv research/results/scorecards/v36_official.csv research/results/scorecards/v35b_official.csv
  research/experiments/research_v20/bench_shadow_holdout/*.in research/experiments/calib/gen_param.py
  research/experiments/research_shadow/picks2.json research/experiments/research_shadow/targets.json
  research/experiments/v35/confirm_b.csv research/experiments/v35/margin.csv

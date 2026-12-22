@@ -6,8 +6,8 @@ files={}
 def add(p):
  assert p.is_file(),p
  files[str(p.relative_to(root))]=p
-for pat in '''versions/v20.cpp versions/v27b.cpp scorer/local_scorer.cpp
-research/sources/solver_v27b.cpp research/results/v33_analysis.md
+for pat in '''versions/compact/v20.cpp versions/compact/v27b.cpp scorer/local_scorer.cpp
+research/sources/former_names/solver_v27b.cpp research/results/analyses/v33_analysis.md
 research/tests/ex/*.in research/experiments/research_v20/bench_shadow_holdout/*.in
 research/experiments/research_v20/improvement_holdout_inputs/dr/dr_0[12].in
 research/experiments/calib/gen_param.py
@@ -16,7 +16,7 @@ research/experiments/v27/shift.py research/experiments/v27/axes.py research/expe
  paths=list(root.glob(pat));assert paths,pat
  for p in paths:add(p)
 for tag in ('v33','v33b','v33c'):
- add(root/'versions'/(tag+'.cpp'));add(root/'research/sources'/('solver_'+tag+'.cpp'))
+ add(root/'versions/compact'/(tag+'.cpp'));add(root/'research/sources/former_names'/('solver_'+tag+'.cpp'))
  add(root/'research/results'/(tag+'_default_time.csv'))
 for t in ['prec','plant','cost','rand','risk']:
  for n in ['010','060','500']:add(root/f'research/tests/tests/{t}_{n}.in')

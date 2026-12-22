@@ -23,7 +23,7 @@ for v in ('v20','v22'):
  d=[float(z[i]-a[v][i]) for i in I];q=[st.mean(scores['v23'][i])-st.mean(scores[v][i])for i in I]
  print(v,sum(z.values())-sum(a[v].values()),[sum(t>0 for t in d),sum(t<0 for t in d)],'raw corr mae flat',*[round(s,4)for s in (sum(q),st.correlation(q,d),st.mean(abs(j-k)for j,k in zip(d,q)),st.mean(map(abs,d)))])
  print('loss win',sorted((round(t,4),i)for i,t in zip(I,d))[:4],sorted((round(t,4),i)for i,t in zip(I,d))[-4:])
-with open('../../results/v23_official.csv','w')as f:
+with open('../../results/scorecards/v23_official.csv','w')as f:
  w=csv.writer(f); w.writerow(['test','ms','MiB','v20','v22','v23','vs_v20','vs_v22','model_vs_v20','error','best_recorded'])
  for i,t in zip(I,x):
   d=st.mean(scores['v23'][i])-st.mean(scores['v20'][i])

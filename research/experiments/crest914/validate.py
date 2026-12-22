@@ -7,7 +7,7 @@ d=Path(__file__).resolve().parent
 def verify(n):
  b=Path('bin/crest914')/n
  s=str(b)+'-san'
- sp.run(['clang++','-O1','-std=c++23','-fsanitize=address,undefined','-fno-sanitize-recover=all','research/sources/solver_'+n+'.cpp','-o',s],check=True)
+ sp.run(['clang++','-O1','-std=c++23','-fsanitize=address,undefined','-fno-sanitize-recover=all','research/sources/former_names/solver_'+n+'.cpp','-o',s],check=True)
  inputs=sorted(Path('research/tests/ex').glob('*.in'))+sorted(Path('research/tests/tests').glob('*500.in'))+sorted(p for p in Path('bin/stride/crest914_100').glob('*s00*.in') if int(p.stem[1:3]) in [1,2,5,6,10,15,20,23,24])
  with TemporaryDirectory() as t:
   out=Path(t)/'out'

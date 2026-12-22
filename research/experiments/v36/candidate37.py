@@ -25,7 +25,7 @@ def assemble(name,verify=False):
     record=dict(arm=name,bytes=len(packed.encode()),lines=packed.count('\n'),
         crlf=len(packed.encode())+packed.count('\n'),sha256=sha(submit),
         readable_sha256=sha(readable),parent='v36d',
-        parent_sha256=sha(ROOT/'versions/v36d.cpp'),parent_source=sha(ROOT/'research/sources/solver_v36d.cpp'))
+        parent_sha256=sha(ROOT/'versions/compact/v36d.cpp'),parent_source=sha(ROOT/'research/sources/former_names/solver_v36d.cpp'))
     assert record['crlf']<=65536
     immutable(E/'records'/(name+'.json'),json.dumps(record,indent=2,sort_keys=True)+'\n',verify)
     print(name,record['crlf'],record['sha256'])
@@ -41,20 +41,20 @@ def publish(name,version,tags,verify):
         plan,results=read_panel(tag)
         hm={a['name']:a['source_sha']for a in plan['arms']}
         assert hm[name]==info['sha256'] and hm['v36d']==info['parent_sha256']
-        assert all(hm[k]==sha(ROOT/'versions'/(k+'.cpp'))for k in ['v20','v27b'])
+        assert all(hm[k]==sha(ROOT/'versions/compact'/(k+'.cpp'))for k in ['v20','v27b'])
         track=[r for r in results if r['arm']==name]
         assert len(track)==len(plan['sources']) and all(r['status']=='OK'for r in track)
     raw=src.read_text().replace('Routing v37.','Routing '+version+'.')
     record=dict(info,version=version,panels=tags,published_source=hashlib.sha256(raw.encode()).hexdigest())
-    diff=''.join(difflib.unified_diff((ROOT/'research/sources/solver_v36d.cpp').read_text().splitlines(True),
+    diff=''.join(difflib.unified_diff((ROOT/'research/sources/former_names/solver_v36d.cpp').read_text().splitlines(True),
                      raw.splitlines(True),fromfile='solver_v36d.cpp',tofile='solver_'+version+'.cpp'))
     assert len(tags)>0
     for path,val in [
         (E/(version+'.lock.json'),json.dumps(record,indent=2,sort_keys=True)+'\n'),
         (E/(version+'_vs_v36d.diff'),diff),
-        (ROOT/'research/sources'/('solver_'+version+'.cpp'),raw),
+        (ROOT/'research/sources/former_names'/('solver_'+version+'.cpp'),raw),
         (E/'release'/(version+'.cpp'),packed.read_bytes()),
-        (ROOT/'versions'/(version+'.cpp'),packed.read_bytes())]:
+        (ROOT/'versions/compact'/(version+'.cpp'),packed.read_bytes())]:
         immutable(path,val,verify)
     print('Verified',version,info['sha256'])
 if __name__=='__main__':

@@ -1,0 +1,13 @@
+Within each profile, speed tests use the same positions, gains and initial scores.
+Synthetic comparisons use independent matched inputs, never a rule based on test ID.
+Screening data and confirmation data are disjoint unless an entry is labelled as an analysis.
+Prioritize improvements in the common paired mean over success counts. Check the mean after removing
+the two largest gains as a sensitivity analysis. Sampling error for a run with one case per family is
+25 times the standard deviation of case-level differences divided by the square root of the sample count.
+For siblings, average the differences within each family before calculating the standard error.
+The objective still includes the unmodified cost, risk and collaboration terms. The scoring analysis
+decomposes log scores, mapping changes back to points by a first order approximation around Dunlin.
+17 is the strongest screen using one to four-agent blocks. 18 uses chains based on previous routes.
+19 includes the extra recovery rule of 15 with the blocks in 17. Compare all three on balance4+5.
+Use a separate prototype, cascade, to challenge fixed-size displaced regions. Its tests require
+direct comparison of slot charges, ordered pair totals and graph feasibility with complete reconstruction.

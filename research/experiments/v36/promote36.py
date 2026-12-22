@@ -6,7 +6,7 @@ p=Path('promotions.json')
 history=json.loads(p.read_text()) if p.exists() else []
 name,a,b=sys.argv[1:]
 assert not Path("posted36g20.txt").exists(), "v36 is frozen"
-ops={Path('../../../versions/v36.cpp'):origin/(b+'.cpp'),Path('../../sources/solver_v36.cpp'):origin/(a+'.cpp'),Path('../../../bin/v36'):origin/b}
+ops={Path('../../../versions/compact/v36.cpp'):origin/(b+'.cpp'),Path('../../sources/former_names/solver_v36.cpp'):origin/(a+'.cpp'),Path('../../../bin/v36'):origin/b}
 sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
 data={str(dst):sha(src) for dst,src in ops.items()}
 for dst,src in ops.items():

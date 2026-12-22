@@ -123,14 +123,14 @@ def report():
         "",
         "## v36c test release",
         "",
-        "The [compact file](versions/v36c.cpp) uses 64,534 bytes with CRLF. The [archived source](research/experiments/v36/release/v36c.cpp) has one fewer space. The [study](research/results/v36c_analysis.md) describes the prefix search and the transition to deeper repairs. The [local runner](research/tools/cfbench/README.md) keeps controls on the same inputs.",
+        "The [compact file](versions/compact/v36c.cpp) uses 64,534 bytes with CRLF. The [archived source](research/experiments/v36/release/v36c.cpp) has one fewer space. The [study](research/results/analyses/v36c_analysis.md) describes the prefix search and the transition to deeper repairs. The [local runner](research/tools/cfbench/README.md) keeps controls on the same inputs.",
     ]
     if "v36d_g23" in data and "v36d_g20" in data:
         start=s.index("## v36c test release")
         s[start:start]=[
             "## v36d test release",
             "",
-            "The [submission](versions/v36d.cpp) optimizes two rotations around one connection. Both reports passed all 25 cases. G++20 gained .39867 over the corresponding v36c run, while G++23 lost .46222. The mean difference was −.03178 and its paired standard error was .20787. Test 23 accounted for 76% of the difference between the two v36d runs. Keep both releases as controls. See the [test report](research/results/v36d_analysis.md) and [per-case records](research/results/v36d/judge_by_case.csv).",
+            "The [submission](versions/compact/v36d.cpp) optimizes two rotations around one connection. Both reports passed all 25 cases. G++20 gained .39867 over the corresponding v36c run, while G++23 lost .46222. The mean difference was −.03178 and its paired standard error was .20787. Test 23 accounted for 76% of the difference between the two v36d runs. Keep both releases as controls. See the [test report](research/results/analyses/v36d_analysis.md) and [per-case records](research/results/v36d/judge_by_case.csv).",
             "",
         ]
     if not officials:
@@ -195,7 +195,7 @@ def report():
             + ", ".join(f"#{k} ({names[a][k] - names['v27b'][k]:+.5f})" for k in drops)
             + ".",
         ]
-    doc = RESEARCH / "results/v36c_analysis.md"
+    doc = RESEARCH / "results/analyses/v36c_analysis.md"
     doc.write_text(
         doc.read_text().split("## Official results for v36c")[0].rstrip() + "\n\n" + "\n".join(b) + "\n"
     )

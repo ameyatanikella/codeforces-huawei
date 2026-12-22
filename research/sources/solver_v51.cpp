@@ -2182,6 +2182,17 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
 // A beam over arbitrary ordered prefixes of up to 126 variable-size pieces.
 // For reverse sweeps, reverse the piece list, transpose the connections,
 // and exchange output tokens and input price in the pair bill.
+// Trajectory edge frequency over all Trellis snapshots (guides Band cuts and candidate transitions).
+static uint16_t netEdgeFreq[505][505];
+static int netEdgeDen=0;
+static void buildNetEdges(){
+ memset(netEdgeFreq,0,sizeof(netEdgeFreq));
+ netEdgeDen=max(1,net.n);
+ for(int j=0;j<net.n;j++){
+  const int16_t* row=net.p[j];
+  for(int k=0;k+1<N;k++)netEdgeFreq[row[k]][row[k+1]]++;
+ }
+}
 struct Band{
  using U64=uint64_t;
  struct Mask{
@@ -2237,7 +2248,8 @@ struct Band{
   for(int i=1;i<N;i++){
    int a=s.p[i-1],b=s.p[i];
    double ev=sv(a,b)*s.invQG-.002*rv(a,b);
-   cash[i]=(ev-grip*(res[a]+bid[b]))/unit+mix*memory0.strength(a,b);
+   double surv=netEdgeDen>1?double(netEdgeFreq[a][b])/netEdgeDen:memory0.strength(a,b);
+   cash[i]=(ev-grip*(res[a]+bid[b]))/unit+mix*surv;
    ranking[i-1]=i;
   }
   cash[0]=.5;
@@ -2328,7 +2340,8 @@ struct Band{
    for(int j=0;j<=m;j++){
     double delta=arc(d.last,job[j].from)-prior[j]+share[j?j-1:m]-share[i];value[i][j]=delta/unit;
     if(j==m||j==i||j==k)continue;
-    double z=delta-disp*unit*(.014*abs(pi[k]-pi[j])+.2*min(4,max({0,job[j].early-pi[k],pi[k]-job[j].late})));
+    int fr=rev?netEdgeFreq[job[j].from][d.last]:netEdgeFreq[d.last][job[j].from];
+    double z=delta+(fr?0.12*unit:0.0)-disp*unit*(.014*abs(pi[k]-pi[j])+.2*min(4,max({0,job[j].early-pi[k],pi[k]-job[j].late})));
     if(nn==degree&&rank[nn-1]>=z)continue;
     int t=min(nn,degree-1);
     while(t&&rank[t-1]<z)rank[t]=rank[t-1],ind[t]=ind[t-1],--t;
@@ -2434,11 +2447,16 @@ struct Band{
    if(fullCost(p)<=B&&scoreF(p)>s.F()+1.e-12)s.init(p),offerBest(s);
   }
  }
- void apply(State&s,RNG&rng,double stop){
+ int apply(State&s,RNG&rng,double stop){
+  if(net.n)buildNetEdges();
+  int imps=0;
   while(elapsed()<stop){
+   double bf=s.F();
    auto [l,r]=select(s,rng);int a=r-l;
    scan(s,rng,l,l+a,rng.range(2),stop);
+   if(s.F()>bf+1e-12){imps++;if(net.n<Trellis::M-1)copy_n(s.p.data(),N,net.p[net.n++]);}
   }
+  return imps;
  }
 };
 
@@ -2821,226 +2839,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// ===== v51 search, written from scratch =====
-// Link-targeted block annealing. Each step picks a directed link u->v
-// from short candidate lists (or a random local rotation or swap),
-// builds the block rotation that creates it, prices it in O(1) with
-// prefix sums, draws acceptance first, and only then scans windows
-// and precedence for the moved range. Windows, precedence and the
-// budget stay hard throughout.
-namespace fresh{
-static const int K=12;
-static int sc[505][K],sn[505],pc[505][K],pn[505];
-static double ex[8192];
-static void lists(double invQ){
- vector<pair<double,int>>row;
- for(int u=0;u<N;u++){
-  row.clear();
-  for(int v=0;v<N;v++)if(canBeAdj(u,v))row.push_back({-(sv(u,v)*invQ-.002*rv(u,v)),v});
-  int k=min(K,(int)row.size());
-  partial_sort(row.begin(),row.begin()+k,row.end());
-  sn[u]=k;for(int i=0;i<k;i++)sc[u][i]=row[i].second;
- }
- for(int v=0;v<N;v++){
-  row.clear();
-  for(int u=0;u<N;u++)if(canBeAdj(u,v))row.push_back({-(sv(u,v)*invQ-.002*rv(u,v)),u});
-  int k=min(K,(int)row.size());
-  partial_sort(row.begin(),row.begin()+k,row.end());
-  pn[v]=k;for(int i=0;i<k;i++)pc[v][i]=row[i].second;
- }
-}
-// Rotation that makes p[i]=u directly followed by p[j]=v, moving a
-// block of length L that starts at v (side 0) or ends at u (side 1).
-static inline bool shape(int i,int j,int L,int side,Move&m){
- m.type=0;
- if(j>i){
-  if(!side){m.a=i+1;m.b=j;m.c=min(N-1,j+L-1);}
-  else{m.a=max(0,i-L+1);m.b=i+1;m.c=j-1;}
- }else{
-  int l=min(L,i-j);
-  if(!side){m.a=j;m.b=j+l;m.c=i;}
-  else{m.a=j;m.b=i-l+1;m.c=i;}
- }
- return m.a<m.b&&m.b<=m.c;
-}
-// Window distance of agent v at slot k.
-static inline int dist(int v,int k){return max(0,max(lo[v]-k,k-hi[v]));}
-// Soft windows: per-slot violation, its prefix sums and the total.
-static int vio[512],pre[512],tot,CAP=8;
-// Successor links of recent snapshots of the walk.
-static const int R=16;static int16_t mem[R][512];static int memN=0,memAt=0;
-static void snap(const State&s){for(int k=0;k+1<N;k++)mem[memAt][s.p[k]]=int16_t(s.p[k+1]);mem[memAt][s.p[N-1]]=-1;memAt=(memAt+1)%R;memN=min(R,memN+1);}
-static void rebuildVio(const State&s,int from){
- for(int k=from;k<N;k++){vio[k]=dist(s.p[k],k);pre[k+1]=pre[k]+vio[k];}
- tot=pre[N];
-}
-static inline int moveVio(const State&s,const Move&m){
- int a=m.a,b=m.b,c=m.c,lA=b-a,lB=c-b+1,v=0;
- for(int k=a;k<b;k++){int d=dist(s.p[k],k+lB);if(d>CAP)return -1;v+=d;}
- for(int k=b;k<=c;k++){int d=dist(s.p[k],k-lA);if(d>CAP)return -1;v+=d;}
- return v;
-}
-static inline bool link(const State&s,int i,int j,int L,int side,Move&m){
- if(j==i+1||i==j)return false;
- Move x,y;
- bool f0=shape(i,j,L,side,x),f1=shape(i,j,L,side^1,y);
- if(!f0&&!f1)return false;
- if(f0&&f1){
-  // Prefer the side whose short block lands closer to its windows.
-  auto sh=[&](const Move&q,int sd){
-   int a=q.a,b=q.b,c=q.c,lA=b-a,lB=c-b+1,v=0;
-   bool rightShort=(j>i)!=(sd==1);
-   if(rightShort){for(int k=b;k<=c;k++)v+=dist(s.p[k],k-lA);}
-   else{for(int k=a;k<b;k++)v+=dist(s.p[k],k+lB);}
-   return v;
-  };
-  int v0=sh(x,side),v1=sh(y,side^1);
-  m=v1<v0?y:x;return true;
- }
- m=f0?x:y;return true;
-}
-static long CH[3];
-static inline double lv(const State&s,int x,int y){return(x<0||y<0)?0.0:sv(x,y)*s.invQG-.002*rv(x,y);}
-// Second step of a compound move. m1 is already applied; d1 and pen1 are
-// its objective and violation changes. Repair the weakest new junction.
-static bool second(State&s,RNG&rng,const Move&m1,double d1,int pen1,double coin,double lam,bool hard,int tries){
- int cuts[3]={m1.a,m1.a+(m1.c+1-m1.b),m1.c+1};
- int g=-1;double low=1e9;
- for(int k:cuts)if(k>0&&k<N){double z=lv(s,s.p[k-1],s.p[k]);if(z<low)low=z,g=k;}
- if(g<0)return false;
- int x=s.p[g-1],y=s.p[g];
- Move best;double bv=-1e18;int bp=0;
- for(int t=0;t<tries;t++){
-  uint64_t r=rng.next();
-  Move m;int L=1+__builtin_ctzll((r>>8)|(1ULL<<5));
-  if(r&1){if(!sn[x])continue;int v=sc[x][(r>>20)%sn[x]];if(v==y||!link(s,g-1,s.pos[v],L,(r>>16)&1,m))continue;}
-  else{if(!pn[y])continue;int u=pc[y][(r>>20)%pn[y]];if(u==x||!link(s,s.pos[u],g,L,(r>>16)&1,m))continue;}
-  if(m.a<=cuts[0]&&m.c>=cuts[2]-1&&m.b==cuts[1])continue;
-  deltaBlock(s,m);
-  double d2=deltaF(s,m,1);
-  if(d2==-numeric_limits<double>::infinity())continue;
-  int oldV=pre[m.c+1]-pre[m.a];
-  if(d1+d2+coin+lam*(oldV-pen1)<=bv)continue;
-  int newV=moveVio(s,m);
-  if(newV<0||(hard&&newV+pen1>oldV))continue;
-  double tot2=d1+d2-lam*(pen1+newV-oldV);
-  if(tot2>bv&&precedenceBlock(s,m)){bv=tot2;best=m;bp=newV-oldV;}
- }
- if(bv+coin<=0)return false;
- (void)bp;
- applyMove(s,best);rebuildVio(s,min(best.a,m1.a));
- return true;
-}
-static void run(State&s,RNG&rng,double deadline){
- if(N<3)return;
- lists(1.0/max(1.0,Qsum+s.G));
- for(int i=0;i<8192;i++)ex[i]=-log((i+.5)/8192.);
- const double m0=atof(envs("F_T0","0.4")),m1=atof(envs("F_T1","0.03"));
- const double l0=atof(envs("F_L0","0.02")),l1=atof(envs("F_L1","2")),hardAt=atof(envs("F_HARD",".93"));
- const int pg=atoi(envs("F_PG","40")),ph=atoi(envs("F_PH","20")),pr=atoi(envs("F_PR","25"));
- const int every=atoi(envs("F_SNAP","14"));
- memN=memAt=0;
- CAP=atoi(envs("F_CAP","8"));
- const double gate=atof(envs("F_GATE","1.0"));const int tries=atoi(envs("F_TRY","6")),useC=atoi(envs("F_CHAIN","1"));
- double start=elapsed(),span=max(1e-9,deadline-start);
- double scale=0.001+38.0*min(0.01,s.invQG);
- double T0=scale*m0,T1=scale*m1,T=T0,lam=scale*l0;
- bool hard=false;
- pre[0]=0;rebuildVio(s,0);
- offerBest(s);
- for(long it=0;;it++){
-  if((it&255)==0){
-   double t=elapsed();
-   if(t>deadline)break;
-   double f=(t-start)/span;
-   T=T0*pow(T1/T0,f);
-   lam=scale*l0*pow(l1/l0,min(1.0,f/hardAt));
-   if(!hard&&f>=hardAt){
-    hard=true;
-    if(tot){
-     // Close the windows: schedule toward the current walk, keep it if legal.
-     auto q=repairToward(s.p);
-     if(validOrder(q)&&fullCost(q)<=B){s.init(q);offerBest(s);}
-     if(!BEST.p.empty()&&BEST_F>s.F())s=BEST;
-     rebuildVio(s,0);
-    }
-   }
-   if((it&((1<<20)-1))==0)lists(1.0/max(1.0,Qsum+s.G));
-   if((it&((1L<<every)-1))==0)snap(s);
-  }
-  uint64_t r=rng.next();
-  int kind=int(r%100);
-  Move m;
-  if(kind<pg){
-   int L=1+__builtin_ctzll((r>>8)|(1ULL<<6));
-   int side=(r>>16)&1;
-   if((r>>17)&1){
-    int u=int(((r>>32)*(uint64_t)N)>>32);
-    if(!sn[u])continue;
-    int v=sc[u][(r>>20)%sn[u]];
-    if(!link(s,s.pos[u],s.pos[v],L,side,m))continue;
-   }else{
-    int v=int(((r>>32)*(uint64_t)N)>>32);
-    if(!pn[v])continue;
-    int u=pc[v][(r>>20)%pn[v]];
-    if(!link(s,s.pos[u],s.pos[v],L,side,m))continue;
-   }
-  }else if(kind<pg+ph){
-   if(!memN)continue;
-   int u=int(((r>>32)*(uint64_t)N)>>32),v=mem[(r>>8)%memN][u];
-   if(v<0||(s.pos[u]+1<N&&s.p[s.pos[u]+1]==v))continue;
-   int L=1+__builtin_ctzll((r>>12)|(1ULL<<6));
-   if(!link(s,s.pos[u],s.pos[v],L,(r>>20)&1,m))continue;
-  }else if(kind<pg+ph+pr){
-   int a=int(((r>>32)*(uint64_t)N)>>32);
-   int la=1+__builtin_ctzll((r>>8)|(1ULL<<5)),lb=pickDist(rng);
-   m.type=0;m.a=a;m.b=a+la;m.c=a+la+lb-1;
-   if(m.c>=N)continue;
-  }else{
-   int a=int(((r>>32)*(uint64_t)N)>>32),d=pickDist(rng);
-   if(d<2||a+d>=N)continue;
-   m.type=1;m.a=a;m.c=a+d;m.b=-1;
-  }
-  if(m.type)deltaSwap(s,m);else deltaBlock(s,m);
-  double d=deltaF(s,m,1);
-  double coin=T*ex[(r>>40)&8191];
-  int oldV=m.type?vio[m.a]+vio[m.c]:pre[m.c+1]-pre[m.a];
-  // Even removing all violation in range cannot pay for this move.
-  if(d+coin+lam*oldV<=0)continue;
-  int newV;
-  if(m.type){
-   int x=s.p[m.a],y=s.p[m.c],dx=dist(x,m.c),dy=dist(y,m.a);
-   if(dx>CAP||dy>CAP)continue;
-   newV=dx+dy;
-  }else{
-   newV=moveVio(s,m);
-   if(newV<0)continue;
-  }
-  if(hard&&newV>oldV)continue;
-  double dd=d-lam*(newV-oldV);
-  if(dd<0&&dd+coin<=0){
-   // Compound move: worth trying only if repairing one weak junction
-   // could plausibly cover the shortfall.
-   if(!useC||m.type||d==-numeric_limits<double>::infinity())continue;
-   if(dd+coin+gate*scale<=0)continue;
-   if(!precedenceBlock(s,m))continue;
-   CH[0]++;
-   applyMove(s,m);rebuildVio(s,m.a);
-   if(second(s,rng,m,d,newV-oldV,coin,lam,hard,tries)){CH[1]++;if(!tot)offerBest(s);continue;}
-   Move inv;inv.type=0;inv.a=m.a;inv.b=m.a+(m.c+1-m.b);inv.c=m.c;
-   deltaBlock(s,inv);applyMove(s,inv);rebuildVio(s,m.a);
-   continue;
-  }
-  if(!(m.type?precedenceSwap(s,m):precedenceBlock(s,m)))continue;
-  applyMove(s,m);
-  rebuildVio(s,m.a);
-  if(!tot&&(d>0||newV<oldV))offerBest(s);
- }
- if(!tot)offerBest(s);
- if(getenv("F_DBG"))fprintf(stderr,"chains tried %ld kept %ld\n",CH[0],CH[1]);
-}
-}
-// Multi-Agent Collaboration Routing v51 (new search). One instance per process.
+// Multi-Agent Collaboration Routing v38. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -3170,8 +2969,20 @@ int main(){
   }
   offerBest(cur);
 
-  if(!BEST.p.empty())cur=BEST;
-  fresh::run(cur,rng,TL*.985);
+  {
+   double cutoff=.82;
+
+   anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
+   cur=BEST.p.empty()?cur:BEST;
+
+   if(N>=50&&!BEST.p.empty()){
+    double tm=elapsed();
+    if(net.n)net.solve(cur,min(TL*.955,tm+TL*0.045));
+    static Band w;
+    int imps=w.apply(cur,rng,TL*.982);
+    if(imps&&net.n&&elapsed()<TL*.986)net.solve(cur,TL*.992);
+   }
+  }
   State s=BEST.p.empty()?cur:BEST;
   polish(s,TL*0.994);
   if(!BEST.p.empty()&&elapsed()<TL){

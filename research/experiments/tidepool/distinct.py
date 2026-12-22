@@ -37,6 +37,6 @@ def avoid(s,choice):
    if(v<0)return false;
   }''')
  return s
-h=Path('research/sources/solver_hawser.cpp').read_text()
+h=Path('research/sources/former_names/solver_hawser.cpp').read_text()
 save('spinnaker',avoid(h,'quick'))
 save('topsail',avoid(base,'fan'))

@@ -22,7 +22,7 @@ def release(exe):
     from gate import hold
     with hold():return verify_full(exe)
 def verify_full(exe):
-    h=hashlib.sha256(Path('versions',exe+'.cpp').read_bytes()).hexdigest()
+    h=hashlib.sha256(Path('versions/compact',exe+'.cpp').read_bytes()).hexdigest()
     files=sorted(cases('ex:all,tests:all,tests_hard:all,tests_fp:all,lagoon:1:0:8,canyon:1:0:8'))
     test(exe,'ex:all,tests:all,tests_hard:all,tests_fp:all,lagoon:1:0:8,canyon:1:0:8','.22','0',6)
     largest=max(files,key=lambda p:p.stat().st_size)
@@ -33,7 +33,7 @@ def verify_full(exe):
     score=sp.check_output([B/'scorer',largest,B/(exe+'.out')],text=True)
     ram=int(re.search(r'(\d+)\s+maximum resident set size',p.stderr)[1])
     t=float(re.search(r'([\d.]+)\s+real',p.stderr)[1])
-    n=Path('versions',exe+'.cpp').read_bytes()
+    n=Path('versions/compact',exe+'.cpp').read_bytes()
     assert ram<256*2**20 and len(n)+n.count(b'\n')<=65536
     a=[exe,len(files),len(n)+n.count(b'\n'),t,ram,largest,score.split()[-1],h]
     print(*a,flush=True)

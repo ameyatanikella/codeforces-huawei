@@ -1,0 +1,15 @@
+read 0.05s, 100 anneals 0.75s: mean 34.4376 best 35.0676
+gen 0 mean 34.4612 best 35.1149 moved 38  0.02s
+gen 1 mean 34.4858 best 35.1149 moved 37  0.04s
+gen 2 mean 34.5109 best 35.1149 moved 37  0.06s
+gen 3 mean 34.5302 best 35.1552 moved 35  0.08s
+gen 4 mean 34.5537 best 35.1552 moved 36  0.10s
+gen 10 mean 34.6674 best 35.2555 moved 35  0.22s
+gen 20 mean 34.7908 best 35.3292 moved 28  0.39s
+gen 30 mean 34.9093 best 35.5636 moved 19  0.55s
+gen 40 mean 34.9430 best 35.5658 moved 3  0.71s
+gen 50 mean 34.9699 best 35.5658 moved 4  0.87s
+gen 60 mean 34.9781 best 35.6909 moved 0  1.03s
+crossover 1.03s: 61 gens 93902 kids 4% feasible, best 35.6909
+valid: yes
+points: 35.6908586196

@@ -2,7 +2,7 @@
 """Batch 13 (100-case dev screen): Isolate & stack pEnd/fade/cutoff=0.92 + new Equal-Length Gibbs SwapBath + mid-run edgePrices calibration."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 OUT = "research/experiments/v39_fresh/batch13"
 os.makedirs(OUT, exist_ok=True)
 

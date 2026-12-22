@@ -2,7 +2,7 @@ from pathlib import Path
 import re,sys
 d=Path(__file__).parent
 name=sys.argv[1]
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 tag='plainboth'
 exec((d/'forecast.py').read_text())
 s=s[:s.index('struct Dinic{')]+s[s.index('struct State{'):]
@@ -27,11 +27,11 @@ s=s.replace('constexpr int width=12,directions=1;','constexpr int width=12;').re
 s=s.replace('int width,bool rev,float price','int width,float price').replace('forecast.run(width,false,','forecast.run(width,')
 s=s.replace('rev?N-1-hi[i]:lo[i]','lo[i]').replace('rev?N-1-lo[i]:hi[i]','hi[i]').replace('(rev?succ[i]:pred[i])','pred[i]').replace('(rev?res[i]:bid[i])','bid[i]').replace('rev?j:i,v=rev?i:j','i,v=j').replace('rev?canBeAdj(j,i):canBeAdj(i,j)','canBeAdj(i,j)').replace('rev?pred[i]:succ[i]','succ[i]').replace('rev?N-1-k:k','k')
 s=s.replace('job past all others. A reversed search exchanges releases with deadlines.','job past all others. Each proposal looks one more link ahead.')
-window=Path('research/sources/solver_v39c_width26.cpp').read_text()
+window=Path('research/sources/former_names/solver_v39c_width26.cpp').read_text()
 window=window[window.index('static void exactWindowDP'):window.index('int main(){')]
 s=s.replace('int main(){',window+'int main(){')
 s=s.replace('  if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));','  if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));\n  else exactWindowDP(cur,min(TL*.25,elapsed()+.45));')
 if name!='helix':
  exec((d/(name+'.py')).read_text())
 assert len(re.findall(r'envs\("',s))==2 and 'twingrow.setup();' in s and 'static void anneal' in s
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

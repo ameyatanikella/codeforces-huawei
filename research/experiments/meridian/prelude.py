@@ -4,7 +4,7 @@ sys.path.insert(0,'research/experiments/v36')
 from packseq import tokens
 for name in sys.argv[1:]:
  a=Path('bin/meridian',name+'.cpp').read_text()
- b=Path('versions',name+'.cpp').read_text()
+ b=Path('versions/compact',name+'.cpp').read_text()
  def part(z):
   z=re.split(r'^#define (?!HX\b|LX\b|CW\b)|^struct RNG',z,maxsplit=1,flags=re.M)[0]
   z=re.sub(r'//[^\n]*|/\*.*?\*/','',z,flags=re.S)

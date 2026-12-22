@@ -46,6 +46,6 @@ f={k:sum(delta(r) for a,r in fresh.items() if int(a.split('_')[1])==k)/4 for k i
 for name,C in [('standard',l),('fresh',f),('zero',{k:D(0) for k in ids})]:
  a=[float(C[k]) for k in ids]
  print(name,'sum',sum(C.values()),'MAE',round(st.mean(abs(x-y) for x,y in zip(g,a)),6),'corr',round(st.correlation(g,a),3)if any(a)else '-','sign agreement excluding ties',sum(x*y>0 for x,y in zip(g,a)),'/',sum(x*y!=0 for x,y in zip(g,a)))
-with open('../../results/v35b_official.csv','w',newline='') as o:
+with open('../../results/scorecards/v35b_official.csv','w',newline='') as o:
  out=csv.writer(o);out.writerow('test v35b v27b delta_v27b time_ms mem_mb v26b delta_v26b estimated_n local_standard_delta four_fresh_mean_delta'.split())
  for k in ids:out.writerow([k,v[k][0],b[k][0],gain[k],v[k][1],v[k][2],data['v26b'][k][0],v[k][0]-data['v26b'][k][0],sizes[str(k)]['N'],l[k],f[k]])

@@ -2,8 +2,8 @@ import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-base = Path('research/sources/solver_summit.cpp').read_text()
-v38_base = Path('research/sources/solver_v38_original.cpp').read_text()
+base = Path('research/sources/former_names/solver_summit.cpp').read_text()
+v38_base = Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 
 ckey = '#else\nstatic double elapsed(){\n'
 fk_body = ' {static long long c=0;static double st=atof(getenv("FAKE_STEP")?getenv("FAKE_STEP"):"6e-5");return (double)(++c)*st;}\n'

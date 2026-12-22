@@ -1,6 +1,6 @@
 # Ablation build: ABL bitmask turns compass add-ons off one at a time.
 import sys
-s=open('research/sources/solver_compass.cpp').read()
+s=open('research/sources/former_names/solver_compass.cpp').read()
 def rep(a,b):
  global s
  assert s.count(a)==1,a

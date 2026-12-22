@@ -1,0 +1,10 @@
+equal_ 50 68 68
+mean r_train 0.443 validation MAE bias RMSE pearson rank pairs 0.163 0.009 0.201 0.270 0.269 0.578
+earlier mean 0.168 0.005 0.207 0.000 0.000 0.500
+win rank r_train 0.346 validation MAE bias RMSE pearson rank pairs 0.158 0.008 0.198 0.303 0.427 0.644
+std score r_train 0.422 validation MAE bias RMSE pearson rank pairs 0.158 0.011 0.195 0.339 0.416 0.641
+observe_ 50 68 68
+mean r_train 0.054 validation MAE bias RMSE pearson rank pairs 0.166 0.014 0.205 0.274 0.046 0.516
+earlier mean 0.168 0.005 0.207 0.000 0.000 0.500
+win rank r_train 0.055 validation MAE bias RMSE pearson rank pairs 0.168 0.006 0.206 0.116 -0.024 0.489
+std score r_train 0.065 validation MAE bias RMSE pearson rank pairs 0.167 0.008 0.205 0.160 -0.046 0.473

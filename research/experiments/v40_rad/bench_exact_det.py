@@ -1,7 +1,7 @@
 import subprocess, time, os
 
 # Build 100% deterministic fake_clock versions of each optimization so EVERY variant executes the EXACT SAME trace!
-subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/solver_v39b.cpp", "/tmp/det_base.cpp"])
+subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/former_names/solver_v39b.cpp", "/tmp/det_base.cpp"])
 base_det = open("/tmp/det_base.cpp").read()
 
 # Import the exact patchers from bench_opts.py cleanly

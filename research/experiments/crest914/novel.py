@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace(' double reflect=.45;', ''' double reflect=.45;
  int plan=atoi(envs("MODE","1"));''')
 s=s.replace('     ratio*=flow.response;', '''     ratio*=flow.response;

@@ -16,4 +16,4 @@ def shoal(s):
       ++accepted;if(!win.total)offerBest(s);
      }else rescue(pressure*(pay-old));''')
  return s
-save('shoal',shoal(Path('research/sources/solver_eddy.cpp').read_text()))
+save('shoal',shoal(Path('research/sources/former_names/solver_eddy.cpp').read_text()))

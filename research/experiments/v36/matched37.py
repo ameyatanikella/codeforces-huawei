@@ -7,7 +7,7 @@ from precision36 import estimate
 from verified37 import sources
 
 def hashes(builds):
-    a={x:sha(ROOT/'versions'/(x+'.cpp'))for x in controls}
+    a={x:sha(ROOT/'versions/compact'/(x+'.cpp'))for x in controls}
     for x in builds:
         if x in ['v36c','v36d']:
             a[x]=sha(Path('release')/(x+'.cpp'))

@@ -9,4 +9,4 @@ s=s.replace('  if((iterations&8191)==0){','  if((iterations&8191)==0){')
 # Spread the inverse moves over batches instead of clustering them.
 s=s.replace('(j+19)%256','(j*97+19)%256')
 (d/'phase4.cpp').write_text(s)
-Path('research/sources/solver_relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)

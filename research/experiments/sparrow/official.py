@@ -6,12 +6,14 @@ from reported import tally
 name,sid,*shown=sys.argv[1:]
 d=Path(__file__).parent
 key=name+'_g23'
-src=Path('versions')/(name+'.cpp')
+src=Path('versions/compact')/(name+'.cpp')
 data=[s.split(',') for s in sys.stdin.read().split()]
 assert len(data)==25 and all(len(r)==4 and int(r[0])==i+1 for i,r in enumerate(data))
 ledger=Path('research/results/official_results.csv')
 rows=list(csv.DictReader(ledger.open()))
-ref=[Decimal(r['points'])for r in rows if r['version']=='spinnaker_g23']
+old=sorted((r for r in rows if r['version']=='spinnaker_g23'),key=lambda r:int(r['test']))
+assert [int(r['test'])for r in old]==list(range(1,26))
+ref=[Decimal(r['points'])for r in old]
 prior,leader,receipt=next(t for t in results() if t[2]!=sid)
 baseline=values(receipt)
 assert len(baseline)==len(ref)==25

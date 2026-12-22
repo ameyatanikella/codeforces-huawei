@@ -1,0 +1,27 @@
+Use Foreshore family parameters from 75 local pilots. Ensure six, five,
+six, four and four profiles in five broad raw score bands. In each band
+sample from lower, middle and higher D/K dispersion at random. No
+candidate data or case-level judge matching. Freeze the choice in
+foreshore.json. Generate five fresh inputs per profile. The first is a
+preliminary set, the other four stand for a second independent test on
+the same families. Keep the solver seed unchanged at 12345. Verify input
+hashes, sibling membership, costs and budgets. Cluster on all 25 families.
+
+Use all original D, K, v38 and v36d controls along with Spinnaker, Falcon,
+Loon, Gallinule and Tody. Only the comparison between the initial set and
+the four new siblings is prospective. The historical results were known.
+Measure recovery of the large Spinnaker-to-Dunlin change alongside recent
+versions. Distinguish the real recorded Dunlin high from average Dunlin.
+
+Solstice modestly reallocates search time after the timetable experiment.
+Primary treatment 1 vs average of two neutral schedules and vs Dunlin.
+Its three variations, a negative treatment and the identical linear warp
+are diagnostics. Test the same choices after the initial panel. Do not
+select the winner on either panel as a measure of out of sample performance.
+
+05:19 UTC. Generator startup in solstice_import.log produced no cases.
+Run generation separately with the family generator's original import
+path. Include Redwing (Pentad 67 compact) and Pratincole (Pentad 67,
+Thermal 4 and Solstice 1) in the Foreshore study before any scores are
+observed. Re-evaluate the same two using the earlier timed and fixed
+work protocols. No feature is allowed to depend on a public test ID.

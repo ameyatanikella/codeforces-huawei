@@ -29,7 +29,7 @@ def small(mac,mapping,level=23):
  return start+z
 
 def squeeze(name,z,n=565,goal=66950):
- if Path('versions',name+'.cpp').exists():raise ValueError(name+' already published')
+ if Path('versions/compact',name+'.cpp').exists():raise ValueError(name+' already published')
  raw=b/(name+'.cpp');raw.write_text(safe(z))
  dest=b/(name+'_min.cpp')
  os.environ['SHRINK']=str(n)

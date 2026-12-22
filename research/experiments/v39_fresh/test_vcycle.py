@@ -111,7 +111,7 @@ def score(inst_path, order):
     return ok, pts
 
 # Build v38 binary with optional START_FILE + V_T0S env var
-src = open("research/sources/solver_v38_original.cpp").read()
+src = open("research/sources/former_names/solver_v38_original.cpp").read()
 hook = """
  const char* sf=getenv("START_FILE");
  if(sf){

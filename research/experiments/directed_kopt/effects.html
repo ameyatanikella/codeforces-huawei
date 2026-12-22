@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Routing • controlled experiments</title><style>
+ *{box-sizing:border-box}body{margin:0;background:#f4f6fa;font:15px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#182e44;font-variant-numeric:tabular-nums}
+ main{max-width:1120px;margin:auto;padding:32px 18px}h1{letter-spacing:-1px;font-size:clamp(25px,4vw,36px);margin:10px 0}p{margin:10px 0}a{color:#23599b}article{border-radius:15px;background:white;border:1px solid #d8e2ec;padding:14px 18px;overflow:auto;margin:20px auto}table{width:100%;border-collapse:collapse;text-align:right;min-width:780px;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e3eaf1}th{font-size:13px;color:#51657b}td:first-child,th:first-child{text-align:left;width:27%}th:nth-child(4){text-align:center}.num{font-weight:700;color:var(--c)}.plot{width:27%}.plot div{position:relative;height:19px;background:linear-gradient(to right,transparent 49.7%,#97abba 49.7%,#97abba 50.3%,transparent 50.3%)}.ci,.dot{position:absolute;display:block;background:var(--c)}.ci{height:3px;top:8px;opacity:.48}.dot{top:4px;border-radius:100%;width:11px;height:11px;transform:translateX(-50%)}.yes{font-weight:700;background:#e8f3f5}details{font-size:13px;color:#53677c}summary{font-size:14px;color:#163451;cursor:pointer}summary:focus-visible{outline:2px solid #275bc9}small{color:#4b6179}.notes{max-width:880px}
+ </style><main><a href="scoreboard.html">← Official results</a><h1>Which changes help?</h1>
+ <p>50 synthetic inputs × 32 combinations · 1,600 measured searches plus controls</p>
+ <p>Both independent groups are complete. Factors passing the 5% test across all 16 comparisons include Slow the cooling.</p>
+ <article><small>Select a change for its definition. Positive values favor that change. Estimates are in points per 25 cases.</small>
+ <table><thead><tr><th>Change</th><th>Group A</th><th>Group B</th><th>Loss ← 0 → Gain</th><th>Effect</th><th>Wins</th><th>Adjusted p</th></tr></thead>
+ <tbody><tr style="--c:#036856"><td><details><summary>Slow the cooling</summary>Raise the target activity at the end from 3.9% to 8.6% of the starting target.</details></td>
+  <td>+0.134</td><td>+0.142</td><td class="plot"><div aria-label="Interval +0.071 to +0.206"><span class="ci" style="left:62.75%;width:24.34%"></span><span class="dot" style="left:74.92%"></span></div></td>
+  <td class="num">+0.138</td><td>34/50</td><td class="yes">0.001</td></tr>
+<tr style="--c:#036856"><td><details><summary>Penalize cost more at the start</summary>Increase the multiplier on the extra price of a token from 0.035 to 0.68.</details></td>
+  <td>+0.055</td><td>+0.157</td><td class="plot"><div aria-label="Interval -0.004 to +0.216"><span class="ci" style="left:49.30%;width:39.62%"></span><span class="dot" style="left:69.11%"></span></div></td>
+  <td class="num">+0.106</td><td>29/50</td><td class="">0.571</td></tr>
+<tr style="--c:#036856"><td><details><summary>Continue after a rescue</summary>Try up to eight more improvements on a rescued route with the initial random allowance already spent.</details></td>
+  <td>+0.053</td><td>+0.063</td><td class="plot"><div aria-label="Interval -0.016 to +0.132"><span class="ci" style="left:47.16%;width:26.55%"></span><span class="dot" style="left:60.44%"></span></div></td>
+  <td class="num">+0.058</td><td>29/50</td><td class="">0.851</td></tr>
+<tr style="--c:#036856"><td><details><summary>Keep relief active longer</summary>Move the cutoff for recomputing weak link rebates from 85% to 97.7% of the walk.</details></td>
+  <td>+0.031</td><td>+0.065</td><td class="plot"><div aria-label="Interval -0.042 to +0.138"><span class="ci" style="left:42.44%;width:32.38%"></span><span class="dot" style="left:58.64%"></span></div></td>
+  <td class="num">+0.048</td><td>30/50</td><td class="">0.996</td></tr>
+<tr style="--c:#036856"><td><details><summary>Follow recent exchanges</summary>Build a short search around the moves recently proposed.</details></td>
+  <td>+0.020</td><td>+0.041</td><td class="plot"><div aria-label="Interval -0.051 to +0.113"><span class="ci" style="left:40.79%;width:29.49%"></span><span class="dot" style="left:55.53%"></span></div></td>
+  <td class="num">+0.031</td><td>27/50</td><td class="">1.000</td></tr>
+<tr style="--c:#036856"><td><details><summary>Attempt more rescues</summary>Raise the target rate of attempts on rejected moves from 0.52 to 0.94 times the stage multiplier.</details></td>
+  <td>+0.067</td><td>-0.049</td><td class="plot"><div aria-label="Interval -0.052 to +0.069"><span class="ci" style="left:40.71%;width:21.80%"></span><span class="dot" style="left:51.61%"></span></div></td>
+  <td class="num">+0.009</td><td>26/50</td><td class="">1.000</td></tr>
+<tr style="--c:#036856"><td><details><summary>Discount weak links more</summary>Increase the coefficient of the temporary rebate on weak edges from 0.68 to 0.985.</details></td>
+  <td>-0.074</td><td>+0.084</td><td class="plot"><div aria-label="Interval -0.059 to +0.069"><span class="ci" style="left:39.31%;width:23.03%"></span><span class="dot" style="left:50.82%"></span></div></td>
+  <td class="num">+0.005</td><td>27/50</td><td class="">1.000</td></tr>
+<tr style="--c:#036856"><td><details><summary>Raise initial activity</summary>Increase the multiplier on the target rate of changes from 1.54 to 2.13.</details></td>
+  <td>-0.012</td><td>+0.015</td><td class="plot"><div aria-label="Interval -0.052 to +0.055"><span class="ci" style="left:40.60%;width:19.30%"></span><span class="dot" style="left:50.25%"></span></div></td>
+  <td class="num">+0.001</td><td>24/50</td><td class="">1.000</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Delay window pressure</summary>Use the cube of elapsed fraction in the window penalty schedule instead of raising it to 1.5.</details></td>
+  <td>-0.039</td><td>+0.036</td><td class="plot"><div aria-label="Interval -0.065 to +0.063"><span class="ci" style="left:38.30%;width:23.01%"></span><span class="dot" style="left:49.80%"></span></div></td>
+  <td class="num">-0.001</td><td>24/50</td><td class="">1.000</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Scan changed endpoints</summary>Try a range of displacements from endpoints that changed since the last scan.</details></td>
+  <td>+0.053</td><td>-0.086</td><td class="plot"><div aria-label="Interval -0.072 to +0.040"><span class="ci" style="left:37.06%;width:20.05%"></span><span class="dot" style="left:47.09%"></span></div></td>
+  <td class="num">-0.016</td><td>25/50</td><td class="">1.000</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Learn a repair score</summary>Update an estimate of the chances of repairing a weak connection after successes and failures.</details></td>
+  <td>-0.072</td><td>-0.009</td><td class="plot"><div aria-label="Interval -0.107 to +0.026"><span class="ci" style="left:30.69%;width:23.97%"></span><span class="dot" style="left:42.67%"></span></div></td>
+  <td class="num">-0.041</td><td>16/50</td><td class="">0.983</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Fill a weak link</summary>Look up blocks that could fit between two jobs using a recent snapshot.</details></td>
+  <td>+0.031</td><td>-0.118</td><td class="plot"><div aria-label="Interval -0.122 to +0.035"><span class="ci" style="left:28.05%;width:28.26%"></span><span class="dot" style="left:42.19%"></span></div></td>
+  <td class="num">-0.043</td><td>23/50</td><td class="">0.994</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Reverse the search earlier</summary>Begin alternating the route orientation at 29% of the walk instead of 47%.</details></td>
+  <td>-0.076</td><td>-0.017</td><td class="plot"><div aria-label="Interval -0.109 to +0.017"><span class="ci" style="left:30.31%;width:22.67%"></span><span class="dot" style="left:41.64%"></span></div></td>
+  <td class="num">-0.046</td><td>20/50</td><td class="">0.905</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Carry one block</summary>Temporarily take a block out, replace another block with it, then continue until the route closes.</details></td>
+  <td>+0.035</td><td>-0.133</td><td class="plot"><div aria-label="Interval -0.133 to +0.035"><span class="ci" style="left:25.99%;width:30.37%"></span><span class="dot" style="left:41.18%"></span></div></td>
+  <td class="num">-0.049</td><td>22/50</td><td class="">0.990</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Exchange two blocks</summary>Move two disjoint strings together in the first 71% of the walk.</details></td>
+  <td>-0.028</td><td>-0.094</td><td class="plot"><div aria-label="Interval -0.139 to +0.017"><span class="ci" style="left:25.03%;width:28.07%"></span><span class="dot" style="left:39.07%"></span></div></td>
+  <td class="num">-0.061</td><td>19/50</td><td class="">0.857</td></tr>
+<tr style="--c:#ad3c23"><td><details><summary>Search deeper chains</summary>Raise the maximum continuation depth from 8 to 15.</details></td>
+  <td>-0.074</td><td>-0.065</td><td class="plot"><div aria-label="Interval -0.130 to -0.008"><span class="ci" style="left:26.61%;width:21.86%"></span><span class="dot" style="left:37.54%"></span></div></td>
+  <td class="num">-0.069</td><td>18/50</td><td class="">0.292</td></tr></tbody></table></article><div class="notes">
+ <p>On each input, each change appears in 16 combinations and is absent from 16. Every pair of settings occurs equally often. Each difference averages over the other settings. The random assignment changes with each input.</p>
+ <p>The bars show approximate 95% intervals across inputs for individual effects. The final column uses 4,096 random sign flips across inputs and adjusts for looking at 16 effects at once. Small p-values help prioritize replication. Wins count inputs with a positive average difference.</p>
+ <p>The controls include two separate runs of the original v38 and Dunlin, plus v36d, Spoonbill, PathLK47 and PathLK65. Combining effects can change the outcome. Standalone releases get separate tests.</p></div></main></html>

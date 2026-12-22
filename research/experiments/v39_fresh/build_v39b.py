@@ -1,6 +1,6 @@
 import os, subprocess
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # 1. Line-1 GCC -O3 pragma (strictly before all #include lines; guarded for GCC only; verified +9..45% on GCC 14.2 -O2)
 pragma_top = "#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC optimize(\"O3\")\n#endif\n"
@@ -178,12 +178,12 @@ new_fin = """   if(N>=50&&!BEST.p.empty()){
 assert old_fin in src
 src = src.replace(old_fin, new_fin, 1)
 
-open("research/sources/solver_v39b.cpp", "w").write(src)
-subprocess.check_call(["g++", "-O3", "-march=native", "-std=c++23", "-Wall", "research/sources/solver_v39b.cpp", "-o", "bin/v39b"])
-print("Compiled research/sources/solver_v39b.cpp -> bin/v39b OK (0 warnings)!")
+open("research/sources/former_names/solver_v39b.cpp", "w").write(src)
+subprocess.check_call(["g++", "-O3", "-march=native", "-std=c++23", "-Wall", "research/sources/former_names/solver_v39b.cpp", "-o", "bin/v39b"])
+print("Compiled research/sources/former_names/solver_v39b.cpp -> bin/v39b OK (0 warnings)!")
 
 # Quick ASan/UBSan check across ex1, ex2, p13_s00, p03_s00, p10_s00, p23_s00!
-subprocess.check_call(["g++", "-O2", "-std=c++23", "-fsanitize=address,undefined", "research/sources/solver_v39b.cpp", "-o", "/tmp/v39b_asan"])
+subprocess.check_call(["g++", "-O2", "-std=c++23", "-fsanitize=address,undefined", "research/sources/former_names/solver_v39b.cpp", "-o", "/tmp/v39b_asan"])
 for f in ["research/tests/ex/ex1.in", "research/tests/ex/ex2.in",
           "bin/cf_local/cases/s1217a/p13_s00_N497.in",
           "bin/cf_local/cases/s1217a/p03_s00_N497.in",

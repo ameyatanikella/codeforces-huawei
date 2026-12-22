@@ -1,0 +1,17 @@
+The chronological test is complete. The primary timed estimate was selected
+by mean absolute error on the preceding 26 submissions. It ordered 63.0%
+of the pairs in the latest 24, compared with 70.7% for the local sum.
+The joint model, which already had its coefficients written before this
+test, ordered 77.2%. Its ordering signal in the earlier validation set
+was weaker at 60.3%. Highlighting this alternative after observing the test
+can overstate its performance. The mean absolute errors on the test were
+0.190 (primary), 0.179 (joint) and 0.301 (local gain plus the Dunlin high).
+The local change anchored at Dunlin was biased upward by 0.277 on average.
+
+Every future timed forecast will include both frozen rules. Separately
+retain local point changes and direct wins against each of the four
+contemporary control runs. The equal-work rank method and the 50/50
+average are both prespecified comparisons. Fit no parameters to new
+official data in these forecasts. Gates based on promising results
+affect which programs reach the judge, and reduce the range for further
+comparisons. Report all actual results, including forecasts that miss.

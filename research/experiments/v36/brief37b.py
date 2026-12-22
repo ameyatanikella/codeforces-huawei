@@ -14,22 +14,22 @@ def prepare():
  from archive37 import source_pair
  status,working=source_pair('v37b')
  assert sha(compact)==lock['sha256']==sha(V/'release/v37b.cpp')
- assert sha(RESEARCH/'sources/solver_v37b.cpp')==lock['published_source']
- assert sha(root/'versions/v36d.cpp')==lock['parent_sha256']
+ assert sha(RESEARCH/'sources/former_names/solver_v37b.cpp')==lock['published_source']
+ assert sha(root/'versions/compact/v36d.cpp')==lock['parent_sha256']
  rows=list(csv.DictReader((panel/'shortlist.csv').open()))
  pick=json.loads((panel/'shortlist.json').read_text());tag='maps37dual'
  desc=dict(equator37='The solver computes the least loss in a one-to-one assignment when a directed link is required. It scores the remaining network by alternating shortest paths. These estimates change the initial choices and their order during the search.',
  stride37='The solver estimates competitive adjacencies and positions by propagating probability forward and backward across every slot. Each round reprices jobs by the expected number of visits. Only the proposal rankings use the estimates.',
  together37='The solver finds the least possible loss in a relaxed one-to-one assignment when a link is required. It blends this loss into a second model that propagates probabilities forward and backward through every slot. It uses the resulting position and link scores to rank candidate moves.')[arm]
  text=['# v37b Codeforces test build','',
- '[Frozen compact file](../experiments/v37/release/v37b.cpp) · [Readable C++](../sources/solver_v37b.cpp) · [Change from v36d](../experiments/v37/v37b_vs_v36d.diff) · [Hashes](../experiments/v37/v37b.lock.json)','',
+ '[Frozen compact file](../experiments/v37/release/v37b.cpp) · [Readable C++](../sources/former_names/solver_v37b.cpp) · [Change from v36d](../experiments/v37/v37b_vs_v36d.diff) · [Hashes](../experiments/v37/v37b.lock.json)','',
  desc+' It retains v36d’s feasibility checks, one main walk, history optimization and final legal-route comparison. It uses the v37 wall guard of 4.80 seconds and 4.75 seconds of process CPU.','',
  f'The frozen candidate was {arm}. The primary baseline is the submitted v36d. The [selection plan](../experiments/v37/maptest.md) gives each of 50 modeled inputs and 25 fixed cases the same weight. These local results are exploratory. The target of 915 is 2.27636 above v36d’s best reported run. Only the user submits.','',
  '## Selection','',
  '| Frozen build | Modeled vs v36d | Full time vs v36d | Weighted difference | Invalid outputs |',
  '|---|---:|---:|---:|---:|']
  if status=='space':
-  text[4:4]=['The [working copy](../../versions/v37b.cpp) has one additional space between double and elapsed in the non-Windows timer declaration. Its SHA-256 is `'+working+'`. The source tokens are unchanged. All local scores use the archived file. The judge reports identify the version by submission order and do not contain a source hash.','']
+  text[4:4]=['The [working copy](../../versions/compact/v37b.cpp) has one additional space between double and elapsed in the non-Windows timer declaration. Its SHA-256 is `'+working+'`. The source tokens are unchanged. All local scores use the archived file. The judge reports identify the version by submission order and do not contain a source hash.','']
  elif status=='different':
   text[4:4]=['The working copy now differs from this release. Local scores use the frozen compact file linked above.','']
  judge=R/'v37b/judge_summary.csv'
@@ -90,6 +90,6 @@ def prepare():
    assert [v['status']for v in csv.DictReader((p/'scores.csv').open())if v['arm']==arm]==['OK','OK']
   text+=['- Both public examples passed on Linux x86-64 GCC 13.2 in C++20 mode and GCC 14.2 in C++23 mode. [Compiler log](../experiments/v37/maps37dual.log).']
  text+=['',f"SHA-256 `{info['sha256']}`.",'', '[Published methods and adaptation tests](../experiments/v37/literature.md) · [Goal and data](v37/headroom.md) · [Other search experiments](v37/exploration.md)']
- (R/'v37b_analysis.md').write_text('\n'.join(text)+'\n')
+ (R/'analyses/v37b_analysis.md').write_text('\n'.join(text)+'\n')
  print('\n'.join(t for t in text if t.startswith('| ')and'v36d |'in t))
 if __name__=='__main__':prepare()

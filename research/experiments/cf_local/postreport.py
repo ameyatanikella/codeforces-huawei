@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path("../../..")
 D = Path("../../../bin/v36_study")
 for trial, asc in (("v36", "v36"), ("v36b", "guardpacked")):
-    a = (root / "versions" / (trial + ".cpp")).read_bytes()
+    a = (root / "versions/compact" / (trial + ".cpp")).read_bytes()
     b = (D / (asc + ".cpp")).read_bytes()
     assert a == b or a == b.replace(b"namespace std;using ll", b"namespace std; using ll", 1)
     print(
@@ -15,11 +15,11 @@ for trial, asc in (("v36", "v36"), ("v36b", "guardpacked")):
         len(b),
         hashlib.sha256(b).hexdigest(),
     )
-p = Path("../../results/v36b_analysis.md")
+p = Path("../../results/analyses/v36b_analysis.md")
 raw = p.read_text()
 a = raw.index("The [single-file")
 b = raw.index("## Change to the search")
-first = """The latest G++20 and G++23 runs reported immediately after the [v36b release](../../versions/v36b.cpp) are attributed to v36b. [Readable C++](../sources/solver_v36b.cpp) and [individual results](v36b_official.csv) are preserved. The strongest official score is still **912.0213316607** for v36 G++23, 1.9786683393 short of 914. Only the user submits.
+first = """The latest G++20 and G++23 runs reported immediately after the [v36b release](../../versions/compact/v36b.cpp) are attributed to v36b. [Readable C++](../sources/former_names/solver_v36b.cpp) and [individual results](v36b_official.csv) are preserved. The strongest official score is still **912.0213316607** for v36 G++23, 1.9786683393 short of 914. Only the user submits.
 
 | Run | Official score | Change vs v27b | Change vs v36 on same compiler | W/L/T vs v36 | Max ms | Max MB |
 |---|---:|---:|---:|---:|---:|---:|

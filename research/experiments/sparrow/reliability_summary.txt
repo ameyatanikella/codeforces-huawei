@@ -1,0 +1,12 @@
+group N total SD summed independent SD split-r top-quarter winner
+initial_22 22 0.276 0.175 0.503 0.184 0.31
+dev 43 0.129 0.124 0.056 -0.0 -0.029
+validation 26 0.195 0.137 0.393 0.069 0.067
+recent_24 24 0.281 0.147 0.647 0.131 0.218
+recent_27 27 0.275 0.145 0.636 0.125 0.193
+all_117 117 0.331 0.165 0.702 0.185 0.316
+external_31 31 0.144 0.141 0.034 0.011 0.004
+meridian_24 24 0.142 0.133 0.095 0.039 0.032
+kagu_g23 raw difference, scale estimated from case disagreements 0.5737 0.1754
+grosbeak_g23 raw difference, scale estimated from case disagreements -0.2594 0.1335
+v38_original_g23 raw difference, scale estimated from case disagreements 0.2901 0.1729

@@ -1,24 +1,24 @@
 # Multi-Agent Collaboration Routing · Judge results and local checks
 
-**[Original v38](versions/v38_original.cpp) on GNU G++23 remains the best recorded submission at [912.874](https://codeforces.com/contest/2291/submission/402522968).** It needs 2.126 more displayed points to reach 915. Use [the readable original](research/sources/solver_v38_original.cpp) as the primary reference and v36d as the secondary control.
+**[Original v38](versions/compact/v38_original.cpp) on GNU G++23 remains the best recorded submission at [912.874](https://codeforces.com/contest/2291/submission/402522968).** It needs 2.126 more displayed points to reach 915. Use [the readable original](research/sources/solver_v50.cpp) as the primary reference and v36d as the secondary control.
 
 > **Historical records below.** Follow the [current handoff](research/docs/HANDOFF.md). Disregard all work after original v38, including the revised v38.
 
-[v47](research/results/v47_analysis.md) scored [912.492 on G++23](https://codeforces.com/contest/2291/submission/402637952), 0.382 behind original v38. It updates the alternatives for each incoming link as job positions change and estimates the value of substitutes on both ends of a repair. The local gains of 0.164 on 50 fresh cases and 0.144 on the archive did not carry over. Test 13 reached a new high.
+[v47](research/results/analyses/v47_analysis.md) scored [912.492 on G++23](https://codeforces.com/contest/2291/submission/402637952), 0.382 behind original v38. It updates the alternatives for each incoming link as job positions change and estimates the value of substitutes on both ends of a repair. The local gains of 0.164 on 50 fresh cases and 0.144 on the archive did not carry over. Test 13 reached a new high.
 
-[v46](research/results/v46_analysis.md) scored [912.745 on G++23](https://codeforces.com/contest/2291/submission/402637069). All 25 tests passed. Reusing the intermediate prefix sets of failed repairs and evaluating eight shifted positions at once gained 0.124 per 25 on fresh cases and 0.202 on the archived set. The judge total fell 0.129 below original v38. Tests 9 and 21 reached new highs.
+[v46](research/results/analyses/v46_analysis.md) scored [912.745 on G++23](https://codeforces.com/contest/2291/submission/402637069). All 25 tests passed. Reusing the intermediate prefix sets of failed repairs and evaluating eight shifted positions at once gained 0.124 per 25 on fresh cases and 0.202 on the archived set. The judge total fell 0.129 below original v38. Tests 9 and 21 reached new highs.
 
-[v45](research/results/v45_analysis.md) scored [912.668 on G++23](https://codeforces.com/contest/2291/submission/402635588). It ranks links by the best complete route through each link in a graph of sampled prefixes. All 25 tests passed. It finished 0.206 behind original v38 and 0.058 behind v36d on G++20. Local changes per 25 against the mean of two original v38 runs were −0.0901 on 100 fresh inputs, +0.1401 on 25 archived inputs and +0.0350 on 60 stress cases. All three paired intervals crossed zero.
+[v45](research/results/analyses/v45_analysis.md) scored [912.668 on G++23](https://codeforces.com/contest/2291/submission/402635588). It ranks links by the best complete route through each link in a graph of sampled prefixes. All 25 tests passed. It finished 0.206 behind original v38 and 0.058 behind v36d on G++20. Local changes per 25 against the mean of two original v38 runs were −0.0901 on 100 fresh inputs, +0.1401 on 25 archived inputs and +0.0350 on 60 stress cases. All three paired intervals crossed zero.
 
-[v44b](research/results/v44b_analysis.md) scored [912.158 on G++23](https://codeforces.com/contest/2291/submission/402616351). All 25 tests passed. The five-cut move gained 0.0913 on 100 fresh local cases and 0.3183 on 25 archived cases against two original v38 runs. On Codeforces it fell 0.716 behind original v38 and 0.568 behind v36d on G++20.
+[v44b](research/results/analyses/v44b_analysis.md) scored [912.158 on G++23](https://codeforces.com/contest/2291/submission/402616351). All 25 tests passed. The five-cut move gained 0.0913 on 100 fresh local cases and 0.3183 on 25 archived cases against two original v38 runs. On Codeforces it fell 0.716 behind original v38 and 0.568 behind v36d on G++20.
 
-[v44](research/results/v44_analysis.md) scored [912.196 on G++23](https://codeforces.com/contest/2291/submission/402612166). It passed 25/25 and trailed original v38 by 0.678 and v36d on G++20 by 0.530. It jointly selects two block lengths before applying the existing checks. Local changes per 25 against two original v38 runs averaged −0.0868 on 100 fresh cases at 2 s and +0.0244 on 25 archived cases at the default time. Both intervals include zero.
+[v44](research/results/analyses/v44_analysis.md) scored [912.196 on G++23](https://codeforces.com/contest/2291/submission/402612166). It passed 25/25 and trailed original v38 by 0.678 and v36d on G++20 by 0.530. It jointly selects two block lengths before applying the existing checks. Local changes per 25 against two original v38 runs averaged −0.0868 on 100 fresh cases at 2 s and +0.0244 on 25 archived cases at the default time. Both intervals include zero.
 
-[v43](research/results/v43_analysis.md) scored 911.991 on G++23 and 912.105 on G++20, losing 0.883 and 0.547 against original v38 on the respective compilers. It starts from original v38 and updates link prices during the main search. It changed the score by −0.0133 points per 25 on 100 fresh inputs, +0.0363 on 25 archived inputs and +0.1734 on 60 unplanted cases, each compared with the mean of two original v38 runs. All three paired 95% intervals include zero. These are local results.
+[v43](research/results/analyses/v43_analysis.md) scored 911.991 on G++23 and 912.105 on G++20, losing 0.883 and 0.547 against original v38 on the respective compilers. It starts from original v38 and updates link prices during the main search. It changed the score by −0.0133 points per 25 on 100 fresh inputs, +0.0363 on 25 archived inputs and +0.1734 on 60 unplanted cases, each compared with the mean of two original v38 runs. All three paired 95% intervals include zero. These are local results.
 
-[v42b](research/results/v42b_analysis.md) scored [912.632 on G++23](https://codeforces.com/contest/2291/submission/402536336) and [912.643 on G++20](https://codeforces.com/contest/2291/submission/402536343). It lost 0.1240 points on average against original v38 across compilers, using the raw scores. All 50 tests passed. Its extra search improved just one of 125 routes in a separate local check.
+[v42b](research/results/analyses/v42b_analysis.md) scored [912.632 on G++23](https://codeforces.com/contest/2291/submission/402536336) and [912.643 on G++20](https://codeforces.com/contest/2291/submission/402536343). It lost 0.1240 points on average against original v38 across compilers, using the raw scores. All 50 tests passed. Its extra search improved just one of 125 routes in a separate local check.
 
-[v42](research/results/v42_analysis.md) lost 0.2103 points per 25 against original v38 on a different 100 fresh inputs at 2 s. It gained 0.1958 on 25 archived inputs at default time and lost 0.1355 on 60 unplanted cases. All three paired 95% intervals included zero. These are local comparisons only.
+[v42](research/results/analyses/v42_analysis.md) lost 0.2103 points per 25 against original v38 on a different 100 fresh inputs at 2 s. It gained 0.1958 on 25 archived inputs at default time and lost 0.1355 on 60 unplanted cases. All three paired 95% intervals included zero. These are local comparisons only.
 
 ## Recent official results
 
@@ -26,30 +26,30 @@ The changes below use displayed totals on the same compiler. The full ledger sto
 
 | Version | G++23 | Change | G++20 | Change | Method |
 |---|---:|---:|---:|---:|---|
-| [Original v38](versions/v38_original.cpp) | **912.874** | — | **912.652** | — | Primary baseline |
+| [Original v38](versions/compact/v38_original.cpp) | **912.874** | — | **912.652** | — | Primary baseline |
 | [Revised v38](versions/v38.cpp) | 912.639 | −0.235 | 912.427 | −0.225 | Changed the leftward copy in `lift` |
-| [v39](research/results/v39_analysis.md) | 912.373 | −0.501 | 912.500 | −0.152 | Bidirectional beam finish |
-| [v40](research/results/v40_analysis.md) | 912.839 | −0.035 | 912.147 | −0.505 | Adjusted acceptance thresholds |
-| [v41](research/results/v41_analysis.md) | 912.602 | −0.272 | 912.470 | −0.182 | Three-queue fragment placement |
-| [v42b](research/results/v42b_analysis.md) | 912.632 | −0.242 | 912.643 | −0.009 | Additional beam pass |
-| [v43](research/results/v43_analysis.md) | 911.991 | −0.883 | 912.105 | −0.547 | Updated link prices |
-| [v44](research/results/v44_analysis.md) | 912.196 | −0.678 | — | — | Joint choice of rotation lengths |
-| [v44b](research/results/v44b_analysis.md) | 912.158 | −0.716 | — | — | Five simultaneous cuts |
-| [v45](research/results/v45_analysis.md) | 912.668 | −0.206 | — | — | Best route through each proposed link |
-| [v46](research/results/v46_analysis.md) | 912.745 | −0.129 | — | — | Prefix sets from failed repairs and vectorized window checks |
-| [v47](research/results/v47_analysis.md) | 912.492 | −0.382 | — | — | Live predecessor lists and matching prices for repairs |
+| [v39](research/results/analyses/v39_analysis.md) | 912.373 | −0.501 | 912.500 | −0.152 | Bidirectional beam finish |
+| [v40](research/results/analyses/v40_analysis.md) | 912.839 | −0.035 | 912.147 | −0.505 | Adjusted acceptance thresholds |
+| [v41](research/results/analyses/v41_analysis.md) | 912.602 | −0.272 | 912.470 | −0.182 | Three-queue fragment placement |
+| [v42b](research/results/analyses/v42b_analysis.md) | 912.632 | −0.242 | 912.643 | −0.009 | Additional beam pass |
+| [v43](research/results/analyses/v43_analysis.md) | 911.991 | −0.883 | 912.105 | −0.547 | Updated link prices |
+| [v44](research/results/analyses/v44_analysis.md) | 912.196 | −0.678 | — | — | Joint choice of rotation lengths |
+| [v44b](research/results/analyses/v44b_analysis.md) | 912.158 | −0.716 | — | — | Five simultaneous cuts |
+| [v45](research/results/analyses/v45_analysis.md) | 912.668 | −0.206 | — | — | Best route through each proposed link |
+| [v46](research/results/analyses/v46_analysis.md) | 912.745 | −0.129 | — | — | Prefix sets from failed repairs and vectorized window checks |
+| [v47](research/results/analyses/v47_analysis.md) | 912.492 | −0.382 | — | — | Live predecessor lists and matching prices for repairs |
 
 ### v41 judge update
 
-[v41](versions/v41.cpp) scored [912.602 on G++23](https://codeforces.com/contest/2291/submission/402533718) and [912.470 on G++20](https://codeforces.com/contest/2291/submission/402533761). All 50 tests passed. The two source listings match the compact file. Relative to original v38, the raw loss averaged 0.2267 across compilers. It still averaged 0.1470 excluding test 23. The local gains of 0.0813 on fresh cases and 0.0375 on archived cases both had 95% intervals spanning zero. [Official and local comparison](research/results/v41_analysis.md) · [Per-case results](research/results/v41/official_by_case.csv) · [Diff from original v38](research/experiments/v41/relative_to_original.diff)
+[v41](versions/v41.cpp) scored [912.602 on G++23](https://codeforces.com/contest/2291/submission/402533718) and [912.470 on G++20](https://codeforces.com/contest/2291/submission/402533761). All 50 tests passed. The two source listings match the compact file. Relative to original v38, the raw loss averaged 0.2267 across compilers. It still averaged 0.1470 excluding test 23. The local gains of 0.0813 on fresh cases and 0.0375 on archived cases both had 95% intervals spanning zero. [Official and local comparison](research/results/analyses/v41_analysis.md) · [Per-case results](research/results/v41/official_by_case.csv) · [Diff from original v38](research/experiments/v41/relative_to_original.diff)
 
 ### v40 judge update
 
-[v40](versions/v40.cpp) scored [912.839 on G++23](https://codeforces.com/contest/2291/submission/402531958) and [912.147 on G++20](https://codeforces.com/contest/2291/submission/402531972). Both submitted files match the saved source. All 50 cases passed. Test 23 accounted for 0.4706 of the 0.5079 raw loss on G++20. Original v38 stays ahead on both compilers. [Results and validation](research/results/v40_analysis.md) · [Readable source](research/sources/solver_v40.cpp)
+[v40](versions/compact/v40.cpp) scored [912.839 on G++23](https://codeforces.com/contest/2291/submission/402531958) and [912.147 on G++20](https://codeforces.com/contest/2291/submission/402531972). Both submitted files match the saved source. All 50 cases passed. Test 23 accounted for 0.4706 of the 0.5079 raw loss on G++20. Original v38 stays ahead on both compilers. [Results and validation](research/results/analyses/v40_analysis.md) · [Readable source](research/sources/solver_v57.cpp)
 
 ### v39 judge update
 
-[v39](versions/v39.cpp) scored [912.373 on G++23](https://codeforces.com/contest/2291/submission/402530962) and [912.500 on G++20](https://codeforces.com/contest/2291/submission/402530953). These are 0.501 and 0.152 below original v38 on the same compiler. All 50 tests passed. The raw loss averaged 0.3252 over both compilers, with 76% coming from tests 23 and 10. The local two-way finish gained just 0.0144 per 25 from identical intermediate orders. [Results and validation](research/results/v39_analysis.md) · [Readable source](research/sources/solver_v39.cpp)
+[v39](versions/compact/v39.cpp) scored [912.373 on G++23](https://codeforces.com/contest/2291/submission/402530962) and [912.500 on G++20](https://codeforces.com/contest/2291/submission/402530953). These are 0.501 and 0.152 below original v38 on the same compiler. All 50 tests passed. The raw loss averaged 0.3252 over both compilers, with 76% coming from tests 23 and 10. The local two-way finish gained just 0.0144 per 25 from identical intermediate orders. [Results and validation](research/results/analyses/v39_analysis.md) · [Readable source](research/sources/solver_v51.cpp)
 
 ### v38 judge update
 
@@ -57,17 +57,17 @@ Both compiler pairs were verified against the submitted sources. Codeforces sums
 
 | Build | G++20 | G++23 | Mean |
 |---|---:|---:|---:|
-| [Earlier v38](versions/v38_original.cpp) | 912.65223 | **912.87170** | 912.76196 |
+| [Earlier v38](versions/compact/v38_original.cpp) | 912.65223 | **912.87170** | 912.76196 |
 | [Revised v38](versions/v38.cpp) | 912.42612 | 912.63947 | 912.53279 |
 | Change | −0.22610 | −0.23223 | −0.22917 |
 
-[Source comparison and follow-up](research/results/v38_followup.md) · [Original local analysis](research/results/v38_analysis.md)
+[Source comparison and follow-up](research/results/analyses/v38_followup.md) · [Original local analysis](research/results/analyses/v38_analysis.md)
 
 ## Historical v37 comparisons against v36d
 
-[Gap to 915](research/results/v37/headroom.md) · [Experimental changes](research/results/v37/exploration.md) · [Papers and tests](research/experiments/v37/literature.md) · [v37b test build](research/results/v37b_analysis.md) · [Best observed cases](research/results/v37/hindsight.md) · [v37c results](research/results/v37c_analysis.md)
+[Gap to 915](research/results/v37/headroom.md) · [Experimental changes](research/results/v37/exploration.md) · [Papers and tests](research/experiments/v37/literature.md) · [v37b test build](research/results/analyses/v37b_analysis.md) · [Best observed cases](research/results/v37/hindsight.md) · [v37c results](research/results/analyses/v37c_analysis.md)
 
-The v37 experiments used the [exact v36d file](versions/v36d.cpp) as the main reference, matching compilers and inputs. The best single v36d run used G++20. Its two runs averaged 912.3977944303.
+The v37 experiments used the [exact v36d file](versions/compact/v36d.cpp) as the main reference, matching compilers and inputs. The best single v36d run used G++20. Its two runs averaged 912.3977944303.
 
 ### New results
 
@@ -80,9 +80,9 @@ The v37 experiments used the [exact v36d file](versions/v36d.cpp) as the main re
 | v37c G++20 | 912.72364 | 912.30224 | -0.42140 | 8/14/3 | -0.86212 to -0.03654 |
 | v37c mean | 912.39779 | 912.45898 | +0.06119 | 11/12/2 | -0.23581 to +0.43128 |
 
-The mean row averages the two differences within each test before counting wins, losses and ties. v37b passed all 50 runs. Its change from v36d drops to +0.05000 over the other 23 cases when cases 10 and 23 are excluded. See [v37b results](research/results/v37b_analysis.md) and [regional search tests](research/results/v37/frozen.md).
+The mean row averages the two differences within each test before counting wins, losses and ties. v37b passed all 50 runs. Its change from v36d drops to +0.05000 over the other 23 cases when cases 10 and 23 are excluded. See [v37b results](research/results/analyses/v37b_analysis.md) and [regional search tests](research/results/v37/frozen.md).
 
-v37c also passed all 50 tests. Its compiler average gained 0.06119 against v36d. Cases 10 and 23 provided 0.17734 and the other 23 lost 0.11615. [Judge results and compact checks](research/results/v37c_analysis.md).
+v37c also passed all 50 tests. Its compiler average gained 0.06119 against v36d. Cases 10 and 23 provided 0.17734 and the other 23 lost 0.11615. [Judge results and compact checks](research/results/analyses/v37c_analysis.md).
 
 ### Original v37
 
@@ -91,13 +91,13 @@ v37c also passed all 50 tests. Its compiler average gained 0.06119 against v36d.
 | G++20 | 912.72364 | 912.34554 | -0.37811 | 10 / 14 / 1 |
 | G++23 | 912.07194 | 912.61453 | +0.54258 | 13 / 9 / 3 |
 
-The compiler-averaged change on the judge is **+0.08224**, with a 95% paired interval of −0.21749 to +0.38019. The data do not establish an improvement. [Judge and local evidence](research/results/v37_analysis.md).
+The compiler-averaged change on the judge is **+0.08224**, with a 95% paired interval of −0.21749 to +0.38019. The data do not establish an improvement. [Judge and local evidence](research/results/analyses/v37_analysis.md).
 
 Fresh across 400 inputs, **-0.0254 per 25** against v36d, with a 95% family interval of -0.1030 to +0.0499 and 155/156/89 wins/losses/ties.
 
 Default time across 25 inputs, **-27.2569 per 25** against v36d, with a 95% family interval of -81.6399 to +0.1477 and 10/8/7 wins/losses/ties.
 
-The v37 total includes 1 failed run(s) scored as zero. These account for -27.0893 of the change. See [the timing analysis](research/results/v37_analysis.md).
+The v37 total includes 1 failed run(s) scored as zero. These account for -27.0893 of the change. See [the timing analysis](research/results/analyses/v37_analysis.md).
 
 ## Secondary comparison against v36d
 
@@ -146,15 +146,15 @@ Taking the highest reported score separately on each case across the 66 run labe
 
 ## v37 test release
 
-The [v37 file](versions/v37.cpp) adds a search over the positions where two agents can meet and recalculates candidate costs using their shared predecessors. The two compiler runs averaged 912.4800310653, gaining 0.75239 over v27b. Compared with v36d on the same compiler, G++23 gained 0.54258 and G++20 lost 0.37811. The mean gain of 0.08224 has a 95% paired interval of −0.21749 to +0.38019. Cases 4, 6 and 10 still trailed v27b on both runs. See [the v37 report](research/results/v37_analysis.md), [paired judge data](research/results/v37/judge_summary.csv) and [local measurements](research/results/v37/comparisons.csv).
+The [v37 file](versions/compact/v37.cpp) adds a search over the positions where two agents can meet and recalculates candidate costs using their shared predecessors. The two compiler runs averaged 912.4800310653, gaining 0.75239 over v27b. Compared with v36d on the same compiler, G++23 gained 0.54258 and G++20 lost 0.37811. The mean gain of 0.08224 has a 95% paired interval of −0.21749 to +0.38019. Cases 4, 6 and 10 still trailed v27b on both runs. See [the v37 report](research/results/analyses/v37_analysis.md), [paired judge data](research/results/v37/judge_summary.csv) and [local measurements](research/results/v37/comparisons.csv).
 
 ## v36d test release
 
-The [submission](versions/v36d.cpp) optimizes two rotations around one connection. Both reports passed all 25 cases. G++20 gained .39867 over the corresponding v36c run, while G++23 lost .46222. The mean difference was −.03178 and its paired standard error was .20787. Test 23 accounted for 76% of the difference between the two v36d runs. These were the controls for that study. See the [test report](research/results/v36d_analysis.md) and [per-case records](research/results/v36d/judge_by_case.csv).
+The [submission](versions/compact/v36d.cpp) optimizes two rotations around one connection. Both reports passed all 25 cases. G++20 gained .39867 over the corresponding v36c run, while G++23 lost .46222. The mean difference was −.03178 and its paired standard error was .20787. Test 23 accounted for 76% of the difference between the two v36d runs. These were the controls for that study. See the [test report](research/results/analyses/v36d_analysis.md) and [per-case records](research/results/v36d/judge_by_case.csv).
 
 ## v36c test release
 
-The [compact file](versions/v36c.cpp) uses 64,534 bytes with CRLF. The [archived source](research/experiments/v36/release/v36c.cpp) has one fewer space. The [study](research/results/v36c_analysis.md) describes the prefix search and the transition to deeper repairs. The [local runner](research/tools/cfbench/README.md) keeps controls on the same inputs.
+The [compact file](versions/compact/v36c.cpp) uses 64,534 bytes with CRLF. The [archived source](research/experiments/v36/release/v36c.cpp) has one fewer space. The [study](research/results/analyses/v36c_analysis.md) describes the prefix search and the transition to deeper repairs. The [local runner](research/tools/cfbench/README.md) keeps controls on the same inputs.
 
 | Local set against v27b | Cases | Change per 25 | Profile interval, 95% | W / L / T |
 |---|---:|---:|---:|---:|

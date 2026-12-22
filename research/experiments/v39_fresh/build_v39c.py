@@ -1,6 +1,6 @@
 import os, subprocess
 
-src = open("research/sources/solver_v39b.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v39b.cpp").read().replace("\r\n", "\n")
 
 old_ewdp = """static void exactWindowDP(State&s,double deadline){
  if(N<=15||elapsed()>=deadline)return;
@@ -248,9 +248,9 @@ assert "else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));" in src
 src = src.replace("else exactWindowDP(cur,min(TL*0.25,elapsed()+0.45));",
                   "else exactWindowDP(cur,min(TL*0.28,elapsed()+0.65));", 1)
 
-open("research/sources/solver_v39c.cpp", "w").write(src)
-subprocess.check_call(["g++", "-O3", "-march=native", "-std=c++23", "-Wall", "research/sources/solver_v39c.cpp", "-o", "bin/v39c"])
-print("Compiled research/sources/solver_v39c.cpp -> bin/v39c OK (0 warnings)!")
+open("research/sources/former_names/solver_v39c.cpp", "w").write(src)
+subprocess.check_call(["g++", "-O3", "-march=native", "-std=c++23", "-Wall", "research/sources/former_names/solver_v39c.cpp", "-o", "bin/v39c"])
+print("Compiled research/sources/former_names/solver_v39c.cpp -> bin/v39c OK (0 warnings)!")
 
 # Test on p13_s00..s03, p07_s00..s03, AND widened-window p13_s00 (lo-2, hi+2 => maxCross ~ 22-24!) vs v38_original!
 # Build widened p13 test case in /tmp

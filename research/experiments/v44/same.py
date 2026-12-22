@@ -15,7 +15,7 @@ def check(code,path):
  assert tokens(s[:i])==tokens(code[:code.index('struct RNG')])
  print(path,len(q),'tokens',sum(x!=y for x,y in remap.items()),'renames')
 if __name__=='__main__':
- check(base(),'versions/v38_original.cpp')
- check(control(),'versions/v36d.cpp')
+ check(base(),'versions/compact/v38_original.cpp')
+ check(control(),'versions/compact/v36d.cpp')
  for path in sys.argv[1:]:
   check(Path(path.replace('.cpp','_readable.cpp')).read_text(),path)

@@ -10,7 +10,7 @@ def section(s,a,b,z):
  return s[:i]+z+s[j:]
 def kagu():
  s=(B/'base.cpp').read_text()
- assert s==Path('research/sources/solver_kagu.cpp').read_text()
+ assert s==Path('research/sources/former_names/solver_kagu.cpp').read_text()
  return s
 def compile_one(name,s,opt=(),output=None):
  p=B/(name+'.cpp')

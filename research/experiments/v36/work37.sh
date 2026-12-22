@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 source low_power_check.sh
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 unset ROUTE_TL ROUTE_RNG
 arms=(watchrotary watchearlier watchmatch37 watchshared37 watchmeet37 watchmatch37a watchmatch37b watchshared37a)
 tag=work37

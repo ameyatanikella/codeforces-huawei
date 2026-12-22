@@ -11,6 +11,8 @@ def pack(raw,dest):
  goal=65020
  if os.getenv('SHRINK'):
   pre='''alignas abs array assign atof atoi auto back begin bool break c_str char chrono class clamp clear clock const constexpr continue copy copy_backward copy_n data double else emplace_back empty end exp explicit fabs false fill fill_n first float floor fmod for fputs fread front function getenv greater infinity inline int int16_t int32_t isfinite log long lower_bound main max max_element memcpy memmove memset min min_element move now nth_element nullptr numeric_limits operator pair partial_sort pop pop_back priority_queue push push_back rbegin rend reserve resize return reverse reverse_copy rotate round second short sign size size_t sizeof sort static std stdin stdout steady_clock scanf printf fprintf stderr string strtoull struct swap template to_string top true uint16_t uint32_t uint64_t unsigned using vector void while RNG T_START CPU_START CPU_BUDGET elapsed envs'''.split()
+  # These tokens carry language semantics and must survive identifier packing.
+  pre.extend(('accumulate','static_assert','decltype','noexcept','alignof','consteval','constinit','requires','concept','namespace','typename','thread_local','reinterpret_cast','dynamic_cast','const_cast','static_cast'))
   rawhead=s[:s.index("struct RNG")]
   s=s[len(rawhead):]
   ids=collections.Counter(t for t in env['tokens'](s) if re.fullmatch('[a-zA-Z]\\w{2,}',t) and t not in pre)

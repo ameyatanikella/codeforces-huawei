@@ -30,4 +30,4 @@ if any(t.startswith('prior ')for t in lines):
  repaired=next(t.split()[-1]for t in lines if t.startswith('repaired '))
  witness+=f'On {name} the previous feasible record was {prior}. The supplied scorer rejected the relaxed order and gave {repaired} to its repair. The three orders are saved alongside witness.log.'
 h=h.replace('@row',row).replace('@margin',timing).replace('@witness',witness)
-Path('../../results/v35_analysis.md').write_text(h)
+Path('../../results/analyses/v35_analysis.md').write_text(h)

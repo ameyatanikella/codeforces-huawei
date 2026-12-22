@@ -184,8 +184,8 @@ Suite         Control    Mean     Worst     Approx. 95% interval  Seeds
 
 Capstan 2 release checks
 -------------------------
-The 64,972-byte CRLF submission is versions/capstan2.cpp. The full source
-is research/sources/solver_capstan2.cpp. Only one expression changed in
+The 64,972-byte CRLF submission is versions/compact/capstan2.cpp. The full source
+is research/sources/former_names/solver_capstan2.cpp. Only one expression changed in
 the search from Sundial 2. It selects the cut whose endpoints have the
 highest estimated gain from reconnecting, using the same prices as the
 following repair step. All other search weights and timers are unchanged.

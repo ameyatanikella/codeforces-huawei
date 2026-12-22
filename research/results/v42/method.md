@@ -1,6 +1,6 @@
 # How v42 searches
 
-[Readable v42](../../sources/solver_v42.cpp) · [Changes from original v38](../../experiments/v42/relative_to_original.diff) · [Reproduction commands](../../experiments/v42/README.md)
+[Readable v42](../../sources/unreleased/solver_v42.cpp) · [Changes from original v38](../../experiments/v42/relative_to_original.diff) · [Reproduction commands](../../experiments/v42/README.md)
 
 Original v38 periodically combines orders seen at different temperatures. Its merge starts from the best fully legal order and excludes any intermediate prefix that would place the next agent outside its allowed window. The main search can work with a small violation and repair it later. In v42 the merge can use those same states.
 

@@ -8,7 +8,7 @@ def replace_elapsed(z):
 '''+z[j:]
 def verify(arg):
  name,screen,mode=arg.split(',')
- prepare={'fixed_'+name:replace_elapsed(Path('versions',name+'.cpp').read_text()),'fixed_'+screen:replace_elapsed((B/('cpu_'+screen+'.cpp')).read_text())}
+ prepare={'fixed_'+name:replace_elapsed(Path('versions/compact',name+'.cpp').read_text()),'fixed_'+screen:replace_elapsed((B/('cpu_'+screen+'.cpp')).read_text())}
  many(prepare)
  def test(item):
   j,p=item

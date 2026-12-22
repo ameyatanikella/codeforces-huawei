@@ -48,7 +48,7 @@ q=re.sub(r'(?s)## v37 test release\n.*?(?=## v36d test release)','',q)
 assert len(rows)>=2
 part="""## v37 test release
 
-The [v37 file](versions/v37.cpp) adds a search over the positions where two agents can meet and recalculates candidate costs using their shared predecessors. The two compiler runs averaged 912.4800310653, gaining 0.75239 over v27b. Compared with v36d on the same compiler, G++23 gained 0.54258 and G++20 lost 0.37811. The mean gain of 0.08224 has a 95% paired interval of −0.21749 to +0.38019. Cases 4, 6 and 10 still trailed v27b on both runs. See [the v37 report](research/results/v37_analysis.md), [paired judge data](research/results/v37/judge_summary.csv) and [local measurements](research/results/v37/comparisons.csv).
+The [v37 file](versions/compact/v37.cpp) adds a search over the positions where two agents can meet and recalculates candidate costs using their shared predecessors. The two compiler runs averaged 912.4800310653, gaining 0.75239 over v27b. Compared with v36d on the same compiler, G++23 gained 0.54258 and G++20 lost 0.37811. The mean gain of 0.08224 has a 95% paired interval of −0.21749 to +0.38019. Cases 4, 6 and 10 still trailed v27b on both runs. See [the v37 report](research/results/analyses/v37_analysis.md), [paired judge data](research/results/v37/judge_summary.csv) and [local measurements](research/results/v37/comparisons.csv).
 
 """
 q=q.replace('## v36d test release',part+'## v36d test release',1)
@@ -56,28 +56,28 @@ table="| Reported run | Total | Change vs v27b"
 assert table in q
 primary=["## Primary comparison against v36d","",
   "[Gap to 915](research/results/v37/headroom.md) · [Experimental changes](research/results/v37/exploration.md) · [Papers and tests](research/experiments/v37/literature.md)","",
-  "Use the [exact v36d file](versions/v36d.cpp) as the main reference. Compare like compilers and identical inputs. The best single v36d run used G++20. Its two runs averaged 912.3977944303.","",
+  "Use the [exact v36d file](versions/compact/v36d.cpp) as the main reference. Compare like compilers and identical inputs. The best single v36d run used G++20. Its two runs averaged 912.3977944303.","",
   "| Run | v36d | v37 | Change | W / L / T |",
   "|---|---:|---:|---:|---:|"]
 for r in sorted(csv.DictReader((RESEARCH/'results/v37/judge_summary.csv').open()),key=lambda row:row['run']):
     if not r['baseline'].startswith('v36d_'):continue
     primary.append(f"| G++{r['run'][-2:]} | {totals[r['baseline']]:.5f} | {D(r['points']):.5f} | {D(r['delta']):+.5f} | {r['wins']} / {r['losses']} / {r['ties']} |")
-primary+=["","The compiler-averaged change on the judge is **+0.08224**, with a 95% paired interval of −0.21749 to +0.38019. The data do not establish an improvement. [Judge and local evidence](research/results/v37_analysis.md).",""]
+primary+=["","The compiler-averaged change on the judge is **+0.08224**, with a 95% paired interval of −0.21749 to +0.38019. The data do not establish an improvement. [Judge and local evidence](research/results/analyses/v37_analysis.md).",""]
 for r in csv.DictReader((RESEARCH/'results/v37/comparisons.csv').open()):
     if r['vs']=='v36d' and (r['series'].startswith('Fresh') or r['series']=='Default time'):
         primary+=['{} across {} inputs, **{:+.4f} per 25** against v36d, with a 95% family interval of {:+.4f} to {:+.4f} and {} wins/losses/ties.'.format(r['series'],r['n'],float(r['delta']),float(r['low']),float(r['high']),r['WLT']),'']
         if int(r['fails']):
-            primary+=['The v37 total includes {} failed run(s) scored as zero. These account for {:+.4f} of the change. See [the timing analysis](research/results/v37_analysis.md).'.format(r['fails'],float(r['failure'])),'']
+            primary+=['The v37 total includes {} failed run(s) scored as zero. These account for {:+.4f} of the change. See [the timing analysis](research/results/analyses/v37_analysis.md).'.format(r['fails'],float(r['failure'])),'']
 primary+=["## Recent submissions against v36d","",
     "Pair by case and compiler, then average the two differences for each case. The 95% interval resamples 25 cases together with both compiler observations. W/L/T counts the signs of these 25 averages. The v36b labels are provisional.","",*recent_judge(),"",
     "[Per-case differences](research/results/v37/judge_against_v36d_by_case.csv) · [Intervals and adjusted tests](research/results/v37/judge_against_v36d.csv)","",
     "## Historical comparisons against v27b","",""]
-directions=RESEARCH/'results/v37b_analysis.md'
+directions=RESEARCH/'results/analyses/v37b_analysis.md'
 if directions.exists():
-    primary[2]+=' · [v37b test build](research/results/v37b_analysis.md)'
+    primary[2]+=' · [v37b test build](research/results/analyses/v37b_analysis.md)'
     primary[2]+=' · [Best observed cases](research/results/v37/hindsight.md)'
-    if (RESEARCH/'results/v37c_analysis.md').is_file():
-        primary[2]+=' · [v37c results](research/results/v37c_analysis.md)'
+    if (RESEARCH/'results/analyses/v37c_analysis.md').is_file():
+        primary[2]+=' · [v37c results](research/results/analyses/v37c_analysis.md)'
     if next_runs:
         p=['### New results','',
           '| Run | v36d | Candidate | Change | W/L/T | 95% paired interval |',
@@ -85,9 +85,9 @@ if directions.exists():
         for x in next_runs:
             c='mean' if x['compiler']=='mean' else 'G++'+x['compiler']
             p.append(f"| {x['name']} {c} | {D(x['control']):.5f} | {D(x['score']):.5f} | {D(x['delta']):+.5f} | {x['wlt']} | {float(x['lo']):+.5f} to {float(x['hi']):+.5f} |")
-        p+=['','The mean row averages the two differences within each test before counting wins, losses and ties. v37b passed all 50 runs. Its change from v36d drops to +0.05000 over the other 23 cases when cases 10 and 23 are excluded. See [v37b results](research/results/v37b_analysis.md) and [regional search tests](research/results/v37/frozen.md).','','### Original v37','']
+        p+=['','The mean row averages the two differences within each test before counting wins, losses and ties. v37b passed all 50 runs. Its change from v36d drops to +0.05000 over the other 23 cases when cases 10 and 23 are excluded. See [v37b results](research/results/analyses/v37b_analysis.md) and [regional search tests](research/results/v37/frozen.md).','','### Original v37','']
         if 'v37c_g20' in totals and 'v37c_g23' in totals:
-            p[-2:-2]=['v37c also passed all 50 tests. Its compiler average gained 0.06119 against v36d. Cases 10 and 23 provided 0.17734 and the other 23 lost 0.11615. [Judge results and compact checks](research/results/v37c_analysis.md).','']
+            p[-2:-2]=['v37c also passed all 50 tests. Its compiler average gained 0.06119 against v36d. Cases 10 and 23 provided 0.17734 and the other 23 lost 0.11615. [Judge results and compact checks](research/results/analyses/v37c_analysis.md).','']
         primary[6:6]=p
 q=q.replace(table,'\n'.join(primary)+table,1)
 if q!=base.read_text():base.write_text(q)

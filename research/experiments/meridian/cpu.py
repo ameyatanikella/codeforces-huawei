@@ -16,7 +16,7 @@ def cpumany(table):
   jobs.append((name,a))
  with concurrent.futures.ThreadPoolExecutor(4)as pool:list(pool.map(lambda x:compile_one(*x),jobs))
 def published(names):
- return {k:Path('versions',k+'.cpp').read_text()for k in names}
+ return {k:Path('versions/compact',k+'.cpp').read_text()for k in names}
 if __name__=='__main__':
  from vacancy import vacancy
  from gapval import gapval

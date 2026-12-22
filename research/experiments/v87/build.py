@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static int oldP=2','''static int region,beginAt;
 static double tempR=0;
 static int oldP=2''')
@@ -35,7 +35,7 @@ int main(''')
 s=s.replace('   double cutoff=.82;', '   double cutoff=atof(envs("CUT",".69"));')
 s=s.replace('    w.apply(cur,rng,TL*.98);','''    w.apply(cur,rng,TL*atof(envs("BEAM",".795")));
     localize(cur,rng,TL*.98);''')
-Path('research/sources/solver_v87.cpp').write_text(s)
+Path('research/sources/former_names/solver_v87.cpp').write_text(s)
 i=s.index(' vector<pair<string,vector<int>>>seeds;',s.index('int main('))
 s=s[:i]+'''
  initQ(13);State cur;vector<int>p(N);

@@ -2,7 +2,7 @@ set -eu
 D=research/experiments/meridian
 export WORKERS=5
 python3 $D/refresh.py ports1 > $D/refresh6.log
-if [ ! -f versions/mr03.cpp ]; then python3 $D/prepare.py mr03; fi
+if [ ! -f versions/compact/mr03.cpp ]; then python3 $D/prepare.py mr03; fi
 python3 $D/cpu.py build
 python3 $D/audit.py gapAud mix72913:1,dag4147:2,tests:all,ex:all .37 0,1,2,3,4,6,8,12,17,35,57
 python3 $D/audit.py vacAud mix72913:1,dag4147:2,tests:all,ex:all .41 0,1,2,3,4,5,6,8,12,17,35,57,68,119,351

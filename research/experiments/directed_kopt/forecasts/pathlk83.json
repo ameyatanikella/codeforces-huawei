@@ -1,0 +1,26 @@
+{
+ "arm": "pathlk83",
+ "created": "2026-12-21T17:48:31.891245+00:00",
+ "status_at_creation": "pending",
+ "source": "28886c7f7d5d65d16363609915a8d54c42e6e6de5f329e10ac8494689e412060",
+ "panels": {
+  "lkdeployed_h": {
+   "index": "a5cc0d45edd05434304d7d1077d5e4ea605ba1519ea20aaa9010bacfc73e273a",
+   "table": "fa94ea8180b061cfb3927e70ce665ec41062c071c47e7e426017c6a37f7c684b"
+  }
+ },
+ "estimate": {
+  "points": 0.027420595150015707,
+  "scaled": 0.08553255102955498,
+  "vote": 0.05333333333333333,
+  "dunlin": 0.13525354485000918,
+  "spoonbill": -0.11009616919998422,
+  "grouped": 0.05710440980002218,
+  "families": 25,
+  "inputs": 25,
+  "se": 0.1344783261062114,
+  "drop": -0.02464767869789651,
+  "positive": 16,
+  "negative": 8
+ }
+}

@@ -1,0 +1,5 @@
+estimate all, lower and upper block bootstrap, close pairs 103 0.63 0.529 0.754 0.524
+simple all, lower and upper block bootstrap, close pairs 103 0.707 0.596 0.808 0.641
+explore all, lower and upper block bootstrap, close pairs 103 0.772 0.689 0.88 0.65
+fixed all, lower and upper block bootstrap, close pairs 103 0.754 0.643 0.857 0.631
+mix all, lower and upper block bootstrap, close pairs 103 0.757 0.643 0.857 0.621

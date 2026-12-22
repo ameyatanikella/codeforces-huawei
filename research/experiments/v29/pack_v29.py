@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, 'research/experiments/v27')
 from shrink import compact
 
-src = Path('research/sources/solver_v29.cpp').read_text()
+src = Path('research/sources/former_names/solver_v29.cpp').read_text()
 s = compact(src)
 n = s.index('struct RNG')
 head, body = s[:n], s[n:]
@@ -29,5 +29,5 @@ c = head + body
 nb = len(c.encode())
 nl = c.count('\n')
 assert nb <= 65536 and nb + nl <= 65536, f'Too large: {nb} + {nl} = {nb+nl}'
-Path('versions/v29.cpp').write_text(c)
-print(f'versions/v29.cpp: bytes={nb}, lines={nl}, CRLF={nb+nl}, aliases={len(alias)}')
+Path('versions/compact/v29.cpp').write_text(c)
+print(f'versions/compact/v29.cpp: bytes={nb}, lines={nl}, CRLF={nb+nl}, aliases={len(alias)}')

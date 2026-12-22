@@ -22,8 +22,8 @@ def make(arm,check=False):
     immutable(compact,packed,check)
     immutable(D/(arm+'.map.json'),json.dumps(index,sort_keys=True,indent=1)+'\n',check)
     h=dict(arm=arm,sha256=sha(compact),readable_sha256=sha(readable),bytes=len(packed),lines=packed.count('\n'),
-        crlf=len(packed)+packed.count('\n'),parent='v36d',parent_sha256=sha(ROOT/'versions/v36d.cpp'),
-        parent_source=sha(ROOT/'research/sources/solver_v36d.cpp'),packer='micro37')
+        crlf=len(packed)+packed.count('\n'),parent='v36d',parent_sha256=sha(ROOT/'versions/compact/v36d.cpp'),
+        parent_source=sha(ROOT/'research/sources/former_names/solver_v36d.cpp'),packer='micro37')
     immutable(E/'records'/(arm+'.json'),json.dumps(h,indent=2,sort_keys=True)+'\n',check)
     print('Verified' if check else 'Created',arm,h['crlf'],h['sha256'])
     return h,readable,compact

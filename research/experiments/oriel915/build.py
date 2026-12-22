@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess as sp,sys,os
 B=Path('bin/oriel915')
 D=Path(__file__).parent
-S=Path('research/sources')
+S=Path('research/sources/former_names')
 def read(name):return (S/('solver_'+name+'.cpp')).read_text()
 def inc(name):return (D/(name+'.inc')).read_text()
 def one(z,k,v):

@@ -1,0 +1,26 @@
+Dec 21. Variance and transfer check
+In Seastate the same 50 recent solvers had top two shares of .430 on
+the judge and .282 on Bayfield. An external group of 31 showed .397 vs
+.272. These are the fractions of the sum of the 25 sample variances.
+Individual test patterns do not enter the solver or the local draws.
+
+Seaway selects 25 generator profiles whose old timing repetitions on
+Dunlin and Kagu estimate a similar concentration. Eligible profiles
+require two old inputs, with SD scaled by (runtime/3.39)^.38 based on
+the cross-budget repetitions. Scale exponent from the median slope
+on 113 same-case comparisons with a time ratio above 1.5 and nonzero
+observed SD over .001. Take a weighted average of the mean (65 percent)
+and lowest (35 percent) of their median SDs to moderate extreme draws.
+Swell chooses 25 other profiles with the highest repeated variability,
+capping any source at four positions. These deliberately overrepresent
+uncertainty. Do not treat Swell as a forecast of the contest total.
+The realized pilot estimates were .406 top two share on Seaway, .161
+on Swell. These are selected scores. Evaluate independently.
+
+Check 15 previously scored programs on a fresh draw from each panel.
+Include all normal controls, plus a genuine Spinnaker. Compute variance
+concentration on the very same releases and compare to the judge both
+including and excluding the large Spinnaker contrast. Compare ranking
+within the 15 and the last eleven avoiding an easy large gap. Repeat
+Seaway using an independent second sibling in all 25 slots. No changing
+profiles after observing results. Keep two more sets for development.

@@ -7,19 +7,19 @@ mkdir -p "$BINDIR" ../../../bin
 python3 audit.py
 python3 transfer.py
 python3 pack.py
-cmp compact.cpp ../../../versions/v28.cpp
-cmp release.cpp ../../sources/solver_v28.cpp
+cmp compact.cpp ../../../versions/compact/v28.cpp
+cmp release.cpp ../../sources/former_names/solver_v28.cpp
 python3 pack_h.py
 python3 pack_b.py
 cmp compact_h.cpp compact_b.cpp
-cmp compact_b.cpp ../../../versions/v28b.cpp
-cmp release_b.cpp ../../sources/solver_v28b.cpp
+cmp compact_b.cpp ../../../versions/compact/v28b.cpp
+cmp release_b.cpp ../../sources/former_names/solver_v28b.cpp
 python3 pack_c.py
-cmp compact_c.cpp ../../../versions/v28c.cpp
-cmp release_c.cpp ../../sources/solver_v28c.cpp
+cmp compact_c.cpp ../../../versions/compact/v28c.cpp
+cmp release_c.cpp ../../sources/former_names/solver_v28c.cpp
 python3 pack_d.py
-cmp compact_d.cpp ../../../versions/v28d.cpp
-cmp release_d.cpp ../../sources/solver_v28d.cpp
+cmp compact_d.cpp ../../../versions/compact/v28d.cpp
+cmp release_d.cpp ../../sources/former_names/solver_v28d.cpp
 python3 pack_merger.py
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$BINDIR/score"
 python3 verify_orders.py orders

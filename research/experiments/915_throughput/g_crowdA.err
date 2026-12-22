@@ -1,0 +1,6 @@
+g_crowdA.cpp:2549:15: warning: 'double knots(double)' defined but not used [-Wunused-function]
+ 2549 | static double knots(double f){const double h[5]={0.,0.,0.,0.,0.};double x=clamp((f-.1)/.2,0.,3.9999);int i=int(x);x-=i;return exp(h[i]*(1-x)+h[i+1]*x);}
+      |               ^~~~~
+g_crowdA.cpp:37:15: warning: 'double cyclesNow()' defined but not used [-Wunused-function]
+   37 | static double cyclesNow(){rusage_info_v4 r;proc_pid_rusage(getpid(),RUSAGE_INFO_V4,(rusage_info_t*)&r);return (double)r.ri_cycles;}
+      |               ^~~~~~~~~

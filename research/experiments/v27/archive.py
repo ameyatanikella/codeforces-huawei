@@ -4,9 +4,9 @@ exp=Path(__file__).resolve().parent
 root=exp.parents[2]
 target=root/'research/evidence/v27_evidence.zip'
 files={}
-for pat in '''versions/v20.cpp versions/v26b.cpp versions/v27b.cpp research/sources/solver_v27b.cpp research/results/v27b_default_time.csv versions/v27.cpp v20.cpp scorer/local_scorer.cpp
-research/sources/solver_v27.cpp research/results/v27_analysis.md research/results/official_results.csv
-research/results/v26b_official.csv research/results/v27_default_time.csv research/tests/ex/*.in
+for pat in '''versions/compact/v20.cpp versions/compact/v26b.cpp versions/compact/v27b.cpp research/sources/former_names/solver_v27b.cpp research/results/scorecards/v27b_default_time.csv versions/compact/v27.cpp v20.cpp scorer/local_scorer.cpp
+research/sources/former_names/solver_v27.cpp research/results/analyses/v27_analysis.md research/results/official_results.csv
+research/results/scorecards/v26b_official.csv research/results/scorecards/v27_default_time.csv research/tests/ex/*.in
 research/experiments/v26/comparison.csv research/experiments/v26/release_b.cpp research/experiments/v26/pack.py
 research/experiments/research_v20/bench_shadow_holdout/*.in research/experiments/calib/gen_param.py
 research/experiments/research_shadow/picks1x.json research/experiments/research_shadow/picks2.json research/experiments/research_shadow/targets.json

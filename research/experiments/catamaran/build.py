@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 # Share window DP across small instances.
 s=s[:s.index('static void exactBitmaskDP')]+s[s.index('static bool smallSearch'):]
 s=s.replace('if(N<=15||elapsed()>=deadline)return;', 'if(elapsed()>=deadline)return;').replace('if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));\n  else exactWindowDP','exactWindowDP')
@@ -34,4 +34,4 @@ s=s.replace('   int q=0;\n   int ref=s.p[k]', '''   // Include intermediate stag
    }
    int q=0;
    int ref=s.p[k]''')
-Path('research/sources/solver_catamaran.cpp').write_text(s)
+Path('research/sources/former_names/solver_catamaran.cpp').write_text(s)

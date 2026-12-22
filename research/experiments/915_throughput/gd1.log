@@ -1,0 +1,6 @@
+pure8        -0.0168±0.0085  t -2.0  better/worse on 14/19 of 38 cases, 38 pairs  => -0.42±0.21 per 25
+mix37        +0.0086±0.0065  t +1.3  better/worse on 20/14 of 38 cases, 38 pairs  => +0.22±0.16 per 25
+mix37s8      +0.0053±0.0080  t +0.7  better/worse on 23/11 of 38 cases, 38 pairs  => +0.13±0.20 per 25
+lists        +0.0098±0.0069  t +1.4  better/worse on 24/10 of 38 cases, 38 pairs  => +0.24±0.17 per 25
+mix1         +0.0123±0.0083  t +1.5  better/worse on 23/11 of 38 cases, 38 pairs  => +0.31±0.21 per 25
+instructions vs reference: crowd 1.00x  pure8 1.12x  mix37 1.20x  mix37s8 1.19x  lists 1.20x  mix1 1.21x

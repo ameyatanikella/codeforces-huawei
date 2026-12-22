@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_soundings.cpp').read_text()
+s=Path('research/sources/former_names/solver_soundings.cpp').read_text()
 s=s.replace(' double reflect=.45;', ''' double reflect=.45;
  const int arm=atoi(envs("MODE","1"));
  const double span=arm==1?.035:arm==2?.075:arm==3?.055:.045;

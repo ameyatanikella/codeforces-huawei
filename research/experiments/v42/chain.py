@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 folder = Path(__file__).resolve().parent
-source = folder.parents[1] / "sources/solver_v38_original.cpp"
+source = folder.parents[1] / "sources/former_names/solver_v38_original.cpp"
 defaults = dict(every=16384, start=.24, radius=8, span=80, length=6, noise=.6)
 
 

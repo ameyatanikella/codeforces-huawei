@@ -12,12 +12,12 @@ cd research/experiments/v34
 export BINDIR=$(mktemp -d /tmp/v34-review.XXXXXXXX)
 shasum -a 256 -c freeze.sha256
 python3 pack.py
-cmp compact.cpp ../../../versions/v34.cpp
-cmp release.cpp ../../sources/solver_v34.cpp
+cmp compact.cpp ../../../versions/compact/v34.cpp
+cmp release.cpp ../../sources/solver_v40.cpp
 python3 audit.py
 python3 stats.py trial_fair normal_fair
-cmp comparison.csv ../../results/v34_comparison.csv
-cmp holdout.csv ../../results/v34_holdout.csv
+cmp comparison.csv ../../results/scorecards/v34_comparison.csv
+cmp holdout.csv ../../results/scorecards/v34_holdout.csv
 python3 bench_test.py
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$BINDIR/score"
 python3 panels.py 1 2
@@ -31,7 +31,7 @@ This rebuilds the candidate and the input cases from source. verify.py checks ev
 Use a fresh stream number for each independent evaluation. Reusing a number reproduces the input generation parameters and seeds. The following example assumes a new solver called v35.cpp, provided by the experimenter. The destination must be a new directory.
 
 ```bash
-python3 bench_candidate.py ../../../versions/v35.cpp 1 /tmp/routing-evaluation-35
+python3 bench_candidate.py ../../../versions/compact/v35.cpp 1 /tmp/routing-evaluation-35
 ```
 
 The runner compiles the candidate, v20, v27b and the supplied scorer. It runs 100 inputs at two seconds and 50 using solver defaults. Every input is also solved by a second v27b run using a different RNG seed. It records hashes, outputs, per-case results, profile bootstrap estimates and independent validity checks. The historical v33 controls were specific to the v34 investigation. The new runner omits them. The runner expects one standalone .cpp file with support for ROUTE_TL in seconds. The full-time pass clears ROUTE_TL and ROUTE_RNG for the candidate. Avoid other CPU-intensive jobs. Set WORKERS to at most half the physical cores and no more than eight. POSIX process accounting is required. Use --prepare-only to stage files without compiling and timing them. See gate.md for the interpretation of results. Future candidates must use new seeds.

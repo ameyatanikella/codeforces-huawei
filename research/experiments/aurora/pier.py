@@ -2,7 +2,7 @@
 only the price of the missing alternatives. Use the measured penalty
 already charged by anneal. The final test still uses the full bill."""
 from pathlib import Path
-s=Path('research/sources/solver_tempo.cpp').read_text()
+s=Path('research/sources/former_names/solver_tempo.cpp').read_text()
 a='  if(z<low)g=k,low=z;'
 assert s.count(a)==1
 s=s.replace(a,'''  // A cut that releases either displaced endpoint can recover

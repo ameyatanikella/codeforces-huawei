@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 D=Path(os.environ['D'])
 for arm,name in [('v35b','obs'),('v27b','ref')]:
- s=Path('../../sources/solver_'+arm+'.cpp').read_text()
+ s=Path('../../sources/former_names/solver_'+arm+'.cpp').read_text()
  s=s.replace('static bool chainStep','static long entries=0,visits=0,wins=0,rounds=0;\nstatic bool chainStep').replace(' int old=w.before(m);',' ++entries;int old=w.before(m);')
  if arm=='v35b':
   s=s.replace(' if(next[0]==n)return false;',' if(next[0]==n)return false;\n ++visits;')

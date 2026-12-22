@@ -7,4 +7,4 @@ python3 $D/failure.py build & b=$!
 wait "$a"
 wait "$b"
 wait
-for arm in "$@";do tail -5 $D/"$arm".log;test -e versions/"$arm".cpp;done
+for arm in "$@";do tail -5 $D/"$arm".log;test -e versions/compact/"$arm".cpp;done

@@ -16,7 +16,12 @@ def isolate(k):
  m=z.index('labProgress.begin(start);')
  h=z[:m];z=z[m:]
  z=z.replace('if(t>deadline)break;','if(t>deadline||iters>=localSteps)break;',1)
- put('double frac=(t-start)*invDur;fraction=frac;','double frac=double(iters)/localSteps;fraction=frac;')
+ # Retain a candidate's deliberate phase duration changes. Only switch
+ # the underlying clock to the common number of proposal opportunities.
+ if 'double frac=timetable.apply((t-start)*invDur);fraction=frac;' in z:
+  put('double frac=timetable.apply((t-start)*invDur);fraction=frac;','double frac=timetable.apply(double(iters)/localSteps);fraction=frac;')
+ else:
+  put('double frac=(t-start)*invDur;fraction=frac;','double frac=double(iters)/localSteps;fraction=frac;')
  put('labProgress.end();cur=BEST.p.empty()?cur:BEST;', '''labProgress.end();
    if(getenv("LOCAL_STEPS")){
     if(BEST.p.empty()||!validOrder(BEST.p)||fullCost(BEST.p)>B)return 4;

@@ -21,8 +21,8 @@ def publish(tag,name,panels):
   print(panel,len(stats)//4,'cases, valid')
  edits=b/(name+'.edits')
  assert digest(full.decode().rstrip())==json.loads(edits.read_text())[-1]
- file=Path('versions/'+tag+'.cpp');rd=Path('research/sources/solver_'+tag+'.cpp')
- delta=''.join(difflib.unified_diff(base().splitlines(True),src.splitlines(True),fromfile='research/sources/solver_v38_original.cpp',tofile=str(rd)))
+ file=Path('versions/compact/'+tag+'.cpp');rd=Path('research/sources/former_names/solver_'+tag+'.cpp')
+ delta=''.join(difflib.unified_diff(base().splitlines(True),src.splitlines(True),fromfile='research/sources/former_names/solver_v38_original.cpp',tofile=str(rd)))
  payload={file:full,rd:src.encode(),d/(tag+'_relative_to_original.diff'):delta.encode(),Path('bin/'+tag):(b/name).read_bytes(),r/(tag+'.sha256'):(hashlib.sha256(full).hexdigest()+'  '+str(file)+'\n').encode()}
  for path,t in payload.items():assert not path.exists()or path.read_bytes()==t,path
  for path,t in payload.items():

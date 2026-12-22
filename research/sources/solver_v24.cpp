@@ -1480,9 +1480,8 @@ static bool heatBath(const State&s,RNG&r,Move&m,double invT,double price,double 
  carry=max(0.,ss);return true;
 }
 
-// A rejected block rotation may open a profitable seam for a second
-// rotation. Evaluate both with one thermal threshold, then undo the
-// first exchange exactly if the pair does not pay for its changes.
+// Rank the incoming alternatives by their contribution after charging the
+// price of the origin. The current order supplies the outgoing alternatives.
 static int invK,invQ[505][12],nr[505];
 static void prepareIncoming(){
  for(int v=0;v<N;v++){
@@ -1497,9 +1496,16 @@ static void prepareIncoming(){
   nr[v]=n;
  }
 }
+// Each recursion level applies one rotation and opens its weakest new
+// link. A branch that still owes part of the original loss may continue
+// through the best admissible extension. Only one descendant is explored
+// per depth. Failure applies the inverse rotations in reverse order.
+static int layers;
+static double origin,extension,recovery;
+
 static int nextK,stepK;
 
-static bool pairStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure){
+static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
  int old=w.before(m);
  auto no=[](int){return false;};
  if(!precedenceBlock(s,m))return false;
@@ -1520,6 +1526,10 @@ static bool pairStep(State&s,WindowPenalty&w,const Move&m,double room,double pri
   // Request u -> successor or predecessor -> v. The third cut
   // lies between the chosen cuts for a backward arc and outside
   // them for a forward arc. Vary its distance from either end.
+  // room already includes the one random draw. Keep the best negative
+  // remainder above the search cutoff. No extra draw is made at depth.
+  double best=depth?-extension:0.,remain=0;
+  Move more;
   int span=limit+n;
   for(int t=0;t<nextK&&span;++t){
    int z=(t>>1)%span;
@@ -1543,11 +1553,16 @@ static bool pairStep(State&s,WindowPenalty&w,const Move&m,double room,double pri
    // more expensive window, budget and precedence checks.
    double rem=room+h.dGi*.001*s.invQG-.000002*h.dEi-h.dC*price*INV_B;
    int d=w.before(h);
-   if(rem+pressure*d<=0)continue;
+   if(rem+pressure*d<=best)continue;
    int p=w.delta(s,h,d,no);
-   if(p==w.forbidden||room+deltaF(s,h,1,price)<=pressure*p||!precedenceBlock(s,h))continue;
-   applyMove(s,h);w.update(s,h,p);return true;
+   if(p==w.forbidden||rem<=pressure*p+best)continue;
+   double val=room+deltaF(s,h,1,price);
+   double gain=val-pressure*p;
+   if(gain<=best||!precedenceBlock(s,h))continue;
+   if(gain>0){applyMove(s,h);w.update(s,h,p);return true;}
+   best=gain;more=h;remain=val;
   }
+  if(more.b&&chainStep(s,w,more,remain,price,pressure,depth-1))return true;
  }
  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
  applyMove(s,inv);w.update(s,inv,-v);return false;
@@ -1578,13 +1593,14 @@ const double cooldown=1,stopsoft=.955,CH=.12;
  const int chance=4, GRate=256;
  therm=1.18;baseNoise=1;lenG=7;keepG=5;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
+ layers=5;origin=.7;recovery=2.2;
  nextK=48;stepK=4;
 
- const double lose=2.8;
- invK=4;
+ const double lose=2.2;
+ invK=stepK;
  if(invK&&N>=50)prepareIncoming();
  double fraction=0;
- const double ramp=2,pivot=.15;
+ const double ramp=4,pivot=.15;
 
  const int liftR=5;
  maxBlock=4;extendC=6;
@@ -1700,6 +1716,7 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    }
    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
   }
+  extension=recovery/invT;
   Move m;
   double carry=-1;
   if(shortlist&&iters%GRate==0){
@@ -1716,12 +1733,12 @@ const double cooldown=1,stopsoft=.955,CH=.12;
    int old=win.before(m);
    double coin=carry>=0?carry:coins[rng.next()&4095]/invT;
    // The widening gate controls work only. Passing a pair still
-   // requires the original draw after BOTH moves and penalties.
+   // requires the original draw over the complete chain and penalties.
    auto rescue=[&](double bump){
     if(m.type||fraction<pivot)return;
     double grant=coin*(lose+fraction*fraction*ramp);
     if(d+grant>bump){
-     if(pairStep(s,win,m,d+coin,price,pressure)){
+     if(chainStep(s,win,m,d+coin,price,pressure,fraction>=origin?layers:0)){
       ++accepted;if(!win.total)offerBest(s);
      }
     }
@@ -2647,7 +2664,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v24. One instance per process.
+// Multi-Agent Collaboration Routing v25. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();

@@ -3,12 +3,12 @@ set -euo pipefail
 export BINDIR=/tmp/ic26
 unset LOG ROUTE_TL ROUTE_RNG DOSE
 bash validation.sh
-cp compact.cpp ../../../versions/v26.cpp
-cp release.cpp ../../sources/solver_v26.cpp
+cp compact.cpp ../../../versions/compact/v26.cpp
+cp release.cpp ../../sources/former_names/solver_v26.cpp
 cp /tmp/ic26/v26 ../../../bin/v26
-cmp ../../../versions/v20.cpp ../../../v20.cpp
+cmp ../../../versions/compact/v20.cpp ../../../v20.cpp
 diff -u ../v25/release.cpp release.cpp > v26.diff || test $? -eq 1
-wc -lc ../../../versions/v26.cpp
+wc -lc ../../../versions/compact/v26.cpp
 python3 fresh.py
 python3 shift.py 26 8
 python3 axes.py 26266 6

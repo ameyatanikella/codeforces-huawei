@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routing results · Codeforces 2291 A</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6fa;color:#172b3f;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;padding:32px 22px 56px;max-width:1120px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.label{color:#536579;font-size:13px}h1,h2,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-1.4px;line-height:1.15;margin:6px 0 12px}h2{font-size:18px;font-weight:650}a{color:#215799;text-decoration-thickness:1px;text-underline-offset:3px}
+nav,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}label{display:grid;gap:6px;color:#3a5166;font-size:14px;font-weight:600}
+select{width:100%;min-width:0;background:white;color:#172b3f;padding:10px 12px;border:1px solid #c9d4e0;border-radius:8px;font:inherit}select:focus-visible,button:focus-visible{outline:3px solid #598eea;outline-offset:3px}
+.metrics{grid-template-columns:repeat(4,1fr);gap:12px}.card,article{background:white;border:1px solid #dde4eb;border-radius:12px;padding:18px}.card b{display:block;font-size:clamp(1.35rem,3vw,1.9rem);letter-spacing:-.7px;line-height:1.5}
+.chart{overflow:auto;margin-top:10px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:14px;text-align:right}td,th{padding:5px 12px;border-bottom:1px solid #ecf0f4;white-space:nowrap}th{color:#51677b;font-size:12px;font-weight:650}td:first-child,th:first-child{text-align:left}
+tr:hover{background:#f4f7fb}td.track{width:42%;position:relative;padding:0;background:linear-gradient(to right,transparent calc(50% - .5px),#a7b3c2 calc(50% - .5px),#a7b3c2 calc(50% + .5px),transparent calc(50% + .5px))}
+.track i{height:12px;position:absolute;top:calc(50% - 6px);border-radius:2px}.track .up{background:#087764}.track .down{background:#c05a2e}.up{color:#087764}.down{color:#b44e26}
+.notes{margin-top:20px;max-width:85ch;color:#536579;font-size:14px}.notes p{margin:10px 0}button{border:1px solid #c8d4e1;border-radius:7px;color:#264764;padding:8px 12px;font:inherit;cursor:pointer;background:#f8fafc}
+#story{font-size:14px;padding-top:6px;color:#41586d}.tag{display:inline-block;padding:5px 11px;background:#e5edfb;border-radius:5px;font-size:12px;font-weight:650;letter-spacing:.3px;color:#285083}
+@media(max-width:700px){main{padding:20px 12px}.metrics{grid-template-columns:1fr 1fr}nav{grid-template-columns:1fr}.card,article{padding:12px}td{padding:6px 8px}select{max-width:calc(100vw - 32px)}}
+</style></head><body>
+<main><header><div><span class="tag">CODEFORCES 2291 A</span><h1>Routing results</h1><p>Compare two runs on the same 25 preliminary tests.</p></div><a href="https://codeforces.com/contest/2291/standings">Live standings ↗</a></header>
+<nav><label>Run<select id="a"></select></label><label>Reference<select id="b"></select></label></nav>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px"><button type="button" id="lead">Best vs 914.086</button><button type="button" id="latest">Latest vs best prior</button><button type="button" id="last47">Latest vs 914.086</button><button type="button" id="last65">Latest vs 914.157</button></div>
+<div class="metrics" aria-live="polite">
+<section class="card"><span class="label">Official score</span><b id="score"></b><small id="target"></small></section>
+<section class="card"><span class="label">Total raw difference</span><b id="delta"></b><small>Before display rounding</small></section>
+<section class="card"><span class="label">Wins / losses / ties</span><b id="win"></b><small>Across the same 25 tests</small></section>
+<section class="card"><span class="label">Without biggest gain</span><b id="trim"></b><small id="which"></small></section>
+</div>
+<article><div class="row"><h2>Where the score changed</h2><button id="sort" type="button">Sort by size of change</button></div><p id="story"></p>
+<div class="chart"><table><thead><tr><th>Test</th><th>Run</th><th>Reference</th><th style="text-align:center">Loss ← 0 → Gain</th><th>Difference</th></tr></thead><tbody id="rows"></tbody></table></div></article>
+<div class="notes"><h2>How to read the comparison</h2>
+<p>Each row uses the full precision returned by the judge. The official total sums individually rounded test scores, so it can differ slightly from a sum of the raw points. A positive difference favors the chosen run.</p>
+<p>The four-run mean averages the original and repeat of Dunlin and Spoonbill separately on each test. The biggest-gain column removes one test without rescaling. This shows how sensitive a result is to that test. It does not estimate how the solver will score on the 100 new final cases.</p>
+<p id="links"></p>
+<p><a href="repeatability.html">Why a fixed seed can give a different score</a> · <a href="forecast.html">Local predictions vs judge results</a> · <a href="effects.html">Which changes help?</a></p>
+</div></main>
+<script>
+'use strict'
+const runs=RUN_RECORDS
+const el=id=>document.getElementById(id)
+const sum=xs=>xs.reduce((a,b)=>a+b,0),fmt=(v,n=4)=>Math.abs(v)<5e-10?(0).toFixed(n):(v>0?'+':'−')+Math.abs(v).toFixed(n)
+const byScore=Object.keys(runs).filter(k=>runs[k].id).sort((a,b)=>runs[b].shown-runs[a].shown)
+const label=k=>runs[k].label+(runs[k].id?' · '+runs[k].shown.toFixed(3):'')
+const opt=k=>'<option value="'+k+'">'+label(k)+'</option>'
+el('a').innerHTML=byScore.map(opt).join('')
+el('b').innerHTML=['control','du','sp','kg',...Object.keys(runs).filter(k=>k.startsWith('mean')),...byScore].map(opt).join('')
+el('a').value=byScore.find(k=>k.startsWith('pathlk'))||byScore[0]
+el('b').value='pathlk47'
+let ranked=false
+const color=d=>Math.abs(d)<1e-9?'':d>0?'up':'down'
+function report(){
+ const a=runs[el('a').value],b=runs[el('b').value]
+ let rows=a.v.map((v,i)=>({i:i+1,v,w:b.v[i],d:v-b.v[i]}))
+ const ds=rows.map(r=>r.d),delta=sum(ds),pos=ds.filter(v=>v>1e-9).length,neg=ds.filter(v=>v< -1e-9).length
+ const mx=Math.max(0,...ds),big=ds.indexOf(mx)+1,cap=Math.max(.001,...ds.map(Math.abs)),worst=Math.min(0,...ds)
+ el('score').textContent=a.shown.toFixed(3)
+ el('target').textContent=(a.shown>=915?'915 reached':a.shown>=914.942?'914.942 reached':(914.942-a.shown).toFixed(3)+' short of 914.942')
+ el('delta').textContent=fmt(delta)
+ el('delta').className=color(delta)
+ el('trim').textContent=fmt(delta-mx)
+ el('trim').className=color(delta-mx)
+ el('which').textContent=mx>1e-9?'Excludes test '+big:'No positive tests to remove'
+ el('win').textContent=[pos,neg,25-pos-neg].join(' / ')
+ el('story').textContent=(mx>1e-9?'Test '+big+' contributed the most, adding '+mx.toFixed(4)+' points. ':'')+(worst< -1e-9?'The largest loss was '+(-worst).toFixed(4)+' on test '+(ds.indexOf(worst)+1)+'.':pos?'There were no losses.':'The scores match on every test.')
+ if(ranked)rows.sort((r,s)=>Math.abs(s.d)-Math.abs(r.d))
+ el('rows').innerHTML=rows.map(r=>{
+  const w=49*Math.abs(r.d)/cap
+  return '<tr><td>'+r.i+'</td><td>'+r.v.toFixed(6)+'</td><td>'+r.w.toFixed(6)+'</td><td class="track"><i class="'+color(r.d)+'" style="left:'+(r.d<0?50-w:50)+'%;width:'+w+'%"></i></td><td class="'+color(r.d)+'">'+fmt(r.d,6)+'</td></tr>'
+ }).join('')
+ el('sort').textContent=ranked?'Restore test order':'Sort by size of change'
+ const meanKey=el('b').value
+ const sources=b.id?[a,b]:meanKey.startsWith('mean')?[a,runs['pathlk'+meanKey.slice(4)],runs['confirm'+meanKey.slice(4)]]:[a,...({control:['dunlin','dunlin00a','spoonbill','spoonbillb'],du:['dunlin','dunlin00a'],sp:['spoonbill','spoonbillb'],kg:['kagu','kagu2']})[el('b').value].map(k=>runs[k])]
+ el('links').innerHTML=[...new Set(sources)].map(r=>'<a href="https://codeforces.com/contest/2291/submission/'+r.id+'">'+r.label+' ↗</a>').join(' &nbsp; ')
+}
+const newest=byScore.filter(k=>k.startsWith('pathlk')||k.startsWith('confirm')).sort((a,b)=>Number(runs[b].id)-Number(runs[a].id))[0]
+const compare=(x,y)=>{el('a').value=x;el('b').value=y;report()}
+el('lead').onclick=()=>compare(byScore[0],'pathlk47')
+el('latest').onclick=()=>compare(newest,byScore.find(k=>k!==newest))
+el('last47').onclick=()=>compare(newest,'pathlk47')
+el('last65').onclick=()=>compare(newest,'pathlk65')
+el('a').onchange=el('b').onchange=report
+el('sort').onclick=()=>{ranked=!ranked;report()}
+report()
+</script></body></html>

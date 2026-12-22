@@ -2,7 +2,7 @@
 # Resume the independent diagnostics after the user-requested compact builds.
 set -u
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 export WORKERS=${WORKERS:-6}
 unset ROUTE_TL ROUTE_RNG
 function research_panel {

@@ -9,11 +9,11 @@ d=Path(__file__).parent
 b=Path('bin/stride')
 a=(b/'compass-cpu.cpp').read_text()
 p=(b/'waypoint2-cpu.cpp').read_text()
-readable=Path('research/sources/solver_compass.cpp').read_text()
+readable=Path('research/sources/former_names/solver_compass.cpp').read_text()
 assert readable[readable.index('struct RNG'):]==p[p.index('struct RNG'):]
 needle='if(!CPU_BUDGET)return double(clock()-CPU_START)/CLOCKS_PER_SEC;'
 for src in (a,p):assert src.count(needle)==2
-assert a==Path('versions/compass.cpp').read_text().replace('if(!CPU_BUDGET)return wall;',needle)
+assert a==Path('versions/compact/compass.cpp').read_text().replace('if(!CPU_BUDGET)return wall;',needle)
 v=defaultdict(list)
 for tag,ref in [('diverge','compass'),('forkfresh','waypoint'),('leveltest','compass'),('verifygate','compass')]:
  ids=ensure(tag,tag)

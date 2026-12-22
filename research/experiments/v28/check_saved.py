@@ -1,10 +1,10 @@
 """Check that score fields and the files delivered correspond to one another."""
 from pathlib import Path
 import csv,hashlib
-report=Path('../../results/v28_analysis.md').read_text()
+report=Path('../../results/analyses/v28_analysis.md').read_text()
 for suffix in ['','b','c','d']:
  a='v28'+suffix
- p=Path('../../../versions')/(a+'.cpp')
+ p=Path('../../../versions/compact')/(a+'.cpp')
  h=hashlib.sha256(p.read_bytes()).hexdigest()
  assert h[:16]in report
  assert len(p.read_bytes())+p.read_bytes().count(b'\n')<65536

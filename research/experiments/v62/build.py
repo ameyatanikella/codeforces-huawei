@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 i=s.index('static void anneal(');j=s.index('// A beam over arbitrary');k=s.index('static void polish(')
 s=s[:i]+s[j:k]+s[i:j]+s[k:]
 s=s.replace(' int width=244,degree=15,span=112,cap=6;', ''' int width=244,degree=15,span=112,cap=6;
@@ -41,4 +41,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&N>=100&&frac>=next&&frac<.97
    }
    if(soft&&dual.mode''')
 s=s.replace('    w.apply(cur,rng,TL*.98);','    w.width=atoi(envs("FINAL","96"));w.apply(cur,rng,TL*.98);')
-Path('research/sources/solver_v62.cpp').write_text(s)
+Path('research/sources/former_names/solver_v62.cpp').write_text(s)

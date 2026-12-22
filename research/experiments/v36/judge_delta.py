@@ -90,7 +90,7 @@ def report():
         "",
         "The +0.20920 difference in favor of G++23 is smaller than its paired standard error of 0.2361. The strongest single compiler result and a repeatable compiler advantage are different questions. The [average effects](v36c/judge_averages.csv) include paired sign changes, a common sign-flip analysis and sensitivity to omitting each case. Intervals are descriptive for this fixed set and omit the effect of selection across many versions.",
     ]
-    p = RESEARCH / "results/v36c_analysis.md"
+    p = RESEARCH / "results/analyses/v36c_analysis.md"
     s = p.read_text().split("### Agreement between compiler runs")[0]
     assert "## Official results for v36c" in s
     p.write_text(s.rstrip() + "\n\n" + "\n".join(text) + "\n")

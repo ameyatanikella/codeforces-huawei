@@ -7,7 +7,7 @@ from predict import *
 from collections import Counter,defaultdict
 import re
 def features(k):
- src=Path('research/sources/solver_'+k+'.cpp').read_text()
+ src=Path('research/sources/former_names/solver_'+k+'.cpp').read_text()
  vals={}
  for v in ['origin','weightR','limitR','recovery','initprice']:
   q=re.findall(r'\b'+v+r'\s*=\s*([0-9.]+)\s*[,;]',src);vals[v]=float(q[-1]) if q else None

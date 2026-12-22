@@ -1,0 +1,40 @@
+The first diagnostic copy, observe.cpp, was rejected: adding counters
+to two else clauses without braces changed the proposal rules. Do not
+use pilot.csv. The correction in diagnose.py passed 25 paired checks
+of the exact proposal schedule, full route, RNG and number accepted,
+and best/current objective components (327936 iterations). In an early
+test, rounding the wall-time fraction under parallel load could give
+different states at equal nominal iterations. The fixed tests compute
+the fraction directly from the integer count. This is for verification
+only; the actual released Dunlin variants all use the original deadline.
+
+The fresh survey on one, sibling 0, 2.4 seconds per trial all timed:
+175 valid results. The median final minus best currently feasible
+solution fell from .317 per case at 40% elapsed to .027 at 70% and .004
+at 80% of the annealing phase. The memo checked at entry rejected
+.4%, 10.6%, 35.2%, 59.2% of repair calls in periods 1,5,8,10 of 10.
+This prompted the schedule test and early recognition before pruning
+a search branch. The archive, direct and batch moves have other costs
+so the signed improvement totals are descriptive, not causal effects.
+
+Dunlin01 curve from pace:25. Dunlin02 forward:6 preserves a retry if
+the primary choice was already known unavailable and on a previously
+failed opening seeks a different cut keeping the strongest new join.
+Dunlin03 both. Same parent for all three. All compiled in readable
+and compressed form with matching restored C++ tokens and with 64/64
+smoke results and two legal full-length results each. CRLF 63202, 63264,
+63277. N=500 peaks 39.70,39.69,39.81 MiB, respectively. See round1.log.
+
+Counterfactual trials. Two candidates from the same provisional route
+and same credit draw. Each gets one continuation with no retry. The
+branch writes to a private order and window structure and reads the
+current memories. All writes to shared success and failure records are
+disabled and the chronicle pointer is restored. The first equality
+check against separately optimized binaries diverged on input p02.
+No data from this check were used for training. shadowsafe repeated
+the test with a larger inactive wall cutoff and FP contraction off.
+Both toggling the collection in one binary and comparing separate
+control builds then matched on all 25 routes, objective components,
+RNG and acceptance counts, each after 327936 iterations. Outcome and
+work labels are estimates from actual timed executions. The model
+evaluation excludes entire inputs during each fold of its validation.

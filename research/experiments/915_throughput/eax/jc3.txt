@@ -1,0 +1,4 @@
+cyc per state: setup 109 slot 184 base 33 lists 503 scan 65 child 41 resolve 1799 cands per state 1.05
+W 100 K 56 pts 45.1880 guide 69 evals 47.0 ms 2453 kcyc per eval | beam 37.5 ms made 0.05M tried 0.05M 2739 cyc per state, resolve evals 84
+cyc per state: setup 3 slot 2 base 17 lists 29 scan 65 child 41 resolve 20 cands per state 1.09
+W 10000 K 56 pts 45.4516 guide 36 evals 24.6 ms 2465 kcyc per eval | beam 242.9 ms made 4.92M tried 4.92M 178 cyc per state, resolve evals 81

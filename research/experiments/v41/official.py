@@ -10,7 +10,7 @@ from statistics import mean
 here = Path(__file__).resolve().parent
 results = here.parents[1] / 'results'
 ledger = results / 'official_results.csv'
-source = here.parents[2] / 'versions/v41.cpp'
+source = here.parents[2] / 'versions/compact/v41.cpp'
 # Both Codeforces listings, normalized to LF and a single trailing newline.
 assert sha256(source.read_bytes()).hexdigest() == '8b7cdb28aab94246af44d6120601739238ad4eedb7571ca5b050a363458ea51a'
 # Each card has one time_ms, mem_mb and score triple per test in numeric order.

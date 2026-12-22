@@ -8,8 +8,8 @@ R=research/results/v39
 B=bin/v39_study
 mkdir -p "$B" "$R"
 python3 "$D/build.py" paired:bridge:tail:release
-cmp "$B/paired.cpp" versions/v39.cpp
-cmp "$B/paired_readable.cpp" research/sources/solver_v39.cpp
+cmp "$B/paired.cpp" versions/compact/v39.cpp
+cmp "$B/paired_readable.cpp" research/sources/solver_v51.cpp
 bash "$D/compile.sh" v38_original v36d scorer paired paired_readable
 python3 research/tools/cf_local.py generate "$B/dev" --seed 391471 --siblings 4 -j 5
 python3 research/tools/cf_local.py generate "$B/test1" --seed 39172893 --siblings 4 -j 5
@@ -55,7 +55,7 @@ The official comparison reads the 50 [reported scores](reported.txt). The source
 ```bash
 bash "$D/validate.sh"
 bash "$D/smoke.sh" paired v39 > "$R/smoke.log"
-bash "$D/gnu.sh" versions/v39.cpp c++23 > "$R/gnu23.log" 2> "$B/gnu.err"
+bash "$D/gnu.sh" versions/compact/v39.cpp c++23 > "$R/gnu23.log" 2> "$B/gnu.err"
 python3 "$D/panel.py" show particles1 particles2 trial confirm shadow
 python3 "$D/report.py" trial suffix confirm shadow
 ```
@@ -81,15 +81,15 @@ python3 "$D/report.py" law_holdout law_shadow > "$R/law_comparisons.log"
 
 The experimental compact file has SHA-256 `5f93b4fc1b1c76cf6471ea10efb851d3569a26289c2efd2a5b512f750fd8f203`. The first and second shapes refer to the periods before and after 65% of the main walk. The fixed treatment uses the same shape twice to preserve the timing of the development code.
 
-The fixed treatment is preserved separately as [v40](../../../versions/v40.cpp). To verify the saved version, use the build above, then run these checks without concurrent timing jobs.
+The fixed treatment is preserved separately as [v40](../../../versions/compact/v40.cpp). To verify the saved version, use the build above, then run these checks without concurrent timing jobs.
 
 ```bash
-cmp "$B/limit39.cpp" versions/v40.cpp
-cmp "$B/limit39_readable.cpp" research/sources/solver_v40.cpp
+cmp "$B/limit39.cpp" versions/compact/v40.cpp
+cmp "$B/limit39_readable.cpp" research/sources/solver_v57.cpp
 bash "$D/compile.sh" limit39_readable
 D="$B" bash research/experiments/v36/checkwin.sh limit39
-python3 "$D/verify.py" research/sources/solver_v40.cpp versions/v40.cpp > "$R/law_fixed.log"
+python3 "$D/verify.py" research/sources/solver_v57.cpp versions/compact/v40.cpp > "$R/law_fixed.log"
 mkdir -p research/results/v40
 bash "$D/smoke.sh" limit39 v40 > research/results/v40/smoke.log
-bash "$D/gnu.sh" versions/v40.cpp c++23 gnu40 > research/results/v40/gnu23.log 2> "$B/gnu40.err"
+bash "$D/gnu.sh" versions/compact/v40.cpp c++23 gnu40 > research/results/v40/gnu23.log 2> "$B/gnu40.err"
 ```

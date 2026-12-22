@@ -2,7 +2,7 @@ set -eu
 source low_power_check.sh
 bash onsetstats.sh >onsetstats.log 2>&1
 bash build.sh annulus annulcheck
-g++ -O3 -march=native -std=c++20 -Wall ../../../versions/v36b.cpp -o "$D/v36b"
+g++ -O3 -march=native -std=c++20 -Wall ../../../versions/compact/v36b.cpp -o "$D/v36b"
 export WORKERS=${WORKERS:-4}
 python3 benchb.py anncheck .213 trial1 v36b adjusted counter annulcheck:ITEMS=1:CHARGE=13:DEPTH=3:INTERVAL=4096 annulcheck:ITEMS=5:DEPTH=92:INTERVAL=8192
 python3 meters.py anncheck RING

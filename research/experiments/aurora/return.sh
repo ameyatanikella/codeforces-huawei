@@ -9,7 +9,7 @@ python3 $d/measure.py waypoint2:bin/stride/waypoint2.cpp zenith2:bin/stride/zeni
 cmp bin/stride/compass-cpu bin/stride/waypoint2-cpu && echo 'Control compiled identically' || echo 'Control file name differs, comparing source instead'
 python3 - <<'PY'
 from pathlib import Path
-a=Path('research/sources/solver_compass.cpp').read_text()
+a=Path('research/sources/former_names/solver_compass.cpp').read_text()
 p=Path('bin/stride/waypoint2.cpp').read_text()
 assert p[:p.index(' // Interpolation')]==a[:a.index(' double cpu=lastCPU')] and p[p.index('#else\nstatic double elapsed'):]==a[a.index('#else\nstatic double elapsed'):]
 PY

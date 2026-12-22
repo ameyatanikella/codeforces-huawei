@@ -2,7 +2,7 @@
 """Build and test Candidate-Guided 2-opt Segment Reversal inside v38_original's anneal."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 
 # 1. Add rev helpers right after applySwap
 rev_helpers = """

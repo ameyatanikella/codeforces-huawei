@@ -4,9 +4,9 @@ exp=Path(__file__).resolve().parent
 root=exp.parents[2]
 target=root/'research/evidence/v24_evidence.zip'
 files=set()
-for p in '''versions/v20.cpp versions/v23.cpp versions/v24.cpp scorer/local_scorer.cpp
-research/sources/solver_v24.cpp research/results/v24_analysis.md research/results/official_results.csv
-research/results/v23_official.csv research/results/v24_default_time.csv research/tests/ex/*.in
+for p in '''versions/compact/v20.cpp versions/compact/v23.cpp versions/compact/v24.cpp scorer/local_scorer.cpp
+research/sources/former_names/solver_v24.cpp research/results/analyses/v24_analysis.md research/results/official_results.csv
+research/results/scorecards/v23_official.csv research/results/scorecards/v24_default_time.csv research/tests/ex/*.in
 research/experiments/v21/findings.md research/experiments/v21/replay.csv research/experiments/v22/final.csv
 research/experiments/v22/second.csv research/experiments/v23/confirm.csv research/experiments/v23/release.cpp
 research/experiments/research_v20/bench_shadow_holdout/*.in research/experiments/calib/gen_param.py

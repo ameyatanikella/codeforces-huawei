@@ -1,0 +1,12 @@
+Using the same planned number of annealing iterations on each instance
+gave better pairwise predictions than equal wall time on the 27 releases
+after #63. Test the fixed rank method and scaled score on the *next*
+27 releases, #91 to #117. Reuse the earlier two sets of 25 inputs and
+seeds. Keep the same 41 release reference pool for defining the within-case
+rank and standard deviation. Use 68 releases for the linear mapping from
+local rank to official total. No post-anneal improvement is included.
+Compare the two measures with the historical-mean estimate. Rank is the
+primary test. Report the residual error, pairing accuracy and improvement
+of the selected top quarter. Also report an equal weighting of the rank
+forecast and the separate Bayfield forecast on their overlapping 24
+newest entries. Record the forecasts for the same four unsubmitted choices.

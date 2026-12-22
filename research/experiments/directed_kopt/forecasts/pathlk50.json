@@ -1,0 +1,30 @@
+{
+ "arm": "pathlk50",
+ "created": "2026-12-21T15:17:57.684308+00:00",
+ "status_at_creation": "pending",
+ "source": "d1adc52cf0674719406ae20e26164e07801fa6191231d657b87b13288352e365",
+ "panels": {
+  "lkteacher_21": {
+   "index": "55fc4a5e738d41c3e0bbe3e43c5a58c8b338205d329edbdb7fb84ffd481fa3f3",
+   "table": "63a7df221260f12127decc8915c843dd4b771fe64b185cd221219a2fa5e108e6"
+  },
+  "lkcontract_a": {
+   "index": "c33dd7c1a25c13b5d40864da22cd67d994f7fc23941a5035a0884764843712b0",
+   "table": "01e0893ada3669f129b2d52159a76d7dfd2b22b26bc0761a75c42a1eb35de959"
+  }
+ },
+ "estimate": {
+  "points": 0.10483875671667597,
+  "scaled": 0.12584297397424493,
+  "vote": 0.08,
+  "dunlin": 0.05923604125000814,
+  "spoonbill": 0.10773577485001162,
+  "grouped": 0.14754445405000816,
+  "families": 50,
+  "inputs": 50,
+  "se": 0.0886481236118368,
+  "drop": 0.037595620737856925,
+  "positive": 25,
+  "negative": 22
+ }
+}

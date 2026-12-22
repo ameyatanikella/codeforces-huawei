@@ -1,0 +1,1 @@
+tightwin_s00 slots 40 evals 38 | mean rank 2.05 top1 59.6% top5 93.8% top8 97.6% mean odds 0.385 mean log -1.252 total odds 496.00 | instr 2.46e+08

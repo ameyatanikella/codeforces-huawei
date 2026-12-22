@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 s=s[:s.index('static void exactBitmaskDP')]+s[s.index('static bool smallSearch'):]
 s=s.replace('if(N<=15||elapsed()>=deadline)return;', 'if(elapsed()>=deadline)return;').replace('if(N<=15)exactBitmaskDP(cur,min(TL*0.30,elapsed()+0.6));\n  else exactWindowDP','exactWindowDP')
 s=s.replace(' int generation=0,tab',' int saved=0;\n int generation=0,tab')
@@ -38,4 +38,4 @@ s=s.replace('   scan(s,rng,l,l+a,rng.range(2),stop);','''   scan(s,rng,l,l+a,rng
     net.solve(s,stop,max(0,net.n-1536));saved=0;
    }''')
 s=s.replace('    double preBF=BEST_F;', '').replace('w.apply(cur,rng,TL*.98);','w.apply(cur,rng,TL*.971);').replace('net.n&&BEST_F>preBF+1e-12&&elapsed()<TL*.990','net.n&&w.saved&&elapsed()<TL*.990').replace('TL*0.015),max(0,net.n-960)','TL*0.021),max(0,net.n-1536)')
-Path('research/sources/solver_regatta.cpp').write_text(s)
+Path('research/sources/former_names/solver_regatta.cpp').write_text(s)

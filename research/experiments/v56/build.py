@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s[:s.index('// A beam over arbitrary')]+s[s.index('static void polish(State&s,double deadline){'):]
 s=s[:s.index('// Track connections that persist')]+s[s.index('struct Flow{'):]
 s=s[:s.index('   if(mainPass&&shortlist&&frac>=.08')]+'''   if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
@@ -35,4 +35,4 @@ s=s.replace(' if(invK&&N>=50)prepareIncoming();',''' localWeight=atof(envs("WT",
 s=s.replace('     rerank(s,u);','''     if(localWeight){refreshIncoming(s,u);refreshIncoming(s,(u+1)%N);}
      rerank(s,u);''')
 s=s.replace('nextK=30;stepK=5;', 'nextK=atoi(envs("NK","30"));stepK=atoi(envs("SK","5"));')
-Path('research/sources/solver_v56.cpp').write_text(s)
+Path('research/sources/former_names/solver_v56.cpp').write_text(s)

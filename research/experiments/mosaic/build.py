@@ -2,7 +2,7 @@ from pathlib import Path
 import sys
 d=Path(__file__).parent
 base=(d/'base.cpp').read_text()
-assert base==Path('research/sources/solver_v38_original.cpp').read_text()
+assert base==Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 tag=sys.argv[1]
 s=base
 if tag=='circuit':

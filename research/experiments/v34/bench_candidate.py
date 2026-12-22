@@ -18,7 +18,7 @@ def prepare(dest,source,stream):
   else:
    s=s.replace("'v34'",repr(source.stem)).replace('*(6 if tag==\'trial\'else 4)','*4')
   (dest/(k+'.py')).write_text(s)
- for name in ['v20','v27b']:shutil.copyfile(project/f'versions/{name}.cpp',dest/(name+'.cpp'))
+ for name in ['v20','v27b']:shutil.copyfile(project/f'versions/compact/{name}.cpp',dest/(name+'.cpp'))
  shutil.copyfile(project/'scorer/local_scorer.cpp',dest/'scorer_reference.cpp')
  shutil.copyfile(source,dest/(source.stem+'.cpp'))
  for file in dest.glob('*.py'):compile(file.read_text(),file.name,'exec')

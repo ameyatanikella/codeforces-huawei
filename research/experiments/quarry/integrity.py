@@ -1,6 +1,6 @@
 from pathlib import Path
 import zipfile,re,hashlib
-v=Path('versions');p=Path('research/results/quarry.md')
+v=Path('versions/compact');p=Path('research/results/analyses/quarry.md')
 for link in re.findall(r'\]\((.*?)\)',p.read_text()):
  assert (p.parent/link).exists(),link
 print('Report links verified.')

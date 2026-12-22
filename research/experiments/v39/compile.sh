@@ -3,7 +3,7 @@ set -eu
 B=bin/v39_study
 for arm in "$@";do
 case "$arm" in
- v36d|v38_original) src=versions/$arm.cpp;;
+ v36d|v38_original) src=versions/compact/$arm.cpp;;
  scorer) src=scorer/local_scorer.cpp;;
  *) src=$B/$arm.cpp;;
 esac

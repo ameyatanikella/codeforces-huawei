@@ -1,0 +1,7 @@
+New provisional moves from Dunlin. Allow an otherwise illegal first rotation, require the next
+rotation to fix all precedence violations, enforce the prior window checks, and discard any
+open path on return. A marked version checked 383040 such completed paths before screening.
+The two leading policies are the less mobile endpoint after a short rotation (up to four arcs)
+and the endpoint nearest the weakest seam (up to one). Third configuration adds the accepted
+endpoint memory from 05. All releases in this round include the new Spoonbill reference in
+local trials. It is not used to construct or initialize any solver.

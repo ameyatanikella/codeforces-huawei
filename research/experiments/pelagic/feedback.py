@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('double wave=.34,wake=0;', '''double wave=.32,wake=0;
  double strength=1.,base=0;
  State parent;
@@ -32,4 +32,4 @@ if name=='keelson':
   if(np)strength=''')
 if name=='gulf':
  s=s.replace('3+min(24,abs(center-k)*30/N)','6').replace('center=BADN?s.pos[BADA[pivotRng.range(BADN)]]:pivotRng.range(N);','').replace(' int center=0;','')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

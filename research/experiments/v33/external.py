@@ -8,7 +8,7 @@ env={k:v for k,v in os.environ.items() if not k.startswith('ROUTE_') and k not i
 paths=sorted(src.glob('proxy[45]/*.in'))
 assert len(paths)==50
 for a in arms:
- print(a,hashlib.sha256(Path('../../../versions',a+'.cpp').read_bytes()).hexdigest(),flush=True)
+ print(a,hashlib.sha256(Path('../../../versions/compact',a+'.cpp').read_bytes()).hexdigest(),flush=True)
 jobs=[];rng=random.Random(21612)
 for p in paths:
  order=arms.copy();rng.shuffle(order)

@@ -1,6 +1,6 @@
 # Holding the initial search fixed
 
-Each test starts from the same 150 archived states, with six draws from each of 25 families. Six cases with no saved history keep their initial solution in every arm. The control is the [v36d](../../sources/solver_v36d.cpp) regional beam loaded by [dpost37.py](../../experiments/v36/dpost37.py). The histories predate that release. These are component diagnostics. They cannot predict the final judge score. Each component gets 325 ms, randomized within input. Each final order is checked with the original scorer.
+Each test starts from the same 150 archived states, with six draws from each of 25 families. Six cases with no saved history keep their initial solution in every arm. The control is the [v36d](../../sources/solver_v46.cpp) regional beam loaded by [dpost37.py](../../experiments/v36/dpost37.py). The histories predate that release. These are component diagnostics. They cannot predict the final judge score. Each component gets 325 ms, randomized within input. Each final order is checked with the original scorer.
 
 Points are per 25 cases. The reported intervals resample whole families 8,000 times without adjustment for multiple settings. W/L/T counts differences larger than 1e-9 in absolute value. Relative speed is the geometric mean of the ratios of scans per second using a half-count on both arms and excluding instances with no run. Worst input is the largest individual regression. The initial score differs across cases and is identical across arms on each one. See the [full summary](frozen.csv).
 

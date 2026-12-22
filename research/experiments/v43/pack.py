@@ -6,7 +6,7 @@ sys.path.insert(0,str(here.parent/'v36'))
 from packseq import solve
 dest=root/'bin/v43_study'
 assert hashlib.sha256(base.encode()).hexdigest()=='30079fa28fd5a097f52b5d568264dc2f1328be4afb95aa302052d83a534f0079'
-assert hashlib.sha256((root/'versions/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
+assert hashlib.sha256((root/'versions/compact/v38_original.cpp').read_bytes()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
 def build(plan):
     if plan=='pop': s=pop.make(base,{})
     elif plan=='price':s=price.transform(base,.62,.42,.145)

@@ -1,7 +1,7 @@
 set -eu
 D=research/experiments/relay
 mkdir -p bin/relay/tested
-clang++ -std=c++23 -O2 -march=native -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra versions/relay.cpp -o bin/relay/tested/safe &
+clang++ -std=c++23 -O2 -march=native -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -Wall -Wextra versions/compact/relay.cpp -o bin/relay/tested/safe &
 j=$!
 bash $D/build.sh release
 wait "$j"

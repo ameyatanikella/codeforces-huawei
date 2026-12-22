@@ -3,7 +3,7 @@
 import sys,time
 from pathlib import Path
 from http.server import HTTPServer,BaseHTTPRequestHandler
-root=Path('versions')
+root=Path('versions/compact')
 published={}
 for name in sys.argv[1:]:
  assert name.isalnum()

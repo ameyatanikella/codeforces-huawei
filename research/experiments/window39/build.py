@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,re,sys
-base=Path('research/sources/solver_v39b.cpp').read_text()
+base=Path('research/sources/former_names/solver_v39b.cpp').read_text()
 prefix,body=base.split('static void exactWindowDP',1)
 block,tail=body.split('int main(){',1)
 block='static void exactWindowDP'+block
@@ -73,7 +73,7 @@ if len(sys.argv)>1:
  tag=sys.argv[1]
  block=Path('research/experiments/window39/'+tag+'.inc').read_text()
 source=prefix+block+'int main(){'+tail
-packed=Path('versions/v39b.cpp').read_text()
+packed=Path('versions/compact/v39b.cpp').read_text()
 # A later whitespace-only edit added a second space to the reference.
 if len(packed)==65122:packed=packed.replace('  ',' ',1)
 assert hashlib.sha256(packed.encode()).hexdigest()=='1f0e23a58d344be7f4a36388dddc6ba29852e1fc2d9503602c71a50713e65df0'
@@ -93,7 +93,7 @@ packed=packed[:packed.index('Yd eWDP')]+compact+packed[packed.index('Zc main(){'
 size=len(packed.encode())+packed.count('\n')
 print(tag, 'bytes including CRLF',size,'headroom',65536-size)
 assert size<=65536
-for path,s in [(Path('research/sources/solver_'+tag+'.cpp'),source),(Path('versions/'+tag+'.cpp'),packed)]:
+for path,s in [(Path('research/sources/former_names/solver_'+tag+'.cpp'),source),(Path('versions/compact/'+tag+'.cpp'),packed)]:
  if path.exists():
   if path.read_text()!=s: raise RuntimeError(path)
  else:path.write_text(s)

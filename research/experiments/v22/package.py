@@ -2,13 +2,13 @@ from pathlib import Path
 import zipfile,hashlib,csv
 here=Path.cwd();root=here.parents[2]
 out=root/'research/evidence/v22_evidence.zip'
-src=Path('../../../versions/v22.cpp').read_bytes()
+src=Path('../../../versions/compact/v22.cpp').read_bytes()
 assert src==Path('compact.cpp').read_bytes()
 assert len(src)+src.count(b'\n')<=65536
-assert Path('../../../v20.cpp').read_bytes()==Path('../../../versions/v20.cpp').read_bytes()
-assert Path('candidate.cpp').read_bytes()==Path('../../sources/solver_v22.cpp').read_bytes()
+assert Path('../../../v20.cpp').read_bytes()==Path('../../../versions/compact/v20.cpp').read_bytes()
+assert Path('candidate.cpp').read_bytes()==Path('../../sources/former_names/solver_v22.cpp').read_bytes()
 hist='calibration.csv replay.csv blind_paired_v21.csv findings.md calibrate.py'
-content=[root/f for f in ['versions/v20.cpp','versions/v21.cpp','versions/v22.cpp','scorer/local_scorer.cpp','research/results/official_results.csv','research/results/v22_analysis.md','research/sources/solver_v22.cpp','research/experiments/calib/gen_param.py','research/experiments/research_shadow/picks2.json','research/experiments/research_shadow/picks1x.json','research/experiments/research_shadow/targets.json']]
+content=[root/f for f in ['versions/compact/v20.cpp','versions/compact/v21.cpp','versions/compact/v22.cpp','scorer/local_scorer.cpp','research/results/official_results.csv','research/results/analyses/v22_analysis.md','research/sources/former_names/solver_v22.cpp','research/experiments/calib/gen_param.py','research/experiments/research_shadow/picks2.json','research/experiments/research_shadow/picks1x.json','research/experiments/research_shadow/targets.json']]
 content+=list((root/'research/tests/ex').glob('ex?.*'))
 content+=[here.parent/'v21'/x for x in hist.split()]
 exts=['.csv','.py','.cpp','.inc','.log','.sh','.md','.diff','.txt']

@@ -13,7 +13,7 @@ def synth(name,z):
  s=replace(s,'if(find(succ[x].begin(),succ[x].end(),y)==succ[x].end()){','bool fresh=true;for(int v:succ[x])if(v==y)fresh=false;if(fresh){')
  return s
 def run(name):
- s=synth(name,Path('research/sources','solver_'+name+'.cpp').read_text())
+ s=synth(name,Path('research/sources/former_names','solver_'+name+'.cpp').read_text())
  testname='time_'+name
  compact(testname,s,False)
  # Use plain text for the editor and keep test programs separate from entries.

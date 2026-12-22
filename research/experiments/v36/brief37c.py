@@ -10,15 +10,15 @@ C.mkdir(exist_ok=True)
 def brief():
  status,current=source_pair('v37c')
  lock=json.loads((V/'v37c.lock.json').read_text())
- assert sha(RESEARCH/'sources/solver_v37c.cpp')==lock['published_source']
+ assert sha(RESEARCH/'sources/former_names/solver_v37c.cpp')==lock['published_source']
  digest=lock['sha256']
- assert sha(ROOT/'versions/v36d.cpp')==lock['parent_sha256']
+ assert sha(ROOT/'versions/compact/v36d.cpp')==lock['parent_sha256']
  text=['# v37c, simultaneous link changes','',
-    '[Frozen C++ for the trial](../experiments/v37/release/v37c.cpp) · [Readable source](../sources/solver_v37c.cpp) · [Changes from v36d](../experiments/v37/v37c_vs_v36d.diff) · [Screen instrumentation](../experiments/v37/v37c_counters.diff)','',
-    'Start with the [v36d release](../../versions/v36d.cpp). Pick a weak or random link, then search a small set of possible new connections in either direction. Reassign 3, 5, 7, 9, 11, 13 or 15 heads at once. Follow the resulting runs and require one connected path. Test the complete token bill, risk, gain, precedence and positional charges before changing the current route. The original solver still checks the final legal order. The [proof and ten-agent example](../experiments/v37/reroute.md) explain the reach of the change.','',
+    '[Frozen C++ for the trial](../experiments/v37/release/v37c.cpp) · [Readable source](../sources/former_names/solver_v37c.cpp) · [Changes from v36d](../experiments/v37/v37c_vs_v36d.diff) · [Screen instrumentation](../experiments/v37/v37c_counters.diff)','',
+    'Start with the [v36d release](../../versions/compact/v36d.cpp). Pick a weak or random link, then search a small set of possible new connections in either direction. Reassign 3, 5, 7, 9, 11, 13 or 15 heads at once. Follow the resulting runs and require one connected path. Test the complete token bill, risk, gain, precedence and positional charges before changing the current route. The original solver still checks the final legal order. The [proof and ten-agent example](../experiments/v37/reroute.md) explain the reach of the change.','',
     f'The frozen source occupies {lock["bytes"]:,} bytes, or {lock["crlf"]:,} with CRLF. SHA-256 `{digest}`.']
  if status!='identical':
-  text+=['',f'The [working copy](../../versions/v37c.cpp) differs from the archived file. The current SHA-256 is `{current}`. The comparisons use the original archive.']
+  text+=['',f'The [working copy](../../versions/compact/v37c.cpp) differs from the archived file. The current SHA-256 is `{current}`. The comparisons use the original archive.']
  text+=['','## Official comparison','']
  if (C/'judge_summary.csv').exists():
   rows=list(csv.DictReader((C/'judge_summary.csv').open()))
@@ -79,6 +79,6 @@ def brief():
    assert [j['source_sha']for j in t['arms']if j['name']=='crown37']==[digest]
    assert [j['status']for j in csv.DictReader((path/'scores.csv').open())if j['arm']=='crown37']==['OK','OK']
   text+=['- Linux x86-64 GCC 13.2 and 14.2 both passed the two public examples. [GNU log](../experiments/v37/crown37dual.log).']
- (A/'v37c_analysis.md').write_text('\n'.join(text)+'\n')
+ (A/'analyses/v37c_analysis.md').write_text('\n'.join(text)+'\n')
  print('\n'.join(t for t in text if ' | v36d |' in t))
 if __name__=='__main__':brief()

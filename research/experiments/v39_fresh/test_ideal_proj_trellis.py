@@ -2,7 +2,7 @@
 """Offline test of Order-Ideal Projected Trellis (Pi_B(A)) on top of v38_original's post-Trellis state."""
 import os, subprocess, concurrent.futures
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 
 # Add solveProjected() right inside struct Trellis, called right after normal post-anneal net.solve(cur, ...)
 # so we measure PURE incremental gain OVER standard Trellis!

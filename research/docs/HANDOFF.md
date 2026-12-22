@@ -2,16 +2,16 @@
 
 ## Current handoff · 2026-12-18
 
-**Continue from [readable Eddy](../sources/solver_eddy.cpp) in a new file.** Keep Tempo and Eddy as controls. The user superseded the December 17 v38 guidance. The next goal is to exceed **913.300**. Tempo remains the highest recorded preliminary score, 0.230 short of that mark.
+**Continue from [readable Eddy](../sources/solver_v84.cpp) in a new file.** Keep Tempo and Eddy as controls. The user superseded the December 17 v38 guidance. The next goal is to exceed **913.300**. Tempo remains the highest recorded preliminary score, 0.230 short of that mark.
 
 | Build | Codeforces | Points | Peak ms | Role |
 |---|---|---:|---:|---|
-| [Tempo](../../versions/tempo.cpp) | [402752446](https://codeforces.com/contest/2291/submission/402752446) | 913.070 | 4734 | Preliminary leader |
-| [Eddy](../../versions/eddy.cpp) | [402761932](https://codeforces.com/contest/2291/submission/402761932) | 913.029 | 4718 | Highest held-out mean |
-| [Hawser](../../versions/hawser.cpp) | [402765729](https://codeforces.com/contest/2291/submission/402765729) | 912.727 | 4718 | Moves shared route segments |
-| [Spinnaker](../../versions/spinnaker.cpp) | [402766482](https://codeforces.com/contest/2291/submission/402766482) | 913.059 | 4703 | Best new trial, resamples redundant connections |
-| [Ketch](../../versions/ketch.cpp) | [402769284](https://codeforces.com/contest/2291/submission/402769284) | 913.016 | 4734 | Latest positive, retries once |
-| [surge](../../versions/surge.cpp) | [402770969](https://codeforces.com/contest/2291/submission/402770969) | 913.022 | 4718 | Eddy + window-penalty repair-cut (WINCUT=0.5); neutral; **current last-positive** |
+| [Tempo](../../versions/compact/tempo.cpp) | [402752446](https://codeforces.com/contest/2291/submission/402752446) | 913.070 | 4734 | Preliminary leader |
+| [Eddy](../../versions/compact/eddy.cpp) | [402761932](https://codeforces.com/contest/2291/submission/402761932) | 913.029 | 4718 | Highest held-out mean |
+| [Hawser](../../versions/compact/hawser.cpp) | [402765729](https://codeforces.com/contest/2291/submission/402765729) | 912.727 | 4718 | Moves shared route segments |
+| [Spinnaker](../../versions/compact/spinnaker.cpp) | [402766482](https://codeforces.com/contest/2291/submission/402766482) | 913.059 | 4703 | Best new trial, resamples redundant connections |
+| [Ketch](../../versions/compact/ketch.cpp) | [402769284](https://codeforces.com/contest/2291/submission/402769284) | 913.016 | 4734 | Latest positive, retries once |
+| [surge](../../versions/compact/surge.cpp) | [402770969](https://codeforces.com/contest/2291/submission/402770969) | 913.022 | 4718 | Eddy + window-penalty repair-cut (WINCUT=0.5); neutral; **current last-positive** |
 
 **Final selection remains with the user.** The user authorized experimental submissions. All runs finished with 25 positive scores each. **surge (402770969) is now the last positive run and therefore the finals default** under the [contest rules](https://codeforces.com/contest/2291/problem/A) unless changed. No final selection was made. Check the live account before any further trial.
 
@@ -19,31 +19,31 @@
 
 Independent measurements of why >913.3 is hard (all on p03/p10/p23, the headroom family):
 - **Time ceiling:** Eddy at 16× time (ROUTE_TL=32 vs 2) gains only **+0.30 per-25 on those 3 tests** (p03 +0.25, p10 +0.42, p23 +0.53), still slowly rising. 914 (+0.9 over the cluster) is above even this; the architecture's luckiest total (best-of-64 official) is ~913.9.
-- **Phase reclaim = noise:** skipping Band, skipping Trellis, and pushing the anneal cutoff to .95–.985 (reclaiming tail time into anneal) all score within noise (+0.003…+0.017, SE ~0.012; identical-code control reads +0.005). Instrumented build: [research/sources/solver_probe.cpp](../sources/solver_probe.cpp) (env `ROUTE_CUT`,`ROUTE_NOBAND`,`ROUTE_NONET`).
+- **Phase reclaim = noise:** skipping Band, skipping Trellis, and pushing the anneal cutoff to .95–.985 (reclaiming tail time into anneal) all score within noise (+0.003…+0.017, SE ~0.012; identical-code control reads +0.005). Instrumented build: [research/sources/unreleased/solver_probe.cpp](../sources/unreleased/solver_probe.cpp) (env `ROUTE_CUT`,`ROUTE_NOBAND`,`ROUTE_NONET`).
 - **Multilevel contraction (hypothesis #2), built and tested — neutral.** Contract strong gain-edges (from the solver's PREF lists, precedence-safe) into chains; solve the coarse chain-permutation with ILS on the true log-objective (double-bridge perturbation); uncoarsen via `repairToward`; feed as a seed (`ROUTE_ML=1`) or force-start the anneal from it (`ROUTE_ML=2`), in `solver_probe.cpp` (`multilevelSeed`). Family screen (12×3): best +0.012 (SE 0.013), helps p10/p23, hurts p03. **100-case (300 runs/arm, SE 0.002): +0.000…+0.0034, i.e. at/below the identical-code noise floor (+0.0034).**
 - **Mechanism — start-independence.** Force-starting the anneal from a radically different coarse-optimized basin converges to ≈ Eddy's result. So construction/coarsening-based approaches (multilevel included) structurally cannot change which basin is reached on this family. This makes hypotheses #1/#2 dead and points only to #3 (basin-level dynamics / population recombination), which borders the instructions.md "splice two trajectories" exclusion and needs user clearance. Verdict: **914 not reachable with this architecture**; reliable target ~913.3, and even that needs an efficiency breakthrough nobody here has found.
 
 ### shoal · 2026-12-18 (strengthened narrow-window DP — judge probe on tests 7/13)
 
-Eddy's `exactWindowDP` skipped any instance with >20 agents overlapping a position, so **p07 (overlap 26) was skipped entirely**; p13 (overlap 19) ran but beam/time-limited. [research/sources/solver_shoal.cpp](../sources/solver_shoal.cpp) raises the cap to 28, widens the beam (memory-guarded: `MAX_ST=min(beam,18e6/N)`), and gives more time + price iterations, all env-tunable (`ROUTE_DPCAP/DPIT/DPBEAM/DPT/DPSLK`, baked defaults 28/8/60000/0.35/0.9). Blast radius across the 25 profiles: **only p07, p13, p20 have overlap ≤28** (p20 already optimal); the other 22 are untouched (DP returns immediately). Packed [versions/shoal.cpp](../../versions/shoal.cpp), 65,001 B CRLF, peak 48 MB on p13.
+Eddy's `exactWindowDP` skipped any instance with >20 agents overlapping a position, so **p07 (overlap 26) was skipped entirely**; p13 (overlap 19) ran but beam/time-limited. [research/sources/solver_v94.cpp](../sources/solver_v94.cpp) raises the cap to 28, widens the beam (memory-guarded: `MAX_ST=min(beam,18e6/N)`), and gives more time + price iterations, all env-tunable (`ROUTE_DPCAP/DPIT/DPBEAM/DPT/DPSLK`, baked defaults 28/8/60000/0.35/0.9). Blast radius across the 25 profiles: **only p07, p13, p20 have overlap ≤28** (p20 already optimal); the other 22 are untouched (DP returns immediately). Packed [versions/compact/shoal.cpp](../../versions/compact/shoal.cpp), 65,001 B CRLF, peak 48 MB on p13.
 
 100-case screen vs Eddy: **−0.0012 (SE 0.0019), neutral**. Submitted [402777756](https://codeforces.com/contest/2291/submission/402777756) = **912.998** (25/25 OK, max 4734 ms, peak 84 MB on test 7). **Test 13 = 25.4545, a new high** (beats the guide's 25.440 and surge's 25.4443, +0.010) — the DP found a better narrow-window route, confirming real headroom there. Tests 7/20 identical. The total drew −0.024 vs surge, but that is judge noise on the 22 untouched tests (test 3 −0.079, test 24 +0.057, etc.; per-test SD ~0.05–0.16) — not a regression (the DP only touches 7/13/20). Displayed leaderboard stays 913.07 (CF shows your best submission). **shoal is now the finals default and the best generalizer available: ≥ Eddy on narrow-window siblings, ≡ Eddy on the other 22.** Per-test rows in official_results.csv as `shoal_g23`.
 
 ### trench · 2026-12-18 (pushed DP: 64-bit mask, slope sweep, post-anneal pass; fixes a shoal UB bug)
 
-Strengthened `exactWindowDP` in [research/sources/solver_trench.cpp](../sources/solver_trench.cpp):
+Strengthened `exactWindowDP` in [research/sources/solver_v95.cpp](../sources/solver_v95.cpp):
 - **Bug fix (also latent in shoal):** `nextBit[22]` overflowed when a window layer had >22 agents (p07 maxC=25 triggered it). Harmless on clang -O3 (bad DP route rejected by `considerRoute`), but **undefined behavior and a real finals-crash risk on the judge for p07 siblings.** Fixed to `nextBit[64]`; ASan/UBSan clean on p03/p06/p07/p13/p23/p24.
 - **64-bit state mask** (`uint32_t`→`uint64_t`, with `ctzll`/`popcountll`): enables **p24 (maxC=34)**, previously impossible with a 32-bit mask. Cap raised to 40 (clamped), still skips the 22 wide tests.
 - **Lagrangian slope sweep** (`MUL` ×{1,0.8,1.25}, each price-converged, every route offered) to trace the gain-cost frontier, plus a **post-anneal DP pass** (N≥150, skips the ~zero-value Band/Trellis on p13) anchored at the annealed gain for a well-calibrated slope.
 
-Blast radius: tests 7/13/24 (and 20, already optimal); other 22 byte-identical to Eddy. 100-case vs Eddy: **+0.0014 (SE 0.0022), neutral** (local understates judge headroom). Packed [versions/trench.cpp](../../versions/trench.cpp), 65,430 B CRLF (106 headroom), peak <85 MB. Submitted as the finals default over shoal: strictly safer (UB removed), p24 enabled, stronger DP on p13; neutral downside.
+Blast radius: tests 7/13/24 (and 20, already optimal); other 22 byte-identical to Eddy. 100-case vs Eddy: **+0.0014 (SE 0.0022), neutral** (local understates judge headroom). Packed [versions/compact/trench.cpp](../../versions/compact/trench.cpp), 65,430 B CRLF (106 headroom), peak <85 MB. Submitted as the finals default over shoal: strictly safer (UB removed), p24 enabled, stronger DP on p13; neutral downside.
 
 ### rattle · 2026-12-19 (crash bug in the DP traceback — fixed; risk lever probed, structural)
 
-Probing the risk term (score factor `exp(-0.002·Σrisk)`, a directed Hamiltonian-path edge-sum) surfaced a **reproducible crash in `exactWindowDP`**, not a tuning lever. [research/sources/solver_rattle.cpp](../sources/solver_rattle.cpp) is trench + the one-line fix; packed [versions/rattle.cpp](../../versions/rattle.cpp) (64,853 B / 65,430 CRLF, 106 headroom).
+Probing the risk term (score factor `exp(-0.002·Σrisk)`, a directed Hamiltonian-path edge-sum) surfaced a **reproducible crash in `exactWindowDP`**, not a tuning lever. [research/sources/solver_v159.cpp](../sources/solver_v159.cpp) is trench + the one-line fix; packed [versions/compact/rattle.cpp](../../versions/compact/rattle.cpp) (64,853 B / 65,430 CRLF, 106 headroom).
 - **Bug (latent in eddy/shoal/trench):** the DP traceback stored the parent layer-index as `int16_t`, but beam layers reach `MAX_ST=60000`; indices >32767 wrap **negative** → OOB read in the reconstruction loop (`solver:3185`) → SIGBUS, **0 points on that instance**. Timing-gated (layer size depends on how far the DP runs before its deadline), so trench's one official run on risk_060 scored 29.91, but a NEW finals instance with any DP layer >32768 states (N≤~549) can crash. Fixed: parent field widened to `int`. Output byte-identical wherever no layer exceeds 32768; where it does, the fix replaces a crash / `considerRoute`-rejected garbage route with the DP's real best path (≥ trench). Verified: risk_060 12/12 valid native, ASan+UBSan clean at a forced long-TL (the repro that previously fired), all 25 valid.
 - **Risk bound (diagnostic):** min-risk LB (min-out per node, drop endpoint) is ~0 for every test — too loose to prove slack. Per-test risk levels: **plant and risk families already sit near the floor**; **prec carries huge, n-scaling risk (prec_500 Σrisk≈203) that is precedence-forced**, not recoverable.
-- **Risk-reversal operator (built, tested NEGATIVE):** `riskPolish` ranks adjacencies by `rv` and tries directed segment reversals around the worst (flipping `a→b`→`b→a` to exploit risk asymmetry), gated by `considerRoute`. A/B same-seed at TL=4.75: **−0.142 over 25** (plant/prec/risk-small exactly +0.000; the move finds nothing, and the sliver it borrows from `polish` costs ~0.1 on rand_500). Archived [research/sources/solver_rattle_riskpolish.cpp](../sources/solver_rattle_riskpolish.cpp), not shipped. Confirms the bound: **risk is structural, not a lever.**
+- **Risk-reversal operator (built, tested NEGATIVE):** `riskPolish` ranks adjacencies by `rv` and tries directed segment reversals around the worst (flipping `a→b`→`b→a` to exploit risk asymmetry), gated by `considerRoute`. A/B same-seed at TL=4.75: **−0.142 over 25** (plant/prec/risk-small exactly +0.000; the move finds nothing, and the sliver it borrows from `polish` costs ~0.1 on rand_500). Archived [research/sources/unreleased/solver_rattle_riskpolish.cpp](../sources/unreleased/solver_rattle_riskpolish.cpp), not shipped. Confirms the bound: **risk is structural, not a lever.**
 - **Editorial:** none exists — contest 2291 ran Dec 8–9, its announcement editorial is an unpublished draft, no leader write-ups found.
 
 Submitted [402857105](https://codeforces.com/contest/2291/submission/402857105) = **912.749** (25/25 OK, max 4734 ms, 99 MB peak on test 7; **test 22/risk_060 ran clean at 29.887** — the overflow path executed safely on the judge). The −0.278 vs trench is inside the ±2 official noise band; per-test values track trench to the third decimal (tests 8/20 identical) — **neutral by design, with the crash path removed.** Per-test rows in official_results.csv as `rattle_g23`.
@@ -52,7 +52,7 @@ Submitted [402857105](https://codeforces.com/contest/2291/submission/402857105) 
 
 ### Population recombination · 2026-12-18 (user-cleared the splice exclusion — tested, NEGATIVE)
 
-The user explicitly cleared the instructions.md line-9 exclusion ("splice two trajectories") for one attempt. Built fresh (not from the forbidden v28 sources) in [research/sources/solver_loom.cpp](../sources/solver_loom.cpp): build K elites by annealing from diverse seeds, then recombination cycles — `consensusRecombine` contracts adjacencies common to *both* parents into genes and reassembles via `coarseSolve` ILS, then a short warm anneal; `offerBest` keeps the incumbent monotone. Env: `ROUTE_POP` (K), `ROUTE_POPFLOOR`/`ROUTE_POPBUILD` (time fractions), `ROUTE_POPHEAT`, `ROUTE_POPCW`.
+The user explicitly cleared the instructions.md line-9 exclusion ("splice two trajectories") for one attempt. Built fresh (not from the forbidden v28 sources) in [research/sources/unreleased/solver_loom.cpp](../sources/unreleased/solver_loom.cpp): build K elites by annealing from diverse seeds, then recombination cycles — `consensusRecombine` contracts adjacencies common to *both* parents into genes and reassembles via `coarseSolve` ILS, then a short warm anneal; `offerBest` keeps the incumbent monotone. Env: `ROUTE_POP` (K), `ROUTE_POPFLOOR`/`ROUTE_POPBUILD` (time fractions), `ROUTE_POPHEAT`, `ROUTE_POPCW`.
 
 Family screen (p03/p10/p23, 12×3, baseline Eddy): **all settings negative** — strong-floor pop3 −0.054 (SE 0.014), pop4 −0.091, heat.15 −0.088, weak-floor −0.149. The result monotonically worsens as more budget shifts from the main anneal to recombination; the best setting is the one nearest "just run Eddy." **Verdict: negative, confirming the exclusion.** Splitting the budget weakens each trajectory and consensus offspring reach no better basin (start-independence). This closes the guide's hypothesis #3.
 
@@ -60,7 +60,7 @@ Family screen (p03/p10/p23, 12×3, baseline Eddy): **all settings negative** —
 
 ### surge · 2026-12-18 (handoff's "repair cut" idea — tested, neutral)
 
-Implemented the one untested idea named above: in `chainStep`'s cut-selection loop, bias the broken-link choice `z` by the recoverable endpoint window penalty, `z -= WINCUT*pressure*(w.D[k-1]+w.D[k])` (guarded by `!w.freeAll`; reads live `w.D`, does **not** carry cached penalties into the continuation, so it stays clear of the instructions.md line-9 exclusion). Readable source [research/sources/solver_surge.cpp](../sources/solver_surge.cpp), packed [versions/surge.cpp](../../versions/surge.cpp) (64,978 B CRLF, 558 headroom; token round-trip verified by the packer).
+Implemented the one untested idea named above: in `chainStep`'s cut-selection loop, bias the broken-link choice `z` by the recoverable endpoint window penalty, `z -= WINCUT*pressure*(w.D[k-1]+w.D[k])` (guarded by `!w.freeAll`; reads live `w.D`, does **not** carry cached penalties into the continuation, so it stays clear of the instructions.md line-9 exclusion). Readable source [research/sources/solver_v93.cpp](../sources/solver_v93.cpp), packed [versions/compact/surge.cpp](../../versions/compact/surge.cpp) (64,978 B CRLF, 558 headroom; token round-trip verified by the packer).
 
 Two independent 100-case screens (cf_local sim, std 23, baseline Eddy): `s1217a` WINCUT 0.5/1.0/2.0 = **+0.006 / −0.055 / −0.091** per 25; fresh seed 20261218 WINCUT 0.5 = **−0.082** (Spinnaker −0.060 on the same set). Mean ≈ −0.04, inside one SE (~0.07). The gentlest weight ties Eddy; stronger weights regress. Judge: **913.022** (4718 ms, 53 MB, 25/25 positive), i.e. tied with Eddy (913.029) as predicted. **Verdict: the repair-cut idea does not beat Eddy** — consistent with the project-wide finding that local tweaks around Eddy are noise. Per-test rows appended to [official_results.csv](../results/official_results.csv) as `surge_g23`.
 
@@ -88,15 +88,15 @@ All four mean intervals include zero. Ketch was submitted for its stronger minim
 
 ## Archived handoff · 2026-12-17
 
-**Start from original v38 on GNU G++23. Disregard everything after original v38.** This includes the revised `versions/v38.cpp`, every later version, and their experiments, patches, benchmarks and recommendations. They are retained as historical records only. Do not use them as starting points, sources of changes, controls or evidence for choosing an approach.
+**Start from original v38 on GNU G++23. Disregard everything after original v38.** This includes the revised `versions/compact/v38.cpp`, every later version, and their experiments, patches, benchmarks and recommendations. They are retained as historical records only. Do not use them as starting points, sources of changes, controls or evidence for choosing an approach.
 
 [Original v38](https://codeforces.com/contest/2291/submission/402522968) scored **912.874**. The next milestone is **913.3** (+0.426) and the goal is **915** (+2.126). The user wants structural improvements.
 
 | Purpose | File |
 |---|---|
-| Exact compact baseline and recommended final source | [versions/v38_original.cpp](../../versions/v38_original.cpp) |
-| Copy this file to begin new work | [research/sources/solver_v38_original.cpp](../sources/solver_v38_original.cpp) |
-| Secondary comparison only | [versions/v36d.cpp](../../versions/v36d.cpp) |
+| Exact compact baseline and recommended final source | [versions/compact/v38_original.cpp](../../versions/compact/v38_original.cpp) |
+| Copy this file to begin new work | [research/sources/solver_v50.cpp](../sources/solver_v50.cpp) |
+| Secondary comparison only | [versions/compact/v36d.cpp](../../versions/compact/v36d.cpp) |
 | Build, benchmark and scoring instructions | [AGENTS.md](../../AGENTS.md) |
 | Method exclusions | [instructions.md](../../instructions.md) |
 

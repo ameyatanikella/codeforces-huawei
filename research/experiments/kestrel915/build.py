@@ -19,11 +19,11 @@ def build(name,z,release=False):
   sp.run([sys.executable,'-c',lex,name],check=True)
  sp.run(['g++-16','-std=c++23','-march=native','-O3',raw,'-o',b/name],check=True)
  if release:
-  for src,dst in [(raw,Path('versions')/(name+'.cpp')),(b/(name+'.cpp'),Path('research/sources')/('solver_'+name+'.cpp'))]:
+  for src,dst in [(raw,Path('versions/compact')/(name+'.cpp')),(b/(name+'.cpp'),Path('research/sources/former_names')/('solver_'+name+'.cpp'))]:
    with dst.open('xb') as f:f.write(src.read_bytes())
  print('built',name,flush=True)
 def base():
- return Path('research/sources/solver_kagu.cpp').read_text()
+ return Path('research/sources/former_names/solver_kagu.cpp').read_text()
 def bridge(z):
  z=change(z,'static bool chainStep', '''// Rank possible closing edges after removing a short chain.
 struct Splice{

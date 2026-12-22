@@ -5,7 +5,7 @@ from decimal import Decimal as D
 import csv,statistics as st,random,sys
 here=Path(__file__).resolve().parent
 ledger=here.parents[1]/'results/official_results.csv'
-source=here.parents[2]/'versions'
+source=here.parents[2]/'versions/compact'
 ids={'v38_original':'6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5',
      'v38':'fd252db07d66418e2e08da3650d24077f71d675285c6bb79fb1c91f0ed9ecc5a'}
 for v,h in ids.items():

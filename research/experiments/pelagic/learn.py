@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_streamx.cpp').read_text()
+s=Path('research/sources/former_names/solver_streamx.cpp').read_text()
 s=s.replace(' if(depth==prevDepth){\n  auto fee=', ''' if(depth==prevDepth){
   auto fee=''')
 a=s.index('  double credit=max({fee')
@@ -31,4 +31,4 @@ if name=='creekx':
 if name=='rapidx':
  s=s.replace('if(f>48&&g*24<f&&explore.range(4))return false;', '''if(f>48&&g*18<f&&explore.range(3))return false;
   nextK=(g+2)*10<f?16:34;''')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

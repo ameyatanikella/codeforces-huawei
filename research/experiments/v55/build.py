@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s[:s.index('// A beam over arbitrary')]+Path('research/experiments/v55/dp.inc').read_text()+s[s.index('static void polish(State&s,double deadline){'):]
 s=s.replace('    static Band w;\n    w.apply(cur,rng,TL*.98);','    if(narrow)frontierDP(cur,TL*.98,8192);')
 s=s.replace('   double cutoff=.82;', '''   int width=0;for(int k=0;k<N;k++){
@@ -28,4 +28,4 @@ s=s.replace(' double nextMerge=.625;', ''' double nextMerge=.625;
    }
    if(soft&&dual.mode''').replace('   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));','''   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));
    if(cyclic&&age>=onset)invT/=floorT;''')
-Path('research/sources/solver_v55.cpp').write_text(s)
+Path('research/sources/former_names/solver_v55.cpp').write_text(s)

@@ -1,6 +1,6 @@
 import re
 
-s = open("versions/v38_original.cpp").read().replace("\r\n", "\n")
+s = open("versions/compact/v38_original.cpp").read().replace("\r\n", "\n")
 
 # 1. Line-1 GCC -O3 pragma (guarded for GCC only!)
 s = '#if defined(__GNUC__) && !defined(__clang__)\n#pragma GCC optimize("O3")\n#endif\n' + s
@@ -164,7 +164,7 @@ for l in s.split("\n"):
         lines_out.append(l)
 s = "\n".join(lines_out)
 
-out_path = "versions/v39b.cpp"
+out_path = "versions/compact/v39b.cpp"
 open(out_path, "w").write(s)
 lf = len(s.encode()); nl = s.count("\n"); crlf = lf + nl
 print(f"Packed {out_path}: {nl} lines, {lf} LF B, {crlf} CRLF B (headroom {65536 - crlf} B)")

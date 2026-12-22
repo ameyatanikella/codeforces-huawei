@@ -1,8 +1,8 @@
 import sys,re,subprocess as sp
 from pathlib import Path
 name=sys.argv[1]
-s=Path('versions/undertow.cpp').read_text()
-raw=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('versions/compact/undertow.cpp').read_text()
+raw=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 if name.startswith('twin'):
  n=int(name[-1])
  target='anneal(Jh,Vb,TL*(N<50?.962:cutoff),.7);'
@@ -20,10 +20,10 @@ elif name.startswith('sonar'):
   s=s.replace('Lh=recovery/Uv;', 'Lh=recovery/Uv;'+extra)
   raw=raw.replace('extension=recovery/invT;', 'extension=recovery/invT;\n  '+extra.replace('Xp','fraction').replace('Tb','origin').replace('Lh','extension'))
 else:raise ValueError
-p=Path('versions/'+name+'.cpp')
+p=Path('versions/compact/'+name+'.cpp')
 assert 64498<len(s) and len(s)+s.count('\n')<=65536
 p.write_text(s)
-r=Path('research/sources/solver_'+name+'.cpp')
+r=Path('research/sources/former_names/solver_'+name+'.cpp')
 r.write_text(raw)
 def fingerprint(s):
  x=0

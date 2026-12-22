@@ -6,7 +6,7 @@ R=research/results/v48
 stage="$PWD/$B/gnu"
 mkdir -p "$stage/src" "$stage/out"
 img=gcc@sha256:82549aa8f90ada3236a8be70c74543132a76662ef33f0c3271ed802b81584a82
-cp versions/v38_original.cpp versions/v36d.cpp "$stage/src"
+cp versions/compact/v38_original.cpp versions/compact/v36d.cpp "$stage/src"
 cp research/tests/ex/ex*.in "$stage/src"
 cp scorer/local_scorer.cpp "$stage/src/scorer.cpp"
 for arm in "$@";do

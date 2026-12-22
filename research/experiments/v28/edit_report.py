@@ -1,5 +1,5 @@
 from pathlib import Path
-f=Path('../../results/v28_analysis.md')
+f=Path('../../results/analyses/v28_analysis.md')
 s=f.read_text()
 def inject(tag,new):
  global s

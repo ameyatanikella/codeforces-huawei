@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace(' double nextMerge=.625;', ''' State other;
  bool hot=false;
  long offered=0,flips=0;
@@ -38,4 +38,4 @@ s=s.replace('   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));','   invT=1.0/(T0*pow(
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE85"))fprintf(stderr,"%ld %ld %ld\\n",iters,offered,flips);
  BADN=0;
 }''')
-Path('research/sources/solver_v85.cpp').write_text(s)
+Path('research/sources/former_names/solver_v85.cpp').write_text(s)

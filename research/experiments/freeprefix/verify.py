@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import re,subprocess as sp,hashlib,os,random
 root=Path('bin/freeprefix')
 d=Path('research/experiments/freeprefix')
-v=Path('versions/reservoir.cpp').read_bytes()
+v=Path('versions/compact/reservoir.cpp').read_bytes()
 assert hashlib.sha256(v).hexdigest()==(d/'reservoir.lock').read_text().strip()
 print('CRLF',len(v)+v.count(b'\n')-v.count(b'\r\n'),flush=True)
 assert len(v)+v.count(b'\n')<=65536
@@ -44,8 +44,8 @@ def build(cfg):
  f=root/(name+'.cpp');f.write_text(s)
  with (d/(name+'.build')).open('w') as o:
   sp.run(['clang++','-std=c++23','-march=native',*flags,f,'-o',root/name],stderr=o,check=True)
-src='research/sources/solver_reservoir.cpp'
-pack='versions/reservoir.cpp'
+src='research/sources/former_names/solver_reservoir.cpp'
+pack='versions/compact/reservoir.cpp'
 with ThreadPoolExecutor(5) as p:
  list(p.map(build,[('parity0',src,['-O3']),('parity1',pack,['-O3']),('reservoir',pack,['-O3']),('trace',src,['-O3']),('san',pack,['-O2','-fsanitize=address,undefined','-fno-sanitize-recover=all'])]))
 def run(f):

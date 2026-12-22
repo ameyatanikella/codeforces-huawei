@@ -5,7 +5,7 @@ origin=Path(os.environ['D'])
 p=Path('promotions_b.json')
 history=json.loads(p.read_text()) if p.exists() else []
 name,a,b=sys.argv[1:]
-ops={Path('../../../versions/v36b.cpp'):origin/(b+'.cpp'),Path('../../sources/solver_v36b.cpp'):origin/(a+'.cpp'),Path('../../../bin/v36b'):origin/b}
+ops={Path('../../../versions/compact/v36b.cpp'):origin/(b+'.cpp'),Path('../../sources/former_names/solver_v36b.cpp'):origin/(a+'.cpp'),Path('../../../bin/v36b'):origin/b}
 sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
 data={str(dst):sha(src) for dst,src in ops.items()}
 for dst,src in ops.items():

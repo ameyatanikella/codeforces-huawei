@@ -1,6 +1,6 @@
 import re, hashlib
 
-src = open("versions/v39c.cpp").read().replace("\r\n", "\n")
+src = open("versions/compact/v39c.cpp").read().replace("\r\n", "\n")
 
 # 1. C_ssf: short-side-first in WindowPenalty::delta
 old_d0 = "Zc diff=-old Zt!run(a,b-1,c-b+1,diff,reject)||!run(b,c,a-b,diff,reject))Zd fBD;Zd diff;"
@@ -63,11 +63,11 @@ for idx, line in enumerate(lines):
 src = "\n".join(lines)
 
 # Write with LF (standard in repo; check CRLF count = LF_bytes + newlines)
-open("versions/v40.cpp", "w", newline="\n").write(src)
+open("versions/compact/v40.cpp", "w", newline="\n").write(src)
 lf_bytes = len(src.encode("utf-8"))
 n_lines = src.count("\n")
 crlf_bytes = lf_bytes + n_lines
 sha = hashlib.sha256(src.encode("utf-8")).hexdigest()
-print(f"Wrote versions/v40.cpp: LF={lf_bytes} B, lines={n_lines}, CRLF={crlf_bytes} B (limit 65536, headroom={65536-crlf_bytes} B)")
+print(f"Wrote versions/compact/v40.cpp: LF={lf_bytes} B, lines={n_lines}, CRLF={crlf_bytes} B (limit 65536, headroom={65536-crlf_bytes} B)")
 print(f"SHA-256 (LF): {sha}")
 assert crlf_bytes <= 65536, f"EXCEEDS 65536: {crlf_bytes}"

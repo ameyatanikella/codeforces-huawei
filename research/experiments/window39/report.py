@@ -41,7 +41,7 @@ for r in rows:
  tab[r['file']][r['arm']]=float(r['points'])
 assert len(rows)==500 and len(tab)==100
 for arm in json.loads((root/'plan.json').read_text())['arms']:
- payload=(Path('versions/v39c_width26.cpp') if arm['name']=='v39c' else Path(arm['source'])).read_bytes()
+ payload=(Path('versions/compact/v39c_width26.cpp') if arm['name']=='v39c' else Path(arm['source'])).read_bytes()
  if arm['name']=='v39b' and len(payload)==65122:payload=payload.replace(b'  ',b' ',1)
  assert arm['source_sha']==hashlib.sha256(payload).hexdigest()
 for name in ['v39c','v39b','v36d']:

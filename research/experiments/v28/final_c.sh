@@ -3,8 +3,8 @@ export BINDIR=/tmp/ic28
 unset LOG ROUTE_RNG ROUTE_TL DOSE
 date
 bash validation_c.sh
-cp compact_c.cpp ../../../versions/v28c.cpp
-cp release_c.cpp ../../sources/solver_v28c.cpp
+cp compact_c.cpp ../../../versions/compact/v28c.cpp
+cp release_c.cpp ../../sources/former_names/solver_v28c.cpp
 cp /tmp/ic28/v28c ../../../bin/v28c
 diff -u release_b.cpp release_c.cpp >v28c.diff || test $? -eq 1
 date

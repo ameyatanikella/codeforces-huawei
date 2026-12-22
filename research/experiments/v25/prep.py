@@ -2,7 +2,7 @@ from pathlib import Path
 for q in 'validation.sh default_time.py oracle.py paired.py measure.py verify_orders.py final.sh replay.sh replaycheck.sh'.split():
  s=Path('../v24',q).read_text().replace('c++20','c++23').replace('ic24','ic25').replace('v24','v25').replace('v23','v24').replace('746320','516755').replace('world24','world25').replace('shift.py 24','shift.py 25').replace('24244','25255')
  if q=='final.sh':
-  s=s.replace('cp standard.csv ../../results/v25_default_time.csv','python3 verify_orders.py | tee verify_orders.log\npython3 paired.py confirm.csv standard.csv |tee paired.log\npython3 paired.py standard.csv |tee paired_default.log')
+  s=s.replace('cp standard.csv ../../results/scorecards/v25_default_time.csv','python3 verify_orders.py | tee verify_orders.log\npython3 paired.py confirm.csv standard.csv |tee paired.log\npython3 paired.py standard.csv |tee paired_default.log')
  if q=='replay.sh':s=s.replace('python3 transfer.py\npython3 component.py\n','')
  Path(q).write_text(s)
 s=Path('../v24/verify.cpp').read_text().replace('22050323','517383')

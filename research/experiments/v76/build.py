@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 def edit(a,b):
  global s
  assert s.count(a)==1,a
@@ -34,4 +34,4 @@ edit('      ++accepted;if(!win.total)offerBest(s);','      ++won;++accepted;if(!
 edit(' BADN=0;\n}', ''' if(getenv("TRACE76"))fprintf(stderr,"%ld %lld %lld\\n",iters,calls,won);
  BADN=0;
 }''')
-Path('research/sources/solver_v76.cpp').write_text(s)
+Path('research/sources/former_names/solver_v76.cpp').write_text(s)

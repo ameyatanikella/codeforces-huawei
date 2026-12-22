@@ -1,8 +1,8 @@
 """Apply structural changes to the verified submitted v36d search."""
 import json
-source37=Path('../../sources/solver_v36d.cpp')
+source37=Path('../../sources/former_names/solver_v36d.cpp')
 origin=json.loads(Path('v36d.lock.json').read_text())
-assert hashlib.sha256(Path('../../../versions/v36d.cpp').read_bytes()).hexdigest()==origin['sha256']=='34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372'
+assert hashlib.sha256(Path('../../../versions/compact/v36d.cpp').read_bytes()).hexdigest()==origin['sha256']=='34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372'
 assert hashlib.sha256(source37.read_bytes()).hexdigest()==origin['published_source']=='0c065bd478d8da04511645666fa23359eb93c29f8b98739abc60022727194e54'
 s=source37.read_text()
 rep('Routing v36d.', 'Routing v37.')

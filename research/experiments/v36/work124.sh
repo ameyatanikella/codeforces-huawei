@@ -2,7 +2,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 source low_power_check.sh
 D="$(cd ../../.. && pwd)/bin/v36_study";export D
-export S=../../sources/solver_v27b.cpp
+export S=../../sources/former_names/solver_v27b.cpp
 python3 work124.py
 cd ../../..
 project=bin/v36_study/measure124

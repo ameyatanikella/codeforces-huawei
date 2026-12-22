@@ -5,7 +5,7 @@ from pathlib import Path
 import re,difflib,sys,hashlib,json,collections
 sys.path.insert(0,'research/experiments/v36')
 from packseq import tokens,lex,represent,sep,cr
-baseline=Path('versions/v38_original.cpp').read_text()
+baseline=Path('versions/compact/v38_original.cpp').read_text()
 assert hashlib.sha256(baseline.encode()).hexdigest()=='6d471e3801c64ffaa93d9f4817dfa091b975314b5d6e508466fc39492cfd28e5'
 prefix=baseline.index('#define ')
 body=baseline.index('\n',baseline.rindex('#define '))+1

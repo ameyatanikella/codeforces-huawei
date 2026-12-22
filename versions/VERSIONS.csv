@@ -1,0 +1,562 @@
+version,former_name,created,best_official_score,compiler,recorded_runs,closest_earlier_version,differences,research_source
+v1,v1,2026-12-08 23:17,,,0,,,
+v2,v2,2026-12-08 23:52,869.362,,1,v1,"changed anneal, budgetPhase, cycleCoverPath, main, propose, repairToward, scheduleBy; added assignFragments, assignment, considerRoute, exactBudget, frontierSearch, jointSeeds, listSchedule, makeCandidates and 2 more; changed global values",
+v3,v3,2026-12-09 10:28,882.877,,1,v2,"changed elapsed, main; added exchangePass, exchangeSearch; changed global values",
+v4,v4,2026-12-09 23:09,889.669,,1,v3,"changed Move, RNG, State, anneal, applyMove, budgetPhase, cycleCoverPath, deltaBlock and 12 more; added ExchScratch, commonIntervalCrossover, dlogqFast, fastAccept, fullGEi, isAnc, kickRoute, readMilli and 2 more; removed temper; changed global values",
+v5,v5,2026-12-10 00:05,888.837,,1,v4,"changed ExchScratch, exchangePass, exchangeSearch, main, makeCandidates, propose; changed global values",research/sources/solver_v5.cpp
+v6,v6,2026-12-12 00:03,893.685,,1,v5,changed anneal,research/sources/solver_v6.cpp
+v7,v7,2026-12-12 00:28,896.440,,1,v6,"changed anneal, feasibleBlock, feasibleSwap, propose; added WindowPenalty, precedenceBlock, precedenceSwap",research/sources/solver_v7.cpp
+v8,v8,2026-12-12 00:49,900.140,,1,v7,"changed anneal, deltaF, main, propose; added initialExtraPrice, rerank; removed kickRoute",research/sources/solver_v8.cpp
+v9,v9,2026-12-12 02:15,900.642,,1,v8,"changed deltaF, fastAccept",research/sources/solver_v9.cpp
+v10,v10,2026-12-12 10:49,906.171,,1,v9,"changed anneal, propose; added LinkHistory; changed global values",research/sources/solver_v10.cpp
+v11,v11,2026-12-12 11:13,906.037,,1,v10,"changed anneal, main",research/sources/solver_v11.cpp
+v12,v12,2026-12-12 11:57,905.827,,1,v11,changed elapsed; added processCPU; changed global values,research/sources/solver_v12.cpp
+v13,v13,2026-12-12 14:48,906.728,,1,v12,"changed anneal, propose; added refreshBad; changed global values",research/sources/solver_v13.cpp
+v14,v14,2026-12-12 16:09,906.921,,1,v13,changed main; added diagram,research/sources/solver_v14.cpp
+v15,v15,2026-12-12 17:57,907.141,,1,v14,"changed main; added reconnect, targetedPass",research/sources/solver_v15.cpp
+v16,v16,2026-12-12 20:00,906.805,,1,v15,"changed WindowPenalty, anneal",research/sources/solver_v16.cpp
+v17,v17,2026-12-12 21:32,907.486,,1,v16,"changed WindowPenalty, anneal",research/sources/solver_v17.cpp
+v18,v18,2026-12-12 21:44,,,0,v17,"changed anneal, propose; added markRuns; changed global values",research/sources/solver_v18.cpp
+v19,v20,2026-12-13 14:02,909.649,,1,v17,"changed ExchScratch, Move, WindowPenalty, anneal, assignFragments, budgetPhase, commonIntervalCrossover, cycleCoverPath and 18 more; added canBeAdj, exactBitmaskDP, hasInter, updateCoalitions; changed global values",research/sources/solver_v19.cpp
+v20,v21,2026-12-14 09:44,908.962,,1,v19,"changed Move, WindowPenalty, anneal, applyMove, elapsed, feasibleMove, main, makeCandidates and 2 more; added edgePrices, fillQ, four, fourApply, fourFeas, fourPrec, initBound, initQ and 3 more; removed commonIntervalCrossover, reconnect, targetedPass; changed global values",research/sources/solver_v20.cpp
+v21,v22,2026-12-14 10:36,909.323,,1,v20,"changed anneal, edgePrices, four, initQ, main, makeCandidates, propose, quick and 1 more; added corridor, reconnect, slotPrices, splice, targetedPass; removed initBound, stitch, twin; changed global values",research/sources/solver_v21.cpp
+v22,v23,2026-12-14 11:24,909.987,,1,v21,"changed anneal, edgePrices, four, main, makeCandidates, propose, quick, rerank and 1 more; added Label, List, braid, chart, crossVal, fan, heatBath, lift and 1 more; removed corridor, reconnect, targetedPass; changed global values",research/sources/solver_v22.cpp
+v23,v24,2026-12-14 12:48,911.081,,1,v22,"changed anneal, main; added pairStep, prepareIncoming; removed ExchScratch, exchangePass, exchangeSearch; changed global values",research/sources/solver_v23.cpp
+v24,v25,2026-12-14 13:23,911.261,G++20,2,v23,changed anneal; added chainStep; removed pairStep; changed global values,research/sources/solver_v24.cpp
+v25,v26,2026-12-14 13:58,,,0,v24,"changed anneal, chainStep; changed global values",research/sources/solver_v25.cpp
+v26,v26b,2026-12-14 14:06,911.538,,1,v25,changed anneal,research/sources/solver_v26.cpp
+v27,v27,2026-12-14 17:03,,,0,v26,"changed anneal, chainStep; changed global values",research/sources/solver_v27.cpp
+v28,v27b,2026-12-14 17:12,911.728,,1,v27,"changed WindowPenalty, anneal, applyBlock, chainStep",research/sources/solver_v28.cpp
+v29,v28,2026-12-14 17:37,911.424,,1,v28,"changed anneal, chainStep; changed global values",research/sources/solver_v29.cpp
+v30,v28b,2026-12-14 17:43,910.829,,1,v29,changed anneal; added hole; changed global values,research/sources/solver_v30.cpp
+v31,v28c,2026-12-14 17:51,910.122,,1,v30,"changed anneal, main; changed global values",research/sources/solver_v31.cpp
+v32,v28d,2026-12-14 17:57,910.940,,1,v29,"changed anneal, chainStep; changed global values",research/sources/solver_v32.cpp
+v33,v29,2026-12-14 18:47,911.151,,1,v32,"changed anneal, chainStep, main, precedenceBlock; removed assignFragments; changed global values",research/sources/solver_v33.cpp
+v34,v30,2026-12-14 19:12,911.325,,1,v33,"changed State, anneal, chainStep, fourPrec, main, precedenceBlock, prepareIncoming, quick; added rerankIn; changed global values",research/sources/solver_v34.cpp
+v35,v31,2026-12-14 19:36,,,0,v28,"changed main, reinsertK; added consensusDiagram; removed assignFragments",research/sources/solver_v35.cpp
+v36,v32,2026-12-14 20:02,,,0,v28,"changed anneal, heatBath",research/sources/solver_v36.cpp
+v37,v33,2026-12-14 21:41,,,0,v28,changed anneal; added slide,research/sources/solver_v37.cpp
+v38,v33b,2026-12-14 21:53,911.328,,1,v28,changed anneal,research/sources/solver_v38.cpp
+v39,v33c,2026-12-14 21:57,911.297,,1,v38,changed anneal; added regions,research/sources/solver_v39.cpp
+v40,v34,2026-12-14 22:37,910.831,,1,v38,"changed anneal, offerBest; added breakage; changed global values",research/sources/solver_v40.cpp
+v41,v35,2026-12-15 13:46,,,0,v38,changed anneal; added project,research/sources/solver_v41.cpp
+v42,v35b,2026-12-15 13:52,911.177,,1,v41,"changed anneal, main",research/sources/solver_v42.cpp
+v43,v36,2026-12-15 17:42,912.021,G++23,2,v38,"changed WindowPenalty, anneal, chainStep, fan, main, quick, rerank; added Band, Survival, Trellis; removed Label, List, assignFragments, chart, diagram, reinsertK, splice; changed global values",research/sources/solver_v43.cpp
+v44,v36b,2026-12-15 20:47,911.931,G++23,2,v43,"changed anneal, chainStep, elapsed, main, rerank; added Contact, Data, turn; changed global values",research/sources/solver_v44.cpp
+v45,v36c,2026-12-16 08:52,912.534,G++23,2,v44,"changed Trellis, anneal, elapsed, main, rerank; added Flow; removed Contact; changed global values",research/sources/solver_v45.cpp
+v46,v36d,2026-12-16 09:53,912.724,G++20,2,v45,changed anneal; added Pivot,research/sources/solver_v46.cpp
+v47,v37,2026-12-16 11:18,912.615,G++23,2,v46,"changed Pivot, elapsed, makeCandidates, prepareIncoming; added ContactList, JointBill",research/sources/solver_v47.cpp
+v48,v37b,2026-12-16 13:10,912.604,G++23,2,v46,"changed Band, elapsed, makeCandidates, prepareIncoming, rerank; added AssignmentMap",research/sources/solver_v48.cpp
+v49,v37c,2026-12-16 13:27,912.616,G++23,2,v46,"changed anneal, elapsed; added CutSearch",research/sources/solver_v49.cpp
+v50,v38_original,2026-12-16 16:22,912.872,G++23,4,v46,"changed Flow, Trellis, anneal, elapsed, main",research/sources/solver_v50.cpp
+v51,v39,2026-12-17 18:07,912.501,G++20,2,v50,"changed Band, main; added buildNetEdges; changed global values",research/sources/solver_v51.cpp
+v52,v38_original_r2,2026-12-17 20:11,,,0,v50,"none, the code is identical",
+v53,v38_original_final,2026-12-17 22:53,,,0,v52,"none, the code is identical",
+v54,v39b,2026-12-18 00:15,912.952,G++23,1,v53,"changed Band, main; added buildNetEdges, exactWindowDP, netStrength; changed global values",research/sources/solver_v54.cpp
+v55,v39c,2026-12-18 00:33,912.522,G++23,1,v54,"changed exactWindowDP, main",research/sources/solver_v55.cpp
+v56,stride,2026-12-18 10:12,912.362,G++23,1,v55,"changed anneal, chainStep, exactWindowDP, main, netStrength; changed global values",research/sources/solver_v56.cpp
+v57,v40,2026-12-18 10:23,912.840,G++23,2,v55,"changed WindowPenalty, chainStep",research/sources/solver_v57.cpp
+v58,vclaude,2026-12-18 10:24,,,0,v53,"changed Band, Trellis, anneal, fullCost, main; added Drift, exactWindowDP, mirror, refreshValues; changed global values",research/sources/solver_v58.cpp
+v59,orbit,2026-12-18 10:38,912.337,G++23,1,v56,"changed anneal, chainStep, main; changed global values",research/sources/solver_v59.cpp
+v60,prism,2026-12-18 10:46,912.963,G++23,1,v59,"changed anneal, fullCost, main; added mirror; changed global values",research/sources/solver_v60.cpp
+v61,summit,2026-12-18 11:13,913.007,G++23,1,v60,changed anneal; added arch; changed global values,research/sources/solver_v61.cpp
+v62,crest,2026-12-18 11:17,,,0,v60,"changed anneal, chainStep; changed global values",research/sources/solver_v62.cpp
+v63,aurora,2026-12-18 11:25,912.866,G++23,1,v61,changed anneal; added Drift,research/sources/solver_v63.cpp
+v64,echo,2026-12-18 11:26,,,0,v61,"changed anneal, chainStep; added Memo; changed global values",research/sources/solver_v64.cpp
+v65,latitude,2026-12-18 11:29,912.772,G++23,1,v63,"changed Drift, anneal",research/sources/solver_v65.cpp
+v66,ridge,2026-12-18 11:36,912.587,G++23,1,v63,"changed anneal, chainStep, fan, quick; added seam; changed global values",research/sources/solver_v66.cpp
+v67,current,2026-12-18 11:39,912.872,G++23,1,v63,changed anneal,research/sources/solver_v67.cpp
+v68,compass,2026-12-18 11:46,913.028,G++23,1,v67,"changed Band, Trellis, anneal, exactWindowDP, mirror; added refreshValues",research/sources/solver_v68.cpp
+v69,panels,2026-12-18 11:59,,,0,v68,"changed Band, anneal, exactWindowDP, main; added slide, sweep; removed Drift",research/sources/solver_v69.cpp
+v70,rapid,2026-12-18 12:30,,,0,v68,"changed anneal, chainStep, mirror; changed global values",research/sources/solver_v70.cpp
+v71,sail,2026-12-18 12:36,912.314,G++23,1,v70,"changed anneal, fillQ, main",research/sources/solver_v71.cpp
+v72,meridian2,2026-12-18 12:59,912.453,G++23,1,v68,"changed WindowPenalty, anneal, chainStep, turn",research/sources/solver_v72.cpp
+v73,sundial2,2026-12-18 13:10,912.690,G++23,1,v72,changed elapsed,research/sources/solver_v73.cpp
+v74,waypoint2,2026-12-18 13:15,912.532,G++23,1,v68,changed elapsed,research/sources/solver_v74.cpp
+v75,capstan2,2026-12-18 13:21,912.947,G++23,1,v73,changed chainStep,research/sources/solver_v75.cpp
+v76,forktip,2026-12-18 13:37,912.752,G++23,1,v75,changed chainStep; changed global values,research/sources/solver_v76.cpp
+v77,earlyroot,2026-12-18 13:54,,,0,v76,"changed anneal, chainStep; added Miss; changed global values",research/sources/solver_v77.cpp
+v78,gateonly,2026-12-18 13:58,,,0,v76,changed chainStep,research/sources/solver_v78.cpp
+v79,gemini402751221,2026-12-18 14:02,913.027,G++23,1,v61,"changed Band, Trellis, anneal, elapsed, mirror; removed processCPU; changed global values",
+v80,reef,2026-12-18 14:06,,,0,v76,"changed Band, anneal, edgePrices",
+v81,cove,2026-12-18 14:06,913.040,G++23,1,v76,"changed anneal, mirror; added alternatives",research/sources/solver_v81.cpp
+v82,tempo,2026-12-18 14:15,913.071,G++23,1,v81,changed elapsed,research/sources/solver_v82.cpp
+v83,frost,2026-12-18 18:37,,,0,v82,changed main; added ice; changed global values,research/sources/solver_v83.cpp
+v84,eddy,2026-12-18 18:41,913.030,G++23,1,v82,changed anneal,research/sources/solver_v84.cpp
+v85,rime,2026-12-18 18:47,912.939,G++23,1,v83,"changed ice, main, polish",research/sources/solver_v85.cpp
+v86,fjord,2026-12-18 18:56,912.940,G++23,1,v85,changed anneal,research/sources/solver_v86.cpp
+v87,canal,2026-12-18 19:08,912.832,G++23,1,v84,"changed fan, quick",research/sources/solver_v87.cpp
+v88,tidal,2026-12-18 19:20,912.987,G++23,1,v84,changed anneal,research/sources/solver_v88.cpp
+v89,estuary,2026-12-18 19:32,,,0,v88,"changed LinkHistory, anneal, mirror, quick; changed global values",research/sources/solver_v89.cpp
+v90,hawser,2026-12-18 19:48,912.726,G++23,1,v84,changed quick,research/sources/solver_v90.cpp
+v91,spinnaker,2026-12-18 20:08,913.057,G++23,1,v89,changed anneal; changed global values,research/sources/solver_v91.cpp
+v92,ketch,2026-12-18 20:53,913.016,G++23,1,v90,changed quick,research/sources/solver_v92.cpp
+v93,surge,2026-12-18 21:20,913.022,G++23,1,v84,"changed chainStep, main; changed global values",research/sources/solver_v93.cpp
+v94,shoal,2026-12-18 22:36,912.998,G++23,1,v84,"changed exactWindowDP, main; changed global values",research/sources/solver_v94.cpp
+v95,trench,2026-12-18 23:05,913.027,G++23,1,v94,"changed exactWindowDP, main; added maxOverlap; changed global values",research/sources/solver_v95.cpp
+v96,postdp,2026-12-18 23:39,,,0,v84,changed main,research/sources/solver_v96.cpp
+v97,trellisx,2026-12-18 23:40,,,0,v96,"changed exactWindowDP, main",research/sources/solver_v97.cpp
+v98,dualbasin,2026-12-18 23:41,,,0,v96,changed main,research/sources/solver_v98.cpp
+v99,softbudget,2026-12-18 23:42,,,0,v98,"changed deltaF, main; changed global values",research/sources/solver_v99.cpp
+v100,slidemerge,2026-12-18 23:51,,,0,v98,changed main; added slideDP,research/sources/solver_v100.cpp
+v101,holedp,2026-12-18 23:56,,,0,v98,changed main; added holeDP,research/sources/solver_v101.cpp
+v102,tack,2026-12-19 00:24,912.840,G++23,1,v91,changed chainStep,research/sources/solver_v102.cpp
+v103,catamaran,2026-12-19 00:44,,,0,v91,"changed Trellis, exactWindowDP, main; removed exactBitmaskDP",research/sources/solver_v103.cpp
+v104,regatta,2026-12-19 00:46,,,0,v103,"changed Band, Trellis, main",research/sources/solver_v104.cpp
+v105,flotilla,2026-12-19 00:48,,,0,v103,"changed Trellis, anneal; added fleet",research/sources/solver_v105.cpp
+v106,flotilla2,2026-12-19 00:51,913.019,G++23,1,v105,only compiler directives,research/sources/solver_v106.cpp
+v107,armada,2026-12-19 00:52,,,0,v106,changed fleet,research/sources/solver_v107.cpp
+v108,undertow,2026-12-19 00:58,913.158,G++23,1,v107,"changed anneal, offerBest; removed fleet; changed global values",research/sources/solver_v108.cpp
+v109,pelagic,2026-12-19 00:58,,,0,v107,changed anneal; removed fleet,research/sources/solver_v109.cpp
+v110,riptide,2026-12-19 01:01,912.996,G++23,1,v91,changed anneal,research/sources/solver_v110.cpp
+v111,sargasso,2026-12-19 01:04,912.815,G++23,1,v109,"changed alternatives, anneal",research/sources/solver_v111.cpp
+v112,nautilus,2026-12-19 01:04,,,0,v109,"changed anneal, rerank; added statAt; changed global values",research/sources/solver_v112.cpp
+v113,marlin,2026-12-19 01:06,,,0,v108,changed alternatives,research/sources/solver_v113.cpp
+v114,crosswind,2026-12-19 01:06,912.790,G++23,1,v108,changed anneal,research/sources/solver_v114.cpp
+v115,gyre,2026-12-19 01:06,,,0,v114,changed alternatives,research/sources/solver_v115.cpp
+v116,gulf,2026-12-19 01:09,,,0,v114,changed anneal,research/sources/solver_v116.cpp
+v117,sounder,2026-12-19 01:09,,,0,v116,changed anneal,research/sources/solver_v117.cpp
+v118,keelson,2026-12-19 01:09,,,0,v117,changed anneal,research/sources/solver_v118.cpp
+v119,albatross,2026-12-19 01:13,,,0,v111,changed alternatives,research/sources/solver_v119.cpp
+v120,gannetx,2026-12-19 01:13,912.897,G++23,1,v119,"changed alternatives, anneal",research/sources/solver_v120.cpp
+v121,tern,2026-12-19 01:13,,,0,v111,changed mirror,research/sources/solver_v121.cpp
+v122,brigx,2026-12-19 01:16,,,0,v118,changed anneal; added scramble; removed arch; changed global values,research/sources/solver_v122.cpp
+v123,sloopx,2026-12-19 01:16,,,0,v122,"changed anneal, scramble",research/sources/solver_v123.cpp
+v124,ketchx,2026-12-19 01:16,,,0,v123,"changed anneal, scramble",research/sources/solver_v124.cpp
+v125,cutterx,2026-12-19 01:19,,,0,v124,changed anneal; added cycleSlots; removed scramble,research/sources/solver_v125.cpp
+v126,skiffx,2026-12-19 01:19,,,0,v125,"changed anneal, cycleSlots",research/sources/solver_v126.cpp
+v127,clipperx,2026-12-19 01:19,,,0,v125,changed cycleSlots,research/sources/solver_v127.cpp
+v128,atlasx,2026-12-19 01:22,913.073,G++23,1,v108,"changed fan, propose, quick, rerank",research/sources/solver_v128.cpp
+v129,mapx,2026-12-19 01:22,,,0,v128,"changed fan, quick, rerank",research/sources/solver_v129.cpp
+v130,chartx,2026-12-19 01:22,,,0,v128,changed rerank,research/sources/solver_v130.cpp
+v131,foilx,2026-12-19 01:25,,,0,v118,"changed anneal, chainStep",research/sources/solver_v131.cpp
+v132,jetx,2026-12-19 01:25,,,0,v131,"changed anneal, chainStep",research/sources/solver_v132.cpp
+v133,streamx,2026-12-19 01:25,912.862,G++23,1,v132,"changed anneal, chainStep",research/sources/solver_v133.cpp
+v134,zenith,2026-12-19 01:27,,,0,v110,"changed Band, Trellis, anneal, chainStep, exactBitmaskDP, exactWindowDP, fan, jointSeeds and 2 more; added bisectDP; changed global values",research/sources/solver_v134.cpp
+v135,inletx,2026-12-19 01:28,,,0,v108,changed Band,research/sources/solver_v135.cpp
+v136,harborx,2026-12-19 01:28,,,0,v135,changed Band,research/sources/solver_v136.cpp
+v137,tidex,2026-12-19 01:28,,,0,v136,changed Band,research/sources/solver_v137.cpp
+v138,bearingx,2026-12-19 01:31,,,0,v128,"changed anneal, chainStep",research/sources/solver_v138.cpp
+v139,azimuthx,2026-12-19 01:31,,,0,v138,"changed anneal, chainStep",research/sources/solver_v139.cpp
+v140,octantx,2026-12-19 01:31,,,0,v139,"changed anneal, chainStep",research/sources/solver_v140.cpp
+v141,riverx,2026-12-19 01:34,912.851,G++23,1,v133,"changed anneal, chainStep; changed global values",research/sources/solver_v141.cpp
+v142,creekx,2026-12-19 01:34,,,0,v141,changed chainStep,research/sources/solver_v142.cpp
+v143,rapidx,2026-12-19 01:34,,,0,v142,changed chainStep,research/sources/solver_v143.cpp
+v144,anchorx,2026-12-19 01:37,,,0,v143,"changed anneal, chainStep, updateCoalitions; changed global values",research/sources/solver_v144.cpp
+v145,ropesx,2026-12-19 01:37,,,0,v144,"changed chainStep, updateCoalitions",research/sources/solver_v145.cpp
+v146,dockx,2026-12-19 01:37,,,0,v145,"changed anneal, updateCoalitions",research/sources/solver_v146.cpp
+v147,weavex,2026-12-19 01:40,,,0,v127,changed anneal; added threadRoute; removed cycleSlots,research/sources/solver_v147.cpp
+v148,shuttlex,2026-12-19 01:40,,,0,v147,changed threadRoute,research/sources/solver_v148.cpp
+v149,loomx,2026-12-19 01:40,,,0,v148,"changed anneal, threadRoute",research/sources/solver_v149.cpp
+v150,loopx,2026-12-19 01:43,,,0,v133,"changed anneal, chainStep",research/sources/solver_v150.cpp
+v151,triadx,2026-12-19 01:43,,,0,v108,changed chainStep,research/sources/solver_v151.cpp
+v152,spokex,2026-12-19 01:43,,,0,v151,"changed anneal, chainStep",research/sources/solver_v152.cpp
+v153,drifterx,2026-12-19 09:51,,,0,v149,"changed anneal, chainStep, processCPU",research/sources/solver_v153.cpp
+v154,deltax,2026-12-19 09:51,912.875,G++23,1,v153,"changed anneal, chainStep; changed global values",research/sources/solver_v154.cpp
+v155,shoalx,2026-12-19 09:51,,,0,v143,"changed chainStep, processCPU",research/sources/solver_v155.cpp
+v156,frontx,2026-12-19 09:58,,,0,v118,"changed anneal, processCPU",research/sources/solver_v156.cpp
+v157,swirlx,2026-12-19 09:58,,,0,v156,changed anneal,research/sources/solver_v157.cpp
+v158,eddyx,2026-12-19 09:58,,,0,v157,changed anneal,research/sources/solver_v158.cpp
+v159,rattle,2026-12-19 10:29,912.749,G++23,1,v95,changed exactWindowDP,research/sources/solver_v159.cpp
+v160,soundings,2026-12-19 11:25,912.799,G++23,1,v152,"changed anneal, chainStep; changed global values",research/sources/solver_v160.cpp
+v161,shelf914,2026-12-19 11:37,,,0,v118,changed anneal,research/sources/solver_v161.cpp
+v162,twin2,2026-12-19 11:39,,,0,v108,changed main,research/sources/solver_v162.cpp
+v163,sonar3,2026-12-19 11:39,912.703,G++23,1,v161,changed anneal,research/sources/solver_v163.cpp
+v164,echo914,2026-12-19 11:43,,,0,v163,"changed anneal, chainStep, mirror, offerBest, quick; changed global values",research/sources/solver_v164.cpp
+v165,strait914,2026-12-19 11:48,,,0,v163,"changed anneal, chainStep, main; changed global values",research/sources/solver_v165.cpp
+v166,recurve914,2026-12-19 11:48,912.327,G++23,1,v165,"changed anneal, main; added Rate; changed global values",research/sources/solver_v166.cpp
+v167,price914,2026-12-19 11:48,912.888,G++23,1,v160,changed anneal,research/sources/solver_v167.cpp
+v168,sparrow,2026-12-19 16:04,913.093,G++23,1,v119,"changed alternatives, exactWindowDP, main; added GapWalk",research/sources/solver_v168.cpp
+v169,jackdaw,2026-12-19 16:21,913.113,G++23,1,v168,"changed anneal, chainStep, main; added Chronicle; removed GapWalk; changed global values",research/sources/solver_v169.cpp
+v170,rook,2026-12-19 16:31,913.064,G++23,1,v169,"changed anneal, main",research/sources/solver_v170.cpp
+v171,martin,2026-12-19 16:52,912.824,G++23,1,v170,changed main; added GapWalk,research/sources/solver_v171.cpp
+v172,swift,2026-12-19 17:04,913.081,G++23,1,v170,"changed anneal, chainStep; added Purse, Tide",research/sources/solver_v172.cpp
+v173,finch,2026-12-19 17:13,912.538,G++23,1,v170,"changed anneal, chainStep; added Coil, Tide",research/sources/solver_v173.cpp
+v174,lark,2026-12-19 17:26,913.126,G++23,1,v172,"changed anneal, fan, mirror, rerank; added Echo; removed braid, crossVal, four, pairCuts; changed global values",research/sources/solver_v174.cpp
+v175,crossbill,2026-12-19 17:40,912.557,G++23,1,v172,"changed anneal, mirror, rerank; added Echo",research/sources/solver_v175.cpp
+v176,talon,2026-12-19 17:40,912.925,G++23,1,v172,"changed anneal, chainStep; changed global values",research/sources/solver_v176.cpp
+v177,nightjar,2026-12-19 17:59,912.650,G++23,1,v172,changed chainStep; changed global values,research/sources/solver_v177.cpp
+v178,raven,2026-12-19 17:59,913.037,G++23,1,v172,"changed anneal, chainStep; added Relief",research/sources/solver_v178.cpp
+v179,hawk,2026-12-19 18:20,913.097,G++23,1,v176,changed anneal,research/sources/solver_v179.cpp
+v180,kestrel,2026-12-19 18:20,913.363,G++23,1,v179,"changed anneal, chainStep; added Relief",research/sources/solver_v180.cpp
+v181,merlin,2026-12-19 18:33,912.845,G++23,1,v174,"changed anneal, chainStep; changed global values",research/sources/solver_v181.cpp
+v182,osprey,2026-12-19 18:33,913.442,G++23,1,v181,"changed anneal, chainStep; added Relief",research/sources/solver_v182.cpp
+v183,shrike,2026-12-19 19:09,912.825,G++23,1,v179,changed anneal; added Filter,research/sources/solver_v183.cpp
+v184,peregrine,2026-12-19 19:32,913.179,G++23,1,v182,changed anneal; added Filter,research/sources/solver_v184.cpp
+v185,goshawk,2026-12-19 19:32,912.913,G++23,1,v183,changed anneal,research/sources/solver_v185.cpp
+v186,harrier,2026-12-19 20:10,913.489,G++23,1,v180,"changed chainStep; added Memo, Reply",research/sources/solver_v186.cpp
+v187,oriole,2026-12-19 20:10,912.508,G++23,1,v185,changed chainStep; added Memo,research/sources/solver_v187.cpp
+v188,siskin,2026-12-19 20:51,913.028,G++23,1,v184,"changed WindowPenalty, anneal, applyMove, chainStep, edgePrices, feasibleMove; added Memo; removed fourApply, fourFeas, fourPrec",research/sources/solver_v188.cpp
+v189,linnet,2026-12-19 20:51,913.269,G++23,1,v188,changed chainStep; added Reply,research/sources/solver_v189.cpp
+v190,falcon,2026-12-19 21:29,913.785,G++23,1,v186,"changed anneal, chainStep, edgePrices",research/sources/solver_v190.cpp
+v191,eagle,2026-12-19 21:30,913.545,G++23,1,v189,changed anneal,research/sources/solver_v191.cpp
+v192,ibis,2026-12-19 22:18,913.569,G++23,1,v190,changed WindowPenalty,research/sources/solver_v192.cpp
+v193,kite,2026-12-19 22:18,913.693,G++23,1,v192,changed anneal,research/sources/solver_v193.cpp
+v194,ruff,2026-12-19 22:48,913.805,G++23,1,v193,"changed anneal, prepareIncoming, rerank; added BandPrices; changed global values",research/sources/solver_v194.cpp
+v195,crane,2026-12-19 22:49,913.620,G++23,1,v192,changed chainStep,research/sources/solver_v195.cpp
+v196,vireo,2026-12-19 23:04,,,0,v193,changed anneal; added Filter,research/sources/solver_v196.cpp
+v197,auk,2026-12-19 23:04,913.525,G++23,1,v194,changed anneal; added Filter,research/sources/solver_v197.cpp
+v198,sora,2026-12-19 23:56,,,0,v196,only compiler directives,research/sources/solver_v198.cpp
+v199,petrel,2026-12-19 23:56,913.713,G++23,1,v198,changed anneal,research/sources/solver_v199.cpp
+v200,plume,2026-12-19 23:56,913.680,G++23,1,v198,changed Filter,research/sources/solver_v200.cpp
+v201,skua,2026-12-20 00:06,913.771,G++23,1,v198,only compiler directives,research/sources/solver_v201.cpp
+v202,grebe,2026-12-20 00:06,913.498,G++23,1,v197,"changed BandPrices, anneal, prepareIncoming, rerank",research/sources/solver_v202.cpp
+v203,avocet,2026-12-20 00:06,913.586,G++23,1,v202,changed Filter,research/sources/solver_v203.cpp
+v204,murre,2026-12-20 00:25,913.644,G++23,1,v201,"changed Filter, Relief, anneal",research/sources/solver_v204.cpp
+v205,redpoll,2026-12-20 00:25,913.666,G++23,1,v204,changed Filter,research/sources/solver_v205.cpp
+v206,loon,2026-12-20 00:44,913.786,G++23,1,v205,"changed Filter, Relief, anneal, chainStep",research/sources/solver_v206.cpp
+v207,dunlin,2026-12-20 00:44,913.965,G++23,2,v206,"changed Filter, anneal",research/sources/solver_v207.cpp
+v208,scoter,2026-12-20 00:44,913.514,G++23,1,v206,"changed Chronicle, LinkHistory, anneal, fan",research/sources/solver_v208.cpp
+v209,wigeon,2026-12-20 01:04,913.744,G++23,1,v206,"changed anneal, mirror, prepareIncoming, rerank; changed global values",research/sources/solver_v209.cpp
+v210,guillemot,2026-12-20 01:04,913.767,G++23,1,v209,changed anneal,research/sources/solver_v210.cpp
+v211,curlew,2026-12-20 01:04,913.735,G++23,1,v207,"changed Filter, Relief, anneal, chainStep",research/sources/solver_v211.cpp
+v212,lapwing,2026-12-20 01:23,913.725,G++23,1,v207,"changed Filter, anneal",research/sources/solver_v212.cpp
+v213,jacana,2026-12-20 01:24,913.905,G++23,1,v211,"changed Filter, anneal",research/sources/solver_v213.cpp
+v214,chough,2026-12-20 01:24,913.816,G++23,1,v210,"changed Filter, anneal, rerank",research/sources/solver_v214.cpp
+v215,turnstone,2026-12-20 01:47,913.570,G++23,1,v207,"changed Memo, chainStep",research/sources/solver_v215.cpp
+v216,godwit,2026-12-20 01:47,913.668,G++23,1,v207,changed chainStep; changed global values,research/sources/solver_v216.cpp
+v217,teal,2026-12-20 01:48,913.713,G++23,1,v208,"changed Filter, anneal",research/sources/solver_v217.cpp
+v218,gannet,2026-12-20 01:51,913.713,G++23,1,v214,"changed anneal, rerank; added Cedar",research/sources/solver_v218.cpp
+v219,eider,2026-12-20 01:52,913.556,G++23,1,v210,"changed anneal, rerank",research/sources/solver_v219.cpp
+v220,stilt,2026-12-20 02:11,913.508,G++23,1,v207,changed chainStep,research/sources/solver_v220.cpp
+v221,pochard,2026-12-20 02:11,913.760,G++23,1,v220,changed chainStep,research/sources/solver_v221.cpp
+v222,sanderling,2026-12-20 02:18,913.723,G++23,1,v221,changed chainStep; added Juniper,research/sources/solver_v222.cpp
+v223,puffin,2026-12-20 02:18,913.424,G++23,1,v222,changed Juniper,research/sources/solver_v223.cpp
+v224,fulmar,2026-12-20 02:41,913.764,G++23,1,v207,"changed anneal, fan, quick; added Wake",research/sources/solver_v224.cpp
+v225,razorbill,2026-12-20 02:41,913.823,G++23,1,v224,changed Wake,research/sources/solver_v225.cpp
+v226,coot,2026-12-20 02:41,913.476,G++23,1,v207,changed anneal,research/sources/solver_v226.cpp
+v227,egret,2026-12-20 02:57,913.571,G++23,1,v226,"changed anneal, refreshBad; added Expense",research/sources/solver_v227.cpp
+v228,drongo,2026-12-20 02:57,913.667,G++23,1,v227,"changed Expense, anneal",research/sources/solver_v228.cpp
+v229,kiwi,2026-12-20 02:57,913.526,G++23,1,v228,changed Expense,research/sources/solver_v229.cpp
+v230,starling,2026-12-20 03:15,913.642,G++23,1,v207,changed main; added Bond,research/sources/solver_v230.cpp
+v231,dipper,2026-12-20 03:15,913.499,G++23,1,v230,"changed Bond, mirror, refreshBad",research/sources/solver_v231.cpp
+v232,robin,2026-12-20 03:15,913.378,G++23,1,v231,"changed Bond, Relief, chainStep, refreshBad",research/sources/solver_v232.cpp
+v233,redstart,2026-12-20 04:10,913.699,G++23,1,v226,changed anneal,research/sources/solver_v233.cpp
+v234,scaup,2026-12-20 04:10,913.424,G++23,1,v233,changed anneal,research/sources/solver_v234.cpp
+v235,cuckoo,2026-12-20 04:10,913.411,G++23,1,v234,changed anneal,research/sources/solver_v235.cpp
+v236,kagu,2026-12-20 04:30,914.100,G++23,1,v235,"changed Band, Chronicle, LinkHistory, Trellis, anneal, assignment, fan, four and 8 more",research/sources/solver_v236.cpp
+v237,myna,2026-12-20 04:30,913.393,G++23,1,v235,"changed anneal, chainStep; added Resin",research/sources/solver_v237.cpp
+v238,macaw,2026-12-20 04:30,913.739,G++23,1,v237,changed Resin,research/sources/solver_v238.cpp
+v239,thrush,2026-12-20 04:58,913.323,G++23,1,v207,"changed Relief, cycleCoverPath, mirror; added Quarry; changed global values",research/sources/solver_v239.cpp
+v240,jay,2026-12-20 04:58,913.531,G++23,1,v239,"changed Quarry, Relief, chainStep",research/sources/solver_v240.cpp
+v241,bittern,2026-12-20 04:58,913.656,G++23,1,v240,"changed Filter, Quarry, anneal, chainStep, rerank",research/sources/solver_v241.cpp
+v242,gull,2026-12-20 05:39,913.618,G++23,1,v221,changed chainStep,research/sources/solver_v242.cpp
+v243,barbet,2026-12-20 05:39,913.428,G++23,1,v242,changed chainStep,research/sources/solver_v243.cpp
+v244,munia,2026-12-20 05:39,913.709,G++23,1,v243,changed chainStep,research/sources/solver_v244.cpp
+v245,manakin,2026-12-20 06:09,913.935,G++23,1,v235,changed anneal; added Barrier,research/sources/solver_v245.cpp
+v246,lorikeet,2026-12-20 06:09,913.808,G++23,1,v245,changed Barrier,research/sources/solver_v246.cpp
+v247,jacamar,2026-12-20 06:09,913.781,G++23,1,v246,"changed Barrier, anneal",research/sources/solver_v247.cpp
+v248,whimbrel,2026-12-20 06:25,913.495,G++23,1,v235,changed anneal; added Orchard,research/sources/solver_v248.cpp
+v249,swan,2026-12-20 06:25,913.230,G++23,1,v248,changed Orchard,research/sources/solver_v249.cpp
+v250,goldcrest,2026-12-20 06:26,913.432,G++23,1,v249,changed Orchard,research/sources/solver_v250.cpp
+v251,ibisbill,2026-12-20 07:14,913.716,G++23,1,v235,changed anneal; removed arch; changed global values,research/sources/solver_v251.cpp
+v252,spoonbill,2026-12-20 07:14,913.982,G++23,1,v235,"changed Pivot, Relief, anneal, arch, lift",research/sources/solver_v252.cpp
+v253,hawfinch,2026-12-20 07:14,913.638,G++23,1,v252,changed anneal; removed arch; changed global values,research/sources/solver_v253.cpp
+v254,waxwing,2026-12-20 07:34,913.702,G++23,1,v235,"changed Chronicle, anneal",research/sources/solver_v254.cpp
+v255,tinamou,2026-12-20 07:34,913.719,G++23,1,v254,changed Chronicle,research/sources/solver_v255.cpp
+v256,auklet,2026-12-20 07:34,913.863,G++23,1,v255,"changed Chronicle, anneal",research/sources/solver_v256.cpp
+v257,pitta,2026-12-20 07:55,913.791,G++23,1,v255,"changed Chronicle, chainStep",research/sources/solver_v257.cpp
+v258,potoo,2026-12-20 07:56,913.785,G++23,1,v257,changed chainStep,research/sources/solver_v258.cpp
+v259,bushtit,2026-12-20 07:56,913.759,G++23,1,v235,changed anneal; added Stow,research/sources/solver_v259.cpp
+v260,fulvetta,2026-12-20 08:16,913.385,G++23,1,v258,"changed chainStep, elapsed, main",research/sources/solver_v260.cpp
+v261,pintail,2026-12-20 08:16,913.811,G++23,1,v260,"changed Band, main",research/sources/solver_v261.cpp
+v262,roller,2026-12-20 08:16,913.783,G++23,1,v261,"changed Band, anneal, main, polish; added sealGaps",research/sources/solver_v262.cpp
+v263,seriema,2026-12-20 08:30,914.004,G++23,1,v235,"changed Filter, anneal, fan; changed global values",research/sources/solver_v263.cpp
+v264,grosbeak,2026-12-20 08:30,913.622,G++23,1,v263,"changed Filter, Relief, anneal",research/sources/solver_v264.cpp
+v265,fantail,2026-12-20 08:30,913.591,G++23,1,v258,"changed chainStep, fan, quick; added border",research/sources/solver_v265.cpp
+v266,courser,2026-12-20 08:56,913.109,G++23,1,v264,"changed Filter, Relief, anneal, main",research/sources/solver_v266.cpp
+v267,sunbird,2026-12-20 08:56,913.728,G++23,1,v266,"changed Relief, anneal",research/sources/solver_v267.cpp
+v268,kinglet,2026-12-20 08:56,913.397,G++23,1,v267,"changed Pivot, Relief, anneal, arch, lift",research/sources/solver_v268.cpp
+v269,palmchat,2026-12-20 09:11,913.578,G++23,1,v267,"changed Filter, anneal",research/sources/solver_v269.cpp
+v270,gallinule,2026-12-20 09:12,913.023,G++23,1,v266,"changed Filter, anneal",research/sources/solver_v270.cpp
+v271,sapsucker,2026-12-20 09:12,913.077,G++23,1,v268,"changed Filter, anneal",research/sources/solver_v271.cpp
+v272,woodlark,2026-12-20 09:29,913.662,G++23,1,v235,"changed Filter, anneal",research/sources/solver_v272.cpp
+v273,reedling,2026-12-20 09:29,913.720,G++23,1,v272,changed Filter,research/sources/solver_v273.cpp
+v274,goldeneye,2026-12-20 09:29,,,0,v273,changed Filter,research/sources/solver_v274.cpp
+v275,k915a,2026-12-20 09:46,913.645,G++23,1,v258,changed chainStep,research/sources/solver_v275.cpp
+v276,k915r,2026-12-20 09:53,913.559,G++23,1,v235,changed anneal,research/sources/solver_v276.cpp
+v277,k915s,2026-12-20 09:54,913.791,G++23,1,v276,"changed Filter, anneal, chainStep; changed global values",research/sources/solver_v277.cpp
+v278,k915m,2026-12-20 09:54,,,0,v276,"changed Relief, anneal, mirror",research/sources/solver_v278.cpp
+v279,k915d,2026-12-20 09:56,,,0,v276,"changed Relief, anneal",research/sources/solver_v279.cpp
+v280,k915e,2026-12-20 09:56,913.027,G++23,1,v277,"changed Relief, anneal",research/sources/solver_v280.cpp
+v281,k915h,2026-12-20 09:56,,,0,v279,"changed Relief, anneal, chainStep; added Trace",research/sources/solver_v281.cpp
+v282,k915l,2026-12-20 09:58,,,0,v279,"changed anneal, chainStep; added Returns",research/sources/solver_v282.cpp
+v283,k915f,2026-12-20 10:00,,,0,v279,changed anneal; added Focus,research/sources/solver_v283.cpp
+v284,k915c,2026-12-20 10:00,,,0,v279,"changed anneal, fan",research/sources/solver_v284.cpp
+v285,k915x,2026-12-20 10:06,,,0,v283,changed fan,research/sources/solver_v285.cpp
+v286,k915w,2026-12-20 10:06,,,0,v280,"changed Relief, anneal, chainStep, fan",research/sources/solver_v286.cpp
+v287,k915y,2026-12-20 10:09,,,0,v286,changed anneal; added Focus,research/sources/solver_v287.cpp
+v288,mr01,2026-12-20 10:28,913.546,G++23,1,v276,"changed Flow, anneal, chainStep, mirror; added EndChoice",research/sources/solver_v288.cpp
+v289,mr02,2026-12-20 10:51,913.326,G++23,1,v288,"changed anneal, chainStep, turn; added bridge; removed EndChoice; changed global values",research/sources/solver_v289.cpp
+v290,mr03,2026-12-20 11:02,913.686,G++23,1,v288,"changed anneal, chainStep; added survey; removed EndChoice; changed global values",research/sources/solver_v290.cpp
+v291,mr05,2026-12-20 11:17,913.711,G++23,1,v290,changed anneal; added vacancy; removed survey; changed global values,research/sources/solver_v291.cpp
+v292,mr09,2026-12-20 11:33,913.589,G++23,1,v291,changed anneal; added CycleSearch; removed vacancy; changed global values,research/sources/solver_v292.cpp
+v293,mr07,2026-12-20 11:33,913.808,G++23,1,v292,"changed anneal, chainStep; added GapValue; removed CycleSearch",research/sources/solver_v293.cpp
+v294,apexr1a,2026-12-20 11:34,913.832,G++23,1,v279,"changed Chronicle, LinkHistory, Relief, Reply, WindowPenalty, anneal, chainStep, initQ; changed global values",research/sources/solver_v294.cpp
+v295,mr14,2026-12-20 12:05,913.855,G++23,1,v294,"changed Flow, anneal, chainStep, initQ, mirror; removed braid, crossVal, four, pairCuts; changed global values",research/sources/solver_v295.cpp
+v296,mr25,2026-12-20 12:16,913.480,G++23,1,v292,"changed anneal, fan, quick; added Branches; removed CycleSearch; changed global values",research/sources/solver_v296.cpp
+v297,apexr2a,2026-12-20 12:25,,,0,v295,"changed Band, Data, Filter, Pivot, Purse, Relief, Reply, Trellis and 9 more; added Branches, __attribute__, wpHasAVX2, wpRunSimd; removed arch; changed global values",research/sources/solver_v297.cpp
+v298,apexr2f,2026-12-20 12:31,913.662,G++23,1,v297,"changed anneal, chainStep, fan, quick; added CycleSearch, EndChoice, GapValue; removed Branches; changed global values",research/sources/solver_v298.cpp
+v299,mr27,2026-12-20 12:41,,,0,v293,"changed anneal, chainStep; added directStep; removed GapValue; changed global values",research/sources/solver_v299.cpp
+v300,mr29,2026-12-20 12:41,913.484,G++23,1,v299,changed global values,research/sources/solver_v300.cpp
+v301,mr30,2026-12-20 12:41,,,0,v295,"changed anneal, chainStep; added directStep; changed global values",research/sources/solver_v301.cpp
+v302,mr37,2026-12-20 13:00,913.603,G++23,1,v295,"changed Filter, anneal, chainStep",research/sources/solver_v302.cpp
+v303,mr36,2026-12-20 13:00,913.904,G++23,1,v293,"changed Filter, anneal, chainStep; removed GapValue",research/sources/solver_v303.cpp
+v304,mr41,2026-12-20 13:00,,,0,v295,changed anneal; added Collector,research/sources/solver_v304.cpp
+v305,mr42,2026-12-20 13:00,,,0,v303,changed anneal; added Collector,research/sources/solver_v305.cpp
+v306,mr50,2026-12-20 13:03,913.529,G++23,1,v303,"changed Filter, chainStep, turn; added Exchange; changed global values",research/sources/solver_v306.cpp
+v307,mr52,2026-12-20 13:03,,,0,v306,"changed Filter, chainStep",research/sources/solver_v307.cpp
+v308,mr53,2026-12-20 13:03,,,0,v302,"changed chainStep, turn; added Exchange; changed global values",research/sources/solver_v308.cpp
+v309,mr57,2026-12-20 13:08,913.709,G++23,1,v298,"changed Relief, Reply, anneal, chainStep, main, mirror; added DeadTab, load4b; changed global values",research/sources/solver_v309.cpp
+v310,mr58,2026-12-20 13:38,913.578,G++23,1,v295,"changed WindowPenalty, anneal, applyMove, feasibleMove, mirror, rerank; added LocationField, spotlight; removed fourApply, fourFeas, fourPrec; changed global values",research/sources/solver_v310.cpp
+v311,mr59,2026-12-20 13:42,,,0,v310,"changed Filter, chainStep",research/sources/solver_v311.cpp
+v312,mr60,2026-12-20 13:43,,,0,v311,"changed LocationField, anneal",research/sources/solver_v312.cpp
+v313,mr69,2026-12-20 13:58,913.484,G++23,1,v312,"changed anneal, mirror, rerank; removed LocationField, spotlight; changed global values",research/sources/solver_v313.cpp
+v314,mr65,2026-12-20 14:01,913.733,G++23,1,v303,changed rerank; changed global values,research/sources/solver_v314.cpp
+v315,mr76,2026-12-20 14:09,913.476,G++23,1,v303,"changed Chronicle, LinkHistory, anneal, fan, main; added lamp; changed global values",research/sources/solver_v315.cpp
+v316,mr77,2026-12-20 14:12,913.560,G++23,1,v313,"changed Chronicle, LinkHistory, anneal, fan, main, rerank; added lamp; changed global values",research/sources/solver_v316.cpp
+v317,mr84,2026-12-20 14:20,913.531,G++23,1,v303,"changed anneal, chainStep; added Ferry",research/sources/solver_v317.cpp
+v318,mr101,2026-12-20 14:29,913.592,G++23,1,v303,"changed anneal, chainStep; added BranchQueue; changed global values",research/sources/solver_v318.cpp
+v319,mr102,2026-12-20 14:29,913.680,G++23,1,v303,"changed anneal, refreshBad, updateCoalitions; added retain; changed global values",research/sources/solver_v319.cpp
+v320,mr104,2026-12-20 14:29,,,0,v319,"changed anneal, chainStep; added BranchQueue; changed global values",research/sources/solver_v320.cpp
+v321,mr120,2026-12-20 14:36,,,0,v309,"changed CycleSearch, EndChoice, Filter, Relief, Reply, Trellis, anneal, chainStep and 8 more; added SixJ, buildCSR, seal; removed load4b; changed global values",research/sources/solver_v321.cpp
+v322,mr86,2026-12-20 14:40,913.666,G++23,1,v317,changed Ferry,research/sources/solver_v322.cpp
+v323,mr118,2026-12-20 14:43,913.483,G++23,1,v320,"changed Relief, anneal, main; changed global values",research/sources/solver_v323.cpp
+v324,mr117,2026-12-20 14:58,,,0,v313,"changed anneal, chainStep, fan, quick, rerank; added Parts; changed global values",research/sources/solver_v324.cpp
+v325,mr128,2026-12-20 14:58,,,0,v303,"changed Relief, anneal, chainStep, fan, main, quick; added Parts; changed global values",research/sources/solver_v325.cpp
+v326,mr127,2026-12-20 15:04,,,0,v303,"changed Relief, anneal, main; changed global values",research/sources/solver_v326.cpp
+v327,apexr5ejuc,2026-12-20 15:09,,,0,v321,"changed Band, DeadTab, EndChoice, Filter, Memo, Pivot, Purse, Relief and 11 more; added EJ; changed global values",research/sources/solver_v327.cpp
+v328,oriel01,2026-12-20 15:45,913.750,,1,v276,"changed Band, anneal, main",research/sources/solver_v328.cpp
+v329,oriel02,2026-12-20 15:50,913.675,,1,v313,"changed Chronicle, Filter, LinkHistory, Relief, Reply, WindowPenalty, anneal, chainStep and 3 more; removed Pivot, arch, heatBath; changed global values",research/sources/solver_v329.cpp
+v330,oriel03,2026-12-20 16:04,913.330,,1,v329,"changed Relief, anneal",research/sources/solver_v330.cpp
+v331,pasted_packed,2026-12-20 16:09,,,0,v236,"changed Band, Dinic, Survival, Trellis, anneal, elapsed, main, mirror; added flip_post",
+v332,oriel04,2026-12-20 16:53,913.781,,1,v329,"changed RNG, WindowPenalty, anneal, chainStep; added Arcs, __attribute__; removed deltaF, dlogqFast, fan, quick; changed global values",research/sources/solver_v332.cpp
+v333,oriel05,2026-12-20 17:32,913.464,,1,v332,"changed anneal, chainStep, mirror, prepareIncoming, rerank; added Traces; changed global values",research/sources/solver_v333.cpp
+v334,cotinga,2026-12-20 17:44,913.165,G++23,1,v270,"changed anneal; added Skylift; removed Pivot, arch; changed global values",research/sources/solver_v334.cpp
+v335,sunangel,2026-12-20 17:44,913.017,G++23,1,v334,changed Skylift,research/sources/solver_v335.cpp
+v336,greenlet,2026-12-20 17:44,,,0,v335,changed Skylift,research/sources/solver_v336.cpp
+v337,honeybird,2026-12-20 17:55,913.774,G++23,1,v276,changed anneal; added Skylift,research/sources/solver_v337.cpp
+v338,tody,2026-12-20 17:55,913.740,G++23,1,v337,changed anneal,research/sources/solver_v338.cpp
+v339,waxeye,2026-12-20 17:55,913.582,G++23,1,v337,changed Skylift,research/sources/solver_v339.cpp
+v340,budgerigar,2026-12-20 18:07,913.836,G++23,1,v276,"changed anneal, chainStep; added Fireline",research/sources/solver_v340.cpp
+v341,waxbill,2026-12-20 18:08,913.752,G++23,1,v340,changed Fireline,research/sources/solver_v341.cpp
+v342,parakeet,2026-12-20 18:08,,,0,v341,changed Fireline,research/sources/solver_v342.cpp
+v343,nene,2026-12-20 18:21,913.669,G++23,1,v276,changed anneal,research/sources/solver_v343.cpp
+v344,kea,2026-12-20 18:21,913.708,G++23,1,v343,"changed Relief, anneal",research/sources/solver_v344.cpp
+v345,puffbird,2026-12-20 18:21,913.303,G++23,1,v344,"changed Filter, Relief, anneal",research/sources/solver_v345.cpp
+v346,peafowl,2026-12-20 18:35,913.869,G++23,1,v343,"changed anneal, fan; changed global values",research/sources/solver_v346.cpp
+v347,heathhen,2026-12-20 18:35,,,0,v346,changed fan; changed global values,research/sources/solver_v347.cpp
+v348,greylag,2026-12-20 18:35,,,0,v347,changed global values,research/sources/solver_v348.cpp
+v349,bluejay,2026-12-20 19:43,913.567,G++23,1,v343,"changed anneal, mirror; added Parallax",research/sources/solver_v349.cpp
+v350,koel,2026-12-20 19:44,913.617,G++23,1,v349,"changed Parallax, anneal",research/sources/solver_v350.cpp
+v351,spurfowl,2026-12-20 19:44,,,0,v350,changed Parallax,research/sources/solver_v351.cpp
+v352,gyrfalcon,2026-12-20 19:55,,,0,v348,"changed Chronicle, anneal, fan, prepareIncoming, quick, rerank; added Rose; changed global values",research/sources/solver_v352.cpp
+v353,longspur,2026-12-20 19:55,913.795,G++23,1,v352,changed anneal,research/sources/solver_v353.cpp
+v354,redwing,2026-12-20 21:27,913.650,G++23,1,v244,"changed Chronicle, chainStep; added Pentad",research/sources/solver_v354.cpp
+v355,pratincole,2026-12-20 21:27,,,0,v354,"changed Filter, anneal; added Thermal, Timetable",research/sources/solver_v355.cpp
+v356,sheathbill,2026-12-20 22:05,913.623,G++23,1,v207,changed fan,research/sources/solver_v356.cpp
+v357,oilbird,2026-12-20 22:05,913.480,G++23,1,v244,changed chainStep; added Further,research/sources/solver_v357.cpp
+v358,sandgrouse,2026-12-20 22:05,913.865,G++23,1,v244,changed chainStep; added Yoke; changed global values,research/sources/solver_v358.cpp
+v359,needletail,2026-12-20 22:24,913.508,G++23,1,v346,changed fan,research/sources/solver_v359.cpp
+v360,finfoot,2026-12-20 22:25,913.739,G++23,1,v358,"changed anneal, fan; changed global values",research/sources/solver_v360.cpp
+v361,motmot,2026-12-20 22:25,,,0,v244,"changed Memo, chainStep",research/sources/solver_v361.cpp
+v362,kori,2026-12-20 22:32,,,0,v356,"changed chainStep, fan, quick",research/sources/solver_v362.cpp
+v363,spinetail,2026-12-20 22:33,913.533,G++23,1,v359,"changed fan, quick",research/sources/solver_v363.cpp
+v364,dunlin01,2026-12-20 22:57,,,0,v343,changed anneal,research/sources/solver_v364.cpp
+v365,dunlin02,2026-12-20 22:57,,,0,v364,"changed anneal, chainStep; added Forward",research/sources/solver_v365.cpp
+v366,dunlin03,2026-12-20 22:57,,,0,v365,changed anneal,research/sources/solver_v366.cpp
+v367,dunlin04,2026-12-20 23:09,913.757,G++23,1,v244,changed chainStep; added Reserve,research/sources/solver_v367.cpp
+v368,dunlin05,2026-12-20 23:09,913.753,G++23,1,v244,"changed Reply, chainStep; added Recall",research/sources/solver_v368.cpp
+v369,dunlin06,2026-12-20 23:09,,,0,v368,changed chainStep; added Reserve,research/sources/solver_v369.cpp
+v370,dunlin07,2026-12-20 23:18,,,0,v364,changed anneal; added Intake,research/sources/solver_v370.cpp
+v371,dunlin08,2026-12-20 23:18,,,0,v368,changed anneal; added Intake,research/sources/solver_v371.cpp
+v372,dunlin09,2026-12-20 23:19,,,0,v370,changed Intake,research/sources/solver_v372.cpp
+v373,dunlin00,2026-12-20 23:21,,,0,v207,"none, the code is identical",
+v374,dunlin00a,2026-12-20 23:28,913.744,G++23,1,v373,changed global values,
+v375,spoonbillb,2026-12-20 23:32,913.831,G++23,1,v252,changed global values,
+v376,apexr8,2026-12-20 23:40,,,0,v321,"changed CycleSearch, DeadTab, EndChoice, Filter, Memo, Reply, Tide, Trellis and 8 more; added rbFV; removed fourApply, fourFeas, fourPrec; changed global values",research/sources/solver_v376.cpp
+v377,pathlk01,2026-12-20 23:58,913.219,G++23,1,v374,"changed anneal, main; added Cover, Exchange, Near; removed Band, assignment, buildNetEdges, cycleCoverPath, netStrength; changed global values",research/sources/solver_v377.cpp
+v378,pathlk02,2026-12-20 23:58,,,0,v377,"changed anneal, main; added Band, buildNetEdges, netStrength; removed Pivot, arch, mergeChains; changed global values",research/sources/solver_v378.cpp
+v379,pathlk03,2026-12-20 23:59,,,0,v377,changed Exchange,research/sources/solver_v379.cpp
+v380,pathlk04,2026-12-21 00:14,913.439,G++23,1,v378,"changed main; added assignment, cycleCoverPath",research/sources/solver_v380.cpp
+v381,pathlk05,2026-12-21 00:14,,,0,v380,"changed anneal; added Orbit; removed Cover, Exchange; changed global values",research/sources/solver_v381.cpp
+v382,pathlk06,2026-12-21 00:26,,,0,v373,changed chainStep,research/sources/solver_v382.cpp
+v383,pathlk07,2026-12-21 00:26,913.855,G++23,1,v382,"changed anneal, chainStep; added Seams",research/sources/solver_v383.cpp
+v384,pathlk08,2026-12-21 00:27,,,0,v380,"changed anneal, chainStep, exactWindowDP, main; added Pivot, arch; removed exactBudget, smallSearch; changed global values",research/sources/solver_v384.cpp
+v385,pathlk12,2026-12-21 00:40,913.571,G++23,1,v374,"changed anneal, main, makeCandidates, mirror, prepareIncoming; added Features, Forecast, Near, Ranker; removed mergeChains; changed global values",research/sources/solver_v385.cpp
+v386,pathlk13,2026-12-21 00:41,,,0,v385,changed Forecast,research/sources/solver_v386.cpp
+v387,pathlk14,2026-12-21 00:41,,,0,v386,"changed Forecast, Near, anneal, exactWindowDP, main; added Cover, Exchange; removed Pivot, arch, exactBudget, smallSearch; changed global values",research/sources/solver_v387.cpp
+v388,pathlk15,2026-12-21 01:01,913.862,G++23,1,v373,changed fan,research/sources/solver_v388.cpp
+v389,pathlk16,2026-12-21 01:01,,,0,v388,changed fan,research/sources/solver_v389.cpp
+v390,pathlk17,2026-12-21 01:16,913.714,G++23,1,v373,changed anneal; added Vacancies,research/sources/solver_v390.cpp
+v391,pathlk18,2026-12-21 01:16,,,0,v390,changed Vacancies,research/sources/solver_v391.cpp
+v392,pathlk19,2026-12-21 01:17,,,0,v390,changed fan,research/sources/solver_v392.cpp
+v393,pathlk20,2026-12-21 01:38,913.361,G++23,1,v382,changed chainStep; added Tutor,research/sources/solver_v393.cpp
+v394,pathlk21,2026-12-21 01:38,,,0,v393,"changed Tutor, chainStep; added Prediction",research/sources/solver_v394.cpp
+v395,pathlk22,2026-12-21 01:38,,,0,v393,changed fan,research/sources/solver_v395.cpp
+v396,pathlk23,2026-12-21 01:57,913.717,G++23,1,v382,changed chainStep,research/sources/solver_v396.cpp
+v397,pathlk24,2026-12-21 01:57,,,0,v396,changed chainStep,research/sources/solver_v397.cpp
+v398,pathlk25,2026-12-21 01:57,,,0,v397,changed chainStep,research/sources/solver_v398.cpp
+v399,pathlk26,2026-12-21 02:08,913.934,G++23,1,v398,changed chainStep; changed global values,research/sources/solver_v399.cpp
+v400,pathlk27,2026-12-21 02:08,913.690,G++23,1,v399,changed chainStep,research/sources/solver_v400.cpp
+v401,pathlk28,2026-12-21 02:08,,,0,v400,"changed anneal, chainStep",research/sources/solver_v401.cpp
+v402,pathlk29,2026-12-21 02:26,,,0,v401,"changed anneal, chainStep, turn; added DoubleBridge; changed global values",research/sources/solver_v402.cpp
+v403,pathlk30,2026-12-21 02:26,,,0,v402,"changed DoubleBridge, anneal, chainStep; changed global values",research/sources/solver_v403.cpp
+v404,pathlk31,2026-12-21 02:26,913.668,G++23,1,v403,"changed DoubleBridge, anneal",research/sources/solver_v404.cpp
+v405,pathlk35,2026-12-21 04:20,913.757,G++23,1,v399,changed fan,research/sources/solver_v405.cpp
+v406,pathlk32,2026-12-21 04:21,913.636,G++23,1,v401,"changed anneal, chainStep; added Separating; changed global values",research/sources/solver_v406.cpp
+v407,pathlk33,2026-12-21 04:21,,,0,v406,changed chainStep; changed global values,research/sources/solver_v407.cpp
+v408,pathlk34,2026-12-21 04:21,914.001,G++23,1,v407,changed Separating,research/sources/solver_v408.cpp
+v409,pathlk36,2026-12-21 04:25,913.980,G++23,1,v399,changed anneal,research/sources/solver_v409.cpp
+v410,pathlk37,2026-12-21 04:25,913.710,G++23,1,v409,changed anneal,research/sources/solver_v410.cpp
+v411,pathlk38,2026-12-21 04:25,,,0,v373,changed anneal,research/sources/solver_v411.cpp
+v412,pathlk39,2026-12-21 04:45,,,0,v411,changed anneal; added Shuttle,research/sources/solver_v412.cpp
+v413,pathlk40,2026-12-21 04:46,913.776,G++23,1,v410,changed anneal; added Shuttle,research/sources/solver_v413.cpp
+v414,pathlk41,2026-12-21 04:46,,,0,v413,changed anneal,research/sources/solver_v414.cpp
+v415,pathlk42,2026-12-21 04:47,913.789,G++23,1,v408,changed anneal,research/sources/solver_v415.cpp
+v416,pathlk43,2026-12-21 04:47,,,0,v408,changed fan,research/sources/solver_v416.cpp
+v417,pathlk44,2026-12-21 04:47,913.802,G++23,1,v410,"changed anneal, chainStep; added TwoStrings",research/sources/solver_v417.cpp
+v418,pathlk45,2026-12-21 05:17,913.838,G++23,1,v417,changed TwoStrings,research/sources/solver_v418.cpp
+v419,pathlk46,2026-12-21 05:17,913.753,G++23,1,v417,changed anneal; added Rematch,research/sources/solver_v419.cpp
+v420,pathlk47,2026-12-21 05:17,914.086,G++23,1,v417,changed anneal; added Shuttle,research/sources/solver_v420.cpp
+v421,pathlk48,2026-12-21 06:18,913.806,G++23,1,v410,changed anneal; added Relink,research/sources/solver_v421.cpp
+v422,pathlk49,2026-12-21 06:18,913.981,G++23,1,v420,changed anneal,research/sources/solver_v422.cpp
+v423,pathlk50,2026-12-21 06:18,,,0,v415,"none, the code is identical",research/sources/solver_v423.cpp
+v424,pathlk51,2026-12-21 07:22,913.976,G++23,1,v410,"changed anneal, chainStep; added Lump, coarseWalk",research/sources/solver_v424.cpp
+v425,pathlk52,2026-12-21 07:23,,,0,v411,"changed anneal, chainStep, main, prepareIncoming, rerank; added Calendar, Likelihood; changed global values",research/sources/solver_v425.cpp
+v426,pathlk53,2026-12-21 07:23,913.729,G++23,1,v410,"changed anneal, main; added Scouts",research/sources/solver_v426.cpp
+v427,pathlk54,2026-12-21 07:24,913.757,G++23,1,v425,"changed Likelihood, anneal",research/sources/solver_v427.cpp
+v428,pathlk55,2026-12-21 07:24,913.926,G++23,1,v422,"changed anneal, chainStep, main; changed global values",research/sources/solver_v428.cpp
+v429,pathlk56,2026-12-21 07:24,,,0,v427,changed anneal,research/sources/solver_v429.cpp
+v430,pathlk57,2026-12-21 07:41,,,0,v428,"changed Band, Filter, Flow, RNG, State, Trellis, TwoStrings, anneal and 27 more; added Calendar, Likelihood; removed processCPU; changed global values",research/sources/solver_v430.cpp
+v431,pathlk58,2026-12-21 07:41,913.907,G++23,1,v430,"changed Likelihood, anneal, chainStep",research/sources/solver_v431.cpp
+v432,pathlk59,2026-12-21 07:41,,,0,v430,changed Likelihood,research/sources/solver_v432.cpp
+v433,pathlk60,2026-12-21 08:00,,,0,v409,changed chainStep; added LookAhead,research/sources/solver_v433.cpp
+v434,pathlk61,2026-12-21 08:01,914.049,G++23,1,v410,changed anneal; added ActiveSweep,research/sources/solver_v434.cpp
+v435,pathlk62,2026-12-21 08:01,,,0,v429,"changed Likelihood, State, anneal, chainStep, turn; added Attraction, pull; changed global values",research/sources/solver_v435.cpp
+v436,pathlk63,2026-12-21 08:13,,,0,v411,"changed anneal, chainStep, main, rerank; added BlockFee, Calendar, Exclusion, Marginals, Pivotal; changed global values",research/sources/solver_v436.cpp
+v437,pathlk64,2026-12-21 08:13,914.068,G++23,1,v410,"changed anneal, chainStep; added CorridorFill",research/sources/solver_v437.cpp
+v438,pathlk65,2026-12-21 08:13,914.157,G++23,1,v410,changed anneal; added Circuit,research/sources/solver_v438.cpp
+v439,pathlk66,2026-12-21 08:13,913.894,G++23,1,v434,changed ActiveSweep,research/sources/solver_v439.cpp
+v440,pathlk67,2026-12-21 08:14,,,0,v410,changed anneal; added Gate,research/sources/solver_v440.cpp
+v441,pathlk68,2026-12-21 08:14,914.026,G++23,1,v410,changed anneal; added Strip,research/sources/solver_v441.cpp
+v442,pathlk69,2026-12-21 08:34,,,0,v432,"changed anneal, main; added ActiveSweep; removed Calendar, Likelihood",research/sources/solver_v442.cpp
+v443,pathlk70,2026-12-21 08:35,913.952,G++23,1,v441,changed anneal; added ActiveSweep,research/sources/solver_v443.cpp
+v444,pathlk71,2026-12-21 08:35,,,0,v410,changed anneal; added Mosaic,research/sources/solver_v444.cpp
+v445,confirm65,2026-12-21 08:51,913.694,G++23,1,v438,changed main,research/sources/solver_v445.cpp
+v446,pathlk72,2026-12-21 08:53,913.863,G++23,1,v442,changed anneal; added Circuit; removed ActiveSweep,research/sources/solver_v446.cpp
+v447,pathlk73,2026-12-21 08:53,,,0,v438,"changed Circuit, anneal; added ForkWalk",research/sources/solver_v447.cpp
+v448,pathlk74,2026-12-21 08:53,,,0,v447,changed anneal; added PrefixPair; removed ForkWalk,research/sources/solver_v448.cpp
+v449,pathlk75,2026-12-21 08:58,913.752,G++23,1,v447,changed anneal; removed Circuit,research/sources/solver_v449.cpp
+v450,pathlk76,2026-12-21 08:59,913.650,G++23,1,v446,changed anneal; added ForkWalk; removed Circuit,research/sources/solver_v450.cpp
+v451,pathlk77,2026-12-21 08:59,,,0,v450,changed anneal; added PrefixPair; removed ForkWalk,research/sources/solver_v451.cpp
+v452,donor95957,2026-12-21 09:08,914.016,G++23,1,v236,"changed Trellis, anneal, chainStep; added Circuit; changed global values",
+v453,pathlk78,2026-12-21 09:18,914.011,G++23,1,v438,"changed Circuit, anneal, chainStep; added Impact",research/sources/solver_v453.cpp
+v454,pathlk79,2026-12-21 09:18,913.952,G++23,1,v453,changed Impact,research/sources/solver_v454.cpp
+v455,pathlk80,2026-12-21 09:18,914.064,G++23,1,v446,"changed Circuit, anneal, chainStep; added Impact",research/sources/solver_v455.cpp
+v456,pathlk81,2026-12-21 09:31,,,0,v410,changed anneal; added Selection,research/sources/solver_v456.cpp
+v457,pathlk82,2026-12-21 09:31,,,0,v451,changed anneal; added Selection; removed PrefixPair,research/sources/solver_v457.cpp
+v458,pathlk83,2026-12-21 09:32,913.979,G++23,1,v457,"changed anneal, chainStep; added CorridorFill; removed Selection",research/sources/solver_v458.cpp
+v459,donor100251,2026-12-21 09:43,913.977,G++23,1,v236,"changed Band, LinkHistory, Memo, Pivot, anneal, chainStep, considerRoute, exactWindowDP and 5 more; added Circuit, Shuttle, epoch; removed polish; changed global values",
+v460,pathlk84,2026-12-21 09:49,913.824,G++23,1,v442,"changed ActiveSweep, Relief, anneal, chainStep; removed TwoStrings",research/sources/solver_v460.cpp
+v461,pathlk85,2026-12-21 09:49,,,0,v460,"changed Relief, anneal, chainStep; added CorridorFill; removed Shuttle",research/sources/solver_v461.cpp
+v462,pathlk86,2026-12-21 09:49,,,0,v442,"changed ActiveSweep, Relief, anneal",research/sources/solver_v462.cpp
+v463,pathlk87,2026-12-21 09:55,,,0,v460,"changed Filter, Relief, anneal; added Circuit; removed Shuttle",research/sources/solver_v463.cpp
+v464,pathlk88,2026-12-21 09:55,,,0,v463,"changed Filter, Relief, anneal; removed ActiveSweep",research/sources/solver_v464.cpp
+v465,pathlk89,2026-12-21 09:56,,,0,v463,"changed Filter, Relief, anneal; added Shuttle",research/sources/solver_v465.cpp
+v466,donor102264,2026-12-21 09:56,913.903,G++23,1,v438,"changed anneal, chainStep; added father",
+v467,pathlk90,2026-12-21 10:08,,,0,v464,"changed Filter, Relief, anneal, chainStep; added ExtensionShare",research/sources/solver_v467.cpp
+v468,pathlk91,2026-12-21 10:09,,,0,v467,"changed Circuit, ExtensionShare, Filter, Relief, anneal, chainStep; added Impact",research/sources/solver_v468.cpp
+v469,pathlk92,2026-12-21 10:09,,,0,v460,"changed Filter, Relief, anneal, chainStep; added ExtensionShare",research/sources/solver_v469.cpp
+v470,pathlk47_slow100,2026-12-21 10:22,913.924,G++23,1,v422,changed anneal,research/sources/solver_v470.cpp
+v471,pathlk65_memo1024,2026-12-21 10:26,914.138,G++23,2,v438,changed chainStep,research/sources/solver_v471.cpp
+v472,pathlk65_memo1024_r2,2026-12-21 10:41,,,0,v471,changed main,research/sources/solver_v472.cpp
+v473,pathlk65_assignment_reduced,2026-12-21 11:05,913.723,G++23,1,v472,"changed assignment, main, makeCandidates; changed global values",
+v474,memo915lean,2026-12-21 11:25,913.477,G++23,1,v471,"changed Circuit, anneal, chainStep",
+v475,memo915echo,2026-12-21 11:26,,,0,v474,"changed Reply, chainStep",
+v476,memo915miss,2026-12-21 11:31,914.035,G++23,1,v474,changed chainStep,
+v477,memo915rank,2026-12-21 11:32,913.635,G++23,1,v476,changed chainStep,
+v478,memo915deep,2026-12-21 11:40,,,0,v477,changed chainStep,
+v479,memo915unseen,2026-12-21 11:45,,,0,v478,"changed anneal, chainStep; changed global values",
+v480,memo915known,2026-12-21 11:45,913.733,G++23,1,v479,changed chainStep,
+v481,memo915duet,2026-12-21 11:52,913.873,G++23,1,v472,changed main,
+v482,memo915crowd,2026-12-21 12:01,914.179,G++23,3,v471,"changed LinkHistory, anneal",research/sources/solver_v482.cpp
+v483,memo915nearest,2026-12-21 12:12,913.869,G++23,1,v482,changed LinkHistory,research/sources/solver_v483.cpp
+v484,memo915cohere,2026-12-21 12:12,,,0,v482,changed Relief,
+v485,memo915branchdp,2026-12-21 12:23,,,0,v483,"changed Trellis, anneal",
+v486,memo915braid,2026-12-21 12:24,,,0,v482,changed Trellis,
+v487,memo915delta,2026-12-21 12:25,,,0,v483,changed anneal,
+v488,memo915ford,2026-12-21 12:25,,,0,v487,changed anneal,
+v489,memo915splice,2026-12-21 12:29,913.806,G++23,1,v483,changed fan,research/sources/solver_v489.cpp
+v490,memo915elastic,2026-12-21 12:32,,,0,v488,changed anneal,
+v491,memo915both,2026-12-21 12:33,,,0,v489,changed fan,
+v492,memo915unite,2026-12-21 12:33,,,0,v482,changed fan,
+v493,memo915loop,2026-12-21 12:34,913.845,G++23,1,v490,changed anneal,research/sources/solver_v493.cpp
+v494,memo915toggle,2026-12-21 12:37,913.811,G++23,1,v493,changed fan,research/sources/solver_v494.cpp
+v495,memo915policy,2026-12-21 12:44,913.887,G++23,1,v493,changed LinkHistory,research/sources/solver_v495.cpp
+v496,memo915prefer,2026-12-21 12:44,,,0,v482,changed chainStep,research/sources/solver_v496.cpp
+v497,memo915crossbid,2026-12-21 12:48,,,0,v482,"changed makeCandidates, rerank; changed global values",
+v498,memo915reversecut,2026-12-21 12:48,,,0,v496,changed chainStep,
+v499,memo915tandem,2026-12-21 12:49,,,0,v495,changed arch,research/sources/solver_v499.cpp
+v500,memo915meeting,2026-12-21 12:49,914.005,G++23,1,v499,changed arch,research/sources/solver_v500.cpp
+v501,memo915recall,2026-12-21 12:51,914.011,G++23,1,v500,changed arch,research/sources/solver_v501.cpp
+v502,memo915seams,2026-12-21 13:08,,,0,v482,changed Band,
+v503,memo915zipper,2026-12-21 13:08,,,0,v502,changed Band,
+v504,memo915rootmix,2026-12-21 13:09,,,0,v503,changed Band,
+v505,memo915junctions,2026-12-21 13:09,914.021,G++23,1,v495,changed anneal; added joinDP,research/sources/solver_v505.cpp
+v506,memo915twinbeam,2026-12-21 13:11,,,0,v504,changed Band,
+v507,memo915rethread,2026-12-21 13:11,913.938,G++23,1,v505,"changed anneal, joinDP",research/sources/solver_v507.cpp
+v508,memo915duplexbeam,2026-12-21 13:11,,,0,v506,changed Band,
+v509,memo915remap,2026-12-21 13:12,913.794,G++23,1,v507,"changed anneal, joinDP",research/sources/solver_v509.cpp
+v510,memo915halo,2026-12-21 13:20,914.078,G++23,1,v486,changed Trellis,research/sources/solver_v510.cpp
+v511,memo915shuttle,2026-12-21 13:20,,,0,v495,changed anneal; added weave,research/sources/solver_v511.cpp
+v512,memo915bids,2026-12-21 13:24,913.943,G++23,1,v505,changed joinDP,research/sources/solver_v512.cpp
+v513,memo915stepover,2026-12-21 13:29,,,0,v510,changed Trellis,
+v514,memo915sortedcost,2026-12-21 13:29,913.914,G++23,1,v511,changed weave,research/sources/solver_v514.cpp
+v515,memo915earlyexit,2026-12-21 13:37,,,0,v498,changed chainStep,
+v516,memo915rotatecuts,2026-12-21 13:38,,,0,v515,changed chainStep,
+v517,memo915even,2026-12-21 13:38,,,0,v516,changed chainStep,
+v518,memo915ports,2026-12-21 13:39,914.003,G++23,1,v517,"changed chainStep, mirror; changed global values",research/sources/solver_v518.cpp
+v519,memo915credits,2026-12-21 13:44,914.019,G++23,1,v518,changed chainStep,research/sources/solver_v519.cpp
+v520,memo915relight,2026-12-21 13:44,914.061,G++23,1,v495,"changed Drift, anneal, quick; changed global values",research/sources/solver_v520.cpp
+v521,memo915spark,2026-12-21 13:49,,,0,v520,"changed chainStep, mirror; changed global values",
+v522,memo915ray,2026-12-21 13:50,,,0,v520,changed Trellis,research/sources/solver_v522.cpp
+v523,memo915widen,2026-12-21 13:50,,,0,v520,changed Circuit,
+v524,memo915reversearc,2026-12-21 13:55,,,0,v482,changed arch; added backarc,
+v525,memo915latearc,2026-12-21 13:58,913.987,G++23,1,v524,changed arch,research/sources/solver_v525.cpp
+v526,memo915archfix,2026-12-21 13:58,913.886,G++23,1,v525,changed backarc,research/sources/solver_v526.cpp
+v527,memo915elitearc,2026-12-21 13:59,,,0,v525,changed arch,
+v528,relay915a,2026-12-21 14:08,913.699,G++23,1,v495,"changed anneal, main; added renew; changed global values",
+v529,crowdA,2026-12-21 15:34,,,0,v519,"changed Band, Chronicle, Circuit, Filter, Flow, LinkHistory, Pivot, Purse and 11 more; added knots; changed global values",
+v530,crowdM,2026-12-21 15:55,,,0,v529,"changed Band, Circuit, Filter, Flow, LinkHistory, Pivot, Purse, Relief and 10 more; changed global values",
+v531,crowdN,2026-12-21 15:56,,,0,v530,"changed Band, Circuit, Filter, Flow, LinkHistory, Pivot, Purse, Relief and 8 more; changed global values",
+v532,fast3a,2026-12-21 17:07,,,0,v519,"changed Filter, Relief, State, WindowPenalty, anneal, arch, chainStep, elapsed and 5 more; added Z32, gather2, gather4, lanes, none, swing; changed global values",
+v533,fast3b,2026-12-21 17:09,,,0,v532,"none, the code is identical",
+v534,fast3c,2026-12-21 17:09,,,0,v533,"none, the code is identical",
+v535,fast3d,2026-12-21 17:09,,,0,v534,"none, the code is identical",
+v536,hyb1t,2026-12-21 18:19,,,0,v535,"changed anneal, main; added Beam, Guide, build, ftz, hm, hs, pick, sum8 and 2 more; removed Band, Dinic, assignment, buildNetEdges, cycleCoverPath, exactBudget, exactWindowDP, frontierSearch and 5 more; changed global values",
+v537,hyb1u,2026-12-21 18:25,,,0,v536,changed Beam,
+v538,hyb3a,2026-12-21 19:54,,,0,v537,"changed Beam, build; changed global values",
+v539,hyb3b,2026-12-21 19:59,,,0,v538,changed main,
+v540,hyb3b2,2026-12-21 20:00,914.260,G++23,1,v539,"none, the code is identical",
+v541,hyb3c,2026-12-21 20:14,,,0,v540,changed main,
+v542,hyb3d,2026-12-21 20:38,,,0,v540,changed anneal,
+v543,hyb3d2,2026-12-21 20:39,,,0,v542,"none, the code is identical",
+v544,hyb3d3,2026-12-21 20:39,,,0,v543,"none, the code is identical",
+v545,dg1,2026-12-21 20:46,,,0,v544,"changed Beam, Guide, build, main",
+v546,hyb3e,2026-12-21 21:58,,,0,v544,"changed anneal, main; removed Circuit; changed global values",
+v547,abl2,2026-12-21 22:38,,,0,v535,changed main,
+v548,abl1,2026-12-21 22:38,,,0,v547,"changed anneal, main",
+v549,pulse22,2026-12-21 22:41,,,0,v540,"changed Beam, Guide, build",
+v550,summit22,2026-12-21 22:43,914.244,G++23,1,v549,"changed Beam, Guide, build",
+v551,hyb3h,2026-12-21 22:45,914.216,G++23,1,v546,changed main; added jointStart,
+v552,hyb3h2,2026-12-21 23:11,,,0,v551,"none, the code is identical",
+v553,repair23,2026-12-21 23:20,914.128,G++23,1,v541,"changed arch, main; removed considerRoute, netStrength, wEdge; changed global values",
+v554,hyb6,2026-12-22 01:24,,,0,v552,changed build,
+v555,fin1b,2026-12-22 01:30,,,0,v553,"changed Circuit, Memo, Pivot, Reply, State, Tide, WindowPenalty, anneal and 9 more; added arc, fillDues, halves, peak16, wEdge; removed envs; changed global values",
+v556,hyb3h3,2026-12-22 01:30,,,0,v552,"none, the code is identical",
+v557,hyb7,2026-12-22 01:36,,,0,v556,changed build,
+v558,hyb8,2026-12-22 02:03,,,0,v557,"changed anneal, build; changed global values",
+v559,hyb9,2026-12-22 02:10,,,0,v558,changed main,
+v560,hyb10,2026-12-22 02:23,,,0,v559,changed build,
+v561,hyb11,2026-12-22 02:37,,,0,v560,changed Beam,

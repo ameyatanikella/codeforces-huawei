@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace(' double nextMerge=.625;', ''' struct Miss{uint64_t id;int time;float coin;};
  static Miss failed[32768];
  int age=atoi(envs("AGE","16"));
@@ -19,4 +19,4 @@ s=s.replace('      ++accepted;if(!win.total)offerBest(s);\n     }','''      ++wi
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE79"))fprintf(stderr,"%ld %ld %ld %ld\\n",iters,tries,skips,wins);
  BADN=0;
 }''')
-Path('research/sources/solver_v79.cpp').write_text(s)
+Path('research/sources/former_names/solver_v79.cpp').write_text(s)

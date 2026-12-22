@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 q=Path('research/experiments/v80/merge.inc').read_text()
 q=q.replace('int count=0;', 'int count=0,changed=0,attempts=0;').replace('int mode){','''int mode,WindowPenalty&win,double pressure,double price,double temp,double noise){
   attempts++;
@@ -41,4 +41,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&frac>.08&&frac<.975&&!(iters
 s=s.replace(' BADN=0;\n}', ''' if(getenv("CHECK82"))fprintf(stderr,"%ld %d %d %d\\n",iters,wv.attempts,wv.count,wv.changed);
  BADN=0;
 }''')
-Path('research/sources/solver_v82.cpp').write_text(s)
+Path('research/sources/former_names/solver_v82.cpp').write_text(s)

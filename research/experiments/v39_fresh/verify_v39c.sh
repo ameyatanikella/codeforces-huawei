@@ -3,13 +3,13 @@ set -e
 
 echo "=== 1. CRLF Size & Baseline Integrity ==="
 python3 - <<'EOF'
-s = open("versions/v39c.cpp").read()
+s = open("versions/compact/v39c.cpp").read()
 assert "\r" not in s
 lf = len(s.encode()); nl = s.count("\n"); crlf = lf + nl
-print(f"versions/v39c.cpp: {nl} lines, {lf} LF B, {crlf} CRLF B (headroom {65536 - crlf} B)")
+print(f"versions/compact/v39c.cpp: {nl} lines, {lf} LF B, {crlf} CRLF B (headroom {65536 - crlf} B)")
 assert crlf <= 65536
 EOF
-shasum -a 256 versions/v38_original.cpp research/sources/solver_v38_original.cpp versions/v39c.cpp
+shasum -a 256 versions/compact/v38_original.cpp research/sources/former_names/solver_v38_original.cpp versions/compact/v39c.cpp
 
 echo "=== 2. Build worst-case synthetic N=500 maxC=26 stress test ==="
 python3 - <<'EOF'
@@ -33,10 +33,10 @@ with open("/tmp/p13_dense25.in", "w") as f:
 print("Wrote /tmp/p13_dense25.in (N=497, M=0, dense width 25 at every layer)")
 EOF
 
-echo "=== 3. fake_clock byte-for-byte identity: solver_v39c == versions/v39c AND v39c == v39b on non-narrow ==="
+echo "=== 3. fake_clock byte-for-byte identity: solver_v39c == versions/compact/v39c AND v39c == v39b on non-narrow ==="
 python3 - <<'EOF'
 import subprocess, os
-subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/solver_v39c.cpp", "/tmp/fc_v39c_r.cpp"])
+subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/former_names/solver_v39c.cpp", "/tmp/fc_v39c_r.cpp"])
 r = open("/tmp/fc_v39c_r.cpp").read()
 ri = r.index("#else\nstatic double elapsed(){") + len("#else\nstatic double elapsed(){")
 rd = 1; rj = ri
@@ -57,8 +57,8 @@ def patch_fc(src_path, dst_path):
         pj += 1
     open(dst_path, "w").write(p[:pi] + body + p[pj-1:])
 
-patch_fc("versions/v39c.cpp", "/tmp/fc_v39c_p.cpp")
-patch_fc("versions/v39b.cpp", "/tmp/fc_v39b_p.cpp")
+patch_fc("versions/compact/v39c.cpp", "/tmp/fc_v39c_p.cpp")
+patch_fc("versions/compact/v39b.cpp", "/tmp/fc_v39b_p.cpp")
 subprocess.check_call(["g++", "-O3", "-std=c++23", "/tmp/fc_v39c_r.cpp", "-o", "/tmp/fc_v39c_r"])
 subprocess.check_call(["g++", "-O3", "-std=c++23", "/tmp/fc_v39c_p.cpp", "-o", "/tmp/fc_v39c_p"])
 subprocess.check_call(["g++", "-O3", "-std=c++23", "/tmp/fc_v39b_p.cpp", "-o", "/tmp/fc_v39b_p"])
@@ -87,8 +87,8 @@ for f in ["bin/cf_local/cases/s1217a/p03_s00_N497.in",
     assert ob == oc
 EOF
 
-echo "=== 4. ASan + UBSan on versions/v39c.cpp ==="
-g++ -O2 -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer versions/v39c.cpp -o /tmp/v39c_san
+echo "=== 4. ASan + UBSan on versions/compact/v39c.cpp ==="
+g++ -O2 -std=c++23 -fsanitize=address,undefined -fno-omit-frame-pointer versions/compact/v39c.cpp -o /tmp/v39c_san
 for f in research/tests/ex/ex1.in research/tests/ex/ex2.in \
          bin/cf_local/cases/s1217a/p07_s00_N87.in \
          bin/cf_local/cases/s1217a/p07_s01_N87.in \
@@ -114,7 +114,7 @@ for img_tag in \
     $DOCKER run --rm --platform linux/amd64 -v /Users/ameya/Downloads/files:/w -w /w "$img" bash -c '
         set -e
         for std in c++20 c++23; do
-            g++ -O2 -std=$std versions/v39c.cpp -o /tmp/v39c_${std}
+            g++ -O2 -std=$std versions/compact/v39c.cpp -o /tmp/v39c_${std}
             ROUTE_TL=0.5 /tmp/v39c_${std} < research/tests/ex/ex1.in > /dev/null
             ROUTE_TL=0.5 /tmp/v39c_${std} < bin/cf_local/cases/s1217a/p13_s00_N497.in > /dev/null
             ROUTE_TL=0.5 /tmp/v39c_${std} < bin/cf_local/cases/s1217a/p07_s00_N87.in > /dev/null
@@ -122,7 +122,7 @@ for img_tag in \
         done
     '
 done
-g++ -O3 -march=native -std=c++23 -DMOCK_WIN versions/v39c.cpp -o /tmp/v39c_mockwin
+g++ -O3 -march=native -std=c++23 -DMOCK_WIN versions/compact/v39c.cpp -o /tmp/v39c_mockwin
 echo "  -DMOCK_WIN compiled OK"
 
 echo "=== 6. Single-worker Release-Time & Peak RSS (including worst-case N=497 dense25) ==="

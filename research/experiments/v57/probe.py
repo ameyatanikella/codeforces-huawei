@@ -1,6 +1,6 @@
 from pathlib import Path
 folder=Path('research/experiments/v57')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('int main(){',(folder/'pool.inc').read_text()+'\nint main(){')
 s=s[:s.index(' vector<pair<string,vector<int>>>seeds;')]+''' FILE* f=fopen(getenv("PROBE"),"r");vector<int>p(N);
  for(int&u:p){fscanf(f,"%d",&u);--u;}

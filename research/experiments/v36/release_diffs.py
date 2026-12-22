@@ -13,7 +13,7 @@ def make(current,refs):
     z=Path('release',current+'.cpp').read_bytes()
     assert len(z)+z.count(b'\n')==lock['crlf']<=65536 and hashlib.sha256(z).hexdigest()==lock['sha256']
     def read(a):
-        name='research/sources/solver_'+a+'.cpp'
+        name='research/sources/former_names/solver_'+a+'.cpp'
         return name,(Path('../../..')/name).read_bytes()
     name,s=read(current)
     assert hashlib.sha256(s).hexdigest()==lock.get('published_source',lock['readable_sha256'])

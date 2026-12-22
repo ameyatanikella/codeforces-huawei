@@ -8,7 +8,7 @@ def record(name,sid,display,protocol):
  assert all(len(r)==3 and int(r[0])<=5000 and 0<int(r[1])<=256 and 0<float(r[2])<=100 for r in rows)
  score=sum(float(r[2]) for r in rows)
  assert abs(float(display)-score)<.014,(display,score)
- raw=Path('versions',name+'.cpp').read_bytes()
+ raw=Path('versions/compact',name+'.cpp').read_bytes()
  dh=hashlib.sha256(raw).hexdigest()
  ledger=Path('research/results/official_results.csv')
  summaries=D/'runs.tsv'

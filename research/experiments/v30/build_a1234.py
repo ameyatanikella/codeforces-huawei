@@ -1,6 +1,6 @@
 from pathlib import Path
 
-base = Path('research/sources/solver_v27.cpp').read_text()
+base = Path('research/sources/former_names/solver_v27.cpp').read_text()
 
 # Apply the 4 clean v27b core speedups onto v27.cpp to form our clean v30_base (equal footing with v27b)
 def make_v27b_base(s):

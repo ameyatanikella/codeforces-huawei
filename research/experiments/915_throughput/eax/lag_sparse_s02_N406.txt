@@ -1,0 +1,9 @@
+sparse_s02_N406.in: pool of 16, best 36.6601 points, others 36.6601 36.4897 36.4464 36.5616 36.4605 36.3206 36.5551 36.6071 36.4856 36.5166 36.5520 36.5404 36.3805 36.5677 36.5393 36.4792; link unit 0.001903 = 0.0698 points
+reference value in link units 222.957; pool linear minus true: 0.000 0.060 -0.220 -0.190 -0.005 0.134 0.090 -0.118 -0.087 -0.080 0.077 -0.024 0.087 -0.180 0.024 0.155
+beta 5: 20 steps, 21 evals, smooth +102.804 hard +33.859 sum|visits-1| 0.62  0.3s
+beta 10: 18 steps, 40 evals, smooth +37.660 hard +22.312 sum|visits-1| 0.91  0.6s
+beta 20: 30 steps, 71 evals, smooth +23.000 hard +19.029 sum|visits-1| 0.84  1.0s
+beta 40: 42 steps, 114 evals, smooth +19.267 hard +17.990 sum|visits-1| 0.97  1.6s
+beta 80: 65 steps, 182 evals, smooth +18.092 hard +17.596 sum|visits-1| 0.95  2.7s
+beta 160: 90 steps, 276 evals, smooth +17.649 hard +17.438 sum|visits-1| 0.94  4.0s
+bound: 17.438 link units above the best route = 1.2166 points; relaxed path misses 117 agents

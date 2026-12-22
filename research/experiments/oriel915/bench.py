@@ -4,6 +4,8 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 B=Path('bin/oriel915')
 D=Path(__file__).parent
+exeDir=Path(os.getenv('EXECDIR',str(B)))
+scorer=B/os.getenv('SCORER','scorer')
 dirs=[B,Path('bin/cf_local/cases'),Path('bin/meridian'),Path('bin/stride'),Path('research/tests')]
 def suite(spec):
  for part in spec.split(','):
@@ -40,11 +42,11 @@ def run(job):
  for _ in range(3):
   ms,utc=time.monotonic(),time.time()
   with p.open() as f,out.open('w') as o:
-   proc=sp.run([B/exe],stdin=f,stdout=o,stderr=sp.PIPE,env=env,timeout=18+2*(float(tl) if tl!='default' else 5))
+   proc=sp.run([exeDir/exe],stdin=f,stdout=o,stderr=sp.PIPE,env=env,timeout=18+2*(float(tl) if tl!='default' else 5))
   dt=time.monotonic()-ms
   if abs(time.time()-utc-dt)<.5:break
  if proc.stderr: out.with_suffix(out.suffix+'.log').write_bytes(proc.stderr)
- v=sp.run([B/'scorer',p,out],capture_output=True,text=True)
+ v=sp.run([scorer,p,out],capture_output=True,text=True)
  if v.returncode or proc.returncode:
   print('INVALID',label,proc.returncode,v.stdout[:120],proc.stderr[:200],flush=True)
   return [key,arm,0.,round(dt,4),0,0,0,0,'ERR']
@@ -58,7 +60,7 @@ if __name__=='__main__':
   sys.exit()
  tag,spec,limit,*arms=sys.argv[1:]
  jobs=[(k,p,a) for k,p in suite(spec) for a in arms]
- assert all((B/a.split('@')[0].split(':')[0]).is_file() for a in arms)
+ assert all((exeDir/a.split('@')[0].split(':')[0]).is_file() for a in arms)
  assert len({(k,a) for k,p,a in jobs})==len(jobs)
  folder=B/tag;folder.mkdir(exist_ok=True)
  csvfile=D/(tag+'.csv')

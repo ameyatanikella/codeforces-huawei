@@ -1524,13 +1524,11 @@ static int prevDepth;
 // Store the last failed attempt to use the new join from the end of
 // the right block to the start of the left block. The key survives a
 // shift of the whole interval. The value changes proposal ranking only.
-
 static int tick,timeoutR;
 static double caution;
 static int dead[505][505];
 
-static int distant,lengths,limitF;
-static int stepK;
+static int nextK,stepK;
 
 static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
  int old=w.before(m);
@@ -1562,27 +1560,10 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
   double ceiling=depth?pruneR*scal:0.;
   Move more;int arg1=N,arg2=N;
   int span=limit+n;
-  int trials=(span?limitF:0)+2*distant*lengths;
+  int trials=span?nextK:0;
   for(int t=0;t<trials;t++){
    Move h;
-   // A weak join can also be broken by moving a block at its
-   // boundary and choosing the new link at the opposite end.
-   if(!span||t>=limitF){
-    int sel=span?t-limitF:t;
-    int j=sel/(2*distant)+1;
-    int a=g,b=g,k,r=(sel>>1)%distant;
-    if(sel&1){
-     b+=j;if(b>=N)continue;
-     int x=s.p[b-1];if(r>=PREFN[x])continue;
-     k=s.pos[PREF[x*24+r]&65535];
-    }else{
-     a-=j;if(a<=0)continue;
-     int x=s.p[a];if(r>=nr[x])continue;
-     k=1+s.pos[invQ[x][r]];
-    }
-    if(a<=k&&k<=b)continue;
-    h.a=min(a,k);h.c=max(k,b)-1;h.b=k<a?a:b;
-   }else{
+   {
     int z=(t>>1)%span;
     // Interleave forward and backward requests instead of spending
     // the final partial round only on outgoing links.
@@ -1678,16 +1659,12 @@ const double cooldown=1,stopsoft=.955,CH=.12;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;origin=.62;recovery=2.2;
-stepK=5;
+ nextK=30;stepK=5;
 
  const double grantW=1,startCredit=.63,gateW=1,radiusW=1.5;
  const int freq=8;
 
  caution=.6;timeoutR=17;
- distant=3;lengths=1;limitF=30;
-
- const int odds=8;
- const double recoverW=.35,relaxAt=.46;
  const double lose=2.4;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
@@ -1859,15 +1836,7 @@ stepK=5;
    }
    ;
    int diff=win.delta(s,m,old,reject);
-   if(diff==WindowPenalty::forbidden||reject(diff)){
-    // Early rejection may have left the penalty estimate incomplete.
-    // Price the entire rotation before opening a provisional chain.
-    if(!m.type&&fraction>=relaxAt&&int(rng.s>>29&15)<odds){
-     int total=diff==WindowPenalty::forbidden?win.delta(s,m,old,[](int){return false;}):diff;
-     if(total!=WindowPenalty::forbidden)rescue(recoverW*pressure*total);
-    }
-    continue;
-   }
+   if(diff==WindowPenalty::forbidden||reject(diff))continue;
    if(!(m.type==2?fourPrec(s,m):m.type?precedenceSwap(s,m):precedenceBlock(s,m))){
     if(!m.type&&int(rng.s>>50&15)<liftR&&lift(s,m,win,coin,price,pressure,rng)){
      accepted++;if(!win.total)offerBest(s);
@@ -2782,7 +2751,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v28. One instance per process.
+// Multi-Agent Collaboration Routing v27b. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();

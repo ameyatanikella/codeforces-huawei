@@ -140,7 +140,7 @@ scorer checked the complete permutation, DAG, windows and token bill.
 
 '''+stress())
 for name in ['eddy','frost','rime','fjord','canal','tidal','estuary']:
- f=Path('versions')/(name+'.cpp')
+ f=Path('versions/compact')/(name+'.cpp')
  if f.exists():
   x=f.read_bytes()
   print(name,len(x)+x.count(b'\n'),'bytes with CRLF',hashlib.sha256(x).hexdigest())

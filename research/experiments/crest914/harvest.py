@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_soundings.cpp').read_text()
+s=Path('research/sources/former_names/solver_soundings.cpp').read_text()
 s=s.replace('static void polish(State&s,double deadline){','''// Reopen the best legal route in short independent searches.
 // Each chain gets a fixed allowance; return to the best at the next sweep.
 static void harvest(State&s,RNG&r,double stop){

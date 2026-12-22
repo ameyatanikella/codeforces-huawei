@@ -7,7 +7,7 @@ from cfbench import RESEARCH, ROOT, sha
 FOLDER = RESEARCH / "results/v36c"
 from identity36c import REFERENCE as SRC, verify_release
 
-READ = RESEARCH / "sources/solver_v36c.cpp"
+READ = RESEARCH / "sources/former_names/solver_v36c.cpp"
 FROZEN = json.load(open("v36c.lock.json"))
 
 
@@ -28,7 +28,7 @@ def summary(tags, arm, label, original=False, *, frozen=FROZEN, refs=("v27b", "v
         source = {row["name"]: row["source_sha"] for row in p["arms"]}
         assert source[arm] == candidate
         for ref in ("v27b", "v20", "v36", "v36b"):
-            assert source[ref] == sha(ROOT / "versions" / (ref + ".cpp"))
+            assert source[ref] == sha(ROOT / "versions/compact" / (ref + ".cpp"))
         modes.add((p["mode"], p["share"], p["toolchain"]["standard"], p["toolchain"]["engine"]))
         all_rows.extend(a for a in r if a["arm"] == arm)
     assert len(modes) == 1
@@ -162,7 +162,7 @@ def main(a):
     save(rows, "summary")
     save(events, "comparisons")
     text = render(rows)
-    doc = RESEARCH / "results/v36c_analysis.md"
+    doc = RESEARCH / "results/analyses/v36c_analysis.md"
     source = doc.read_text().split("## Compact release validation")[0].rstrip()
     tail = doc.read_text().partition("## Official results for v36c")[2]
     doc.write_text(source + "\n\n" + text + ("\n## Official results for v36c" + tail if tail else ""))

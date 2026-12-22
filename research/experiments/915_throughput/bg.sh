@@ -1,0 +1,3 @@
+#!/bin/bash
+# start a long run at normal background priority:  bg.sh LOG cmd...
+l=$1; shift; nohup "$@" > $l 2>&1 &

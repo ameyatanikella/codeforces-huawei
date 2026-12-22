@@ -1,0 +1,213 @@
+test	n	result	scope
+verification	261659	0 errors	sparse cover and exact route
+bridgecheck	1393404	0 errors	one free closing cut including 554250 trials of order 10 or greater
+pricecheck	13444	1.59e-7 max alpha difference	split directed 1-tree against forced-edge Kruskal
+evolveA	50	+0.0047 per 25, 3 wins	enumerating full cycles above better of two Dunlin routes with both routes available free
+strandA	50	+0.0057 per 25, 4 wins	best ordered interleaving above better of two routes available free
+lkhold1+2	50	+0.033 SE 0.097	PathLK01 vs two Dunlin controls, local 3.4s
+403035502	25	913.221	PathLK01 lost 18 and won 4 vs Dunlin rerun, lost 17 and won 6 vs Spoonbill rerun
+lkbudget	25	-0.780 1.7s +0.070 6.8s +0.297 13.6s	same initial seed and source vs 3.4s Dunlin controls
+lkfactor	25	+0.022 active +0.015 drop beam -0.155 drop cover	2x2x2 factorial, marginal effects, local 2.25s
+lkreturn1+2	50	+0.008 SE 0.101	PathLK04 vs mean Dunlin, local 2.4 and 3.4 s
+403037151	25	913.440	PathLK04 lost 13 and won 9 vs Dunlin rerun
+403035776+403036636	25	913.847 mean	identical logic. Alternating block length in Spoonbill. Mean -0.0065 raw vs mean Dunlin
+lkmatch+lkmatchb	50	+0.0086 SE 0.074 vs Spoonbill	403035776 reconstructed variant. Two trials per reference on same input
+pocketA	50	+0.0006	only 1 matched initial incumbent improved. Earlier use would need separate testing
+lkcut_a+lkcut_b	50	+0.033 SE 0.076	PathLK07 vs Dunlin repeats, +0.206 SE .115 vs 403035776
+rtest	14441	81.6 pct in top 5 future changed successors	unseen second trajectories. Static prices 66.3%, alpha 80.2%. Selection metric only
+lkdebproof	144	0 final invalid routes, all checked conflict counts equal	terminal depth guard after failure on p02_s01_N405. Use debt.py, not earlier deferral.py, to generate solver
+403039078	25	913.854	PathLK07 independent cuts. +.112 over Dunlin rerun and -.111 against Dunlin original
+403039428	25	913.839	Spoonbill higher price cap and an extra reversed merge
+lkrank1+2	50	+0.088 SE .099	PathLK12 outgoing re-ranking vs two Dunlin controls. +0.218 vs group Spoonbill, wins 23 loses 24
+lkprior_a	25	max mean +0.077 SE .24	early reward regularizer failed to give stable gains
+lkprofitcheck	144	0 invalid final paths	positive-gain paths explored up to 101 terms. Longest accepted order 11
+capacity_cf	3	-7.80%, -8.26%, -4.06%	07 vs old Dunlin steps unrestrained, moderate and dense. One observation per binary and profile
+403040101	25	913.574	PathLK12 outgoing. 8-14-3 vs Dunlin repeat and 9-13-3 vs Spoonbill repeat
+lkprofit_a	25	+0.167 SE .174 best	Below break-even dropping two biggest gains. No consistent advantage from deeper exchange
+calibration12	3x7	3.02 to 4.06s simulated on local	Synthetic initial scores match CF. Local scatter 1–5 percent. Match by step counts and test a range of budgets
+403040541	25	913.660	Spoonbill CSR 6/16/3 vs Spoonbill repeat. Confirmed 6 compact-source edits. 
+lkpledge_a	25	+0.256 SE .188	m17 preserves a near miss from the fan for a multi-step repair. 21.8k completed per route vs 102.3k attempts
+scalecheck	420	2.01 vs .98	V38 advantage of Dunlin in mixed local vs official. Generate a more representative suite. Pooled mean change correlation over 8 solvers .19 before common panel.
+lkfan_b+lkfan_c	50	+0.073 SE .101	PathLK15 32-14-4 and 29-19-2 vs two Dunlin runs. +.125 vs Spoonbill. 16 discarded.
+lkvacproof	1161162	0 errors, 156 valid	Eject disjoint blocks into occupied slots, adjust ordered token product exactly. Full rebuild check on every closure under test. Max size 22.
+lkvac_a	25	+0.293 SE .140	variable vacancy block length 1 to 4, +.164 drop best two. Control D-v38 +.93 vs +.98 CF. Confirm on balance4+5
+lkctl_a+lkctl_b	50	0.520 Pearson over 8 solvers	0.381 rank. Without 2 worst -0.264. 18/28 pairs in order. D-v38 +1.10, official +.98. Run scatter (D reruns) .112 vs .111. Ties overrepresented 18 vs 8 pct.
+parts	41	43.8pct different links	D repeats on 50 matched, excluding tied outputs. Mean position change just 3.17pct of N. Median 5.23. Variable displacements motivated cascade.
+403041642	25	913.860	PathLK15 11/11/3 vs both repeats. +.118 displayed over D repeat, +.028 over S repeat, -.105 over original D
+lkctl_a+lkctl_b	50	0.567 Pearson over 9 solvers incl PathLK15	0.467 rank, 25/36 pairs. -0.038 excluding two worst. Predicts some large failures but no reliable separation between strong versions.
+lkvac_b+lkVac_c	50	-.120 SE .115 (17)	+0.081 vs Spoonbill (32/16/2), +.079 vs 403035776 (31/16/3), -.020 vs combined reference. 18,19 discarded.
+lkcascadeproof	1466740	0 mismatches on independent reconstruction	168 jobs valid for placement + shifting. Max accepted cycle 20 blocks
+lkcascade_a	25	+0.188 SE .152	less heat in displacement, 0.026 without top two. PathLK17 +.144 on same cases
+lktariff_a	25	best new +0.091 SE .121	negative after excluding two largest gains. Augmenting search utility in either direction was poor. Ranking on cost marginal alone no clear difference.
+lkcascade+tariff+vac_b+c	100	17 vs Dunlin -.039 SE .070	17 vs Spoonbill +.097 SE .078. 15 vs Dunlin -.053 SE .069. 403035776 vs Dunlin +.010 SE .069
+403042754	25	913.630	two independently initialized Spoonbill searches. 12/11/2 vs D rerun. Test 23 accounted for most loss
+403043292	25	913.716	11/12/2 vs D repeat, 8/15/2 vs Spoonbill repeat. Do not pursue additional vacancy variants
+lkinterA	50	+.00625 over the better parent	All 8 prefix-envelope policies (width 256..1024) identical. Four wins, up to 72 changed links. No gain on 100 same-parent snapshot pairs.
+forktrain/hold	263690/282508	+6.25 pct more successful first tries	Bypass known failures +2.75 pct. Full comparison 115124 vs 108349 successes on untouched second set. Same parent state and remaining allowance.
+lktutor_a	25	+0.403 SE .126 simple reranking	16/8/1 and 19/5/1 vs D. Alternate first if cached primary. +.285 excluding two largest gains. Full model with threshold +.185 SE .116
+lktselect_b+c	50	20 +.021 SE .099, 21 -.040, 22 -.009	Tutor gain failed to repeat. 20 -.009 vs Spoonbill and -.015 vs 403035776. Selected 20 as direct official test.
+lkonce_a	25	65 +.258 SE .125, 16 +.260, 129 +.287	Charge actual marginal repair after rebate, penalize cost or span. 65 +.169 after two best dropped. Use separate trials with stale rebates disabled after end of relief.
+403045390	25	913.360	PathLK20 11/12/2 vs Dunlin repeat -.3826 raw, -.1973 excluding worst. 9/14/2 vs Spoonbill repeat, -.4702. Skip 21/22.
+lkcause_a+b	50×26	chain -2.174 SE .237, relief -.525 SE .134	Removing chain lost 46, won 3. Removing relief lost 35, won 14. Disabling price reset +.197 SE .094, history +.149 SE .108, filter +.123 SE .122.
+lkbeyond_a	25	4 +.277 SE .157, 1024 +.142	Reopen successful chain with spent coin. 16/6 and 16/8 vs two D controls in 4, +.201 vs spoonbill. PathLK23 +.098 vs D, +.022 vs S. PathLK24/25 ~0.
+posterior	14441	82.10 pct top-5 alone, 82.74 with fitted	Position-dependent two-way messages with capacity normalization. Prior 81.57 on same routes. Check actual route score.
+lkcharge_b+c+beyond	75	23 +.046 SE .076 vs D, +.033 vs Spoonbill	+0.081 SE .063 vs mixed. 24 +.039. 25 -.077.
+capacity23	3 CF, 21 local	Equivalent local TL 2.876/3.600/3.748	Combined three variants median 3.018 unrestricted, 3.600 mixed, 3.767 dense. Use same per-input time on all arms. PathLK23 6-16 pct more steps than 07, lower score on all three.
+403047459	25	913.717	PathLK23 12/11/2 vs Dunlin repeat -.0271 raw, 10/12/3 vs Spoonbill repeat -.1148 raw.
+lkdoubleproof	333484	132 valid, no mismatches	Double bridge in new root and internal positions. Verified rollbacks and full rebuilds.
+lkdouble_a	25	2 +.268 SE .126, 12 +.192 SE .093, 15 +.150	Instrumented control +.163. Plan 2 credits all four changes. 12 opens internally, 15 both root and internal.
+lknext_11+lkdouble_a	50	26 -.017 SE .074, 27 -.007, 28 -.107	26 and 27 +.092 and +.102 vs Spoonbill. Combined +.033 and +.043.
+lksplitproof	3439901	143 valid, no mismatches	Two adjacent blocks inserted independently on either side, ordered bill with reversal correction. No intermediate state charged.
+403048419	25	913.935	PathLK26 best of directed-kopt. 17/6/2 vs D repeat, 15/9/1 vs S repeat, +.137 and +.052 removing single best. -.030 vs D original.
+403049272	25	913.690	PathLK27 12/11/2 vs Dunlin repeat -.0536 raw. 8/15/2 vs PathLK26 -.2436.
+lkports_a	825	weak	On 25 inputs +.107 vs Dunlin max but off +.081. Softening provisional loss thresholds unconvincing. PathLK26 +.158 with +.059 after best two removed.
+transfer_27	14	Pearson r=.33 for pooled margin, .55 for win balance, .37 for trimmed	Unbalanced panels include weak models, timing variation and repeat effects. Use these as diagnostics only.
+lksplit_a	750	Early until .71 +.087 SE .119 vs D	+0.127 vs mixed, +.005 without two best. 5-opt all-run mostly worse. PathLK26 +.147 vs mixed. Calibration D-v38 +.96 vs .98 official, D-D~ tie 8 pct both.
+lkcross_13+14	650	PathLK31 +.177 SE .078 vs Dunlin	+.138 SE .076 vs four controls, +.110 excluding best group. PathLK26 +.094 vs D. 29 and 30 no advantage.
+403050793	25	913.670	PathLK31 12/11/2 vs Dunlin repeat -.0752 raw. 11/11/3 vs Spoonbill repeat -.1628. 9/13/3 vs PathLK26 -.2651.
+clock_audit	47	28/325 lkcross_14 and 19/775 lkmarch_a	APFS mtime minus birthtime minus measured elapsed >.12s. Sleep detected up to 987s. Reran these exact inputs, modes and binaries without inspecting score. Keep both raw and corrected tables. Future balanced_clock detects interruptions.
+lkcross_13+14_clock	650	revised PathLK31 +.119 SE .069 vs D	+.100 SE .076 vs mixed. PathLK26 +.059 SE .099, 29 +.100 SE .096, 30 -.002 SE .099 vs D.
+lkmarch_a_clock	775	4 +.261 SE .118 and 32 +.187 SE .094 vs D	Applied the recovery step to an accepted rotation, no additional slack. Until .66 or only downhill. +.134 and +.060 over disabled. D-v38 larger than on CF. Need confirmation.
+lkpair_17	350	PathLK34 +.276 SE .106 vs D, +.198 vs S	Five-cut split, early immediate only, plus PathLK26. +.251 SE .103 vs mixed, +.161 removing best two. 35 +.188 vs D. 26 +.153. No interrupted runs.
+agreement_5	124	mean within-case r=.357, +.286 vs average for highest-agreement quartile	Leave-one-out edge frequency across fresh independent runs. Merely using archive frequency from early witness at .50 yields +.059 and r=.215 on 49 other comparisons.
+lkcarrierproof	1041589	168 routes valid, no mismatches	Sequentially replace one carried block of jobs by another of a different length. Exact invoice of a partial path, check gain, risk, DAG and window feasibility on closure. Longest accepted chain size 16.
+403062389	25	913.756	PathLK35 preserves fan near-misses then deepens success. 12/10/3 vs D repeat +.0132, 12/10/3 vs S repeat -.0744, 12/12/1 vs PathLK26 -.1767.
+lkcarrier_a	800	periodic speed drop, use as low-budget exploration only	160 14/10 vs D, 15/8 vs D~, +.195 SE .237, about 1,879 accepted variable size exchanges. PathLK36 +.268 SE .305. D-v38 +2.06 vs .98 on CF. Do not include in final calibrated estimates.
+lkrematchproof	182 valid	339 matching reconstruction checks	DAG-independent, fixed-neighbor string assignment, antisymmetric invoice projection. Single swaps exact. Max accepted matching moved 71 strings. Full route rebuilt for each candidate before acceptance.
+403063348	25	913.998	PathLK34. Beats D original +.033 displayed 13/9/3, D repeat +.257 raw 16/8/1, S repeat +.1694 raw 14/10/1. +.1202 vs D/S mean, +.0647 excluding best, 13/11/1.
+lkcarrier_a+lkmix_a	1975	diagnostic only	Machine throughput shifted. Fixed-work probe median ~1.4ms while fast vs 5.5ms slow. Slow lkmix median ~3.4M steps, fast ~12M. Exclude both panels from aggregate correlation estimates. Future trials measure before/after, rescale wall limit and retry crossings. Judge source unchanged.
+lkmix_a	32 factors on 25 cases	no consistent gain from one feature	Balance per-case differences within speed regimes. Strongest interaction between keeping prices and debiting provisional failure once +.143 SE .049, both vs neither near zero. No release.
+lkduplexproof	1055797	182 valid	Exact bidirectional simultaneous pickup and delivery of two disjoint strings. Reconstruct whole order to compare score, window debt, total cost, risk, gain and DAG legality. Plan 2 averages 30 splits and 70 gatherings accepted in .68s.
+403064400	25	913.979	PathLK36. Reopen a weak edge from a naturally accepted downhill rotation with zero further allowance. +.2361 raw vs D repeat 14/9/2 and +.1484 vs S repeat 11/12/2. -.021 vs 34 10/12/3.
+403065498	25	913.792	PathLK42. -.0913 raw vs 4 controls, 11/13/1. -.2115 vs 34, -.1905 vs 36. lkbelief_a local -.086 against two D, S and modified S.
+lkbelief_a	1125	ranking top 44 +.116 SE .132 vs mixed	41 +.106 SE .101, 34 +.073, 36 +.007, 40 +.008, 39 +.011, 43 -.079, 37 -.064. D-v38 1.01 vs .98 official. Belief max +.063 and assignment max +.085 both vs D. No decisive gain.
+invoice_check	137 valid	5520 brute-force equalities,1838903 feasible joints,10337 realized arcs checked	Tighter charge accounts for both jobs requiring the same surrounding heads. Prediction top five 66.30 to 71.83 percent on 14441 missing arcs. Atop the contextual predictor 81.57 to 81.74.
+lkreplicaproof	255 valid	22020 full state checks	Two annealing states swap temperatures or states with live repricing, including after direction changes.
+lkmatched_21	925	valid	21 versions with known scores. Raw totals predict 54 percent of pair outcomes, 60 percent for standardized scores, 62 percent for cost. Upper 75 percent, 57,60,57. No timing retries.
+lkmatched_21_pred44	25	+.227 SE .119 vs D S grouped-S Kagu, two runs each	Ten-digit point scores. +.172 without best. 19 of 25 above the mean of eight reference runs. First by scaled metric. Before official verdict.
+oracle322	322	914.933 rounded	Best per case across all recorded versions. Even with free access to all outputs, still below 915. Need structural change.
+403066740	25	913.802	PathLK44. -.0785 raw vs four D/S runs, 11/12/2. Largest loss -.0932. -.1986 vs 34, -.1777 vs 36. Local advantage did not carry over.
+lkmatched_21+22	1850 valid	22 known solvers, r=.44, 68% pairwise for scaled. 16 high scorers r=.11 and 57%. Mean .36/64%, cost .30/62%.	Split set rank instability. Results on held-after-comparison runs recorded separately. Both 925-run sets fast and no retries.
+403068886	25	913.710	PathLK37. -.1706 vs four D/S controls 11/13/1. +.204 in two matched sets vs 8 local runs but only +.068 SE .062 in 75 cases vs four controls. Despite 13/11/1 vs P36, -.2698, -.0549 excluding biggest loss.
+lkconveyorproof	255 valid	3440400 reconstructions	Asymmetric closures allow vacating one string and filling the vacancy with a second from a distinct gap. PathLK45, 46 and 47 passed token verification and 64 smokes each.
+relinkparents	50 pairs	0 gain over better parent	35,152,626 alternatives with monotone common paths, checked 73790 permutations. Maximum 208 extra joins. Running this at the end seems unlikely to help.
+lkrelinkproof	256 valid	44500 reconstructions	Trial relinking in the middle of annealing. Repaid opportunity, constraints and exact costs after each jump.
+lkquenchproof	195 valid	2247 checks	Temporary cold descents with copies of the running state. Handover with fresh scores and fixed budget.
+cyclefix_math	5000 randomized exact	Ring exchange matches total cost for 3 or 4 nonadjacent blocks	Hold all outside slots fixed. Correct the prefix sums for pair payments where both agents moved.
+lkgather_clock	6 repeats	approximately 981s wall time and 3.6 seconds active	First full evaluation after clock-aware scheduling encountered system suspension. All six affected output files preserved separately and rerun before recording any score.
+lkgather_a	875 valid	46 +.306 SE .123 and 47 +.242 SE .099 over mixed controls. 45 -.039.	Official D-v38 +.98, this +1.18. D controls weak here, off variant +.416 vs D, plan 6 +.561 vs D. Require another set before inferring benefits.
+lkcycleproof	238 valid	2321813 reconstructed routes	Evaluate a 3- or 4-way rotation on disjoint blocks of equal size with exact payment adjustment and full feasibility checks.
+lkshardsproof	238 valid	1821 full checks	Subset DP on variable size fragments. Restore exact gain, cost and risk for the chosen order.
+lkbasinproof	240 valid	226143 recomputations	An outer acceptance test can reject a complete fragment of annealing while retaining any better valid route found along it.
+lkconveyor_a	900 valid	47 +.061 SE .107 vs mixed. 46 -.064 and 45 -.163	New 25 inputs. D-v38+.92, P36+.087. No gain generalizing reciprocal exchange. Mode 36866 +.188 SE .153 vs D.
+lkgather_a+lkconveyor_a	50 families	47 +.152 SE .073, 46 +.121 SE .089, 36 +.176 SE .094 vs mixed.	47 +.126 excluding best and positive in both sets. First choice for next judge. 46 -.024 to +.267 90 percent CI. All estimates exploratory.
+403072079	25	913.777	PathLK40. 12/11/2 and -.1047 unrounded vs four Dunlin and Spoonbill controls. Of these 6/15/4 vs original Spoonbill. -.2249 vs P34 and -.2039 vs P36.
+lkrelink_a	825 valid	best mode 8 +.126 SE .099 vs D, +.171 vs off	P47 +.194 SE .099 vs mixed. Mode 8 spent 21ms in 40 relinks on average, ~32 improved the priced state and 2.56 improved a legal record. Most relinking policies negative.
+lkgather_a+lkconveyor_a+lkrelink_a	75 families	P47 +.166 SE .059 vs mixed (+.148 dropping best), 90% interval +.069 to +.261	P36 +.116, P46 +.089, P45 +.006 and P34 +.050. P47 third group revealed after judge submission.
+lkcontractproof	320 valid	1286116 whole state checks	Keep internal edges of all chosen path fragments fixed through compressed rotations, including in chain repair and in undo. No mismatches on original gain, risk, total payments, DAG or window charges.
+capacity40_cf	3 generated profiles	7.40 / 8.08 / 9.48M annealing steps	Local equivalent seven-worker TL 2.752, 3.185 and 3.697 s. Calibration used a fresh custom invocation tab after older tab kept showing Running.
+capacity44_cf	3 generated profiles	6.90 / 8.56 / 9.27M annealing steps	Local equivalent seven-worker TL 2.583, 3.212 and 3.654 s. Repeat at six-worker concurrency before changing benchmark budgets.
+lkbasin_a	1125 valid	Multilevel acceptance failed. Best mode +.001 vs D with +.026 for the disabled implementation.	Even the best shifted the baseline throughput from 9.35 to 7.51 million steps while keeping 51% of eligible segments. Do not pursue deeper rejection layers.
+lkgather_a+lkconveyor_a+lkrelink_a+lkbasin_a	100 families	P36 +.156 SE .062, P47 +.135 SE .056, P46 +.098 SE .066 and P45 +.057 SE .074 vs mixed	Ordinary 90% intervals for P36 and P47 exclude zero in these generated cases. Still no reliable prediction of official order. P46 100-case set complete before prospective judge result.
+403074633	25	914.086	PathLK47 +.2051 unrounded vs four Dunlin and Spoonbill controls, 15/8/2, +.1031 excluding largest gain. +.1209 vs Dunlin, +.1031 vs Spoonbill, -.0145 vs Kagu and +.2723 vs Kagu average. +.0849 and +.1059 vs PathLK34 and 36.
+first_bundle	192 smokes	PathLK48/49/50 comprise 63832,64720,63855 bytes in CRLF form	Token checked after minification. Reopen a downhill rotation with no extra budget along with noisy relinking toward/from BEST, 47 or 34 respectively.
+lkstripproof	360 valid	3280 full objective checks	Heat bath on the DAG of bounded displacements. Separate Python enumeration of 37667 paths across 648 randomized instances agreed in counts, maxima and partition sums.
+calibration6	36 runs	Fitted 2.905,3.398,3.740 s per input at six workers for unconstrained, medium and dense	Matched steps across P26/40/44. Six-worker schedule adopted in contract, likelihood, gate, heatstrip, tradeoff.
+calendardata	250 train / 100 holdout	6675 + 3175 developed schedules	Negative subsampling with inverse sampling weights during training. Full evaluation 8272035 possible edges, 1211703 observed over 3175 routes. Model has no recorded instance data.
+calendartrain	3644061 samples	First undamped update failed. Do not use calendar_coef.txt	Default coefficients were not fitted. Use refitcalendar with backtracking.
+dampedcalendar	38170 held out next-agent predictions weighted by frequency	Top 1/5/10 42.42/82.90/93.64 vs 32.89/73.99/88.76 dual plus slot adjustment	Doubly scaled edge masses without fit reached 38.84/79.66/91.93. Regularized damped fit NLL per outgoing edge 2.808 vs 3.005. Same predictions repeated for the different reference paths on an input. Evaluate actual solver before making an inference about judge score.
+lkteacher_21	25 generated inputs / 1075 calls	Laboratory upper control on 8 independent complete runs +0.298, 24 +0.303, best 8 of pool +0.386 vs disabled on same inputs	One route -0.065. Reverse direction -3.802. All use extra work. Never ship the offline variant.
+lkgateproof	435630 checks	Feasible two-sided splits and pricing verified in test driver
+lkscoutproof	630 pilots	Full score, validity, orientation and budget recomputed
+403076591	25	913.753	PathLK46, 9/15/1 and -.1271 vs four D and S controls. -.116 vs six groups where the 100-case local contrast was +.095. Rejected.
+selection	125 exploratory	Use P36 for sparse (arcs<N) or N>415 and P47 otherwise	+.222 vs three equally weighted controls, +.068 vs P36 and +.082 vs P47. Evaluate out of sample on panels from lklikely_a onwards. Exclude lkcontract_a as interim results were already observed.
+lkcontract_a	975 valid	16960 +.172 vs disabled on 25 cases, 438ms and ~19k accepted group changes. +.127 vs D, -.012 vs stronger D seed and +.024 after dropping two best	Top-ranked mode 32 +.146 vs D after 108 ms, retest independently. Retain version 51 if it works under the PathLK36 search.
+second_bundle	Rebuilding	Repaired single keyword static_assert in stage pathlk52. The source packer now preserves this keyword across future builds. Compilation stopped before publication.
+403078452	25	913.979	PathLK49, 14/9/2 and +.1002 vs D/S four controls, -.0018 vs Spoonbill, +.0160 vs Dunlin, +.0010 vs P36 by protocol. +.111 versus balanced six, forecast +.171 SE .106.
+403082917	25	913.805	PathLK48, 13/11/1 and -.0742 vs four D/S controls. +.1076 without largest loss. -.063 in prospective comparison. Relinking underperformed.
+pathlk50	duplicate	Identical to P42 d1adc52c... #403065498, 913.792	Submission page detected exact duplicate and accepted no new entry. Added preflight to check known submissions before every local forecast.
+lklikely_a	1000 valid	Measured versus the disabled build 65 +.143, 4 +.137, 2049 +.107, 1 +.065, 17 -.037	In reward shaping replace p by sqrt(p), in mode 4 alter which link to reopen. No result large enough to rely on from this screen. 12 interrupted timing samples were discarded and rerun.
+lklikely_a_switch	25 new families	Fixed switch +.144 vs three equal controls, +.079 vs P36 but -.248 vs P47	Large/sparse effect reversed. Require additional evidence before selecting between searches this way.
+bundle_recheck	192/192 smokes	P51-53 63835,63819,63535 CRLF bytes	All token checks matched. Rebuilt 52 after keyword fix. No retry of duplicate P50 source.
+third_bundle	192/192 smokes	P54-56 63810,64760,63812 CRLF bytes	P54 adds static prior to P26, P55 combines P36 and P47 based on input size and graph density, P56 adds static prior to P36.
+403083760	25	913.838	P45 independent blocks +.074 on 125 synthetic profiles, -.032 vs the same six official baselines, 13/10/2 and -.043 vs D and S four.
+403084374	25	913.756	P54 static predictor. -.112 vs six equally weighted CF runs despite +.219 pilot forecast. Subsequent same-policy release +.004 on lkdeployed_a vs four arms.
+lkdeployed_a	450 valid	55 +.265 on 25 new vs 3 control families, +.233 excluding best. Switch policy +.185 pooled over two new sets, -.055 vs P47, +.036 vs P36	Use held-out results only, recommend testing P55. P51/52/53/54/56 weaker than P36's +.175 vs mixed.
+403085008	25	913.730	P53 seven previews lost -.140 vs six CF runs. +.246 in early 14 cases, +.119 vs four control arms after 25. Reject 7 previews.
+lookahead	111100 checked	Variable branching, full undo and replay including multiple internal payable prefixes. No reconstruction mismatch. Up to 14 moves including the initiating proposal.
+validate_marginals	25560 assignment sensitivities	All matched brute force. 392620 cost checks including 50628 legal orders: contracting two consecutive jobs gives a lower bound on the excess over independently minimizing all incident pairs.
+marginaldata	250/100 train/held out	Best direct log-probability assignment exchange penalty raises top1 from 42.42 to 42.79, top5 from 82.90 to 83.12. Augmented fit 42.63/83.28, NLL 2.766 vs 2.808. Weaker when based on raw gain instead.
+torque	369260 verified	Identity for a quadratic distance to a projected position reduces move changes to linear prefix sums. Checked swap, rotation and four-cut block swap.
+packed_release	192 smokes	P57,58,59 fit in 65164,65146,65164 bytes CRLF, peak 53.86 MiB.	Same Windows CPU time calculation and fallback as earlier builds, shortened includes and declarations, retained all budget fallbacks. Static p controls P47's relief or choice of weak arc.
+verify_active	16218 verified	Incremental forward and reverse stopping limits in block sweeps. Every competitive rotation passed the direct precedence check and every accepted result passed the full recomputation.
+standings	2026-12-21T15:43Z	915.362 leading, account rank 142 at 914.101	Updated from 915.327. Target remains 915.
+403085743	25	913.926	P55 mix of 36 and 47 won 15/9/1 vs four official controls, +.0458, -.0166 excluding the best. -0.160 vs P47. First 7 forecasts correctly ordered 10/21 pairs by points or 16/21 by vote.
+lkdeployed_b	475 valid	P55 +.302 SE .094 vs 3 controls across both release panels, +.054 SE .104 vs gate twin. Independent 75 profiles switch pooled +.040 SE .048 vs 36 and +.056 SE .080 vs 47. P58 +.112 on 25 vs P59 +.084 P57 -.013.
+403086464	25	913.974	P51 14/9/2 +.0954 vs four official controls (+.0386 excluding best), +.106 vs 6 vs forecast +.060. 8 prospective, by points 11/28 and by vote 19/28.
+403087211	25	913.904	P58 11/12/2 +.0260 vs four official controls, -.0489 excluding best. -.182 vs P47. Retire the static weak-link predictor as a sole change.
+pathlk32_clock_check	100 profiles	+.064 SE .058, +.013 excluding top four	Original 125-profile +.115 used lkmix_a, an old screen affected by CPU throttling. Sensitivity check frozen before verdict. Preserve both and exclude lkmix_a and lkcarrier_a automatically from future forecasts.
+lkscout_a	1200 valid	Leading seven-preview mode 17 +.046 SE .173 vs Dunlin, +.049 vs disabled, -.116 without two best. Retire preview basins, 25 tested variants with no consistent advantage.
+fifth_bundle	192/192 valid	Price of lookahead and active sweeps under size cap. P60/61/62 CRLF bytes 63604/63831/63997, peak MiB 39.66/40.55/53.89. Restored token streams matched.
+403087982	25	913.638	P32 lost vs four official controls by .244, 7/16/2. Even excluding its largest loss, -.160. Retire that branch.
+lkdeployed_c	300 valid	P61 +.096 SE .109, P60 -.181 SE .103, P62 -.479 SE .212 vs four controls, P47 +.139. Stop primary work on position pull and full branching.
+validate_fill	16338634 confirmed	Every string suggested for repair was tested against an independently rebuilt route, including all edge, risk and cost changes.
+validate_circuit	26018 confirmed	Candidate-driven subsearch and complete rollback kept all costs, risk, gain, positions, precedence and window sums correct.
+403088771	25	914.049	P61 summed +.1681 vs 4 official controls, 13/11/1. +.125 ignoring best and +.034 vs Dunlin ignoring best. +.179 vs six equal-weight official runs compared to +.181 first 16 local. At 11 prospective, points rank 27/55, vote 28/55.
+response	27 versions	At least 50 independent local profiles per version, controlled time. Rank accuracy descriptive 68pct by vote vs 65pct mean, 60pct vs 51pct for newer builds. Fitting avoided. Contrast with prospective results.
+lkcross_a	675 valid	16384 active +.212 SE .080 (.35 vote), strip128 +.295 SE .123 (.24), gate32776 +.116 SE .122 (.32) vs equally-weighted local D/S/grouped. Favors high-frequency sweeps with no extension, uniform regions to resample or directed order split around proposed joins.
+sixth_check	192 smokes	P63/64/65 64942/63640/63729 CRLF bytes. 61.52 MiB peak. Corrected accumulate token reservation in source packer and recovered name in P63 before compilation and equivalence checks.
+seventh_recheck	192 smokes	P66/P67/P68 63831/63929/63876 CRLF bytes. Max peak memory 40.95 MiB. P66 active sweep, P67 reorder around requested link, P68 resample uniformly located strings by conditional DP.
+timing_effect	judge through P61	After solver and judge case fixed effects, +.00429 +/- .01015 points per case per reported second over 750 PathLK tests, +.00461 +/- .00454 over 5850 tests on recent solvers. Does not explain the remaining gap.
+403090082	25	PathLK66 913.894. +.0135 vs D/S repeats 13/11/1. Pilot +.212 SE .080 vs 3 families, official same families +.024.
+403091349	25	PathLK68 914.026. +.1454 vs D/S repeats 17/6/2. Without best +.099. Pilot +.295 SE .123 vs 3 families translates to +.156. Prospective selection over 13 versions is 43/78 by local score.
+lkdeployed_d	450 valid	Paired actual releases P66 +.130 SE .147, P65 +.034 SE .133, P68 +.031 SE .151, P67 -.036 SE .113. P63 -.224 SE .083.
+tracecut	2 reproduced errors	Contracting non-overlapping strings occasionally demands a dependency cut of one million. Added transitive forced side propagation across groups and explicit capacity guard before accepting a cut.
+revalidate_closure	119709 checked	34559 exhaustive subset comparisons. No mismatch. Do not publish old lkclosure.
+mosaic_retest	800 cases	129747 permutations, 583 improvements checked. Plus 1119 C++ reconstructions across 18 problems.
+phase66	3 synthetic runs on judge, 24 local	Whole run ratios .953 .842 .864 vs 6-worker local at calibrated family time. At 60pct progress ratios .91 .97 .97. Initial values identical. A repeated CF invocation returned a cached output and was excluded.
+paired_time	CF GNU G++23	One loop .22208 seconds vs paired .45292s and 671ms charged total. No simultaneous speedup observed.
+attainable	339 protocols	The best route separately on every judge case totals 914.94224. This is a retrospective upper envelope, never a submission. Picking the better of two full recent P26+ energies would average 914.139, eight 914.507. Test time-sharing empirically.
+eighth_bundle	192 smokes	P69 65060, P70 64368, P71 63797 CRLF bytes. Restored tokens matched. Peak memory at most 40.69 MiB.
+lkdeployed_e	500 valid	P70 +.0925 vs P47 12/11/2, +.0963 vs P65 14/9/2, excluding best +.0341 and +.0176. P71 trails both by .31. P65 vs P47 across two panels +.0144 SE .106.
+403093043	25	PathLK65 new lead 914.157 rank 136. +.0711 vs P47 10/12/3 ex-best +.0268. +.0565 vs Kagu 13/9/3 ex-best +.0082. P65 +.2761 vs four D+S repeats 17/6/2, +.287 with two grouped repeats. Uncertain advantage, retain both as controls.
+lkforkwalkproof	380 valid	Tested shared-prefix continuation forks with global-best preservation, schedule reversal and independent repricing of the whole window, cost and gain state at every restart.
+regime_profile	450 distinct local cases	Correlation of run-to-run SD with N +.38, arc density -.38, window span +.29. Difference vs v38 original is biggest on sparse graphs, +.090 per case in the sparsest quarter vs +.012 in the densest quarter.
+403093696	25	PathLK70 913.954, raw -.1339 vs P47 and -.2049 vs P65, 10/12/3. Lower, skip confirmation.
+lkforkwalk_a	1025 valid	Mode 1024 +.1763 SE .135 vs P47, +.1951 SE .166 vs P65. Without best +.1036/+ .0729. Later branch gave highest snapshot on 64% of cases. Pilot parent P36. Integrate with P65 next.
+prefixexhaust	1170 pairs	244639 recursively enumerated interleavings and 40742 sparse labels checked. 699 strict wins on tiny synthetic pairs.
+validate_pair	285 valid	5181 C++ DP applications checked against full DAG/price/parent order. Sparse DP needs exactly N + twice the number of inversions for two parents.
+ninth_bundle	192 smokes	P72 64477 P73 63877 P74 63882 bytes with CRLF. Peak 41.67 MiB. All three build on the P65 circuit visits.
+decompose	475 local cases	Of within-case variance among recent solver runs, 49% covaries with log quality, 10% with negative normalized bill and 41% with negative risk. Association only. In the densest group the winning run has higher risk-adjusted quality with about the same bill.
+403094397	25	Only default seed changed to 8675309, confirmed by comparing posted source text. P65 repeat 913.694, mean displayed 913.9255, 5/18/2 against primary. Average trails P47 by .16035, versus Dunlin repeats +.0711 and Spoonbill repeats +.0184. Repeat only on new records.
+lkdeployed_f	450 valid	P72/73/74 respectively -.152/-.272/-.309 vs P47 and +.176/+.056/+.019 vs P65. Wide scatter across local inputs. Avoid treating P65 as superior to P47 based solely on the record.
+pairreplay	8300 finished pairs	352 strict wins worth +.004817 per 25 cases, average 55 microseconds. At halfway +.0596 and near 60 percent +.0570 per 25, stronger than the final stage. Focus on improving partial tours during the critical stage.
+tenth_bundle	192 smoke valid	P75 63586 P76 64622 P77 64753 CRLF bytes including line endings. P75 P36 plus split schedule. P76 same branching policy on PathLK47, P77 merge current and best route on PathLK47.
+403095303	25	PathLK75 913.752. Two continuation branches in P36. -0.3335 vs P47, -0.4045 vs P65. Pilot +.132 vs controls, independent deployment panel -.172 vs P47. No second seed.
+lkdeployed_g	550 valid	P72 across f and g -.0059 vs P47 and +.2557 vs P65. P76 -.0275 and +.1676. P77 down .77 against P47. Same seed same binary same limit controls: different routes on 23/25 for P47, 23/25 for P65, 24/25 Dunlin, 25/25 v38.
+403095957	25	Suffix donor supplied separately on CF, recovered source matches both fingerprints. 914.015. Relative to P47 -0.0695, P65 -0.1405, Dunlin +0.0515 raw. P65 with alternate legal suffix and extra pricing retries.
+403097151	25	P72 combined P47 and P65 913.863. 6/16/3 vs both, -0.2224 and -0.2935 respectively. Local 50 input mean vs mixed +0.198 SE .099, corresponding actual -0.006. Of 136 prospective pairwise rankings 76 correct to date. Time variance and winner selection make close forecasts unreliable.
+lkraceproof	304 valid	22042 state checks of recent exchange graph build and search. Verify every cumulative token and window charge, reverse indices, DAG, gain and risk.
+lkrace_a	1025 valid	Mode 2 +.314 over P47 (+.247 without best), +.187 over P65 (+.108 excluding best). About 156 useful local launches in 163 ms. Mode 1026 +.196 vs P47 +.069 vs 65. Mode 4096 fell from +.25 to +.045 vs P47 over the last four completed cases. Wait for release retest.
+fixedwork	100 runs	P65 with one seed, new live clocks: 23/25 routes differ, 11 gains and 12 losses, mean absolute 0.0305984 per case, net +0.000274. Replay exact 897019 elapsed time samples, same 25/25 route hashes, attempted and accepted moves. Same trace but changing the seed differs 24/25, mean absolute .02760, trace exhausted 5 times. See repeatability.html.
+eleventh_bundle	192 smoke valid	P78 (1026) 63820, P79 (2) 63817, P80 (2 and Shuttle) 65241. Token identity checked, all under size limit. Initial deployment panel missing donor95957.cpp in lab source directory before running any jobs. Added source and queued retry under deployment11.
+403097677	25	P64 914.067. -0.0174 vs P47, -0.0885 vs P65, +0.199 vs mixed CF controls. Frozen 100-input +0.150 SE 0.054 vs local mixed. Best P64 vs D gain large enough that removing it flips the difference (-.019). No repeat.
+structure_profile	550 inputs	120 large inputs with arc density <2 and relative span >.40. Top two schedules differ on 208 connections on average. Compared to all peers, top schedule has about 221 changed links, 88% in alternating cycles of size 20+, largest cycle 133. Mean absolute position difference 20.
+403098246	25	P79 913.953. -0.1338 vs 47, -0.2048 vs 65. Two new best single-case scores +0.0038 across 347 submissions. Local peak +0.41 vs matched controls and +0.082 on CF. Pilot winner bias remains large.
+403098868	25	P76 913.654. -0.435 vs 47 and -0.506 vs 65. CF clocks 3093 and 3328 ms on cases 21 and 25, worst losses elsewhere. Both one-time forks 75 and 76 fail. No second submission.
+lksurvival_a	1150 valid	Small population resampling not clearly better. Off beats P47 by .139, P65 by .184, population128 by +.172 and +.217. Mode16 +.087 and +.132. P78 separate release +.2368 against P47 (+.0829 excluding strongest), +.2819 against P65 (+.1437 excluding strongest), consistent direction versus pilot. 10032 checks of resampling and orientation across 380 validation runs.
+twelfth_bundle	192 smoke valid	81 early resampling P36, 82 extended resampling P47, 83 P64's corridor filler plus P47. CRLF 63794, 65227, 64742. All under 43 MiB.
+ribbonreplay	450 exhaustive, 10550 matched	1-hole prefix interpolation in both parent directions, last-node labels. Exhaustive orders matched on all small cases. 354/8300 winning pairs at terminal +0.004861 per 25. Epoch20 49/250 yielding +.0572 before timing deduction. Discard final-stage DP.
+standings	17:34 UTC	Siberian 915.362. Account rank 137 at 914.157. Historical score gaps on matched tests Dunlin-Sparrow .8721 22/1/2 and +.513 dropping top 3. P65-P47 +.0711 10/12/3 and -.045 without top 3.
+403099550	25	P78 CF 914.011. Loss at 10 alone worth -.14568 against P65. No repeat.
+lkdeployed_h	550 valid	80 +.0059 vs P47, -.0258 vs P65. 83 -.0610 vs 47, -.0927 vs 65. 81-82 behind both by more than .23 so held back. Donor95957 -.1702 vs 47, -.2019 vs 65.
+403100251	25	Independent account entry 913.976, matched 65192 chars and both fingerprints. P65 + Shuttle. 11/11/3 -.1089 vs P47 and 8/12/5 -.1799 vs P65. 11/9/5 +.0121 vs Dunlin, 10/10/5 -.0057 vs Spoonbill.
+early13	First 14 of 25 inputs	P84 P85 P86 fixed before independent tests. Retain the successful-chain reopen, test shallow continuation with cheaper greedy local sweeps plus either 1-string displacement, corridor fill or two-string displacement alongside Shuttle. Reduce target changes early, maintain more at the end. Higher initial token penalty, reduced relief.
+403100959	25	P80 914.064, +.0995 vs D, +.0816 vs S, -.0215 vs P47 and -.0925 vs P65. 13/10/2 vs P65 with -.09663 on case 10. No second trial. Prospective 130/231 by mean and 132/229 by vote.
+donor100251	diff	Shuttle on donor100251 subtracts all three gifts and explicitly skips a proposed closure exceeding B. P47 adds gifts. P36 reopens naturally accepted downhill rotations. P47 reopens only successful rescues. Treat as distinct.
+lkortho_a	1075 valid	32 settings randomized and reflected on each of 25 inputs. Only slower cooling +.1344 SE .0389 survives adjustment for trying 16 factors (p=.0237). Higher rescue rate +.0666, changed-endpoint sweep +.0532, deeper chain -.0736, adaptive credit -.0720. Replicate on independent inputs.
+firstdesign	192 smokes	P84 P85 P86 63957 / 63757 / 65049 CRLF bytes. Local peak memory 40.12 / 42.59 / 39.75 MiB. Full 25-case deployment comparison in lkdeployed_i.
+403101695	25	P83 913.977. -.1065 vs P47 13/10/2 and -.1775 vs P65 7/14/4. Case 10 up but case 23 down. P83 loses to both on deployment_i as well.
+lkdeployed_i	500 valid	P84 +.0168 over 47 (+.0285 over 65), P85 -.0525 and -.0408, P86 -.2166 and -.2048. On average P84 beat local mixed controls by +.1872 SE .139, +.1289 dropping its best result.
+orthobundle	192 smokes	P87 P88 P89 size 63752 / 63460 / 64256 with Windows line breaks. Peak 39.84 / 40.45 / 39.86 MiB locally. Compare P65 with longer activity, 87 with sweep, 89 with displaced block and sweep on P47's continuation.
+403102264	25	Independent account entry #403102264. Fingerprints match exact archived source. Two simultaneous one-job moves at the root only, P65. 913.902. -.1823 vs P47 -.2534 vs P65.
+twoopen_math	18580 rotations	All three positions of a third cut relative to two declared openings. 80 cases left a broken precedence order and returned to a complete topological order. Agreement with the total token cost, adjacency gain, the positions of all projected seams, and the new number of violations.

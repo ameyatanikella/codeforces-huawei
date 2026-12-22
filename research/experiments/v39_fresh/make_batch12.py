@@ -2,7 +2,7 @@
 """Batch 12: Flipped-sign test of the Unified Basin-Explorer + Trellis Recombination theory."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 OUT = "research/experiments/v39_fresh/batch12"
 os.makedirs(OUT, exist_ok=True)
 

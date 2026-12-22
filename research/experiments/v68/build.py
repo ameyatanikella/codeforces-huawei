@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v68')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 code=(d/'model.inc').read_text()+'''
 static double blendM,rankM,inM;
 static void predict(){
@@ -21,7 +21,7 @@ s=s.replace('  int k=count++;\n  while(k&&key','''  value+=rankM*logit[u][v];
   int k=count++;
   while(k&&key''')
 s=s.replace('double x=weight[u][v]-alpha*res[u];','double x=(1-inM)*norm*(weight[u][v]-alpha*res[u])+.32*inM*logit[u][v];')
-Path('research/sources/solver_v68.cpp').write_text(s)
+Path('research/sources/former_names/solver_v68.cpp').write_text(s)
 s=s[:s.index(' vector<pair<string,vector<int>>>seeds;')]+''' FILE*f=fopen(getenv("LABEL"),"r");
  vector<int>p(N);
  for(int&u:p){if(fscanf(f,"%d",&u)!=1)return 1;--u;}

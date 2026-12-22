@@ -5,7 +5,7 @@ python3 research/experiments/quarry/equivalence.py altitude updraft v39b glide >
 cat "$D/equal.log"
 python3 "$D/verify_selection.py" | tee "$D/selection.log"
 for tag in altitude updraft glide;do
- clang++ -O3 -std=c++23 -march=native versions/"$tag".cpp -o "$B/$tag" &
+ clang++ -O3 -std=c++23 -march=native versions/compact/"$tag".cpp -o "$B/$tag" &
  ids="$! ${ids-}"
 done
 for i in $ids;do wait "$i";done

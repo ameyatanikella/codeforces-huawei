@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 d=Path(__file__).parent
-original=Path('research/sources/solver_v38_original.cpp').read_text()
+original=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=original
 tag=sys.argv[1]
 s=s.replace('static void anneal(','''static double skip0=0;

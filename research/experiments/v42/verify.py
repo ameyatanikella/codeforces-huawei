@@ -37,7 +37,7 @@ for i,src in enumerate([readable,compact]):
     filename.write_text(clock(src))
     build(filename)
 solvers=[bin/'v36d',bin/'fixed0',bin/'fixed1']
-control=Path('versions/v36d.cpp').read_text()
+control=Path('versions/compact/v36d.cpp').read_text()
 (bin/'reference_fixed.cpp').write_text(clock(control))
 build(bin/'reference_fixed.cpp')
 solvers[0]=bin/'reference_fixed'
@@ -47,7 +47,7 @@ for j,prior in enumerate(sys.argv[3:]):
     build(path)
     solvers.append(path.with_suffix(''))
 p=bin/'orig_fixed.cpp'
-p.write_text(clock(Path('versions/v38_original.cpp').read_text()))
+p.write_text(clock(Path('versions/compact/v38_original.cpp').read_text()))
 build(p)
 solvers.insert(0,p.with_suffix(''))
 cases=sorted(Path('research/tests/ex').glob('*.in'))+sorted(Path('bin/v42_study/dev').glob('*_s01_*.in'))

@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/arcflow')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 a=(d/'tile.inc').read_text().replace('145,56,22,10','32,11,6,5')
 a=a.replace('int run(State&s,double stop,int pieces=4){','''int charge[65][505];
  int run(State&s,WindowPenalty&w,RNG&r,double invT,double price,double pressure,double stop,int pieces){
@@ -51,4 +51,4 @@ s=s.replace('   if(soft&&dual.mode', '''   if(soft&&frac>=nextDraw&&frac<.96&&us
    }
    if(soft&&dual.mode''')
 s=s.replace('\n closeWindows();\n offerBest(s);','\n if(getenv("TRACEG"))fprintf(stderr,"cost %.6f calls %d changes %d\\n",used,calls,hits);\n closeWindows();\n offerBest(s);')
-Path('research/sources/solver_gibbs.cpp').write_text(s)
+Path('research/sources/former_names/solver_gibbs.cpp').write_text(s)

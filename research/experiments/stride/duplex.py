@@ -1,5 +1,5 @@
-s=Path('research/sources/solver_prism.cpp').read_text()
-orbit=Path('research/sources/solver_orbit.cpp').read_text()
+s=Path('research/sources/former_names/solver_prism.cpp').read_text()
+orbit=Path('research/sources/former_names/solver_orbit.cpp').read_text()
 a=orbit.index(' // Orbit:')
 b=orbit.index('   if(soft&&dual.mode',a)
 u=s.index(' for(;;iters++){')

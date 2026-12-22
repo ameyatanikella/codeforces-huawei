@@ -1,0 +1,26 @@
+{
+ "arm": "pathlk49",
+ "created": "2026-12-21T14:34:37.073957+00:00",
+ "status_at_creation": "pending",
+ "source": "732b1afaf380ee714720c134922fed7e6ac3373517b0fc583821447098771cae",
+ "panels": {
+  "lkteacher_21": {
+   "index": "55fc4a5e738d41c3e0bbe3e43c5a58c8b338205d329edbdb7fb84ffd481fa3f3",
+   "table": "63a7df221260f12127decc8915c843dd4b771fe64b185cd221219a2fa5e108e6"
+  }
+ },
+ "estimate": {
+  "points": 0.17133601545000232,
+  "scaled": 0.23718619951912587,
+  "vote": 0.09333333333333334,
+  "dunlin": 0.145526924050003,
+  "spoonbill": 0.1499146334999999,
+  "grouped": 0.21856648880000407,
+  "families": 25,
+  "inputs": 25,
+  "se": 0.1064076408311263,
+  "drop": 0.12239971630208696,
+  "positive": 13,
+  "negative": 10
+ }
+}

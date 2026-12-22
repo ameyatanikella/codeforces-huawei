@@ -54,7 +54,7 @@ def audit(name):
   large=[d for k,d in dx.items()if '_N' in k and int(k.split('_N')[1])>=490]
   print('v35 vs',a, 'total',sum(dx.values()),'N>=490',len(large),sum(large),'WLT',*[sum((v>0)-(v<0)==s for v in dx.values())for s in (1,-1,0)])
  if name=='standard':
-  with open('../../results/v35_default_time.csv','w')as file:
+  with open('../../results/scorecards/v35_default_time.csv','w')as file:
    w=csv.writer(file);arms=['v20','v27b','v35']
    w.writerow(['local_instance']+[a+'_'+k for a in arms for k in ['points','wall_s','cpu_s','peak_mib']]+['v35_minus_v20','v35_minus_v27b','v35_cost','budget','v35_valid','v35_under_5s'])
    for k,q in sorted(group.items()):

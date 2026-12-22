@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-def get(n):return Path('research/sources/solver_'+n+'.cpp').read_text()
+def get(n):return Path('research/sources/former_names/solver_'+n+'.cpp').read_text()
 s=get('atlasx')
 def splice(src,start,end,into=None):
  global s
@@ -23,4 +23,4 @@ if name=='horizonx':
  a=s.index('  // Quote a complete')
  b=s.index('  int k=count++;',a)
  s=s[:a]+s[b:]
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

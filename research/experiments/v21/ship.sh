@@ -1,14 +1,14 @@
 #!/bin/bash
 set -eu
-cmp ../../../v20.cpp ../../../versions/v20.cpp
+cmp ../../../v20.cpp ../../../versions/compact/v20.cpp
 test -s assembly.log
 grep -q 'small DP' check.log
-cp compact.cpp ../../../versions/v21.cpp
-cp candidate.cpp ../../sources/solver_v21.cpp
-g++ -O3 -march=native -std=c++20 -Wall ../../../versions/v21.cpp -o ../../../bin/v21
+cp compact.cpp ../../../versions/compact/v21.cpp
+cp candidate.cpp ../../sources/former_names/solver_v21.cpp
+g++ -O3 -march=native -std=c++20 -Wall ../../../versions/compact/v21.cpp -o ../../../bin/v21
 cp ../../../bin/v21 /tmp/ic21/v21
-wc -lc ../../../versions/v21.cpp
-shasum -a 256 ../../../versions/v21.cpp
+wc -lc ../../../versions/compact/v21.cpp
+shasum -a 256 ../../../versions/compact/v21.cpp
 diff -u base.cpp candidate.cpp >v21.diff || true
 for x in v20 v21; do
  for n in 1 2; do

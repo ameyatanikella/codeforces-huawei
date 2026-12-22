@@ -1,6 +1,6 @@
 set -e
 python3 research/experiments/v76/build.py
-clang++ -O3 -march=native -std=c++23 research/sources/solver_v76.cpp -o bin/v76
+clang++ -O3 -march=native -std=c++23 research/sources/former_names/solver_v76.cpp -o bin/v76
 runfam(){ bash research/experiments/v52/fam.sh "$@"; }
 runfam ref76 bin/ctl56_v38_original
 runfam ctrl76 bin/ctl56_v36d

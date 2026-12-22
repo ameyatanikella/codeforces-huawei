@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_undertow.cpp').read_text()
+s=Path('research/sources/former_names/solver_undertow.cpp').read_text()
 s=s.replace('static int nextK,stepK;', '''static int nextK,stepK;
 static int repairMode;
 static RNG links(978631);''')

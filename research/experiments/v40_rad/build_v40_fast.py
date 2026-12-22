@@ -1,4 +1,4 @@
-src = open("research/sources/solver_v39b.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v39b.cpp").read().replace("\r\n", "\n")
 
 # 1. Add flat CSR precedence arrays + HAS_PREC flag right after succ/pred declarations!
 anchor_sp = "static vector<vector<int>>succ,pred;"
@@ -346,5 +346,5 @@ new_cs_d = """   auto rejH=[&](int x){return rem<=pressure*x+bound;};
    if(p==w.forbidden||rem<=pressure*p+bound)continue;"""
 src = src.replace(old_cs_d, new_cs_d, 1)
 
-open("research/sources/solver_v40_fast.cpp", "w").write(src)
-print("Built research/sources/solver_v40_fast.cpp OK!")
+open("research/sources/former_names/solver_v40_fast.cpp", "w").write(src)
+print("Built research/sources/former_names/solver_v40_fast.cpp OK!")

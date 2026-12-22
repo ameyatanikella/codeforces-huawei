@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static LinkHistory recent;', '''static LinkHistory recent;
 struct Times{
  int mode=atoi(envs("MODE","0")),rate=atoi(envs("RATE","1")),n=0;
@@ -29,4 +29,4 @@ a=s.index('     double f=s.F();\n     if(f>high)')
 b=s.index('    }\n\n    if((iters&511)',a)
 s=s[:a]+'''     clocked.record(s,price-1,pressure*win.total);
 '''+s[b:]
-Path('research/sources/solver_v89.cpp').write_text(s)
+Path('research/sources/former_names/solver_v89.cpp').write_text(s)

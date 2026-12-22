@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_spinnaker.cpp').read_text()
+s=Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 s=s.replace('   double frac=(t-start)*invDur;fraction=frac;', '''   double frac=(t-start)*invDur;fraction=frac;
    static int next=1;
    if(frac*20>=next){

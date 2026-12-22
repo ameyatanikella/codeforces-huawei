@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace(' double nextMerge=.625;', ''' const int period=atoi(envs("PERIOD","32768")),ceiling=atoi(envs("CEIL","262144"));
  const double threshold=atof(envs("DIV",".24")),drift=atof(envs("DRIFT",".6"));
  int lastSave=0,adds=0;
@@ -24,4 +24,4 @@ s=s.replace(a,b)
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE90"))fprintf(stderr,"%ld %ld %d\\n",iters,accepted,adds);
  BADN=0;
 }''')
-Path('research/sources/solver_v90.cpp').write_text(s)
+Path('research/sources/former_names/solver_v90.cpp').write_text(s)

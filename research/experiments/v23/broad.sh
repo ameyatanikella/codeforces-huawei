@@ -4,7 +4,7 @@ export BINDIR=${BINDIR:-/tmp/ic23}
 python3 build17.py
 g++ -O3 -march=native -std=c++20 -Wall lab.cpp -o "$BINDIR/lab"
 for v in v15 v16 v17 v18 v21 dg;do
- f=../../../versions/$v.cpp
+ f=../../../versions/compact/$v.cpp
  if [[ "$v" = dg ]];then f=../research_family/solver_v17_densegate_submit.cpp;fi
  g++ -O3 -march=native -std=c++20 "$f" -o "$BINDIR/$v"
 done

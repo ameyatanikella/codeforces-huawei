@@ -24,7 +24,7 @@ fixed={'v20','v27b','v36','v36b','v36c','v36d','v37','watchrotary','watchearlier
 def table(tag,title,skip):
     plan,data=read_panel(tag)
     names={a['name']:a['source_sha'] for a in plan['arms']}
-    assert names['v36d']==sha(Path('release/v36d.cpp'))==sha(Path('../../../versions/v36d.cpp'))
+    assert names['v36d']==sha(Path('release/v36d.cpp'))==sha(Path('../../../versions/compact/v36d.cpp'))
     active=sorted(set(names)-fixed-set(skip.split()))
     if tag=='work37':active.append('watchmatch37')
     samples=collections.defaultdict(dict)

@@ -17,12 +17,12 @@ assert not any(word in small.read_text() for word in ["fprintf(stderr", "ROUTE_T
 assert Path("pivotcheck.log").read_text().startswith("Compared 5980")
 assert meta["sha256"] == "34be5b0d98f0be161b0d23dfd6b985b94bd02af52e39f978e5930240fbd3a372"
 check = "--verify" in sys.argv
-immutable(ROOT / "versions/v36d.cpp", small.read_bytes(), check)
+immutable(ROOT / "versions/compact/v36d.cpp", small.read_bytes(), check)
 immutable(Path("release/v36d.cpp"), small.read_bytes(), check)
 original = readable.read_text()
 assert original.count("Routing v36c.") == 1
 source = original.replace("Routing v36c.", "Routing v36d.")
-immutable(ROOT / "research/sources/solver_v36d.cpp", source, check)
+immutable(ROOT / "research/sources/former_names/solver_v36d.cpp", source, check)
 immutable(
     Path("v36d.lock.json"),
     json.dumps(
@@ -31,7 +31,7 @@ immutable(
             study=tag,
             study_arm="j1",
             study_source=arm["source_sha"],
-            published_source=sha(ROOT / "research/sources/solver_v36d.cpp"),
+            published_source=sha(ROOT / "research/sources/former_names/solver_v36d.cpp"),
         ),
         indent=2,
         sort_keys=True,

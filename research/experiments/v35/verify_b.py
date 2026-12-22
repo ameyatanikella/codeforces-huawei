@@ -2,7 +2,7 @@
 from pathlib import Path
 import os
 base=Path(os.environ['D'])
-s=Path('../../sources/solver_v35b.cpp').read_text()
+s=Path('../../sources/former_names/solver_v35b.cpp').read_text()
 def change(a,b):
  global s
  assert s.count(a)==1,a

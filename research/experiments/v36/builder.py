@@ -1,9 +1,9 @@
 from pathlib import Path
 import os,sys,re,hashlib
 base=Path(os.environ['D'])
-src=Path('../../sources/solver_v27b.cpp').read_text()
+src=Path('../../sources/former_names/solver_v27b.cpp').read_text()
 assert hashlib.sha256(src.encode()).hexdigest()=='d3a1a7fb0d2d1ee248dc8d60d9c9c318a68ca76b0af3cf3f747b463a5e8cb948'
-assert hashlib.sha256(Path('../../../versions/v27b.cpp').read_bytes()).hexdigest()=='66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d'
+assert hashlib.sha256(Path('../../../versions/compact/v27b.cpp').read_bytes()).hexdigest()=='66c74df49b1ba1849849edf0d4072f4781de6dc8e3dec2275925a958c9940a1d'
 s=src
 def rep(a,b):
  global s

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Which local measures transfer to Codeforces?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#1c302f;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:45px 25px 70px}header,section{margin-bottom:24px}header{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}a{color:#086e64}h1,h2,p{margin:0 0 10px}h1{font:500 clamp(32px,4vw,48px)/1.09 Georgia,serif;letter-spacing:-1px}h2{font-size:20px;letter-spacing:-.35px}p{max-width:81ch;color:#45605b}.k{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#477269}.panel{background:white;border:1px solid #dce4de;padding:22px;border-radius:15px}select,button{font:inherit;color:inherit;border:1px solid #bbcec7;background:white;padding:6px 11px;border-radius:8px}button{cursor:pointer}.controls{display:flex;flex-wrap:wrap;gap:10px 22px}label{font-size:14px}select{margin-left:6px}.cards{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr));margin-top:20px;gap:10px}.cards>div{background:#f1f6f4;border-radius:10px;padding:10px 14px;font-size:13px;color:#375e56}.cards b{display:block;font-size:24px;color:#113f36}.grid{display:grid;grid-template-columns:2.1fr 1fr;gap:20px;align-items:center}svg{width:100%;height:auto}text{fill:#526b63;font-size:12px}circle{cursor:pointer;outline:none}circle:hover,circle:focus{stroke:#152723;stroke-width:3}.focus{border-left:3px solid #e88b38;padding:0 12px}.small{font-size:13px;color:#546b65}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #e0e8e4}th{color:#556860;font-weight:600}td:first-child,th:first-child{text-align:left}tr.sel{background:#fff3e4}td button{padding:0;border:none;background:transparent;text-decoration:underline;text-decoration-color:#a7bdb3;text-underline-offset:3px}b,td{font-variant-numeric:tabular-nums}strong{color:#164b42}details{max-width:95ch;margin-top:19px}summary{cursor:pointer}details p{margin:10px 0}#focus strong{display:block;font-size:26px}#dist{font-variant-numeric:tabular-nums}@media(max-width:760px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}main{padding:20px 10px}.panel{padding:14px}select{display:block;margin:4px 0 0}text{font-size:15px}}
+</style>
+<main>
+<header><span class="k">Codeforces 2291 A &nbsp; / &nbsp; Solver comparison</span><a href="scoreboard.html">Explore individual judge tests ↗</a></header>
+<section><h1>Which local measures transfer to Codeforces?</h1>
+<p>Each of 30 solver versions faced the same 50 fresh inputs. The first 22 with known judge scores form a fixed comparison group. The other eight appear separately below.</p>
+</section>
+<section class="panel">
+<div class="controls"><label>Local measure<select id="metric" onchange="draw()"><option value="scaled">Standardized score</option><option value="mean">Average margin</option><option value="vote">Win balance</option><option value="trim">Trimmed margin</option><option value="cost">Lower cost</option><option value="gain">Gain per agent</option><option value="risk">Lower risk</option></select></label><label>Comparison group<select id="group" onchange="draw()"><option value="all">All 22 judged versions</option><option value="top">Strongest 16 on Codeforces</option></select></label></div>
+<div class="cards"><div>Correctly ordered pairs<b id="pairs"></b></div><div>Pearson correlation<b id="r"></b></div><div>Omit one version<b id="omission"></b></div><div>Local set agreement<b id="split"></b></div></div>
+<div class="grid"><svg id="plot" role="group" aria-label="Scatter plot of solver results" viewBox="0 0 660 390"></svg><div class="focus" id="focus"></div></div>
+<p id="dist"></p>
+<p class="small">Each dot represents one version. Select it for more detail. The vertical axis shows the unrounded difference from the mean of two official Dunlin runs. The orange dot is the selected version.</p>
+<details><summary>How to read the comparison</summary><p>The pair statistic counts how often two versions finish in the same order locally and on Codeforces. A tie counts as one half. Pearson correlation measures linear association. The omission range shows the smallest and largest correlation after excluding any one version. Local set agreement is the correlation between the two 25-case sets.</p>
+<p>The stronger group is selected using the official outcome. This is an exploratory comparison. Repeated scores vary, the comparisons share solvers, and the sample is too small to reliably predict small gains.</p>
+<p>Each local input comes from a different generated family. All solvers get the same calibrated budget on that input. Dunlin, Kagu, Spoonbill and Grouped Spoonbill each ran twice. Their mean defines the local reference. The nominal local score differences are scaled to 25 cases. Standard errors use independent family means. Both runs of each repeated version are averaged for this analysis.</p></details>
+</section>
+<section class="panel"><h2>Versions scored after the comparison was set</h2><p class="small">A dash means the score has yet to be recorded. These outcomes never enter the chart above. Rankings change when you choose another local measure.</p><div class="scroll"><table id="later"></table></div></section>
+<section class="panel"><h2>Compare the measured versions</h2><p class="small">The margin, uncertainty and win counts refer to the local reference. Select a version to highlight its point.</p><div class="scroll"><table id="versions"></table></div></section>
+<p class="small">Two sets of 25 cases · 1,850 scored runs · No speed transitions or retries · <a href="predictions_2.csv">Local results</a> · <a href="correlation_2.csv">Correlation estimates</a></p>
+</main>
+<script>
+const rows=@@ROWS@@,corr=@@CORR@@,get=id=>document.getElementById(id)
+let focus='pathlk34'
+const how={scaled:'Subtract the average score on each input, then divide by its standard deviation plus 0.012. Average over all 50 inputs.',mean:'Average the gain over the four repeated reference versions, expressed as a 25-test score difference.',trim:'Exclude the five largest gains and five largest losses relative to the input average. Scale the remaining mean to 25 tests.',vote:'Count wins minus losses against the whole set of local methods and divide by 30 on each input. Average the 50 balances.',cost:'Negate the fraction of the budget used, averaged over 50 cases. Values farther right mean lower cost.',risk:'Negate the average total risk. Values farther right mean lower risk.',gain:'Divide the sum of edge gains by the number of agents, then average over inputs.'}
+const val=(x,d=3)=>x==null?'—':(x>0?'+':'')+x.toFixed(d)
+function pick(id){focus=id;draw()}
+function draw(){
+ const m=get('metric').value,g=get('group').value,c=corr[m],sub=k=>c[g+'_'+k]
+ const a=rows.filter(x=>x.frozen).sort((u,v)=>v.actual-u.actual).slice(0,g==='all'?22:16)
+ let s=a.find(x=>x.id===focus)||a[0];focus=s.id
+ get('pairs').textContent=(100*sub('pair')).toFixed(1)+'%'
+ get('r').textContent=val(sub('r'),2)
+ get('omission').textContent=val(sub('min'),2)+' to '+val(sub('max'),2)
+ get('split').textContent=val(sub('split'),2)
+ get('dist').textContent=how[m]
+ get('focus').innerHTML='<h2>'+s.label+'</h2><span class="k">Judge vs Dunlin</span><strong>'+val(s.actual)+'</strong><p>Local margin <b>'+val(s.mean)+'</b> ± '+s.se.toFixed(3)+' SE</p><p>Wins and losses <b>'+s.wins+' / '+s.loss+'</b><br>Selected measure <b>'+val(s[m],m==='cost'?6:3)+'</b></p><p class="small">Removing the two best local margins leaves '+val(s.drop)+' over the local reference.</p>'
+ const scale=(key,offset,span)=>{const v=a.map(x=>x[key]);let lo=Math.min(...v),hi=Math.max(...v),p=.09*(hi-lo);return [u=>offset+span*((u-lo+p)/(hi-lo+2*p)),Array.from({length:5},(_,i)=>lo+i*(hi-lo)/4)]}
+ const [x,xs]=scale(m,91,545),[y,ys]=scale('actual',322,-275)
+ let h='<text x="90" y="20">Official points relative to Dunlin</text>'
+ for(const v of xs)h+='<path stroke="#e2e9e6" d="M'+x(v)+' 46V322"/><text text-anchor="middle" x="'+x(v)+'" y="344">'+v.toFixed(m==='cost'?5:3)+'</text>'
+ for(const v of ys)h+='<path stroke="#e2e9e6" d="M91 '+y(v)+'H636"/><text text-anchor="end" x="77" y="'+(y(v)+4)+'">'+val(v)+'</text>'
+ if(y(0)>45&&y(0)<324)h+='<path stroke="#99aca4" stroke-dasharray="4 4" d="M91 '+y(0)+'H636"/>'
+ h+='<text text-anchor="middle" x="362" y="375">'+get('metric').selectedOptions[0].text+'</text>'
+ for(const z of [...a.filter(z=>z!==s),s])h+='<circle tabindex="0" role="button" aria-label="'+z.label+'" onclick="pick(this.dataset.id)" onkeydown="if(event.key===\'Enter\')pick(this.dataset.id)" data-id="'+z.id+'" cx="'+x(z[m])+'" cy="'+y(z.actual)+'" r="'+(z===s?8:6)+'" fill="'+(z===s?'#e4822a':'#197c70')+'" stroke="#fff" stroke-width="1.2"><title>'+z.label+' · '+val(z.actual)+'</title></circle>'
+ get('plot').innerHTML=h
+ function table(arr,link){return '<thead><tr><th>Version</th><th>Local measure</th><th>Margin</th><th>SE</th><th>W / L / T</th><th>Judge vs Dunlin</th></tr></thead><tbody>'+arr.sort((u,v)=>v[m]-u[m]).map(z=>'<tr class="'+(z.id===focus?'sel':'')+'"><td>'+(link?'<button data-id="'+z.id+'" onclick="pick(this.dataset.id)">'+z.label+'</button>':z.label)+'</td><td>'+val(z[m],m==='cost'?6:3)+'</td><td>'+val(z.mean)+'</td><td>'+z.se.toFixed(3)+'</td><td>'+z.wins+' / '+z.loss+' / '+(50-z.wins-z.loss)+'</td><td>'+val(z.actual)+'</td></tr>').join('')+'</tbody>'}
+ get('versions').innerHTML=table(a,true)
+ get('later').innerHTML=table(rows.filter(x=>!x.frozen),false)
+}
+draw()
+</script></html>

@@ -2,7 +2,7 @@
 # Preflight compact files and the independent math tests before comparing.
 set -eu
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 source low_power_check.sh
 for arm in "$@"; do
  echo "$(date -u) starting $arm"

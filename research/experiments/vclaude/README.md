@@ -1,10 +1,10 @@
 # vclaude: compass without the arch move and net-edge hints
 
-vclaude is `research/sources/solver_compass.cpp` with two add-ons removed (`make.py`):
+vclaude is `research/sources/solver_v68.cpp` with two add-ons removed (`make.py`):
 - `arch`: the move that carries two blocks to a meeting point.
 - `buildNetEdges`/`netStrength`: hints from trellis-route edge frequencies, used by Band.
 
-The packed `versions/vclaude.cpp` has 228 lines and 64,742 bytes, or 64,970 bytes with CRLF.
+The packed `versions/compact/vclaude.cpp` has 228 lines and 64,742 bytes, or 64,970 bytes with CRLF.
 
 ## Method (anti-overfit)
 - Three fresh sets from `cfbench.families`. Each set randomly perturbs the profile parameters (window, edges, slack and others, ±15%), with new master seeds. No archived or judge-tuned cases were used.

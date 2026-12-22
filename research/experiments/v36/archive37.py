@@ -6,7 +6,7 @@ V=ROOT/'research/experiments/v37'
 def source_pair(name):
  data=json.loads((V/(name+'.lock.json')).read_text())
  a=(V/'release'/(name+'.cpp')).read_bytes()
- b=(ROOT/'versions'/(name+'.cpp')).read_bytes()
+ b=(ROOT/'versions/compact'/(name+'.cpp')).read_bytes()
  digest=lambda x:hashlib.sha256(x).hexdigest()
  assert digest(a)==data['sha256']
  if b==a:return 'identical',digest(a)

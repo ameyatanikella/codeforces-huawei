@@ -18,4 +18,4 @@ s=sub(s,'    rejected.best=-1e30;', '''    critic.teach(s,win,net.n,net.p,scal,(
 assert 'option==' not in s and 'alternative>' not in s
 assert base[base.index('struct Trellis{'):base.index('static Trellis net;')] in s
 (D/'contrast36.cpp').write_text(s)
-Path('research/sources/solver_contrast36.cpp').write_text(s)
+Path('research/sources/former_names/solver_contrast36.cpp').write_text(s)

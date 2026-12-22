@@ -18,7 +18,7 @@ def adapt(s):
   stepK=invK=1+r.range(12);
   nextK=4*stepK*(1+r.range(GAP));''')
  return s
-f=Path('research/sources/solver_frost.cpp').read_text()
+f=Path('research/sources/former_names/solver_frost.cpp').read_text()
 save('rime',adapt(prune(f)))
 save('rimeproof',adapt(prune(Path('bin/stride/frostproof.cpp').read_text())))
 # Keep the common generator function for subsequent direct comparisons.

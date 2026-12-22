@@ -2,7 +2,7 @@ from pathlib import Path
 from hashlib import sha256
 d=Path(__file__).parent
 for tag in ['altitude','updraft','glide']:
- size=Path('versions/'+tag+'.cpp').read_bytes()
+ size=Path('versions/compact/'+tag+'.cpp').read_bytes()
  assert len(size)+size.count(b'\n')<=65536
  assert len(list(d.glob('gcc-'+tag+'-*.log')))==4
  assert all('passed' in a.read_text()for a in d.glob('gcc-'+tag+'-*.log'))

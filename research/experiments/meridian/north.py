@@ -1,9 +1,9 @@
 from build import *
 import hashlib
 def source():
- z=Path('research/sources/solver_apexr1a.cpp').read_text()
+ z=Path('research/sources/former_names/solver_apexr1a.cpp').read_text()
  assert z==(Path('bin/apex915/apexr1a.cpp')).read_text()
- raw=Path('versions/apexr1a.cpp').read_bytes()
+ raw=Path('versions/compact/apexr1a.cpp').read_bytes()
  assert hashlib.sha256(raw).hexdigest()=='cfa61931d3c0f6e07e922d57abed5ab114ebad07e509687c174bceb49d860658'
  assert raw==Path('bin/apex915/apexr1a_min.cpp').read_bytes()
  return z
@@ -55,7 +55,7 @@ if __name__=='__main__':
  else:
   for a in sys.argv[1:]:
    if a=='release':
-    p=Path('versions/apexr1a.cpp')
+    p=Path('versions/compact/apexr1a.cpp')
     compile_one('apexr1a_ref',p.read_text(),output='apexr1a')
    elif a=='trace':
     for k,x in enumerate([z,fixed(z)]):compile_one('northTrace'+str(k),cpu(proof(x)))

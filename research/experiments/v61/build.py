@@ -1,6 +1,6 @@
 from pathlib import Path
 d=Path('research/experiments/v61')
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static double rent;', '''static bool pilot=false,trained=false;
 static int votes[505][505],pilots;
 static double priorWeight,priorCooling;
@@ -41,4 +41,4 @@ s=s.replace('   anneal(cur,rng,TL*(N<50?.962:cutoff),.7);','''   if(N>=100&&cur.
     makeCandidates();
    }
    anneal(cur,rng,TL*(N<50?.962:cutoff),.7);''')
-Path('research/sources/solver_v61.cpp').write_text(s)
+Path('research/sources/former_names/solver_v61.cpp').write_text(s)

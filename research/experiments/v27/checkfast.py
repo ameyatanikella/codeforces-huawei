@@ -19,7 +19,7 @@ for x in r:
  assert (float(x['time'])<5)==(int(x['under_5s'])==1)
  d[f][a]=x
 assert len(d)==25 and set(d)=={p.name for p in root.glob('*.in')}
-with open('../../results/v27b_default_time.csv','w')as f:
+with open('../../results/scorecards/v27b_default_time.csv','w')as f:
  w=csv.writer(f)
  w.writerow(['local_instance']+[a+'_'+k for a in arms for k in ['points','wall_s','cpu_s','peak_mib']]+['v27b_minus_v20','v27b_minus_v26b','v27b_cost','budget','v27b_valid','v27b_under_5s'])
  for key in sorted(d):

@@ -1,4 +1,4 @@
-with open('research/sources/solver_v27.cpp') as f:
+with open('research/sources/former_names/solver_v27.cpp') as f:
     base = f.read()
 
 # --- E1: Clean fast-core (v27b's 4 speedups + M_ARCS==0 fast path in precedenceBlock) ---

@@ -10,14 +10,14 @@ unset ROUTE_TL ROUTE_RNG LOG DOSE
 CXX="${CXX:-g++}"
 python3 pack.py
 python3 pack_b.py
-cmp compact_b.cpp "$root/versions/v26b.cpp"
-cmp release_b.cpp "$root/research/sources/solver_v26b.cpp"
+cmp compact_b.cpp "$root/versions/compact/v26b.cpp"
+cmp release_b.cpp "$root/research/sources/former_names/solver_v26b.cpp"
 python3 trace.py
-cmp compact.cpp "$root/versions/v26.cpp"
-cmp release.cpp "$root/research/sources/solver_v26.cpp"
+cmp compact.cpp "$root/versions/compact/v26.cpp"
+cmp release.cpp "$root/research/sources/former_names/solver_v26.cpp"
 "$CXX" -O2 -std=c++17 "$root/scorer/local_scorer.cpp" -o "$BINDIR/score"
 for arm in v20 v25 v26 v26b;do
- "$CXX" -O3 -march=native -std=c++20 "$root/versions/$arm.cpp" -o "$BINDIR/$arm"
+ "$CXX" -O3 -march=native -std=c++20 "$root/versions/compact/$arm.cpp" -o "$BINDIR/$arm"
  for i in 1 2;do
   "$BINDIR/$arm" < "$root/research/tests/ex/ex$i.in" > "$BINDIR/s$i.out"
   "$BINDIR/score" "$root/research/tests/ex/ex$i.in" "$BINDIR/s$i.out"

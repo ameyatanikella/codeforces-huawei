@@ -1,4 +1,4 @@
-src = open("research/sources/solver_v39b.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v39b.cpp").read().replace("\r\n", "\n")
 
 # 1. Flat CSR precedence + HAS_PREC
 src = src.replace("static vector<vector<int>>succ,pred;", """static vector<vector<int>>succ,pred;
@@ -208,21 +208,21 @@ assert old_cs in src
 src = src.replace(old_cs, new_cs, 1)
 
 # Save v40_exact (100% byte-identical to v39b!)
-open("research/sources/solver_v40_exact.cpp", "w").write(src)
+open("research/sources/former_names/solver_v40_exact.cpp", "w").write(src)
 
 # Save v40a (exact + cutoff 0.885)
 s40a = src.replace("double cutoff=.82;", "double cutoff=.885;", 1)
-open("research/sources/solver_v40a.cpp", "w").write(s40a)
+open("research/sources/former_names/solver_v40a.cpp", "w").write(s40a)
 
 # Save v40b (exact + cutoff 0.885 + nobraid)
 s40b = s40a.replace("const int mode=1,width=4,bias=6;", "const int mode=0,width=4,bias=6;", 1)
 s40b = s40b.replace("rerank(s,(u+1)%N);pairCuts(s,u);pairCuts(s,(u+1)%N);", "rerank(s,(u+1)%N);", 1)
-open("research/sources/solver_v40b.cpp", "w").write(s40b)
+open("research/sources/former_names/solver_v40b.cpp", "w").write(s40b)
 
 # Save v40c (exact + cutoff 0.82 + nobraid)
 s40c = src.replace("const int mode=1,width=4,bias=6;", "const int mode=0,width=4,bias=6;", 1)
 s40c = s40c.replace("rerank(s,(u+1)%N);pairCuts(s,u);pairCuts(s,(u+1)%N);", "rerank(s,(u+1)%N);", 1)
-open("research/sources/solver_v40c.cpp", "w").write(s40c)
+open("research/sources/former_names/solver_v40c.cpp", "w").write(s40c)
 print("Wrote solver_v40_exact, v40a, v40b, v40c OK!")
 
 # Patch ALL 4 files with: (A) short-side-first in WindowPenalty::delta, (B) knownV skipping recursive w.delta in chainStep,
@@ -272,7 +272,7 @@ def apply_extra_exact(path):
 
     open(path, "w").write(s)
 
-for p in ["research/sources/solver_v40_exact.cpp", "research/sources/solver_v40a.cpp",
-          "research/sources/solver_v40b.cpp", "research/sources/solver_v40c.cpp"]:
+for p in ["research/sources/former_names/solver_v40_exact.cpp", "research/sources/former_names/solver_v40a.cpp",
+          "research/sources/former_names/solver_v40b.cpp", "research/sources/former_names/solver_v40c.cpp"]:
     apply_extra_exact(p)
 print("Applied extra exact speedups (short-side-first + knownV + budget-before-delta) to all 4 v40 files!")

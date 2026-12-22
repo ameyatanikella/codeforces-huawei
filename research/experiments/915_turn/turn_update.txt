@@ -1,0 +1,27 @@
+ int was=w.total;
+ w.total+=diff;
+ ll o=s.PO[m.a],r=s.PP[m.a];
+ if(!w.total){
+  // Every window debt is nonnegative, so a zero total means the
+  // whole route has no debt. Prefix charges are unused in this case.
+  for(int k=m.a;k<=m.c;k++){
+   int v=s.p[k];auto&z=data0[v];s.pos[v]=k;
+   s.PO[k+1]=o+=z.o;
+   s.PP[k+1]=r+=z.p;
+   w.LOK[k]=z.e-k;w.HIK[k]=k-z.l;w.weight[k]=w.multiplier[v];
+  }
+  if(was)fill(w.D+m.a,w.D+m.c+1,0);
+ }else{
+  int start=was?w.prefix[m.a]:0;
+  for(int k=m.a;k<=m.c;k++){
+   int v=s.p[k];auto&z=data0[v];s.pos[v]=k;
+   s.PO[k+1]=o+=z.o;
+   s.PP[k+1]=r+=z.p;
+   int l=w.LOK[k]=z.e-k,h=w.HIK[k]=k-z.l,b=w.weight[k]=w.multiplier[v];
+   w.D[k]=b*max(0,max(l,h));
+   w.prefix[k+1]=start+=w.D[k];
+  }
+  if(!was)fill(w.prefix+1,w.prefix+m.a+1,0);
+  if(!was)fill(w.prefix+m.c+2,w.prefix+N+1,start);
+  else if(diff)for(int k=m.c+2;k<=N;k++)w.prefix[k]+=diff;
+ }

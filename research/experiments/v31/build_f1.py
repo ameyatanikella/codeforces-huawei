@@ -1,6 +1,6 @@
 from pathlib import Path
 
-s = Path('research/sources/solver_v27.cpp').read_text()
+s = Path('research/sources/former_names/solver_v27.cpp').read_text()
 
 # 1. Add flat static arrays & CSR globals
 s = s.replace(

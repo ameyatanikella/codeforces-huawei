@@ -5,7 +5,7 @@ d=Path('bin/quarry/tests');d.mkdir(exist_ok=True)
 names=sys.argv[1:] or ['quarry','strata36','contrast36']
 def build(pair):
  name,packed=pair
- src=(Path('versions')/(name+'.cpp')) if packed else Path('research/sources')/('solver_'+name+'.cpp')
+ src=(Path('versions/compact')/(name+'.cpp')) if packed else Path('research/sources/former_names')/('solver_'+name+'.cpp')
  s=src.read_text()
  target=d/(name+str(int(packed)))
  key='#else\nstatic double elapsed(){'

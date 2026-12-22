@@ -1,0 +1,17 @@
+basic_s01_N497.in: pool of 16, best 41.2497 points, others 41.2497 41.0614 41.1552 41.1744 40.9919 41.1140 41.0978 41.1378 41.1410 41.0906 41.1758 41.1695 41.1386 41.1928 41.0856 41.1281; link unit 0.001463 = 0.0603 points
+reference value in link units 336.377; pool linear minus true: 0.000 -0.037 -0.092 0.242 -0.093 0.068 -0.136 -0.226 -0.096 -0.032 0.036 -0.002 -0.185 0.015 0.070 0.046
+it 0 beta 4.0 smooth bound +263.913 hard +69.026 (best +69.026)  sum|visits-1| 282.53  0.03s
+it 33 beta 6.1 smooth bound +110.698 hard +36.000 (best +36.000)  sum|visits-1| 5.65  0.58s
+it 66 beta 9.4 smooth bound +56.827 hard +26.935 (best +26.935)  sum|visits-1| 24.41  1.14s
+it 99 beta 14.2 smooth bound +54.120 hard +45.154 (best +26.935)  sum|visits-1| 426.85  1.66s
+it 132 beta 22.1 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  2.19s
+it 165 beta 33.4 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  2.69s
+it 198 beta 51.9 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  3.20s
+it 231 beta 78.5 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  3.71s
+it 264 beta 121.9 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  4.18s
+it 297 beta 150.0 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  4.62s
+it 330 beta 150.0 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  5.09s
+it 363 beta 150.0 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  5.55s
+it 396 beta 150.0 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  5.98s
+it 399 beta 150.0 smooth bound +nan hard +49.132 (best +26.935)  sum|visits-1| nan  6.04s
+bound: 26.935 link units above the best route = 1.6252 points; relaxed path misses 288 agents

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which gains survived judging?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17253a;font:15px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1060px;margin:36px auto;padding:0 18px}header,nav,.stats{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-1.2px;margin:6px 0}h2{font-size:17px;margin:0 0 8px}b{font-size:25px}a{color:#0d5e9b}small,label,p,summary,.label{color:#4b6079;font-size:13px}p{max-width:89ch}nav,.stats{margin:20px 0}nav{justify-content:flex-start}.panel,.stats div{background:white;border:1px solid #d8deea;border-radius:12px;padding:18px;margin-bottom:14px}.stats div{flex:1;margin:0;min-width:160px}.stats b{display:block}select{font:inherit;color:#17253a;border:1px solid #bcc9da;background:white;border-radius:7px;padding:9px;margin-left:4px}svg{width:100%;display:block}svg text{font:13px system-ui,sans-serif;fill:#354763}g.pt{cursor:pointer}g.pt:hover circle,g.pt:focus circle{stroke:#051e44;stroke-width:2.5}button{cursor:pointer}.scroll{overflow-x:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px}td,th{text-align:right;border-bottom:1px solid #eef1f6;padding:9px}th{font-weight:550;color:#506583}td:first-child,th:first-child{text-align:left}td:first-child button{background:none;border:none;font:inherit;color:#095e94}tr.chosen{background:#edf6fd}.pos{color:#00715d}.neg{color:#b34026}details{margin-top:15px}summary{cursor:pointer;font-weight:650}.line{color:#243f60;font-size:14px;margin:8px 0}#notes{min-height:43px}#viz{min-width:580px}#plot{overflow-x:auto}.meta{font-size:13px;color:#687c96}input{vertical-align:middle}
+</style></head>
+<body><main>
+<header><div><div class="meta">2291 A &nbsp; / &nbsp; Prospective comparisons</div><h1>Which gains survived judging?</h1></div><div><a href="scoreboard.html">Results by test</a> &nbsp; <a href="transfer.html">Earlier analysis</a></div></header>
+<p>Each local estimate was saved before the Codeforces verdict. The zero line represents the average of Dunlin, Spoonbill and grouped Spoonbill, with equal weight for each solver. Each official solver has two runs.</p>
+<nav><label>Local measure <select id="measure"><option value="points">Mean gain per 25</option><option value="vote">Wins minus losses by control</option><option value="scaled">Standardized gain</option><option value="drop">Gain after dropping the top 4%</option><option value="dunlin">Gain over Dunlin</option><option value="spoonbill">Gain over Spoonbill</option><option value="grouped">Gain over grouped Spoonbill</option></select></label><label><input id="strict" type="checkbox"> Full panels of the submitted build only</label></nav>
+<div class="stats" id="stats"></div>
+<small>One timing exception affects PathLK32. The original +0.115 estimate included 25 profiles run during a processor slowdown. A second check before the verdict gave +0.064 on the other 100 profiles. The complete-panel filter excludes that run.</small>
+<div class="panel"><h2>Official gain versus the local measure</h2>
+<div id="plot"><svg id="viz" viewBox="0 0 900 335" role="img" aria-label="Official gain on the vertical axis and selected local measure on the horizontal axis"></svg></div>
+<div id="notes" class="line" aria-live="polite"></div>
+<small>Each circle is one solver. Select its number for the original estimate. Open circles identify runs that used a pilot build or an incomplete panel. A few solvers can change the ordering considerably.</small>
+</div>
+<section class="panel"><h2>Saved estimates and results</h2><div class="scroll"><table><thead><tr><th>Build</th><th>Families</th><th>W / L / T</th><th>Local gain</th><th>Std. error</th><th>Official gain</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>How to read this comparison</summary>
+<p>Local and official gains use the same three control families. Generated cases match by their input hashes. Official cases match by test number. Each local margin is scaled to 25 tests. No generated case is assumed to correspond to a particular judge case.</p>
+<p>For each family, the vote averages the signs of the three individual control margins. The table instead counts wins, losses and ties against the average control score. Standardized gain divides each local margin by the spread of control scores plus 0.012. The local standard error measures variation across generated families. It omits judge variability and uncertainty introduced by choosing promising builds.</p>
+<p>The pair count measures how often the local measure ranked two judged solvers in the correct order. Ties are excluded. The pairs share solvers, so the counts are descriptive. Correlation is Pearson’s r. The official gain uses the unrounded case scores while the score column shows the published total. The retrospective PathLK47 comparison and duplicate PathLK50 are excluded.</p>
+</details></section></main>
+<script>
+const data=@@RUNS@@;
+const get=id=>document.getElementById(id),avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+const sign=x=>(x>0?'+':'')+x.toFixed(3),style=x=>x>=0?'pos':'neg';
+function summarize(a,k){
+ let u=avg(a.map(p=>p[k])),v=avg(a.map(p=>p.official)),cov=0,vx=0,vy=0,correct=0,total=0;
+ a.forEach((p,i)=>{let dx=p[k]-u,dy=p.official-v;cov+=dx*dy;vx+=dx*dx;vy+=dy*dy;
+ for(let j=0;j<i;j++){let z=(p[k]-a[j][k])*(p.official-a[j].official);if(z!==0){total++;if(z>0)correct++}}});
+ return {r:vx*vy?cov/Math.sqrt(vx*vy):null,correct,total,v};
+}
+function show(p){
+ const m=get('measure').value;
+ get('notes').textContent=p.name+' • '+p.panels.join(', ')+' • '+(p.method==='complete'?'Full panel':p.method)+' • '+get('measure').selectedOptions[0].textContent+' '+sign(p[m])+' • '+(p.official===null?'Awaiting verdict':'Official '+sign(p.official));
+ Array.from(get('rows').children).forEach(t=>t.classList.toggle('chosen',t.dataset.name===p.name));
+}
+function render(){
+ const m=get('measure').value;
+ let all=data.filter(t=>!get('strict').checked||t.method==='complete'),a=all.filter(t=>t.official!==null);
+ const z=summarize(a,m),stats=[['Judged builds',a.length],['Correct pair order',z.correct+' / '+z.total],['Correlation',z.r===null?'—':z.r.toFixed(2)],['Mean official gain',a.length?sign(z.v):'—']];
+ get('stats').innerHTML=stats.map(([k,v])=>'<div><span class="label">'+k+'</span><b>'+v+'</b></div>').join('');
+ let xs=a.map(p=>p[m]),ys=a.map(p=>p.official);
+ const bounds=w=>{let l=Math.min(...w,0),h=Math.max(...w,0),d=Math.max(.04,(h-l)*.10);return [l-d,h+d]};
+ let [l,h]=bounds(xs),[d,e]=bounds(ys),X=x=>75+778*(x-l)/(h-l),Y=y=>280-253*(y-d)/(e-d);
+ let chart='',labels=[];
+ function line(x,y,u,v,c='#e3e9f1'){chart+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'"/>'}
+ function text(x,y,s,pos='middle'){chart+='<text x="'+x+'" y="'+y+'" text-anchor="'+pos+'">'+s+'</text>'}
+ for(let i=0;i<=4;i++){let x=l+i*(h-l)/4,y=d+i*(e-d)/4;line(X(x),27,X(x),280);line(75,Y(y),853,Y(y));text(X(x),301,x.toFixed(2));text(63,Y(y)+4,y.toFixed(2),'end')}
+ line(75,Y(0),853,Y(0),'#8198af');line(X(0),27,X(0),280,'#8198af');text(75,15,'Official gain','start');text(465,326,get('measure').selectedOptions[0].textContent);
+ a.forEach((p,i)=>{let x=X(p[m]),y=Y(p.official),c=p.official>0?'#00715d':'#b34026';
+ let lx=x+13,ly=y-8;while(labels.some(v=>Math.abs(v[0]-lx)<24&&Math.abs(v[1]-ly)<15))ly+=16;labels.push([lx,ly]);
+ chart+='<g class="pt" data-i="'+i+'" role="button" tabindex="0" aria-label="'+p.name+' '+sign(p.official)+'"><title>'+p.name+' '+sign(p.official)+'</title><circle cx="'+x+'" cy="'+y+'" r="6" stroke-width="2" stroke="'+c+'" fill="'+(p.method==='complete'?c:'white')+'"/>';text(lx,ly,p.label,'start');chart+='</g>'});
+ get('viz').innerHTML=chart;
+ for(let g of get('viz').querySelectorAll('.pt')){g.onclick=g.onfocus=()=>show(a[Number(g.dataset.i)]);g.onkeydown=q=>{if(q.key==='Enter'||q.key===' ')g.onclick()}}
+ get('rows').innerHTML=all.slice().reverse().map(p=>'<tr data-name="'+p.name+'"><td><button>'+p.name+'</button></td><td>'+p.families+'</td><td>'+p.positive+' / '+p.negative+' / '+(p.families-p.positive-p.negative)+'</td><td class="'+style(p.points)+'">'+sign(p.points)+'</td><td>'+p.se.toFixed(3)+'</td>'+(p.official===null?'<td colspan="2">Awaiting verdict</td>':'<td class="'+style(p.official)+'">'+sign(p.official)+'</td><td><a href="https://codeforces.com/contest/2291/submission/'+p.id+'">'+p.score.toFixed(3)+'</a></td>')+'</tr>').join('');
+ Array.from(get('rows').children).forEach(t=>t.querySelector('button').onclick=()=>show(all.find(p=>p.name===t.dataset.name)));
+ if(a.length)show(a.at(-1));
+}
+get('measure').onchange=render;get('strict').onchange=render;render();
+</script></body></html>

@@ -1,0 +1,1 @@
+Discard pilot.csv and observe.cpp. The instrumentation altered unbraced conditional branches. The corrected instrumentation is in diagnose.py. Validate exact step-based progress fractions independent of wall clock before using the data.

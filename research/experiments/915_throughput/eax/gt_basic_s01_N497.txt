@@ -1,0 +1,1 @@
+basic_s01_N4 slots 112 evals 42 | mean rank 2.52 top1 51.7% top5 90.7% top8 96.0% mean odds 0.276 mean log -1.591 total odds 496.00 | instr 1.14e+09

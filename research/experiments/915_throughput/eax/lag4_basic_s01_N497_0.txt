@@ -1,0 +1,16 @@
+basic_s01_N497.in: pool of 3, best 41.3243 points, others 41.3243 41.3032 41.2741; link unit 0.001471 = 0.0608 points
+reference value in link units 338.428; pool linear minus true: -0.000 -0.176 0.019
+   raw link value         mean rank  5.36 | in top 1:26.2% 2:40.1% 3:53.3% 5:69.5% 8:80.8% 12:90.4% 16:94.9% 24:98.3%
+   path marginal          mean rank  3.30 | in top 1:43.5% 2:62.4% 3:73.2% 5:85.7% 8:92.4% 12:96.5% 16:98.3% 24:99.0%
+   expected violated pairs 31.3 of 169
+   arcs per agent with marginal >.1 1.7  >.01 19.7  >.001 59.6
+beta 5: 18 steps, 20 evals, smooth +150.189 hard +41.373 sum|visits-1| 0.35  1.0s
+   path marginal          mean rank  2.88 | in top 1:47.9% 2:68.1% 3:78.5% 5:88.1% 8:94.7% 12:97.1% 16:98.6% 24:99.3%
+   expected violated pairs 32.5 of 169
+   arcs per agent with marginal >.1 2.9  >.01 11.1  >.001 24.6
+beta 10: 25 steps, 47 evals, smooth +50.775 hard +23.429 sum|visits-1| 0.63  2.1s
+   path marginal          mean rank  2.85 | in top 1:48.6% 2:68.1% 3:78.3% 5:88.3% 8:94.9% 12:97.5% 16:98.6% 24:99.3%
+   expected violated pairs 32.8 of 169
+   arcs per agent with marginal >.1 2.8  >.01 6.3  >.001 10.9
+beta 20: 40 steps, 89 evals, smooth +25.038 hard +18.367 sum|visits-1| 0.79  3.6s
+bound: 18.367 link units above the best route = 1.1164 points; relaxed path misses 158 agents

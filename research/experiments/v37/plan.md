@@ -24,7 +24,7 @@ The exhaustive oracle uses full orders and independent scoring for each candidat
 
 ## Evaluation
 
-- Run from research/experiments/v36 with D set to bin/v36_study under the project and S set to ../../sources/solver_v27b.cpp. Match the hashes in records before timing.
+- Run from research/experiments/v36 with D set to bin/v36_study under the project and S set to ../../sources/solver_v28.cpp. Match the hashes in records before timing.
 - Run bash first37.sh for the candidate named match37. It calls the independent reference, sanitizers, compact and readable builds, exact tiny cases, memory check, and one 25-family simulator panel. The first screen is exploratory.
 - Use python3 matched37.py confirm37 --freeze v37 then python3 matched37.py confirm37 --run after freezing the release. This fixes independent input seeds, rejects overlaps with all registered input hashes, and compares 4 panels of 100 fresh cases each. Use a paired slowdown check with a CPU share of 0.55 and 25 unmodified default-time runs per release on the older holdout.
 - Run bash work37.sh to study iterations, repair work, successful meetings, long moves, and separate stage contributions with instrumentation. Keep this diagnostic separate from compact release estimates.

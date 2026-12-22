@@ -1,6 +1,6 @@
 import os, subprocess
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # 1. Add HAS_PREC + flat CSR succ/pred!
 csr_decls = """
@@ -332,7 +332,7 @@ subprocess.check_call(["g++", "-O2", "-std=c++23", "research/experiments/v39_fre
 print("Compiled v38_fast_bench OK!")
 
 # 1. Bit-for-bit equivalence check under fake_clock.py!
-subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/solver_v38_original.cpp", "research/experiments/v39_fresh/fc_orig.cpp"])
+subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/sources/former_names/solver_v38_original.cpp", "research/experiments/v39_fresh/fc_orig.cpp"])
 subprocess.check_call(["python3", "research/experiments/v50/fake_clock.py", "research/experiments/v39_fresh/v38_fast_clean.cpp", "research/experiments/v39_fresh/fc_fast.cpp"])
 subprocess.check_call(["g++", "-O3", "-std=c++23", "research/experiments/v39_fresh/fc_orig.cpp", "-o", "research/experiments/v39_fresh/fc_orig"])
 subprocess.check_call(["g++", "-O3", "-std=c++23", "research/experiments/v39_fresh/fc_fast.cpp", "-o", "research/experiments/v39_fresh/fc_fast"])

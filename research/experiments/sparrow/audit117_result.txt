@@ -1,0 +1,27 @@
+117 release and compact-source hashes and build timestamp order checked, 2925 protocol rows matched by explicit test number. Displayed totals verified.
+Judge longspur dunlin raw sum -0.169264 WLT 7 14 4
+Judge longspur kagu raw sum -0.304737 WLT 9 12 4
+Judge longspur kagu_repeat402987961 raw sum +0.268943 WLT 15 8 2
+Judge koel dunlin raw sum -0.347789 WLT 8 15 2
+Judge koel kagu raw sum -0.483262 WLT 5 18 2
+Judge koel kagu_repeat402987961 raw sum +0.090418 WLT 11 11 3
+Judge bluejay dunlin raw sum -0.398160 WLT 9 12 4
+Judge bluejay kagu raw sum -0.533633 WLT 9 13 3
+Judge bluejay kagu_repeat402987961 raw sum +0.040047 WLT 12 9 4
+sunpathNew0 koel_min kagu_min +0.0199 15/10/0 +0.0479 15/10/0 +0.0339 15/10/0
+sunpathNew0 koel_min dunlin_min -0.0731 11/14/0 -0.2004 9/16/0 -0.1368 10/15/0
+sunpathNew0 bluejay_min kagu_min +0.2145 15/10/0 +0.2425 15/10/0 +0.2285 16/9/0
+sunpathNew0 bluejay_min dunlin_min +0.1215 13/12/0 -0.0057 12/13/0 +0.0579 12/13/0
+sunpathNew0 25 250 checked. Times 3.409 3.427 3.470
+sunpathNew1 koel_min kagu_min +0.2788 15/10/0 +0.3523 16/9/0 +0.3156 16/9/0
+sunpathNew1 koel_min dunlin_min +0.4087 14/11/0 +0.6596 16/9/0 +0.5341 16/9/0
+sunpathNew1 bluejay_min kagu_min -0.1030 10/15/0 -0.0296 11/14/0 -0.0663 10/15/0
+sunpathNew1 bluejay_min dunlin_min +0.0268 10/15/0 +0.2777 10/15/0 +0.1523 10/15/0
+sunpathNew1 50 250 checked. Times 3.412 3.430 3.472
+roseDiverse0 longspur_min kagu_min +0.0325 16/9/0 -0.0962 15/10/0 -0.0318 16/9/0
+roseDiverse0 longspur_min dunlin_min -0.0957 12/13/0 +0.1454 13/12/0 +0.0248 14/11/0
+roseDiverse0 75 275 checked. Times 3.352 3.370 3.389
+roseDiverse1 longspur_min kagu_min +0.5236 20/5/0 +0.4697 18/7/0 +0.4967 20/5/0
+roseDiverse1 longspur_min dunlin_min +0.2084 13/12/0 +0.4114 15/10/0 +0.3099 21/4/0
+roseDiverse1 100 275 checked. Times 3.353 3.370 3.415
+Local totals from original external scorer agree on 1050 output files.

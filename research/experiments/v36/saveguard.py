@@ -1,7 +1,7 @@
 """Create result tables and preserve build details for the checked checkpoint."""
 import csv,hashlib,json,difflib,sys,subprocess
 from pathlib import Path
-src=Path('../../sources')
+src=Path('../../sources/former_names')
 res=Path('../../results')
 def save(target,names):
  output=res/('v36b_'+target+'.csv')
@@ -21,5 +21,5 @@ for name in ('v27b','v36'):
  Path('guard_vs_'+name+'.diff').write_text(''.join(difflib.unified_diff(a.read_text().splitlines(True),p.read_text().splitlines(True),fromfile=str(a),tofile=str(p))))
 data=json.loads(Path('promotions_b.json').read_text())[-1]
 data.update(compiler=subprocess.check_output(['g++','--version'],text=True),flags=['-O3','-march=native','-std=c++20','-Wall'])
-data['files']={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in [src/'solver_v27b.cpp',src/'solver_v36.cpp',p,Path('../../../versions/v36b.cpp'),Path('../../../scorer/local_scorer.cpp'),Path('packseq.py'),Path('builder.py'),Path('shortclock.py'),Path('recount.inc')]}
+data['files']={str(p):hashlib.sha256(p.read_bytes()).hexdigest()for p in [src/'solver_v27b.cpp',src/'solver_v36.cpp',p,Path('../../../versions/compact/v36b.cpp'),Path('../../../scorer/local_scorer.cpp'),Path('packseq.py'),Path('builder.py'),Path('shortclock.py'),Path('recount.inc')]}
 Path('guard_manifest.json').write_text(json.dumps(data,indent=2)+'\n')

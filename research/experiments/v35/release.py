@@ -40,5 +40,5 @@ rep('    adj=clamp(adj+step,-1.8,1.0);','''    // Dampen feedback during a cycle
     adj=clamp(adj+(epoch<0?step:step*.14),-1.8,1.0);''')
 rep('   invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj));','''   double burst=epoch<0?0:amp*(.4-pulse);
    invT=1.0/(T0*pow(Tend/T0,frac)*exp(adj+burst));''')
-Path('../../sources/solver_v35.cpp').write_text(s)
-Path('../../../versions/v35.cpp').write_text(pack(s))
+Path('../../sources/former_names/solver_v35.cpp').write_text(s)
+Path('../../../versions/compact/v35.cpp').write_text(pack(s))

@@ -1,6 +1,6 @@
 # v42b search and replay
 
-[Compact v42b](../../../versions/v42b.cpp) · [Readable v42b](../../sources/solver_v42b.cpp) · [Diff against original v38](../../experiments/v42/tail.diff) · [Build and benchmark commands](../../experiments/v42/README.md)
+[Compact v42b](../../../versions/v42b.cpp) · [Readable v42b](../../sources/unreleased/solver_v42b.cpp) · [Diff against original v38](../../experiments/v42/tail.diff) · [Build and benchmark commands](../../experiments/v42/README.md)
 
 v42b starts again from original v38. It retains the annealing and original merge schedules. It reuses the beam after both original polishing calls if there are at least 50 agents, a legal answer and more than 0.5 ms left. The internal time limit stays at 4.75 s by default. The added call uses the remaining time up to that same limit.
 

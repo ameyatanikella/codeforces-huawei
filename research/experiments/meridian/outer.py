@@ -3,7 +3,7 @@ from cpu import *
 from crossing import audit
 from release5 import export
 def r7(m=None):
- z=Path('research/sources/solver_apexr7.cpp').read_text()
+ z=Path('research/sources/former_names/solver_apexr7.cpp').read_text()
  return section(z,'static int E_NET=', 'struct SixJ{', '''static constexpr int E_NET=0,E_NETCAP=0,E_PIV=0,E_SH=0,E_EP=0,E_DP=0,E_CUT=0,E_CSK=0,E_BESTK=0,E_REF=0;
 static constexpr int E_MEMOB=16,E_NOREP=0,E_PREFR=0,F_ROUND=2;
 static double _INV_SCAL=1.;

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/solver_v27b.cpp
+export D="$(cd ../../.. && pwd)/bin/v36_study" S=../../sources/former_names/solver_v27b.cpp
 regular=(slotlevy37 billturn37 patchshort37 billpatch37)
 if [[ $(grep -c '^Verified .* products, .* original sets' ../v37/zip37.log || true) == '2' ]];then
  regular+=(zipwalk37 billzip37)

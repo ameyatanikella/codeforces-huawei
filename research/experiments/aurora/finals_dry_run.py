@@ -11,9 +11,9 @@ if __name__=='__main__':
  label='locked100'
  out=b/label
  for f,h in [('tempo','463b5191d0b2a78a8560ad1b34f0f515c1b2b68dcf3dd1801c72d02ad5a05dae'),('gemini402751221','9396edeb2ce7a476ec477e5cfe34f79292a0d6733e178b3a40592439c1c4b90e')]:
-  assert hashlib.sha256(Path('versions',f+'.cpp').read_bytes()).hexdigest()==h
+  assert hashlib.sha256(Path('versions/compact',f+'.cpp').read_bytes()).hexdigest()==h
  # Both packed releases use the same diagnostic CPU clock on this Mac.
- subprocess.run([sys.executable,d/'measure.py','temporelease:versions/tempo.cpp'],check=True)
+ subprocess.run([sys.executable,d/'measure.py','temporelease:versions/compact/tempo.cpp'],check=True)
  assert hashlib.sha256((b/'gemtest-cpu').read_bytes()).hexdigest()=='b09b2b5e72319fdb033cc2a08e846e75964a776cfd4e6dbe3b0dee9f3a056f9a'
  generate(z,6802574431394,4,out,7)
  prior=['development','heldout','fresh','reserve','check','prospect','forkset','levelset','verifyset','tidalset','harborset']

@@ -2,7 +2,7 @@
 two alternatives for each endpoint give the exact exclusion correction
 for each half-step with a fixed set of opposing prices."""
 from pathlib import Path
-s=Path('research/sources/solver_tempo.cpp').read_text()
+s=Path('research/sources/former_names/solver_tempo.cpp').read_text()
 def change(a,b):
  global s
  assert s.count(a)==1,a
@@ -44,7 +44,7 @@ change('     double q=res[x]+bid[y];','     double q=market(x,y);')
 change('return res[x]+bid[y]-(e&524287)', 'return market(x,y)-(e&524287)')
 Path('bin/stride/jetty.cpp').write_text(s)
 # Isolate the attachment's beam adjustment on the same pricing rules.
-t=Path('research/sources/solver_tempo.cpp').read_text()
+t=Path('research/sources/former_names/solver_tempo.cpp').read_text()
 pos='    if(nn==degree&&rank[nn-1]>=z)continue;'
 assert t.count(pos)==1
 u=t.replace(pos,'''    z-=.5*clamp(double((pp[j]-pp[k])*job[j].o-(po[j]-po[k])*job[j].p)*INV_B,-2.*unit,4.*unit);

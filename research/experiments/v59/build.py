@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace(' double nextMerge=.625;', ''' double nextMerge=atof(envs("BEGIN",".45")), stride=atof(envs("STRIDE",".032"));
  int depthDP=atoi(envs("KEEP","512"));
  int rule=atoi(envs("RULE","1"));''')
@@ -11,4 +11,4 @@ s=s.replace('    State b=BEST;', '''    State b=BEST;
     if(rule==3&&s.cost<=B&&s.F()>BEST_F)b=s;''')
 s=s.replace('if(f>best)best=f,end=k,idx=q;', 'if(f>best||k==N-1&&end<0)best=f,end=k,idx=q;')
 s=s.replace('if(validOrder(ans)&&fullCost(ans)<=B&&scoreF(ans)>s.F()+1e-12)s.init(ans),offerBest(s);','if(validOrder(ans)&&fullCost(ans)<=B&&scoreF(ans)>BEST_F)s.init(ans),offerBest(s);')
-Path('research/sources/solver_v59.cpp').write_text(s)
+Path('research/sources/former_names/solver_v59.cpp').write_text(s)

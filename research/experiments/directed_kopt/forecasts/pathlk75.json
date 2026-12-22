@@ -1,0 +1,26 @@
+{
+ "arm": "pathlk75",
+ "created": "2026-12-21T16:59:25.337136+00:00",
+ "status_at_creation": "pilot lkforkwalk:1024",
+ "source": "09a15ed122291bb2b25f56b5c5c245a18918f21d04bd62872abeee790091f162",
+ "panels": {
+  "lkforkwalk_a": {
+   "index": "d96b9e1334eaa27dc94dca73af7cdbeb7f20425a792d001c3440897c7641e192",
+   "table": "076321e99e002f7c7568f428d32eb9cda47c15decaf7551e53f3b05cbb0708ba"
+  }
+ },
+ "estimate": {
+  "points": 0.13245729899998793,
+  "scaled": 0.20484172788446822,
+  "vote": 0.32,
+  "dunlin": 0.10050757619999118,
+  "spoonbill": 0.08799863149999254,
+  "grouped": 0.20886568929998006,
+  "families": 25,
+  "inputs": 25,
+  "se": 0.10646562054784259,
+  "drop": 0.07655845428818549,
+  "positive": 18,
+  "negative": 7
+ }
+}

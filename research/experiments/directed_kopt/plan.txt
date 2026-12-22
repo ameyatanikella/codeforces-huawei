@@ -1,0 +1,11 @@
+Build a new directed sequential k-opt solver in this directory, from original Dunlin's
+input, objective and feasible incumbent. Do not use any other submitted code in the
+algorithm. Keep both Dunlin and Spoonbill for scoring. Use a temporary cycle cover with
+a dummy agent at either end of the path. Each step installs an oriented link and removes
+the incoming link at the chosen target. It is intentional that the partial links can form
+disconnected cycles. Require a single valid path before scoring it as an incumbent.
+Probe A. From 50 finished paths, greedy unassisted sequential k-opt barely changed a score.
+Alternating cycles from a second full run can transfer up to 258 links at once, but did not
+outperform just picking the better full run. These are conditional measurements with no
+allowance for computing the second path, not fair equal-time scores. Capture earlier
+incumbents and test the operator throughout the search. Use probeA.csv for that initial audit.

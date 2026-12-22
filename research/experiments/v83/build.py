@@ -1,5 +1,5 @@
 from pathlib import Path
-s=Path('research/sources/solver_v38_original.cpp').read_text()
+s=Path('research/sources/former_names/solver_v38_original.cpp').read_text()
 s=s.replace('static double coins[4096];','''static double coins[4096],reservoir,part;
 static inline double allowance(double draw){return draw+part*(reservoir-draw);}''')
 s=s.replace('double coin=coins[b&4095]*th;', 'double coin=allowance(coins[b&4095])*th;')
@@ -21,4 +21,4 @@ s=s.replace('  extension=recovery/invT;', '''  if(!(iters&255))part=(soft&&fract
 s=s.replace(' BADN=0;\n}', ''' if(getenv("TRACE83"))fprintf(stderr,"%ld %ld\\n",iters,accepted);
  BADN=0;
 }''')
-Path('research/sources/solver_v83.cpp').write_text(s)
+Path('research/sources/former_names/solver_v83.cpp').write_text(s)

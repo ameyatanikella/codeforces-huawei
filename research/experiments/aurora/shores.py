@@ -1,6 +1,6 @@
 """Apply two structural price updates to Forktip. No fitted weights."""
 from pathlib import Path
-src=Path('research/sources/solver_forktip.cpp').read_text()
+src=Path('research/sources/former_names/solver_forktip.cpp').read_text()
 def swap(s,t,v):
  assert s.count(t)==1,t
  return s.replace(t,v)

@@ -1,6 +1,6 @@
 # Reproducing v43
 
-Use the repository root. All variants share the graph, score and feasibility logic of [original v38](../../sources/solver_v38_original.cpp). A hash check in pack.py locks that source. The designated v36d control and the exact original submission are compiled from versions. Use at most half the physical cores. The original machine had 18. The runner checks for other CPU-intensive jobs, waits and repeats affected blocks. Keep compilation and other timing runs separate.
+Use the repository root. All variants share the graph, score and feasibility logic of [original v38](../../sources/solver_v50.cpp). A hash check in pack.py locks that source. The designated v36d control and the exact original submission are compiled from versions. Use at most half the physical cores. The original machine had 18. The runner checks for other CPU-intensive jobs, waits and repeats affected blocks. Keep compilation and other timing runs separate.
 
 ## Judge data
 
@@ -46,6 +46,6 @@ The setup uses native g++ (Apple Clang 21) in C++23 mode. The GNU check uses the
 
 ## Identifying the builds
 
-* The development labels are defined in [screens.py](screens.py). The selected assignment variant is bids. Its link placement factor is 0.22, displacement weight 0.2, refresh interval 0.25, temperature multiplier 0.045, damping offset 0.05 and endpoint update weight 0.8. Current links receive a 0.08-unit discount during repricing. The primary and release files are identical. Freeze checks them byte for byte against versions/v43.cpp and research/sources/solver_v43.cpp. The bridge file is an experimental ejection variant used in oracle tests.
+* The development labels are defined in [screens.py](screens.py). The selected assignment variant is bids. Its link placement factor is 0.22, displacement weight 0.2, refresh interval 0.25, temperature multiplier 0.045, damping offset 0.05 and endpoint update weight 0.8. Current links receive a 0.08-unit discount during repricing. The primary and release files are identical. Freeze checks them byte for byte against versions/compact/v43.cpp and research/sources/unreleased/solver_v43.cpp. The bridge file is an experimental ejection variant used in oracle tests.
 * The three optional CSV counters for the population variant record switches, clones and accepted interval crossovers. The ejection variant uses them for calls into the existing chain routine, walk iterations and accepted moves. Its second diagnostic line records ejection trials, commits, commits with at least one displacement and total committed displacements. The frozen binary contains none of these diagnostics.
 * For the final comparisons, release means compact v43. Both original v38 repeats use its default seed of 12345. The repeat sets the common time limit or default seed explicitly. Siblings are kept together in each of 20,000 paired bootstrap resamples. Every total is scaled to 25 cases. The 25 archived cases are reused at default time. The separate 60-case unplanted test set used seed 363653383 with six sizes per family, as described in [the generator notes](../v36/slope.meta).

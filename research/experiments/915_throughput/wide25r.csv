@@ -1,0 +1,97 @@
+case,arm,seed,points,timing
+wide25fresh/p23_s03_N497.in,base,0,36.5174293788,start 0.046 K 336 warm 0.00 it 2195456 end 1.987
+wide25fresh/p23_s03_N497.in,6,0,36.5730569942,wide=0 start 0.046 K 336 warm 0.00 it 2297600 end 1.985
+wide25fresh/p23_s18_N497.in,6,0,37.1847001065,wide=0 start 0.044 K 312 warm 0.00 it 2125312 end 1.981
+wide25fresh/p23_s18_N497.in,base,0,37.2349188860,start 0.041 K 312 warm 0.00 it 2110720 end 1.986
+wide25fresh/p23_s13_N497.in,6,0,37.9498584122,wide=0 start 0.046 K 328 warm 0.00 it 2108928 end 2.000
+wide25fresh/p23_s13_N497.in,base,0,37.8796580162,start 0.047 K 328 warm 0.00 it 2287360 end 1.992
+wide25fresh/p23_s04_N497.in,base,0,38.2214345362,start 0.046 K 344 warm 0.00 it 2204928 end 1.993
+wide25fresh/p23_s04_N497.in,6,0,38.1887582694,wide=0 start 0.043 K 344 warm 0.00 it 2323456 end 1.985
+wide25fresh/p23_s22_N497.in,6,0,36.2855181871,wide=0 start 0.045 K 344 warm 0.00 it 2299392 end 1.979
+wide25fresh/p23_s22_N497.in,base,0,36.3220844849,start 0.046 K 344 warm 0.00 it 2184704 end 1.981
+wide25fresh/p23_s09_N497.in,6,0,38.2654779899,wide=0 start 0.051 K 336 warm 0.00 it 2334976 end 1.987
+wide25fresh/p23_s09_N497.in,base,0,38.3367235990,start 0.049 K 336 warm 0.00 it 2356480 end 1.987
+wide25fresh/p23_s02_N497.in,base,0,38.1281799733,start 0.044 K 320 warm 0.00 it 2372352 end 1.994
+wide25fresh/p23_s02_N497.in,6,0,37.8912971170,wide=0 start 0.044 K 320 warm 0.00 it 2175488 end 1.983
+wide25fresh/p23_s20_N497.in,6,0,37.7225105038,wide=0 start 0.045 K 344 warm 0.00 it 2231296 end 1.990
+wide25fresh/p23_s20_N497.in,base,0,37.6530380161,start 0.043 K 344 warm 0.00 it 2333696 end 1.989
+wide25fresh/p23_s01_N497.in,base,0,40.3007568540,start 0.045 K 336 warm 0.00 it 2030336 end 1.989
+wide25fresh/p23_s01_N497.in,6,0,40.3883912794,wide=0 start 0.044 K 336 warm 0.00 it 2160384 end 2.000
+wide25fresh/p23_s17_N497.in,6,0,39.1943117191,wide=0 start 0.046 K 344 warm 0.00 it 2436864 end 1.997
+wide25fresh/p23_s17_N497.in,base,0,39.1907791683,start 0.046 K 344 warm 0.00 it 2292736 end 1.997
+wide25fresh/p23_s08_N497.in,base,0,39.0228519055,start 0.046 K 360 warm 0.00 it 2320384 end 2.000
+wide25fresh/p23_s08_N497.in,6,0,39.0056361368,wide=0 start 0.046 K 360 warm 0.00 it 2156288 end 2.000
+wide25fresh/p23_s16_N497.in,base,0,37.2331779131,start 0.047 K 344 warm 0.00 it 2362624 end 1.992
+wide25fresh/p23_s16_N497.in,6,0,37.1067557712,wide=0 start 0.048 K 344 warm 0.00 it 2411264 end 2.000
+wide25fresh/p23_s11_N497.in,base,0,35.5888086434,start 0.043 K 320 warm 0.00 it 2449664 end 1.988
+wide25fresh/p23_s11_N497.in,6,0,35.6243017260,wide=0 start 0.043 K 320 warm 0.00 it 2368768 end 1.984
+wide25fresh/p23_s06_N497.in,6,0,39.3247340018,wide=0 start 0.044 K 368 warm 0.00 it 2466304 end 1.991
+wide25fresh/p23_s06_N497.in,base,0,39.2448627265,start 0.053 K 368 warm 0.00 it 2121728 end 1.983
+wide25fresh/p23_s19_N497.in,6,0,36.5585643398,wide=0 start 0.046 K 328 warm 0.00 it 2408704 end 1.989
+wide25fresh/p23_s19_N497.in,base,0,36.8102477735,start 0.047 K 328 warm 0.00 it 2185984 end 1.994
+wide25fresh/p23_s21_N497.in,6,0,38.5994653543,wide=0 start 0.046 K 336 warm 0.00 it 2607872 end 1.990
+wide25fresh/p23_s21_N497.in,base,0,38.6386659124,start 0.045 K 336 warm 0.00 it 2508032 end 1.990
+wide25fresh/p23_s05_N497.in,6,0,37.1795147282,wide=0 start 0.045 K 328 warm 0.00 it 2402304 end 1.992
+wide25fresh/p23_s05_N497.in,base,0,37.1867592117,start 0.046 K 328 warm 0.00 it 2516224 end 1.981
+wide25fresh/p23_s23_N497.in,base,0,38.7968760974,start 0.045 K 344 warm 0.00 it 2424576 end 1.995
+wide25fresh/p23_s23_N497.in,6,0,38.6331574214,wide=0 start 0.046 K 344 warm 0.00 it 2408448 end 1.995
+wide25fresh/p23_s14_N497.in,base,0,36.6352399442,start 0.044 K 328 warm 0.00 it 2501888 end 1.986
+wide25fresh/p23_s14_N497.in,6,0,36.6853377438,wide=0 start 0.043 K 328 warm 0.00 it 2439936 end 1.977
+wide25fresh/p23_s12_N497.in,6,0,38.7186836297,wide=0 start 0.048 K 368 warm 0.00 it 2702848 end 1.977
+wide25fresh/p23_s12_N497.in,base,0,38.8321346384,start 0.047 K 368 warm 0.00 it 2604544 end 1.979
+wide25fresh/p23_s07_N497.in,base,0,35.8339236429,start 0.044 K 344 warm 0.00 it 2696448 end 1.961
+wide25fresh/p23_s07_N497.in,6,0,35.7774646264,wide=0 start 0.042 K 344 warm 0.00 it 3111680 end 1.956
+wide25fresh/p23_s00_N497.in,6,0,36.9612658293,wide=0 start 0.042 K 352 warm 0.00 it 3058688 end 1.967
+wide25fresh/p23_s00_N497.in,base,0,37.0764001588,start 0.043 K 352 warm 0.00 it 3124992 end 1.960
+wide25fresh/p23_s15_N497.in,6,0,37.0431995946,wide=0 start 0.040 K 304 warm 0.00 it 2877184 end 1.961
+wide25fresh/p23_s15_N497.in,base,0,37.0241366088,start 0.032 K 304 warm 0.00 it 3248384 end 1.961
+wide25fresh/p23_s10_N497.in,base,0,36.8949750727,start 0.037 K 336 warm 0.00 it 3378688 end 1.963
+wide25fresh/p23_s10_N497.in,6,0,36.9640096799,wide=0 start 0.037 K 336 warm 0.00 it 3428352 end 1.967
+wide25fresh/p23_s13_N497.in,6,1,37.8944604390,wide=0 start 0.034 K 328 warm 0.00 it 3352320 end 1.958
+wide25fresh/p23_s13_N497.in,base,1,37.9836361486,start 0.034 K 328 warm 0.00 it 3429120 end 1.958
+wide25fresh/p23_s11_N497.in,base,1,35.6504028386,start 0.034 K 320 warm 0.00 it 3319552 end 1.957
+wide25fresh/p23_s11_N497.in,6,1,35.6532759335,wide=0 start 0.034 K 320 warm 0.00 it 3268864 end 1.957
+wide25fresh/p23_s18_N497.in,6,1,37.2893420799,wide=0 start 0.033 K 312 warm 0.00 it 3283712 end 1.956
+wide25fresh/p23_s18_N497.in,base,1,37.3544299676,start 0.035 K 312 warm 0.00 it 3470336 end 1.956
+wide25fresh/p23_s19_N497.in,6,1,36.7215590904,wide=0 start 0.035 K 328 warm 0.00 it 3342592 end 1.956
+wide25fresh/p23_s19_N497.in,base,1,36.7604236548,start 0.034 K 328 warm 0.00 it 3324160 end 1.954
+wide25fresh/p23_s08_N497.in,base,1,38.9400385206,start 0.033 K 360 warm 0.00 it 3496704 end 1.967
+wide25fresh/p23_s08_N497.in,6,1,39.0119281617,wide=0 start 0.034 K 360 warm 0.00 it 3584768 end 1.970
+wide25fresh/p23_s07_N497.in,base,1,35.7636037281,start 0.034 K 344 warm 0.00 it 3385600 end 1.959
+wide25fresh/p23_s07_N497.in,6,1,35.8242401571,wide=0 start 0.034 K 344 warm 0.00 it 3441920 end 1.964
+wide25fresh/p23_s06_N497.in,base,1,39.4835385085,start 0.034 K 368 warm 0.00 it 3514368 end 1.960
+wide25fresh/p23_s06_N497.in,6,1,39.4618317615,wide=0 start 0.037 K 368 warm 0.00 it 3919360 end 1.962
+wide25fresh/p23_s12_N497.in,6,1,38.8440261414,wide=0 start 0.034 K 368 warm 0.00 it 3460096 end 1.964
+wide25fresh/p23_s12_N497.in,base,1,38.9803414160,start 0.034 K 368 warm 0.00 it 3624192 end 1.967
+wide25fresh/p23_s16_N497.in,6,1,37.3338492294,wide=0 start 0.033 K 344 warm 0.00 it 3426560 end 1.969
+wide25fresh/p23_s16_N497.in,base,1,37.2538942468,start 0.032 K 344 warm 0.00 it 3785728 end 1.959
+wide25fresh/p23_s04_N497.in,6,1,38.2765751878,wide=0 start 0.033 K 344 warm 0.00 it 3517696 end 1.963
+wide25fresh/p23_s04_N497.in,base,1,38.3420386392,start 0.035 K 344 warm 0.00 it 3426304 end 1.960
+wide25fresh/p23_s03_N497.in,6,1,36.7233295565,wide=0 start 0.033 K 336 warm 0.00 it 3555072 end 1.962
+wide25fresh/p23_s03_N497.in,base,1,36.5655696478,start 0.033 K 336 warm 0.00 it 3510016 end 1.960
+wide25fresh/p23_s22_N497.in,6,1,36.3579728821,wide=0 start 0.032 K 344 warm 0.00 it 3368192 end 1.951
+wide25fresh/p23_s22_N497.in,base,1,36.4211102823,start 0.035 K 344 warm 0.00 it 3329792 end 1.950
+wide25fresh/p23_s05_N497.in,6,1,37.3836435542,wide=0 start 0.035 K 328 warm 0.00 it 3615488 end 1.964
+wide25fresh/p23_s05_N497.in,base,1,37.3795022589,start 0.033 K 328 warm 0.00 it 3739392 end 1.961
+wide25fresh/p23_s17_N497.in,6,1,39.3200895165,wide=0 start 0.033 K 344 warm 0.00 it 3865344 end 1.962
+wide25fresh/p23_s17_N497.in,base,1,39.3978224535,start 0.033 K 344 warm 0.00 it 3395840 end 2.000
+wide25fresh/p23_s01_N497.in,6,1,40.4395766281,wide=0 start 0.031 K 336 warm 0.00 it 3116544 end 1.968
+wide25fresh/p23_s01_N497.in,base,1,40.3098090861,start 0.033 K 336 warm 0.00 it 3302144 end 1.964
+wide25fresh/p23_s23_N497.in,6,1,38.6493476484,wide=0 start 0.033 K 344 warm 0.00 it 3342848 end 1.976
+wide25fresh/p23_s23_N497.in,base,1,38.6379208123,start 0.031 K 344 warm 0.00 it 3450624 end 1.977
+wide25fresh/p23_s02_N497.in,base,1,38.1863459090,start 0.035 K 320 warm 0.00 it 3265792 end 1.961
+wide25fresh/p23_s02_N497.in,6,1,37.9308966517,wide=0 start 0.038 K 320 warm 0.00 it 3352832 end 1.957
+wide25fresh/p23_s21_N497.in,6,1,38.5428063574,wide=0 start 0.035 K 336 warm 0.00 it 3431936 end 1.962
+wide25fresh/p23_s21_N497.in,base,1,38.5849110782,start 0.033 K 336 warm 0.00 it 3521792 end 1.962
+wide25fresh/p23_s09_N497.in,base,1,38.3168312110,start 0.033 K 336 warm 0.00 it 3547648 end 1.961
+wide25fresh/p23_s09_N497.in,6,1,38.3592990921,wide=0 start 0.033 K 336 warm 0.00 it 3539200 end 1.959
+wide25fresh/p23_s00_N497.in,base,1,37.0545733583,start 0.035 K 352 warm 0.00 it 3398656 end 1.958
+wide25fresh/p23_s00_N497.in,6,1,37.2146430358,wide=0 start 0.035 K 352 warm 0.00 it 3475712 end 1.959
+wide25fresh/p23_s20_N497.in,6,1,37.6376972638,wide=0 start 0.033 K 344 warm 0.00 it 3543808 end 1.966
+wide25fresh/p23_s20_N497.in,base,1,37.7335270193,start 0.034 K 344 warm 0.00 it 3478016 end 1.966
+wide25fresh/p23_s10_N497.in,6,1,37.0115461546,wide=0 start 0.033 K 336 warm 0.00 it 3735808 end 1.970
+wide25fresh/p23_s10_N497.in,base,1,36.9723057310,start 0.033 K 336 warm 0.00 it 3846400 end 1.974
+wide25fresh/p23_s15_N497.in,6,1,37.0625607014,wide=0 start 0.032 K 304 warm 0.00 it 3274752 end 1.948
+wide25fresh/p23_s15_N497.in,base,1,37.1959746079,start 0.032 K 304 warm 0.00 it 3425024 end 1.950
+wide25fresh/p23_s14_N497.in,base,1,36.7447528491,start 0.033 K 328 warm 0.00 it 3556864 end 1.952
+wide25fresh/p23_s14_N497.in,6,1,36.8408858650,wide=0 start 0.033 K 328 warm 0.00 it 4058880 end 1.957

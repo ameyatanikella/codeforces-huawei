@@ -3,7 +3,7 @@ from pathlib import Path
 
 d=Path(__file__).resolve().parent
 root=d.parents[2]
-base=(root/'research/sources/solver_v38_original.cpp').read_text()
+base=(root/'research/sources/former_names/solver_v38_original.cpp').read_text()
 defaults=dict(every=8192,start=.22,depth=6,width=5,equal=0,noise=.7,credit=1.)
 
 def transform(s=base,conf=None):

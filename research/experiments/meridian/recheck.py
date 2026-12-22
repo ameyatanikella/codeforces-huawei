@@ -3,7 +3,7 @@ from pathlib import Path
 import csv,fcntl,hashlib,statistics as st
 from decimal import Decimal as Dec,ROUND_HALF_UP
 D=Path('research/experiments/meridian')
-raw=Path('versions/kagu.cpp').read_bytes().rstrip()
+raw=Path('versions/compact/kagu.cpp').read_bytes().rstrip()
 h=2166136261
 for t in raw:h=((h^t)*16777619)&0xffffffff
 assert len(raw)==64333 and h==0x1fc33ae7

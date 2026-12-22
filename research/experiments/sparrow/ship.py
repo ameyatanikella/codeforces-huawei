@@ -13,7 +13,7 @@ def dense(z):
  z=re.sub('   for\\(int pass=0;pass<8&&cur.cost>B.*','',z)
  return z
 def ship(name,z,shrink=220):
- if Path('versions',name+'.cpp').exists():raise ValueError('Already released: '+name)
+ if Path('versions/compact',name+'.cpp').exists():raise ValueError('Already released: '+name)
  raw=b/(name+'.cpp')
  raw.write_text(safe(z))
  os.environ['SHRINK']=str(shrink)

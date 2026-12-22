@@ -1,7 +1,7 @@
 from pathlib import Path
 import sys
 name=sys.argv[1]
-s=Path('research/sources/solver_streamx.cpp').read_text()
+s=Path('research/sources/former_names/solver_streamx.cpp').read_text()
 s=s.replace('static void updateCoalitions(', '''// Sample a fresh contraction of the route periodically. A link whose
 // endpoints have few substitutes and stay together earns a longer life.
 static int bond[505],protectedTo[505];
@@ -24,4 +24,4 @@ if name=='dockx':
  s=s.replace('60:38','63:54').replace('.62*freq/16.+.67*t/48.', '.55*freq/16.+.25*t/48.').replace('coalP=6;', 'coalP=4;')
 if name=='anchorx':
  s=s.replace('60:38','52:31').replace('if(depth&&gap==2)','if(depth&&gap==1)').replace('max(2,coal','max(1,coal')
-Path('research/sources/solver_'+name+'.cpp').write_text(s)
+Path('research/sources/former_names/solver_'+name+'.cpp').write_text(s)

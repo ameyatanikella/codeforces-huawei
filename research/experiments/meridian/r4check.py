@@ -4,7 +4,7 @@ from cpu import cpumany,published
 import inspect
 from hashlib import sha256
 def original():
- ref=Path('research/sources/solver_apexr4b.cpp').read_bytes()
+ ref=Path('research/sources/former_names/solver_apexr4b.cpp').read_bytes()
  assert sha256(ref).hexdigest()=='3ababcdd932eace45257685e98868426a21bce0edf73e6c1721ea11ae828bedc'
  return ref.decode()
 def r4build(name,z):

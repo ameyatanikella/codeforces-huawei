@@ -1,6 +1,6 @@
 import os, subprocess
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 # 1. Add anneal temperature/factor/initprice hooks (default 1.0 = exact v38)
 src = src.replace("static void offerBest(", "static double CUR_T0S=1.0, CUR_IPS=1.0, CUR_FAC=1.0, CUR_TES=1.0;\nstatic void offerBest(", 1)

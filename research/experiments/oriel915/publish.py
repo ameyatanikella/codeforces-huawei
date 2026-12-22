@@ -15,7 +15,7 @@ def compile_check(name,compressed):
   with case.open() as f,tmp.open('w') as o:sp.run([out],env=dict(os.environ,ROUTE_TL='.085'),stdin=f,stdout=o,check=True,timeout=6)
   sp.check_output([B/'scorer',case,tmp])
 def release(name,z,level=582,goal=66850,write=True):
- target=Path('versions',name+'.cpp');src=S/('solver_'+name+'.cpp')
+ target=Path('versions/compact',name+'.cpp');src=S/('solver_'+name+'.cpp')
  assert not (target.exists() or src.exists()),name
  assert not any(word in z for word in ['"TRIAL"','"MODE"','fprintf(stderr','abort();','"START"'])
  pack.squeeze(name,z,level,goal)

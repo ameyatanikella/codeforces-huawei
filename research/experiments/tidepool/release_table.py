@@ -26,7 +26,7 @@ def releases():
   name=rows[0]['version']
   assert [r['points']for r in ledger if r['version']==name]==[r['points']for r in rows]
   score=sum(round(Decimal(r['points']),3)for r in rows)
-  path=Path('versions')/(name.removesuffix('_g23')+'.cpp')
+  path=Path('versions/compact')/(name.removesuffix('_g23')+'.cpp')
   data=path.read_bytes()
   assert len(data)+data.count(b'\n')<=65536
   table.append([name,p.stem,score,max(int(r['time_ms'])for r in rows),max(int(r['mem_mb'])for r in rows),str(path),len(data),len(data)+data.count(b'\n'),hashlib.sha256(data).hexdigest(),'https://codeforces.com/contest/2291/submission/'+p.stem])

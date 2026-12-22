@@ -44,14 +44,14 @@ static double elapsed(){
   lastWall=wall;
  }
  double cpu=lastCPU+(wall-lastWall);
- return max(cpu,wall*(4.75/4.82));
+ return max(cpu,wall*(4.75/4.92));
 }
 #else
 static double elapsed(){
  double wall=chrono::duration<double>(chrono::steady_clock::now()-T_START).count();
  if(!CPU_BUDGET)return wall;
  double cpu=double(clock()-CPU_START)/CLOCKS_PER_SEC;
- return max(cpu,wall*(4.75/4.82));
+ return max(cpu,wall*(4.75/4.92));
 }
 #endif
 struct RNG{
@@ -1118,7 +1118,7 @@ struct WindowPenalty{
  int total=0,prefix[505]={
  }
  ,D[505],multiplier[505];
- alignas(32) int16_t LOK[528]{},HIK[528]{},weight[528]{};
+ alignas(32) int16_t LOK[528],HIK[528],weight[528];
  void adjust(const State&s){
   for(int k=0;k<N;++k){
    int&w=multiplier[s.p[k]];
@@ -1148,24 +1148,19 @@ struct WindowPenalty{
   return total?prefix[m.c+1]-prefix[m.a]:0;
  }
  template<class Reject>bool run(int from,int to,int sh,int&diff,Reject&reject)const{
-  typedef int16_t V __attribute__((vector_size(16)));
-  const V lanes={0,1,2,3,4,5,6,7};
-  const V zeros={};
-  auto load=[](const int16_t*p){V v;memcpy(&v,p,16);return v;};
-  if(from==to){
-   int z=max(0,max(LOK[from]-sh,HIK[from]+sh));
-   diff+=z*weight[from];
-   return z<=8&&!reject(diff);
-  }
-  for(int j=from;j<=to;j+=8){
-   V l=load(LOK+j)-short(sh),h=load(HIK+j)+short(sh);
-   V u=(l>h?l:h);
-   u=(u>zeros?u:zeros)&(lanes<=short(to-j));
-   V large=u>short(8);
-   uint64_t bits[2];memcpy(bits,&large,16);
-   if(bits[0]|bits[1])return false;
-   V a=u*load(weight+j);
-   diff+=a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6]+a[7];
+  for(int j0=from;j0<=to;j0+=16){
+   int mx=0,sum=0;
+   if(j0+15<=to){
+    for(int j=j0;j<j0+16;j++){
+     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+    }
+   }else{
+    for(int j=j0;j<=to;j++){
+     int w=max(0,max(LOK[j]-sh,HIK[j]+sh));mx=max(mx,w);sum+=w*weight[j];
+    }
+   }
+   if(mx>8)return false;
+   diff+=sum;
    if(reject(diff))return false;
   }
   return true;
@@ -1583,7 +1578,6 @@ static inline void turn(State&s,WindowPenalty&w,const Move&m,int diff){
  }
  s.cost+=m.dC;s.Gi+=m.dGi;s.Ei+=m.dEi;s.syncGE();
 }
-static void log46(const State&,const Move&,int);
 static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double price,double pressure,int depth){
  int old=w.before(m);
  oldKey[depth]={s.cost,s.Gi,s.Ei};
@@ -1684,7 +1678,6 @@ static bool chainStep(State&s,WindowPenalty&w,const Move&m,double room,double pr
    dead[arg1][arg2]=tick;
   }
  }
- log46(s,m,depth);
  Move inv;inv.a=m.a;inv.c=m.c;inv.b=cuts[1];inv.dC=-m.dC;inv.dGi=-m.dGi;inv.dEi=-m.dEi;
  turn(s,w,inv,-v);return false;
 }
@@ -1753,31 +1746,13 @@ struct Trellis{
    if(z<505)tag[z]=r.next()&~(U64(J-1)<<((z&3)*12));
   }
  }
- static constexpr int cap46=256;
- struct Extra{U64 bits,tag;};
- Extra window46[505][cap46];
- int slots46[505]={},credit46=0;
- // Save only the altered interior prefix sets of a failed continuation.
- // The branch has a topological order. Its temporary window violations
- // are handled by the same per-position tests as all other proposals.
- void record(const State&s,const Move&m,int depth){
-  if(!credit46||depth==prevDepth)return;
-  --credit46;
-  U64 a=0,b=0;
-  for(int i=0;i<m.a;i++){a^=key[s.p[i]];b^=tag[s.p[i]];}
-  for(int i=m.a;i<m.c;i++){
-   int u=s.p[i];a^=key[u];b^=tag[u];
-   window46[i][slots46[i]++&(cap46-1)]={a,b};
-  }
- }
  void save(const State&s,double frac){
   if(frac<next||n>=size||n>=M-1)return;
   copy_n(s.p.data(),N,p[n++]);
-  credit46=6;
   next+=(.985-start)/size;
  }
- void solve(State&s,double stop,int offset=0){
-  copy_n(s.p.data(),N,p[n]);int r=n+1-offset;
+ void solve(State&s,double stop){
+  copy_n(s.p.data(),N,p[n]);int r=n+1;
   fill_n(bits,r,0);fill_n(trace,r,0);
   Map*x=tables,*y=tables+1;
   Front*u=line[0],*v=line[1];x->init();
@@ -1791,15 +1766,10 @@ struct Trellis{
    if(!(k&3)&&elapsed()>stop)break;
    y->init();
    for(int j=0;j<r;j++){
-    int v=p[j+offset][k];bits[j]^=key[v];
+    int v=p[j][k];bits[j]^=key[v];
     trace[j]^=tag[v];by[j]=y->add(bits[j],trace[j]);
    }
 
-   int nr=min(slots46[k],cap46);
-   for(int j=0;j<nr&&y->count<M;j++){
-    auto h=window46[k][(slots46[k]-1-j)&(cap46-1)];
-    y->add(h.bits,h.tag);
-   }
    int q=0;
    int ref=s.p[k],prior=k?s.p[k-1]:N;
    carry+=w(prior,ref)-s.PO[k]*PIN[ref]*INV_B;
@@ -1819,7 +1789,7 @@ struct Trellis{
      Set&to=y->cells[t];to.tokens=from.tokens+O[z];
      if(q>=K)continue;
      choice[k][q]={(short)z,(short)arg};v[q]={z,to.head,val};to.head=q;
-     if(t==by[r-1]){
+     if(t==by[n]){
       int last=k+1<N?s.p[k+1]:N;
       double f=val-carry+w(z,last)-w(ref,last);
       if(f>best)best=f,end=k,idx=q;
@@ -1838,7 +1808,6 @@ struct Trellis{
 };
 
 static Trellis net;
-static void log46(const State&s,const Move&m,int depth){net.record(s,m,depth);}
 // Collect order ideals during a single walk. Measure both accepted
 // transitions and the number of distinct changed successors per batch.
 // A sample tracks novelty among actual successor changes. The one-way
@@ -1864,7 +1833,7 @@ struct Flow{
   double movement=clamp(dist/(9.*z)-(1.23-.46*fraction),-.55,.55);
   response=exp(0.5625*movement);
   double detect=nov;
-  if(switched<0&&fraction<origin&&fraction>=.18&&detect<0.07){
+  if(switched<0&&fraction>=.18&&detect<0.07){
    switched=fraction;origin=fraction;
   }
  }
@@ -1987,7 +1956,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  if(N>=50)for(double &d:shock){double u=(rng.range(1048576)+.5)/1048576.;d=-log(-log(u));}
  weightR=.9;limitR=.5;pruneR=.7;scal=.001+38*min(.01,s.invQG);
  layers=7;recovery=2.18;
- nextK=30;stepK=5;origin=.34;
+ nextK=30;stepK=5;origin=.49;
 
  const double grantW=0.76,gateW=1,radiusW=1.5;
  const int freq=8;
@@ -1997,7 +1966,7 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
  invK=stepK;
  if(invK&&N>=50)prepareIncoming();
  double fraction=0;
- const double ramp=lose*1.875,pivot=.018;
+ const double ramp=lose*1.875,pivot=0.048;
 
  const int liftR=7;
  maxBlock=4;extendC=6;
@@ -2049,8 +2018,6 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
   offerBest(s);
  }
  ;
- // Try the most recent prefix sets while the walk can still build on a gain.
- double nextMerge=.54;
  static Pivot dual;RNG pivotRng(rng.s^0xabb195c18ULL);
  for(;;iters++){
   if((iters&255)==0){
@@ -2063,23 +2030,6 @@ const double curve=0.11,cooldown=1,stopsoft=0.982,CH=0.059,fade=0.05;
    if(mainPass&&shortlist&&frac>=.08+memory0.seen*.15)memory0.update(s);
    if(mainPass&&shortlist&&!(iters&16383))flow.observe(s,frac);
    if(mainPass&&shortlist)net.save(s,frac);
-   if(mainPass&&shortlist&&frac>=nextMerge&&frac<.975&&!BEST.p.empty()){
-    nextMerge+=(.975-.54)/6;
-    State b=BEST;
-    double f=BEST_F;
-    net.solve(b,deadline,max(0,net.n-720));
-    fill_n(net.slots46,N,0);
-    // Keep any better legal answer. Only restart from it if it
-    // also beats the current walk under the current search prices.
-    if(BEST_F>f+1e-12&&BEST_F-s.F()+pressure*win.total>(price-1)*(BEST.cost-s.cost)*INV_B){
-     s=BEST;
-     if(soft){
-      // The incumbent is legal. No prefix charge survives this replacement.
-      win.total=0;
-      win.init(s);
-     }
-    }
-   }
    if(N>=20&&(iters&16383)==0){
     if(!iters||(iters&131071)==0)for(int a=0;a<N;++a){
      BESTV[a]=-1e9;
@@ -2853,7 +2803,7 @@ static bool smallSearch(State&s,double deadline){
  dfs(dfs,0,0,L0,0,0,0);
  return!stopped;
 }
-// Multi-Agent Collaboration Routing v46. One instance per process.
+// Multi-Agent Collaboration Routing v36d. One instance per process.
 int main(){
  T_START=chrono::steady_clock::now();
  CPU_START=clock();
@@ -2984,14 +2934,14 @@ int main(){
   offerBest(cur);
 
   {
-   double cutoff=.82;
+   double cutoff=0.788;
 
    anneal(cur,rng,TL*(N<50?.962:cutoff),.7);
    cur=BEST.p.empty()?cur:BEST;
 
    if(N>=50&&!BEST.p.empty()){
     double tm=elapsed();
-    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05),int(net.n*(1.-.97)));
+    if(net.n)net.solve(cur,min(TL*.945,tm+TL*0.05));
     static Band w;
     w.apply(cur,rng,TL*.98);
    }

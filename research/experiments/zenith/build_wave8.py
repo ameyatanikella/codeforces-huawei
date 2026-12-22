@@ -2,7 +2,7 @@ import subprocess
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 
-base = Path('research/sources/solver_spinnaker.cpp').read_text()
+base = Path('research/sources/former_names/solver_spinnaker.cpp').read_text()
 ckey = '#else\nstatic double elapsed(){\n'
 assert base.count(ckey) == 1
 base_cpu = base.replace(ckey, ckey + ' return double(clock()-CPU_START)/CLOCKS_PER_SEC;\n', 1)

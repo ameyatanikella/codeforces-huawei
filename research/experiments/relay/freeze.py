@@ -16,5 +16,5 @@ s=s.replace('if(cut[0]<7)cut[0]=0;if(n-cut[m]<7)cut[m]=n;','if(cut[0]<7)cut[0]=0
 s=s.replace('break;level=k;', 'break;\n   level=k;').replace('continue;--buckets[queue[z].bin];','continue;\n      --buckets[queue[z].bin];')
 s=s.replace(' int x=route.left(a),y=route.id[a],z=route.left(b),v=route.id[b];',' int x=route.left(a),y=route.id[a],z=route.left(b),v=route.id[b];')
 s=s.replace('  if(n<16)return;', '  if(n<16)return;')
-Path('research/sources/solver_relay.cpp').write_text(s)
-Path('versions/relay.cpp').write_text(s)
+Path('research/sources/former_names/solver_relay.cpp').write_text(s)
+Path('versions/compact/relay.cpp').write_text(s)

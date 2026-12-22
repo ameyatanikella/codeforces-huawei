@@ -3,12 +3,12 @@ set -euo pipefail
 unset LOG ROUTE_TL ROUTE_RNG DOSE
 export BINDIR="${BINDIR:-$(mktemp -d /tmp/replay33.XXXXXXXX)}"
 mkdir -p "$BINDIR" ../../../bin
-cmp base.cpp ../../sources/solver_v27b.cpp
+cmp base.cpp ../../sources/former_names/solver_v27b.cpp
 for t in '' B C; do
  python3 "pack$t.py"
  v=v33$(echo "$t" | tr A-Z a-z)
- cmp "compact$t.cpp" "../../../versions/$v.cpp"
- cmp "release$t.cpp" "../../sources/solver_$v.cpp"
+ cmp "compact$t.cpp" "../../../versions/compact/$v.cpp"
+ cmp "release$t.cpp" "../../sources/former_names/solver_$v.cpp"
 done
 g++ -O2 -std=c++17 ../../../scorer/local_scorer.cpp -o "$BINDIR/score"
 for t in '' B C; do python3 "check$t.py" "orders$t";done

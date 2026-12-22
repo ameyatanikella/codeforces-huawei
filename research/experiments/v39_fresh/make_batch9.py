@@ -2,7 +2,7 @@
 """Generate Batch 9 Exact/Macro HeatBath structural variants from solver_v38_original.cpp."""
 import os, subprocess, sys
 
-BASE = open("research/sources/solver_v38_original.cpp").read()
+BASE = open("research/sources/former_names/solver_v38_original.cpp").read()
 OUT = "research/experiments/v39_fresh/batch9"
 os.makedirs(OUT, exist_ok=True)
 

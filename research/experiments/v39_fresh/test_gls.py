@@ -1,6 +1,6 @@
 import os, subprocess
 
-src = open("research/sources/solver_v38_original.cpp").read().replace("\r\n", "\n")
+src = open("research/sources/former_names/solver_v38_original.cpp").read().replace("\r\n", "\n")
 
 gls_code = """
 static double GLS_LAM = 0.0;   // penalty per count in units of scale (0 = off)
